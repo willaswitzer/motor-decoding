@@ -179,7 +179,7 @@ def r2_row(name, subset_name, stats_per_seed, counts, source, coverage, n_bins):
     return row
 
 
-def run(session, n_resamples):
+def run(session, n_resamples, quick=False):
     t_start = time.time()
     velocity = session["velocity"]
     train, val, test = split_trials(session["trial_ids"])
@@ -339,7 +339,7 @@ def run(session, n_resamples):
                              "coverage": coverage})
         print(f"  H2 bounds: {label} done ({time.time() - t_start:.0f} s)")
 
-    out = quick_path(OUT_CSV)
+    out = quick_path(OUT_CSV) if quick else OUT_CSV
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0]))
@@ -364,4 +364,4 @@ if __name__ == "__main__":
                         help="run on an uncommitted tree (quick checks only; rows marked dirty)")
     args = parser.parse_args()
     start_run([str(OUT_CSV.relative_to(ROOT))], allow_dirty=args.allow_dirty, quick=args.quick)
-    run(get_session(list_sessions().path[0]), 200 if args.quick else bootstrap.N_RESAMPLES)
+    run(get_session(list_sessions().path[0]), 200 if args.quick else bootstrap.N_RESAMPLES, args.quick)
