@@ -40,6 +40,8 @@ Plan renumbered 2026-11-07. Letters live only here and in the decision log/noteb
 6. 5 seeds per condition, reported as mean ± SD.
 7. Primary metric: R² on held-out velocity; also correlation per axis and MAE in cm/s.
 8. Cross-day experiments train on day 0 (2014-02-03).
+9. **Selection seed (standing rule, 2026-11-07):** the seed used for hyperparameter selection is never a reported seed.
+10. **Grid rule (standing rule, 2026-11-07):** if the best value is at a grid edge, extend the grid once; stop when the next step gains < 0.01 val R².
 
 ## Results
 - Every reported number: a row in `results.csv` (via `experiments/common.py::log_result`), with the commit hash.
