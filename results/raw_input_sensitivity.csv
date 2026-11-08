@@ -1,9 +1,9 @@
 decoder,input,mode,seed,clean_r2,lossy_r2,kept_minus_kalman,two_se_over_draws
-GRU,smoothed,zeroed,1,0.7657,0.1848,-0.2295,0.1024
-GRU,smoothed,imputed,1,0.7657,0.3841,-0.0439,0.0257
-GRU+dropout,smoothed,zeroed,1,0.7691,0.512,0.1948,0.1142
-GRU+dropout,smoothed,imputed,1,0.7691,0.4919,0.094,0.064
-GRU,raw,zeroed,1,0.7572,0.2117,-0.1912,0.1137
-GRU,raw,imputed,1,0.7572,0.4302,0.0225,0.0238
-GRU+dropout,raw,zeroed,1,0.7607,0.5209,0.2139,0.0669
-GRU+dropout,raw,imputed,1,0.7607,0.5335,0.1557,0.0529
+GRU,smoothed,zeroed,1,0.787,0.171,-0.2533,0.1493
+GRU,smoothed,imputed,1,0.787,0.403,-0.0343,0.0285
+GRU+dropout,smoothed,zeroed,1,0.7659,0.5105,0.1959,0.1142
+GRU+dropout,smoothed,imputed,1,0.7659,0.4872,0.0897,0.0645
+GRU,raw,zeroed,1,0.7569,0.2045,-0.2005,0.1174
+GRU,raw,imputed,1,0.7569,0.4278,0.0188,0.0247
+GRU+dropout,raw,zeroed,1,0.7567,0.5147,0.2095,0.0674
+GRU+dropout,raw,imputed,1,0.7567,0.5255,0.148,0.0524
