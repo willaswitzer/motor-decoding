@@ -90,10 +90,12 @@ The project runs in five phases from November 2026 to April 2027, part-time once
 | Phase | Dates | Experiments | Deliverable (worth having alone) | Cut line if behind |
 | --- | --- | --- | --- | --- |
 | 1 | Nov 7 to 30 | Setup, A, D; apply | Experiment A done; channel-loss curves; **Neuralink application submitted** | None; the application goes out regardless |
-| 2 | Dec 1 to 21 | B, C, F | Dynamics figure with the delay-period result; area 2 sensed-versus-self-generated result; decoder interpretability figure; first update to Neuralink | Replace LFADS with GPFA or PCA plus a GRU; drop the sparse autoencoder |
-| 3 | Dec 22 to Jan 11 (holiday pace) | E, G, foundation model | Cross-day drift curves with every fix, including the foundation model; FALCON M2 and M1 scores; second update | Drop the unsupervised alignment and FALCON M1 |
+| 2 | Dec 1 to 21 | B, C, F; D fix: retrain on surviving units | Dynamics figure with the delay-period result; area 2 sensed-versus-self-generated result; decoder interpretability figure; first update to Neuralink | Replace LFADS with GPFA or PCA plus a GRU; drop the sparse autoencoder |
+| 3 | Dec 22 to Jan 11 (holiday pace) | E, G, foundation model; A: 6-output decoding; D fix: latent-model imputation | Cross-day drift curves with every fix, including the foundation model; FALCON M2 and M1 scores; second update | Drop the unsupervised alignment and FALCON M1 |
 | 4 | Jan 12 to Feb 28 (spring term) | J, I | Closed-loop simulator built, self-experiment run and analyzed; NSD decoding and reconstruction figure | Drop the image reconstruction, keep the linear decoding |
 | 5 | Mar 1 to Apr 30 | H; write-up and talk | Speech decoder with word error rate; recorded 10-minute talk; workshop paper submitted; poster | Drop the LLM rescoring, keep the n-gram decode |
+
+*Plan change 2026-11-08 (phase-1 review, audit finding 4):* three plan items had no code at the end of phase 1. Retraining on surviving units (the channel-loss upper bound) moves to phase 2, next to the channel-loss work. Joint position/velocity/acceleration decoding (6 outputs, Experiment A) and the latent-model imputation fix (Experiment D, which needs phase 2's latent-dynamics model from B) are deferred to phase 3. Phase 1 results are 2-output (vx, vy) only. See the decision log.
 
 Submit the NSD data access form in December, so phase 4 starts on time; the closed-loop simulator needs only the laptop webcam. Anything left after April (the FALCON H1 human submission, a bioRxiv preprint) waits for summer.
 

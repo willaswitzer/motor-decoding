@@ -296,3 +296,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The best Kalman at r_shrink 0.5 on bin-end labels is lag 0 (val 0.3863) rather than the kept lag 2 (0.3844); the 0.002 gap is below the threshold, so the kept setting stands (decision "Experiment A settings kept"). This closes the known gaps logged in the Wiener and Kalman backfill entries.
 - **Reference:** `checks/grid_edge_check.py`; output `checks/grid_edge_check.json`.
 - **Revisit if:** the bootstrap or CV (items 34, 9) shows the linear baselines' ranking is fragile.
+
+## 2026-11-08 — Plan: retrain-on-survivors scheduled in phase 2; 6-output decoding and latent imputation deferred to phase 3
+- **Decision:** Three items in `docs/plan.md` had no code at the end of phase 1 (audit finding 4). Retraining on surviving units, the channel-loss upper bound for Experiment D, is scheduled in phase 2 next to the channel-loss work. Joint position/velocity/acceleration decoding (6 outputs) for Experiment A and the latent-model imputation fix for Experiment D are deferred to phase 3; latent imputation needs the latent-dynamics model built in phase 2 (Experiment B). Phase 1 results are 2-output (vx, vy) only, and say so.
+- **Alternatives:** Scoping the items out silently is rejected (the plan would claim work that was never done). Building them before phase B is rejected: it delays phase 2, and latent imputation cannot be built before the latent model exists.
+- **Rationale:** Keeps the plan honest about what phase 1 delivered, and orders each item after what it depends on.
+- **Reference:** None — judgment call (scope and scheduling).
+- **Revisit if:** phase 2 overruns its cut line, or the foundation-model work in phase 3 makes 6-output decoding cheaper earlier.
