@@ -52,6 +52,9 @@ def load_session(path, bin_size=BIN):
         vts = nwb.processing["behavior"]["Velocity"].time_series["cursor_vel"]
         vel_t = np.asarray(vts.timestamps[:])
         vel = np.asarray(vts.data[:], dtype=np.float64)
+        pts = nwb.processing["behavior"]["Position"].spatial_series["cursor_pos"]
+        pos_t = np.asarray(pts.timestamps[:])
+        pos = np.asarray(pts.data[:], dtype=np.float64)
 
         # Units: spike times plus which electrode (array, bank) each unit sits on
         units = nwb.units
@@ -82,6 +85,9 @@ def load_session(path, bin_size=BIN):
     ok = np.all(np.isfinite(vel), axis=1)
     velocity = np.stack([np.interp(centers, vel_t[ok], vel[ok, k]) for k in range(2)],
                         axis=1).astype(np.float32)
+    okp = np.all(np.isfinite(pos), axis=1)
+    position = np.stack([np.interp(centers, pos_t[okp], pos[okp, k]) for k in range(2)],
+                        axis=1).astype(np.float32)
 
     # trial_ids: index of the rewarded trial each bin belongs to, -1 otherwise
     trial_ids = np.full(len(centers), -1, dtype=np.int32)
@@ -91,6 +97,7 @@ def load_session(path, bin_size=BIN):
     return {
         "spikes": spikes,                # [T, N] spike counts per bin
         "velocity": velocity,            # [T, 2] cm/s
+        "position": position,            # [T, 2] cm, cursor position
         "trial_ids": trial_ids,          # [T]   rewarded-trial id, -1 outside
         "t": centers.astype(np.float64), # [T]   seconds, bin centers
         "unit_array": unit_array,        # [N]   "M1" or "PMd"
@@ -110,10 +117,11 @@ def get_session(path, bin_size=BIN, refresh=False):
     npz, pkl = CACHE_DIR / f"{tag}.npz", CACHE_DIR / f"{tag}_trials.pkl"
     if npz.exists() and pkl.exists() and not refresh:
         z = np.load(npz, allow_pickle=False)
-        s = {k: z[k] for k in z.files}
-        s["trials"] = pd.read_pickle(pkl)
-        s["session"], s["bin_size"] = path.stem, bin_size
-        return s
+        if "position" in z.files:          # caches made before position was added get rebuilt
+            s = {k: z[k] for k in z.files}
+            s["trials"] = pd.read_pickle(pkl)
+            s["session"], s["bin_size"] = path.stem, bin_size
+            return s
     s = load_session(path, bin_size)
     arrays = {k: v for k, v in s.items() if isinstance(v, np.ndarray)}
     np.savez_compressed(npz, **arrays)
