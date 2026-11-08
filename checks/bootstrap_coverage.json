@@ -38,6 +38,22 @@
       "coverage_se": 0.0071473071852271785,
       "true_below_ci": 7,
       "true_above_ci": 47
+    },
+    "G3": {
+      "speed_share": 0.75,
+      "rho": 0.95,
+      "offset_share": 0.1,
+      "scale_log_sd": 0.1,
+      "peak_log_sd": 0.189857617020607,
+      "error_sd_cm_s": 2.0820218850132766,
+      "true_r2": 0.7833041612477492,
+      "mean_point_r2": 0.7786635672671073,
+      "sd_point_r2": 0.02871646652344567,
+      "mean_ci_width": 0.11607522918554479,
+      "coverage": 0.946,
+      "coverage_se": 0.0071473071852271785,
+      "true_below_ci": 21,
+      "true_above_ci": 33
     }
   },
   "coverage_reported": 0.946,
