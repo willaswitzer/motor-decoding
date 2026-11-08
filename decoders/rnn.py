@@ -55,6 +55,9 @@ class GRUDecoder:
                 "lr": self.lr, "weight_decay": self.weight_decay,
                 "unit_dropout": self.unit_dropout}
 
+    def _build_net(self, n_in):
+        return _Net(n_in, self.hidden, self.n_layers, self.dropout)
+
     # ------------------------------------------------------------------ fitting
     def fit(self, X, y, train, val):
         torch.manual_seed(self.seed)
@@ -75,7 +78,7 @@ class GRUDecoder:
         per_epoch = max(1, int(train.sum() // (self.chunk - self.burn_in)))
 
         N = X.shape[1]
-        self.net = _Net(N, self.hidden, self.n_layers, self.dropout)
+        self.net = self._build_net(N)
         opt = torch.optim.AdamW(self.net.parameters(), lr=self.lr,
                                 weight_decay=self.weight_decay)
         offs = torch.arange(self.chunk)
