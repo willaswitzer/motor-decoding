@@ -35,6 +35,7 @@ import numpy as np
 
 from common import FIGURES, QUICK_DIR, ROOT, log_result, metrics, quick_path, split_trials, start_run, verdict_prefix
 from decoders import KalmanDecoder, WienerDecoder, active_units, causal_gaussian_smooth
+import model_cache
 
 SMOOTH_SD_BINS = 2.5
 MIN_RATE_HZ = 0.5
@@ -76,28 +77,58 @@ H1_CSV = ROOT / "results" / "channel_loss_random_h1.csv"
 MODELS = ROOT / "models"
 
 
-def get_model(label, seed, X, y, train, val, session):
+INPUT_SPEC = {"smooth_sd_bins": SMOOTH_SD_BINS, "min_rate_hz": MIN_RATE_HZ}
+TARGET_SPEC = {"variables": ["vx", "vy"]}
+
+
+def deep_decoder(label, seed):
+    """Untrained deep decoder for a label ("GRU", "GRU+dropout", "Transformer",
+    "Transformer+dropout") at the Experiment A settings in CONFIG."""
+    from decoders.rnn import GRUDecoder
+    from decoders.transformer import TransformerDecoder
+
+    base = label.split("+")[0]
+    if label.endswith("+dropout"):
+        unit_dropout = TRAIN_DROPOUT
+    else:
+        unit_dropout = 0.0
+    if base == "GRU":
+        return GRUDecoder(**CONFIG[base], unit_dropout=unit_dropout, seed=seed)
+    else:
+        return TransformerDecoder(**CONFIG[base], unit_dropout=unit_dropout, seed=seed)
+
+
+def deep_cache_config(label, seed, keep, train, val, session):
+    """The model-cache configuration (experiments/model_cache.py) of a deep decoder
+    trained by this script; the cache migration builds configurations the same way."""
+    session_dir = session["session"].split("_")[1]
+    return model_cache.cache_config(deep_decoder(label, seed), INPUT_SPEC, TARGET_SPEC,
+                                    session_dir, keep, train, val)
+
+
+def get_model(label, seed, X, y, train, val, session, keep):
+    """
+    A fitted decoder. Wiener and Kalman are refit (deterministic, seconds). Deep decoders
+    come from the model cache, keyed by their full configuration including the kept
+    units (keep: boolean mask over all units) and the train/val masks; a cache miss
+    trains and caches a new model, and a mismatched stored configuration raises.
+    """
     base = label.split("+")[0]
     if base == "Wiener":
         return WienerDecoder(**CONFIG["Wiener"]).fit(X, y, train)
     if base == "Kalman":
         return KalmanDecoder(**CONFIG["Kalman"]).fit(X, y, train, position=session["position"],
                                                     bin_size=session["bin_size"])
-    import torch
-    from decoders.rnn import GRUDecoder
-    from decoders.transformer import TransformerDecoder
+    config = deep_cache_config(label, seed, keep, train, val, session)
 
-    drop = TRAIN_DROPOUT if label.endswith("+dropout") else 0.0
-    path = MODELS / session["session"].split("_")[1] / f"{label}_seed{seed}.pt"
-    if path.exists():
-        return torch.load(path, weights_only=False)
-    cls = GRUDecoder if base == "GRU" else TransformerDecoder
-    t0 = time.time()
-    m = cls(**CONFIG[base], unit_dropout=drop, seed=seed).fit(X, y, train, val)
-    print(f"    trained {label} seed {seed}: val R² {m.val_r2:.3f} ({time.time() - t0:.0f} s)")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save(m, path)
-    return m
+    def train_model():
+        started = time.time()
+        model = deep_decoder(label, seed).fit(X, y, train, val)
+        print(f"    trained {label} seed {seed}: val R² {model.val_r2:.3f} ({time.time() - started:.0f} s)")
+        return model
+
+    model, path, trained = model_cache.get_or_train(label, config, train_model, MODELS)
+    return model
 
 
 def run(session, quick=False):
@@ -122,7 +153,7 @@ def run(session, quick=False):
     for label in DECODERS:
         t_label = time.time()
         for seed in (seeds if label not in ("Wiener", "Kalman") else [0]):
-            m = get_model(label, seed, X, y, train, val, session)
+            m = get_model(label, seed, X, y, train, val, session, keep)
             for mode in MODES:
                 for p in [0.0] + LOSS_FRACS:
                     if p == 0.0 and mode == "imputed":

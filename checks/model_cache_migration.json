@@ -1,0 +1,225 @@
+{
+  "source_581bf36": "fe7d033893c8",
+  "source_current": "b1e64b7bb117",
+  "torch": "2.15.0",
+  "numpy": "2.5.4",
+  "threads": 4,
+  "models": {
+    "GRU seed 0": {
+      "new_file": "GRU_b5798da709dc.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "GRU seed 1": {
+      "new_file": "GRU_087da8b2e6e4.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "GRU seed 2": {
+      "new_file": "GRU_a7919d4774cc.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "GRU seed 3": {
+      "new_file": "GRU_9ff32b29e189.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "GRU seed 4": {
+      "new_file": "GRU_e5b1c91f216a.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "GRU seed 5": {
+      "new_file": "GRU_c517464ff867.pt",
+      "trained_source": "b1e64b7bb117",
+      "same_key": true,
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "GRU+dropout seed 0": {
+      "new_file": "GRU+dropout_53dbcb806885.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "GRU+dropout seed 1": {
+      "new_file": "GRU+dropout_4ea14ee01a94.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "GRU+dropout seed 2": {
+      "new_file": "GRU+dropout_99e937463a10.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "GRU+dropout seed 3": {
+      "new_file": "GRU+dropout_1bce1f99da1d.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "GRU+dropout seed 4": {
+      "new_file": "GRU+dropout_9fa4ee267de9.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "GRU+dropout seed 5": {
+      "new_file": "GRU+dropout_668eddb9fed6.pt",
+      "trained_source": "b1e64b7bb117",
+      "same_key": true,
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "Transformer seed 0": {
+      "new_file": "Transformer_53804b8cf9e2.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "Transformer seed 1": {
+      "new_file": "Transformer_f2d6e0bba987.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "Transformer seed 2": {
+      "new_file": "Transformer_cc04cbba3cfb.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "Transformer seed 3": {
+      "new_file": "Transformer_2cccbb322476.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "Transformer seed 4": {
+      "new_file": "Transformer_437db0c26e44.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "Transformer seed 5": {
+      "new_file": "Transformer_8c167b3adfa3.pt",
+      "trained_source": "b1e64b7bb117",
+      "same_key": true,
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "Transformer+dropout seed 0": {
+      "new_file": "Transformer+dropout_9f8b831dad2a.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "Transformer+dropout seed 1": {
+      "new_file": "Transformer+dropout_918c3e91fa96.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "Transformer+dropout seed 2": {
+      "new_file": "Transformer+dropout_097b57d0f099.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "Transformer+dropout seed 3": {
+      "new_file": "Transformer+dropout_7a1555917f47.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "Transformer+dropout seed 4": {
+      "new_file": "Transformer+dropout_3593098f290f.pt",
+      "trained_source": "fe7d033893c8",
+      "same_key": true,
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    },
+    "Transformer+dropout seed 5": {
+      "new_file": "Transformer+dropout_480d6fbf0f5c.pt",
+      "trained_source": "b1e64b7bb117",
+      "same_key": true,
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "predictions_equal": true,
+      "prediction_bins": 67631
+    }
+  }
+}

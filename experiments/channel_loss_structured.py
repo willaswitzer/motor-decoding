@@ -101,7 +101,7 @@ def run(session, quick=False):
     for label in DECODERS:
         t0 = time.time()
         for seed in (seeds if label not in ("Wiener", "Kalman") else [0]):
-            m = get_model(label, seed, X, y, train, val, session)
+            m = get_model(label, seed, X, y, train, val, session, keep)
             for mode in MODES:
                 for name, units in conds.items():
                     r_struct = score(m, units, mode)

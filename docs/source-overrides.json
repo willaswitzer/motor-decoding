@@ -1,0 +1,15 @@
+[
+  {
+    "from_source": "fe7d033893c8",
+    "to_source": "b1e64b7bb117",
+    "from_code": "581bf36 decoders/",
+    "to_code": "decoders/ since 9b07da5 (unchanged at 6a986b6)",
+    "reason": "Refactors proven bit-identical: silence_units (bcf3492) and chunk_starts/chunk_loss (9b07da5); same-seed fits give bit-identical weights to the original code.",
+    "evidence": [
+      "decision log 2026-11-07: silence_units refactor bit-identical (bcf3492)",
+      "decision log 2026-11-07: chunk_starts/chunk_loss refactor bit-identical (9b07da5)",
+      "decision log 2026-11-08: 581bf36's code reproduces the cached seed-1 models (2c6b216)"
+    ],
+    "applies_to": "the 20 deep models of seeds 0-4 in models/ses-CO-20140203, migrated 2026-11-08"
+  }
+]
