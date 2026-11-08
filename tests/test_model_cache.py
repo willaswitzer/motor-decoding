@@ -153,3 +153,25 @@ def test_source_change_needs_a_logged_override(cached_model):
     ledger.write_text(json.dumps([{"from_source": config["source"], "to_source": "newsource000",
                                    "reason": "test", "evidence": "test"}]))
     model_cache.load_model(path, new_source, ledger)
+
+
+def test_sidecar_without_model_file_raises_instead_of_retraining(cached_model):
+    config, path, directory = cached_model
+    path.unlink()
+
+    def must_not_train():
+        raise AssertionError("a broken cache entry must not be retrained over")
+
+    with pytest.raises(ValueError, match="has no model file"):
+        model_cache.get_or_train("GRU+dropout", config, must_not_train, directory)
+
+
+def test_model_file_without_sidecar_raises_instead_of_loading(cached_model):
+    config, path, directory = cached_model
+    path.with_suffix(".json").unlink()
+
+    def must_not_train():
+        raise AssertionError("a broken cache entry must not be retrained over")
+
+    with pytest.raises(ValueError, match="has no sidecar"):
+        model_cache.get_or_train("GRU+dropout", config, must_not_train, directory)

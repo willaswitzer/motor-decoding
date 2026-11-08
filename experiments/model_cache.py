@@ -143,9 +143,19 @@ def get_or_train(label, config, train, directory, overrides_json=OVERRIDES_JSON)
     """
     The cached model for this configuration, or a newly trained one.
     train: function with no arguments that returns a trained model (called on a miss).
-    Returns (model, path, trained) where trained is True on a cache miss.
+    Returns (model, path, trained) where trained is True on a cache miss. A model file
+    without its sidecar, or a sidecar without its model file, raises ValueError.
     """
     path = model_path(directory, label, config)
+    sidecar = path.with_suffix(".json")
+    # A model file and its sidecar exist together or not at all. Either one alone means
+    # a broken cache entry: refuse it rather than retrain over it or load it unchecked.
+    if path.exists() and not sidecar.exists():
+        raise ValueError(f"{path.name} has no sidecar {sidecar.name}: its configuration "
+                         f"cannot be checked; refusing to load")
+    if sidecar.exists() and not path.exists():
+        raise ValueError(f"{sidecar.name} has no model file {path.name}: refusing to retrain "
+                         f"over a broken cache entry")
     if path.exists():
         return load_model(path, config, overrides_json), path, False
     model = train()
