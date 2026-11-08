@@ -414,5 +414,8 @@ if __name__ == "__main__":
             DRAWS_CSV = quick_path(DRAWS_CSV)
             H2_CSV = quick_path(H2_CSV)
             FIGURES = QUICK_DIR
+            # get_model is channel_loss_random's and reads that module's cache directory.
+            import channel_loss_random
+            channel_loss_random.MODELS = QUICK_DIR / "models"
         start_run([DRAWS_CSV, H2_CSV, FIGURES / "channel_loss_structured.png"], allow_dirty=args.allow_dirty, quick=args.quick)
         run(get_session(list_sessions().path[args.session]), quick=args.quick)

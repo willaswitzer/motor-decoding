@@ -61,15 +61,49 @@ def test_every_cached_model_is_the_one_its_experiment_requests(day0):
         model_cache.load_model(sidecar_path.with_suffix(".pt"), requested)
         group = (f"smooth_sd_bins {input_spec['smooth_sd_bins']}", stored["config"]["source"])
         by_input_and_source[group] = by_input_and_source.get(group, 0) + 1
+    # An empty cache (e.g. right after an archive) is a valid state: the round-trip test
+    # below checks the wiring regardless, and frozen rule 12 reruns this suite after every
+    # run that adds models, which makes this check non-empty again.
     print(f"\ncached models matched and loaded: {len(sidecars)}; by input and trained source: {by_input_and_source}")
-    assert len(sidecars) > 0
 
 
-def test_request_that_differs_from_the_stored_model_raises(day0):
+def test_request_that_differs_from_the_stored_model_raises(day0, tmp_path, monkeypatch):
+    """A plain GRU cached by the real get_model in a temporary cache; the GRU+dropout
+    request pointed at that file must be refused. Does not depend on the real cache."""
     session, keep, train, val = day0
+    from decoders import causal_gaussian_smooth
+    features = causal_gaussian_smooth(session["spikes"][:, keep], experiment.SMOOTH_SD_BINS)
+    monkeypatch.setattr(experiment, "MODELS", tmp_path)
+    experiment.get_model("GRU", 1, features, session["velocity"], train, val, session, keep)
     plain_request = experiment.deep_cache_config("GRU", 1, keep, train, val, session)
-    plain_path = model_cache.model_path(experiment.MODELS, "GRU", plain_request)
+    plain_path = model_cache.model_path(tmp_path, "GRU", plain_request)
     # The dropout-trained GRU's request, pointed at the plain GRU's file.
     dropout_request = experiment.deep_cache_config("GRU+dropout", 1, keep, train, val, session)
     with pytest.raises(ValueError, match="refusing to load"):
         model_cache.load_model(plain_path, dropout_request)
+
+
+def test_get_model_round_trip_trains_once_then_loads(day0, tmp_path, monkeypatch):
+    """The real get_model on day 0 (GRU at CONFIG settings, seed 1) with an empty temporary
+    cache: the first call trains and caches; the second loads without training, and the
+    file's key is the one deep_cache_config requests. Meaningful whether or not the real
+    cache is empty."""
+    session, keep, train, val = day0
+    from decoders import causal_gaussian_smooth
+    features = causal_gaussian_smooth(session["spikes"][:, keep], experiment.SMOOTH_SD_BINS)
+    monkeypatch.setattr(experiment, "MODELS", tmp_path)
+
+    first = experiment.get_model("GRU", 1, features, session["velocity"], train, val, session, keep)
+    requested = experiment.deep_cache_config("GRU", 1, keep, train, val, session)
+    path = model_cache.model_path(tmp_path, "GRU", requested)
+    assert path.exists() and path.with_suffix(".json").exists()
+
+    def must_not_train():
+        raise AssertionError("second call must load from the cache")
+
+    second, hit_path, trained = model_cache.get_or_train("GRU", requested, must_not_train, tmp_path)
+    stored = json.loads(path.with_suffix(".json").read_text())
+    print(f"\nround trip: {path.name}; label regime in target spec: {stored['config']['target']}")
+    assert not trained and hit_path == path
+    assert stored["key"] == model_cache.cache_key(requested)
+    assert stored["config"]["target"] == experiment.target_spec(session)

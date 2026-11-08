@@ -467,5 +467,6 @@ if __name__ == "__main__":
             DRAWS_CSV = quick_path(DRAWS_CSV)
             H1_CSV = quick_path(H1_CSV)
             FIGURES = QUICK_DIR
+            MODELS = QUICK_DIR / "models"
         start_run([DRAWS_CSV, H1_CSV, FIGURES / "channel_loss_random.png"], allow_dirty=args.allow_dirty, quick=args.quick)
         run(get_session(list_sessions().path[args.session]), quick=args.quick)
