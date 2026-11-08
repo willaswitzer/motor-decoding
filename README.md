@@ -1,0 +1,76 @@
+# How motor decoders fail and what brings them back
+
+Decoders for 2D hand velocity from monkey motor cortex, and a measurement of how they fail when recording channels drop out within a day and when the recording drifts across days. The project tests which cheap fixes recover the loss without a full recalibration, and submits one method to the FALCON benchmark.
+
+**Status:** Week 0 (setup). Data downloaded, loader working. No experiments run yet.
+
+## Question
+
+Which decoder architecture degrades most gracefully when channels are lost or the recording drifts, and how much of the loss can a cheap fix recover without a full recalibration?
+
+## Data
+
+- **DANDI 000688, version `0.250122.1735`**: long-term M1 and PMd recordings during reaching (Perich, Miller et al.; the data behind Gallego et al., *Nature Neuroscience* 2020).
+- **Subject M only**: 22 center-out (CO) sessions from 2014-02-03 (day 0) to 2015-06-26 (day 508). Two 96-channel Utah arrays (M1 and PMd), sorted units, cursor velocity at 100 Hz.
+- Session days: 0, 14, 15, 28, 29, 31, 32, 143, 144, 238, 303, 462, 463, 492, 493, 494, 497, 498, 499, 505, 507, 508.
+- Day 0 has 114 sorted units (34 M1, 80 PMd) and 182 rewarded trials out of 245.
+- The electrodes table has no x/y positions, only connector bank (A/B/C) and pin per array. Spatial "quadrant" loss is therefore not testable; connector-level loss (one array × bank, 6 groups) and whole-array loss are tested instead.
+- Random-target (RT) sessions are downloaded but not used.
+
+Download: `dandi download "https://dandiarchive.org/dandiset/000688/0.250122.1735/files?location=sub-M"` from inside `data/`.
+
+## Pre-registered hypotheses
+
+Written 2026-11-07, before any decoder beyond a loader sanity check was trained. The only result seen so far is an untuned ridge decoder on day 0 (test R²: vx 0.42, vy 0.51), run to confirm spikes and velocity are aligned.
+
+1. **Deep decoders are more accurate but more fragile.** The GRU and transformer beat the Kalman filter on clean day-0 data, but at 50% random channel loss they keep a smaller fraction of their clean R² than the Kalman filter does, unless they were trained with channel dropout.
+2. **Correlated loss hurts more than random loss.** Losing one connector group (one array × bank) lowers R² more than losing the same number of randomly chosen units.
+3. **M1 units carry more velocity information per unit than PMd units.** Decoding from M1 alone gives higher R² per unit used than decoding from PMd alone, even though PMd has more than twice as many units.
+4. **Drift grows with time.** Without recalibration, a day-0 decoder's R² falls as days elapse, and the drop at days 462–508 is larger than at days 14–32.
+5. **Cheap alignment recovers most of the drift.** Latent-manifold alignment (Procrustes or CCA on the leading PCs) recovers at least half of the cross-day drop while using at most 10% of the trials a full recalibration uses.
+
+Each hypothesis is reported as supported, not supported or inconclusive, with the numbers, whatever the outcome.
+
+## Fixed analysis choices
+
+- 20 ms bins. Linear decoders get spikes smoothed with a 50 ms Gaussian; deep decoders get raw bins.
+- Rewarded trials only (`result == "R"`).
+- Within a session, trials are split 70/15/15 into train/validation/test in time order. All model selection uses validation only; test is touched once per model.
+- 5 seeds per condition, reported as mean ± SD.
+- Primary metric: R² on held-out velocity. Also reported: correlation per axis and mean absolute error in cm/s.
+- Training session for cross-day experiments: day 0 (2014-02-03).
+
+## Experiments
+
+| | Experiment | Output |
+|---|---|---|
+| A | Decoder baselines on day 0: Wiener (ridge on lagged bins), steady-state Kalman, GRU, small causal transformer | Test R² and CPU inference time per 20 ms bin |
+| B | Population dynamics on day 0: PCA variance, jPCA rotations, one latent-dynamics model | Velocity decoded from latents vs from spikes |
+| C | Channel loss within day 0: random, connector group and whole-array loss at 10–75% | R² vs fraction lost, per decoder and fix |
+| D | Drift across days: day-0 decoders tested on every later session | R² vs days elapsed; fraction recovered vs calibration data used |
+| E | FALCON M2 submission of the best Experiment D method | Leaderboard position vs published baselines |
+
+## Repo layout
+
+```
+data.py            # NWB -> (spikes[T, N], velocity[T, 2], trial_ids[T]); caches to data/cache/
+inspect_nwb.py     # prints the contents of one NWB file
+decoders/          # (to come)
+experiments/       # one script per experiment, each regenerates its figure (to come)
+figures/
+results.csv
+data/              # not tracked by git
+```
+
+## Reproduce
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install dandi pynwb
+cd data && dandi download "https://dandiarchive.org/dandiset/000688/0.250122.1735/files?location=sub-M" && cd ..
+python data.py     # session summary + ridge sanity check
+```
+
+## Out of scope for now
+
+Speech decoding, LLM-based decoders, human data (FALCON H1), threshold crossings (not in this dataset). Possible spring follow-ups.
