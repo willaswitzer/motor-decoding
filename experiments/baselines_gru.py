@@ -8,8 +8,8 @@
 Inputs are the same features the linear decoders see: units >= 0.5 Hz, causal 50 ms
 half-Gaussian smoothing, 20 ms bins.
 
-Usage:  python experiments/exp_a_gru.py              # day 0, ~5-15 min on a laptop CPU
-        python experiments/exp_a_gru.py --quick      # 1 seed, small grid: a smoke test
+Usage:  python experiments/baselines_gru.py              # day 0, ~5-15 min on a laptop CPU
+        python experiments/baselines_gru.py --quick      # 1 seed, small grid: a smoke test
 """
 import argparse
 import csv
@@ -62,7 +62,7 @@ def run(session, quick=False, plot=True):
         print(f"  seed {seed}: val R² {m.val_r2:.3f} | test R² {r['r2']:.3f} "
               f"(x {r['r2_x']:.3f}, y {r['r2_y']:.3f}) | MAE {r['mae_cm_s']:.2f} cm/s | "
               f"{lat:.0f} µs/bin")
-        log_result({"experiment": "A", "session": session["session"], "decoder": "GRU",
+        log_result({"experiment": "baselines", "session": session["session"], "decoder": "GRU",
                     "condition": "clean", "seed": seed, "split": "test",
                     "latency_us": round(lat, 2), "params": json.dumps(m.params()),
                     **{k: round(v, 4) for k, v in r.items()}})
@@ -82,7 +82,7 @@ def linear_results(session_name):
     if RESULTS.exists():
         with open(RESULTS) as f:
             for row in csv.DictReader(f):
-                if (row["experiment"] == "A" and row["session"] == session_name
+                if (row["experiment"] == "baselines" and row["session"] == session_name
                         and row["condition"] == "clean" and row["decoder"] in ("Wiener", "Kalman")):
                     out[row["decoder"]] = float(row["r2"])
     return out
@@ -130,7 +130,7 @@ def plot_figure(session, y, test, rows):
 
     fig.suptitle(f"Experiment A: decoders on {session['session'].split('_')[1]}", fontsize=11)
     fig.tight_layout()
-    out = FIGURES / "fig1_baselines_gru.png"
+    out = FIGURES / "baselines_gru.png"
     fig.savefig(out, dpi=160)
     print(f"  figure saved to {out}")
 

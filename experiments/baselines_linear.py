@@ -4,10 +4,10 @@ Protocol (matches the README's fixed analysis choices):
   - 20 ms bins, spikes smoothed with a causal 50 ms half-Gaussian
   - rewarded trials only, split 70/15/15 by trial in time order
   - hyperparameters chosen on validation R²; the chosen model is scored on test once
-  - results appended to results.csv, figure saved to figures/fig1_baselines_linear.png
+  - results appended to results.csv, figure saved to figures/baselines_linear.png
 
-Usage:  python experiments/exp_a_baselines.py            # day 0
-        python experiments/exp_a_baselines.py --session 3
+Usage:  python experiments/baselines_linear.py            # day 0
+        python experiments/baselines_linear.py --session 3
 """
 import argparse
 import json
@@ -87,7 +87,7 @@ def run(session, plot=True):
                 k = max(sub, key=sub.get)
                 print(f"    best val R² with state={st}: {sub[k]:.3f} "
                       f"(lag {k[1]}, q_scale {k[2]}, r_shrink {k[3]})")
-        log_result({"experiment": "A", "session": session["session"], "decoder": name,
+        log_result({"experiment": "baselines", "session": session["session"], "decoder": name,
                     "condition": "clean", "seed": 0, "split": "test", "latency_us": round(lat, 2),
                     "params": json.dumps(params), **{k: round(v, 4) for k, v in m.items()}})
 
@@ -135,7 +135,7 @@ def plot_figure(session, y, test, results):
 
     fig.suptitle(f"Experiment A: linear decoders, {session['session'].split('_')[1]}", fontsize=11)
     fig.tight_layout()
-    out = FIGURES / "fig1_baselines_linear.png"
+    out = FIGURES / "baselines_linear.png"
     fig.savefig(out, dpi=160)
     print(f"  figure saved to {out}")
 

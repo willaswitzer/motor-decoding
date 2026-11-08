@@ -3,10 +3,10 @@
   1. Pick d_model on validation R² (seed 0); window fixed at 50 bins (1 s), 2 layers, 4 heads.
   2. Retrain the chosen size with 5 seeds; score each on test once; log every seed.
   3. Save the final Experiment A figure with all four decoders
-     (figures/fig1_baselines_all.png). Earlier decoders are read back from results.csv.
+     (figures/baselines_all.png). Earlier decoders are read back from results.csv.
 
-Usage:  python experiments/exp_a_transformer.py            # ~10-20 min on a laptop CPU
-        python experiments/exp_a_transformer.py --quick    # 1 seed, 2 sizes
+Usage:  python experiments/baselines_transformer.py            # ~10-20 min on a laptop CPU
+        python experiments/baselines_transformer.py --quick    # 1 seed, 2 sizes
 """
 import argparse
 import csv
@@ -58,7 +58,7 @@ def run(session, quick=False, plot=True):
         print(f"  seed {seed}: val R² {m.val_r2:.3f} | test R² {r['r2']:.3f} "
               f"(x {r['r2_x']:.3f}, y {r['r2_y']:.3f}) | MAE {r['mae_cm_s']:.2f} cm/s | "
               f"{lat:.0f} µs/bin")
-        log_result({"experiment": "A", "session": session["session"], "decoder": "Transformer",
+        log_result({"experiment": "baselines", "session": session["session"], "decoder": "Transformer",
                     "condition": "clean", "seed": seed, "split": "test",
                     "latency_us": round(lat, 2), "params": json.dumps(m.params()),
                     **{k: round(v, 4) for k, v in r.items()}})
@@ -80,7 +80,7 @@ def logged_results(session_name):
     if RESULTS.exists():
         with open(RESULTS) as f:
             for row in csv.DictReader(f):
-                if (row["experiment"] == "A" and row["session"] == session_name
+                if (row["experiment"] == "baselines" and row["session"] == session_name
                         and row["condition"] == "clean"):
                     out.setdefault(row["decoder"], []).append(float(row["r2"]))
     return {k: (v[-1:] if k in ("Wiener", "Kalman") else v[-5:]) for k, v in out.items()}
@@ -128,7 +128,7 @@ def plot_figure(session, y, test, best):
 
     fig.suptitle(f"Experiment A: decoders on {session['session'].split('_')[1]}", fontsize=11)
     fig.tight_layout()
-    out = FIGURES / "fig1_baselines_all.png"
+    out = FIGURES / "baselines_all.png"
     fig.savefig(out, dpi=160)
     print(f"  figure saved to {out}")
 

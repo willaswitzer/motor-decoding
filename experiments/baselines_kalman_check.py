@@ -10,7 +10,7 @@ Predictions if the hypothesis is right:
   2. During still periods (true speed < 2 cm/s) the Kalman filter predicts large speeds,
      and the Wiener filter does not.
 
-Usage: python experiments/exp_a_kalman_check.py
+Usage: python experiments/baselines_kalman_check.py
 """
 import numpy as np
 

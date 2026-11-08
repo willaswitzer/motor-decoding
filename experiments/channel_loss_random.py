@@ -17,14 +17,14 @@ Protocol
   - Scored on the test trials. Prediction starts WARMUP_BINS (10 s) before the first test
     bin so stateful decoders (Kalman, GRU) settle; that is far longer than their memory.
   - results.csv gets one row per decoder x seed x mode x fraction (R² averaged over the
-    draws); every draw is also saved to exp_d_draws.csv, which the figure is made from.
+    draws); every draw is also saved to results/channel_loss_random_draws.csv, which the figure is made from.
 
 Trained deep models are cached in models/ so a rerun (e.g. --plot-only or after a crash)
 doesn't retrain them.
 
-Usage:  python experiments/exp_d_channel_loss.py              # full run
-        python experiments/exp_d_channel_loss.py --quick      # 1 seed, 2 draws: smoke test
-        python experiments/exp_d_channel_loss.py --plot-only  # redraw from exp_d_draws.csv
+Usage:  python experiments/channel_loss_random.py              # full run
+        python experiments/channel_loss_random.py --quick      # 1 seed, 2 draws: smoke test
+        python experiments/channel_loss_random.py --plot-only  # redraw from results/channel_loss_random_draws.csv
 """
 import argparse
 import csv
@@ -54,7 +54,7 @@ CONFIG = {
     "Transformer": {"d_model": 64, "max_epochs": 100},
 }
 DECODERS = ["Wiener", "Kalman", "GRU", "GRU+dropout", "Transformer", "Transformer+dropout"]
-DRAWS_CSV = ROOT / "exp_d_draws.csv"
+DRAWS_CSV = ROOT / "results" / "channel_loss_random_draws.csv"
 MODELS = ROOT / "models"
 
 
@@ -119,7 +119,7 @@ def run(session, quick=False):
                         for k, r in enumerate(r2s):
                             rows.append({"decoder": label, "seed": seed, "mode": mo,
                                          "loss_frac": p, "draw": k, "r2": r})
-                        log_result({"experiment": "D", "session": session["session"],
+                        log_result({"experiment": "channel_loss_random", "session": session["session"],
                                     "decoder": label, "condition": f"{mo}_loss{p:.2f}",
                                     "seed": seed, "split": "test", "r2": round(float(np.mean(r2s)), 4),
                                     "params": json.dumps({"n_draws": len(r2s),
@@ -195,7 +195,7 @@ def plot_figure(rows, session_name):
     fig.suptitle(f"Experiment D: random channel loss, {session_name.split('_')[1]} "
                  f"(bands: 10th-90th percentile over seeds x draws)", fontsize=11)
     fig.tight_layout(rect=(0, 0.07, 1, 1))
-    out = FIGURES / "fig4_channel_loss.png"
+    out = FIGURES / "channel_loss_random.png"
     fig.savefig(out, dpi=160)
     print(f"  figure saved to {out}")
 
@@ -204,7 +204,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--session", type=int, default=0)
     ap.add_argument("--quick", action="store_true", help="1 seed, 2 draws: check it runs")
-    ap.add_argument("--plot-only", action="store_true", help="redraw from exp_d_draws.csv")
+    ap.add_argument("--plot-only", action="store_true", help="redraw from results/channel_loss_random_draws.csv")
     args = ap.parse_args()
     if args.plot_only:
         with open(DRAWS_CSV) as f:
