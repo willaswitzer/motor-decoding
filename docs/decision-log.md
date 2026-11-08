@@ -146,6 +146,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Reference:** `results/channel_loss_random_h1.csv`; `results.csv` experiment `channel_loss_random`, commit f919cce.
 - **Revisit if:** the bootstrap CIs (item 11) or electrode-level loss (item 16) disagree.
 - **Note (2026-11-08):** this is unit-level loss (silenced sorted units), not electrode or threshold-crossing loss, which is what an implant like Neuralink's records; electrode-level loss is backlog item 16 (priority).
+- **Note (2026-11-08, phase-1 review Q2):** the fragility part does not depend on the Kalman baseline. Against Wiener (kept 0.478 vs Kalman 0.471), paired per draw on the committed draws: plain GRU −0.237 (2·SE 0.098), Transformer −0.254 (0.119), GRU+dropout +0.195 (0.085), Transformer+dropout +0.166 (0.086); descriptive, no new runs. The accuracy part is defined against Kalman, which is not yet shown to be well implemented (item 25).
 
 ## 2026-11-08 — Finding: H2 not supported on bin-end labels
 - **Decision:** 0 of 6 decoders have at least 5 of 6 banks above 2 SE against the same-array control in zeroed mode. The largest effect is Wiener M1-B, +0.111. Every deep-decoder effect is at most +0.055; ~~only GRU+dropout M1-B (+0.049, 2·SE 0.044) clears its threshold~~ **[corrected 2026-11-08, audit finding 5: Two deep-decoder banks clear their 2·SE threshold: GRU PMd-C (+0.021, 2·SE 0.013) and GRU+dropout M1-B (+0.049, 0.044).]**
@@ -339,3 +340,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Every SE so far covers training seeds and draws, not test-trial sampling, and the test set is the last 15% of the session by time, so within-session nonstationarity is confounded with decoder differences; blocked CV with time-contiguous folds addresses both.
 - **Reference:** None — judgment call (scope of claims). Phase-1 review, question 1 (Willa's wording).
 - **Revisit if:** items 9/11/34 report, or Experiment E or item 15 extends the data beyond day 0.
+
+## 2026-11-08 — Kalman investigation (item 25): variants and adoption rule (fixed before running)
+- **Decision:** Validation only, bin-end labels: variant 1 is the existing PVA grid on unsmoothed bins; variant 2 is a finer lag grid {0, 1, 2, 3, 4, 5, 6, 8, 10} on smoothed inputs; variant 3 combines both; q_scale and r_shrink are re-selected over their grids in each. A variant is adopted only if its best setting beats the kept Kalman (lag 2, q 0.1, r_shrink 0.5; val R² 0.3844) by at least 0.010 val R². If one is adopted, Experiment A and H1 are recomputed with it and reported beside the current numbers, which are not overwritten.
+- **Alternatives:** Re-selecting freely without a threshold is rejected (it would let noise move a baseline).
+- **Rationale:** The Kalman (0.429) scores below the no-neural template (0.515); intercept and implementation are ruled out (inputs and state are centered on training bins; known-answer test 0e62af6), so inputs and lag are the remaining suspects.
+- **Reference:** L1 (Glaser 2020: z-scored binned inputs, no smoothing stated) and L5 (Wu 2006: lag estimation, §2.3) in `docs/library.md`.
+- **Revisit if:** a variant is adopted, or item 34's CIs show the Kalman gap to the template is within noise.
