@@ -1,0 +1,5 @@
+margin,subset,scoring,n_trials,point,ci_low,ci_high,includes_zero,coverage
+Wiener - fair template,all,full session,28,0.06253476979509487,-0.03112112281697808,0.15707883909520598,True,0.946
+Kalman - fair template,all,full session,28,-0.0868450553890161,-0.17312479326434674,-0.0015646500734076976,False,0.946
+GRU - GRU+dropout,all,"warm start (channel-loss loss 0), both sides",28,0.0073819409496150845,-0.019614428429944646,0.03734300923969536,True,0.946
+Transformer - Transformer+dropout,all,"warm start (channel-loss loss 0), both sides",28,0.012450497231124569,-0.007758022941201517,0.03454103553397202,True,0.946
