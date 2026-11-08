@@ -92,3 +92,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** A template that replays the average reach for the cued target measures how much of the decoders' R² the stereotyped center-out kinematics alone can explain. The fair template is a real floor. The oracle template bounds the replay strategy from above. The rule is fixed before any template result is computed.
 - **Reference:** Pending: precedent search for template/condition-averaged baselines to be added as a dated note; the rule itself is fixed as written.
 - **Revisit if:** onset detection fails on more than a few trials, or the go cue is missing for any rewarded trial.
+
+## 2026-11-08 — Finding: kinematics are labeled at bin centers, so each bin uses up to 10 ms of future spikes
+- **Decision:** `data.py` counts spikes over each 20 ms bin [start, end) (line 82) but samples velocity and position at the bin center (lines 80, 85–89). The prediction for a bin's center velocity therefore uses spikes up to 10 ms after it. For Wiener (Experiment A settings, day 0), labeling at bin ends instead lowers test R² from 0.5820 to 0.5779 (−0.004) and val R² from 0.5016 to 0.4977.
+- **Alternatives:** Not applicable (result). Fix options: labels at bin ends, or a half-bin shift.
+- **Rationale:** The bias has the same mechanism for every decoder. It is small for Wiener, which uses 800 ms of history. It is not yet measured for the deep decoders, which weight recent input more. The center-label run reproduces the committed Wiener test R² exactly (0.5820), so the measurement setup matches the experiments.
+- **Reference:** `checks/bin_timing_wiener.py`.
+- **Revisit if:** a GRU check shows a larger effect, or `data.py` switches to bin-end labels.
