@@ -42,6 +42,8 @@ Plan renumbered 2026-11-07. Letters live only here and in the decision log/noteb
 8. Cross-day experiments train on day 0 (2014-02-03).
 9. **Selection seed (standing rule, 2026-11-07):** the seed used for hyperparameter selection is never a reported seed.
 10. **Grid rule (standing rule, 2026-11-07):** if the best value is at a grid edge, extend the grid once; stop when the next step gains < 0.01 val R².
+11. **Loader freeze (2026-11-08):** `data.py` is read-only. A change requires a dated decision-log entry, the full test suite passing on the changed pipeline, the causality gate (spikes perturbed at bin t change no earlier prediction) passing on the changed pipeline, and a rerun of every result built on it. Unfrozen once on 2026-11-08 for bin-end labels.
+12. **Suite after cache growth (2026-11-08):** the full test suite is rerun after any run that adds models to the cache.
 
 ## Results
 - Every reported number: a row in `results.csv` (via `experiments/common.py::log_result`), with the commit hash.
