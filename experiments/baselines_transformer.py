@@ -9,13 +9,12 @@ Usage:  python experiments/baselines_transformer.py            # ~10-20 min on a
         python experiments/baselines_transformer.py --quick    # 1 seed, 2 sizes
 """
 import argparse
-import csv
 import json
 import time
 
 import numpy as np
 
-from common import FIGURES, QUICK_DIR, RESULTS, log_result, metrics, split_trials, start_run
+from common import FIGURES, QUICK_DIR, log_result, metrics, read_results, split_trials, start_run
 from decoders import active_units, causal_gaussian_smooth
 from decoders.transformer import TransformerDecoder
 
@@ -77,12 +76,10 @@ def logged_results(session_name):
     """Clean test R² per decoder from results.csv: the latest row for the linear decoders,
     the latest 5 seeds for the deep ones."""
     out = {}
-    if RESULTS.exists():
-        with open(RESULTS) as f:
-            for row in csv.DictReader(f):
-                if (row["experiment"] == "baselines" and row["session"] == session_name
-                        and row["condition"] == "clean"):
-                    out.setdefault(row["decoder"], []).append(float(row["r2"]))
+    for row in read_results():
+        if (row["experiment"] == "baselines" and row["session"] == session_name
+                and row["condition"] == "clean"):
+            out.setdefault(row["decoder"], []).append(float(row["r2"]))
     return {k: (v[-1:] if k in ("Wiener", "Kalman") else v[-5:]) for k, v in out.items()}
 
 

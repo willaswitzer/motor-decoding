@@ -33,7 +33,7 @@ import time
 
 import numpy as np
 
-from common import QUICK_DIR, ROOT, log_result, metrics, quick_path, split_trials, start_run, verdict_prefix
+from common import QUICK_DIR, ROOT, log_result, metrics, quick_path, read_results, split_trials, start_run, verdict_prefix
 from decoders import KalmanDecoder, active_units, causal_gaussian_smooth
 import channel_loss_random as channel_loss
 import model_cache
@@ -65,7 +65,7 @@ def get_deep_model(label, input_name, features, velocity, train, val, session, k
     input_spec = {"smooth_sd_bins": INPUTS[input_name], "min_rate_hz": channel_loss.MIN_RATE_HZ}
     session_dir = session["session"].split("_")[1]
     config = model_cache.cache_config(channel_loss.deep_decoder(label, SEED), input_spec,
-                                      channel_loss.TARGET_SPEC, session_dir, keep, train, val)
+                                      channel_loss.target_spec(session), session_dir, keep, train, val)
 
     def train_model():
         started = time.time()
@@ -114,10 +114,9 @@ def check_against_committed(smoothed_scores, session_name):
     deterministic fit (seed label 0). Prints each comparison; raises on any mismatch.
     """
     committed = {}
-    with open(ROOT / "results.csv") as f:
-        for row in csv.DictReader(f):
-            if row["experiment"] == "channel_loss_random" and row["session"] == session_name:
-                committed[(row["decoder"], int(row["seed"]), row["condition"])] = float(row["r2"])
+    for row in read_results():
+        if row["experiment"] == "channel_loss_random" and row["session"] == session_name:
+            committed[(row["decoder"], int(row["seed"]), row["condition"])] = float(row["r2"])
 
     mismatches = []
     n_compared = 0

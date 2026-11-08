@@ -91,7 +91,7 @@ for label in LABELS:
             trained_source = source_current
 
         # 1. The old model's own settings must give the configuration get_model requests.
-        stored_config = model_cache.cache_config(old_model, experiment.INPUT_SPEC, experiment.TARGET_SPEC,
+        stored_config = model_cache.cache_config(old_model, experiment.INPUT_SPEC, experiment.target_spec(session),
                                                  SESSION_DIR, keep, train, val, source=trained_source)
         requested_config = experiment.deep_cache_config(label, seed, keep, train, val, session)
         same_key = model_cache.cache_key(stored_config) == model_cache.cache_key(requested_config)

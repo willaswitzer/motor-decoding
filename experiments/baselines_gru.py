@@ -12,13 +12,12 @@ Usage:  python experiments/baselines_gru.py              # day 0, ~5-15 min on a
         python experiments/baselines_gru.py --quick      # 1 seed, small grid: a smoke test
 """
 import argparse
-import csv
 import json
 import time
 
 import numpy as np
 
-from common import FIGURES, QUICK_DIR, RESULTS, log_result, metrics, split_trials, start_run
+from common import FIGURES, QUICK_DIR, log_result, metrics, read_results, split_trials, start_run
 from decoders import active_units, causal_gaussian_smooth
 from decoders.rnn import GRUDecoder
 
@@ -79,12 +78,10 @@ def run(session, quick=False, plot=True):
 def linear_results(session_name):
     """Most recent clean test R² for Wiener and Kalman on this session, from results.csv."""
     out = {}
-    if RESULTS.exists():
-        with open(RESULTS) as f:
-            for row in csv.DictReader(f):
-                if (row["experiment"] == "baselines" and row["session"] == session_name
-                        and row["condition"] == "clean" and row["decoder"] in ("Wiener", "Kalman")):
-                    out[row["decoder"]] = float(row["r2"])
+    for row in read_results():
+        if (row["experiment"] == "baselines" and row["session"] == session_name
+                and row["condition"] == "clean" and row["decoder"] in ("Wiener", "Kalman")):
+            out[row["decoder"]] = float(row["r2"])
     return out
 
 

@@ -59,8 +59,14 @@ labels = {
     "end": (sample(centers + bin_size / 2, velocity_times, raw_velocity),
             sample(centers + bin_size / 2, position_times, raw_position)),
 }
-assert np.array_equal(labels["center"][0], session["velocity"])
-assert np.array_equal(labels["center"][1], session["position"])
+# The session's own labels must match one of the two samplings (bin ends up to float
+# rounding: data.py takes them from the bin edges, this script from centers + bin/2).
+if session.get("label_time", "bin_center") == "bin_center":
+    assert np.array_equal(labels["center"][0], session["velocity"])
+    assert np.array_equal(labels["center"][1], session["position"])
+else:
+    assert np.allclose(labels["end"][0], session["velocity"], atol=1e-6)
+    assert np.allclose(labels["end"][1], session["position"], atol=1e-6)
 
 train, val, test = split_trials(session["trial_ids"])
 keep = active_units(session["spikes"], train, bin_size, experiment.MIN_RATE_HZ)

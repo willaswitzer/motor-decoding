@@ -78,7 +78,19 @@ MODELS = ROOT / "models"
 
 
 INPUT_SPEC = {"smooth_sd_bins": SMOOTH_SD_BINS, "min_rate_hz": MIN_RATE_HZ}
-TARGET_SPEC = {"variables": ["vx", "vy"]}
+TARGET_VARIABLES = ["vx", "vy"]
+
+
+def target_spec(session):
+    """The cache-key target spec: which variables, and when they are sampled in a bin.
+    Bin-center models (cached before data.py recorded a label time) have no "label_time"
+    field; every other regime is named explicitly, so a bin-center model can never load
+    for a bin-end request."""
+    spec = {"variables": TARGET_VARIABLES}
+    label_time = session.get("label_time", "bin_center")
+    if label_time != "bin_center":
+        spec["label_time"] = label_time
+    return spec
 
 
 def deep_decoder(label, seed):
@@ -102,7 +114,7 @@ def deep_cache_config(label, seed, keep, train, val, session):
     """The model-cache configuration (experiments/model_cache.py) of a deep decoder
     trained by this script; the cache migration builds configurations the same way."""
     session_dir = session["session"].split("_")[1]
-    return model_cache.cache_config(deep_decoder(label, seed), INPUT_SPEC, TARGET_SPEC,
+    return model_cache.cache_config(deep_decoder(label, seed), INPUT_SPEC, target_spec(session),
                                     session_dir, keep, train, val)
 
 

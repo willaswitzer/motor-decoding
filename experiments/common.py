@@ -4,6 +4,7 @@ Keeping these in one place means every experiment uses the same split rule and t
 R² definition, which is what makes numbers comparable across figures.
 """
 import csv
+import json
 import subprocess
 import sys
 from datetime import datetime
@@ -125,10 +126,56 @@ FIELDS = ["timestamp", "commit", "experiment", "session", "decoder", "condition"
           "split", "r2", "r2_x", "r2_y", "corr_x", "corr_y", "mae_cm_s", "latency_us", "params"]
 
 
+def current_label_time():
+    """The label regime data.py produces: data.LABEL_TIME, or "bin_center" for a data.py
+    that predates the constant (kinematics sampled at bin centers)."""
+    import data
+    return getattr(data, "LABEL_TIME", "bin_center")
+
+
+def row_label_time(row):
+    """A results row's label regime: params["label_time"], or "bin_center" for rows logged
+    before the regime was recorded (all of them were bin-center)."""
+    if row.get("params"):
+        params = json.loads(row["params"])
+        if "label_time" in params:
+            return params["label_time"]
+    return "bin_center"
+
+
+def read_results(path=None):
+    """
+    Rows of results.csv (or `path`) as dicts. Refuses to return rows from more than one
+    label regime, or rows from a regime other than the one data.py now produces, so no
+    comparison or figure can mix bin-center and bin-end numbers.
+    """
+    if path is None:
+        path = RESULTS
+    rows = []
+    if Path(path).exists():
+        with open(path) as f:
+            for row in csv.DictReader(f):
+                rows.append(row)
+    regimes = set()
+    for row in rows:
+        regimes.add(row_label_time(row))
+    if len(regimes) > 1:
+        raise ValueError(f"{path} mixes label regimes {sorted(regimes)}; refusing to read")
+    if len(regimes) == 1 and regimes != {current_label_time()}:
+        raise ValueError(f"{path} holds {sorted(regimes)} rows but data.py now produces "
+                         f"{current_label_time()} labels; refusing to read")
+    return rows
+
+
 def log_result(row):
-    """Append one row to results.csv (header written on first use)."""
+    """Append one row to results.csv (header written on first use). The label regime is
+    recorded in params, so rows from different regimes can always be told apart."""
+    params = {}
+    if row.get("params"):
+        params = json.loads(row["params"])
+    params["label_time"] = current_label_time()
     row = {"timestamp": datetime.now().isoformat(timespec="seconds"), "commit": _git_commit(),
-           **row}
+           **row, "params": json.dumps(params)}
     new = not RESULTS.exists()
     with open(RESULTS, "a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
