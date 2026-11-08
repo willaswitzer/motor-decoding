@@ -7,8 +7,12 @@ rule"):
     function of bin offset from an alignment event. It covers the offsets where at least
     half of that target's training trials have data; outside that window the prediction
     is zero velocity.
-  - Fair template: aligned to the go cue, a task event available online; it uses only
-    target identity and training data.
+  - Fair template: aligned to the go cue; it uses only target identity (available online
+    from target onset), the go-cue time and training data, never the test trial's
+    kinematics. Amended 2026-11-08 (before any result): it predicts zero for bins strictly
+    before the go bin, because the go-cue time is not known online until the cue occurs;
+    the go bin itself and later use the template (with bin-end labels the cue has occurred
+    by the go bin's label time).
   - Oracle template: aligned to each trial's movement onset, the first bin at or after the
     go cue where speed exceeds ONSET_FRACTION of that trial's peak speed after the go cue
     (same rule for training and test trials; a trial with no such bin is aligned to its go
@@ -115,17 +119,20 @@ def build_templates(velocity, table, aligned, train_ids):
     return templates
 
 
-def predict(templates, table, aligned, trial_ids, n_bins):
+def predict(templates, table, aligned, trial_ids, n_bins, zero_before_go=False):
     """
     Template prediction [n_bins, 2] for the given trials: the trial's target template at
     each bin's offset from the alignment bin; zero outside the template window and outside
-    these trials.
+    these trials. zero_before_go: also zero for bins strictly before the trial's go bin
+    (the fair template, so it never uses the go-cue time before the cue occurs).
     """
     prediction = np.zeros((n_bins, 2), dtype=np.float32)
     for trial_id in trial_ids:
         trial = table[trial_id]
         template = templates[trial["target"]]
         for bin_index in trial["bins"]:
+            if zero_before_go and bin_index < trial["go_bin"]:
+                continue
             offset = int(bin_index - aligned[trial_id])
             if offset in template:
                 prediction[bin_index] = template[offset]
@@ -169,7 +176,12 @@ def run(session):
     for variant, name in VARIANTS.items():
         aligned, n_fallbacks = alignment_bins(table, velocity, variant)
         templates = build_templates(velocity, table, aligned, train_ids)
-        prediction = predict(templates, table, aligned, test_ids, len(velocity))
+        # The fair template is causal: zero before the go bin (decision log amendment).
+        if variant == "fair":
+            zero_before_go = True
+        else:
+            zero_before_go = False
+        prediction = predict(templates, table, aligned, test_ids, len(velocity), zero_before_go)
         scores = score(velocity, prediction, test)
         results[variant] = scores
         print(f"  {name}: onset fallbacks {n_fallbacks}")
@@ -181,7 +193,8 @@ def run(session):
                 if key != "n_bins":
                     rounded[key] = round(value, 4)
             params = {"variant": variant, "onset_fraction": ONSET_FRACTION, "min_coverage": MIN_COVERAGE,
-                      "onset_fallbacks": n_fallbacks, "n_bins": values["n_bins"]}
+                      "onset_fallbacks": n_fallbacks, "n_bins": values["n_bins"],
+                      "zero_before_go": zero_before_go}
             log_result({"experiment": "template_baseline", "session": session["session"], "decoder": name,
                         "condition": condition, "seed": 0, "split": "test", "params": json.dumps(params),
                         **rounded})

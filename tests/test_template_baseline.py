@@ -134,3 +134,26 @@ def test_movement_only_subset_with_too_few_bins_gets_no_metrics():
     print(f"\nscored subsets: {sorted(scores)}; clean bins {scores['clean']['n_bins']}")
     assert "moving_above_10cms" not in scores
     assert "moving_above_5cms" in scores and scores["moving_above_5cms"]["n_bins"] >= 2
+
+
+def test_fair_template_is_zero_before_the_go_bin_and_the_template_from_it():
+    velocity, table = make_trials(4, go_offsets=[3, 3, 3, 3], reach_delays=[2, 2, 2, 2])
+    # Give every trial nonzero velocity just before and at its go bin, so both sides of the
+    # boundary have nonzero template values and the check means something.
+    for trial in table.values():
+        velocity[trial["go_bin"] - 1] = [1.0, 1.0]
+        velocity[trial["go_bin"]] = [2.0, 0.0]
+    aligned, _ = template.alignment_bins(table, velocity, "fair")
+    templates = template.build_templates(velocity, table, aligned, train_ids=[0, 1, 2])
+    assert np.array_equal(templates[0][-1], [1.0, 1.0]) and np.array_equal(templates[0][0], [2.0, 0.0])
+
+    causal = template.predict(templates, table, aligned, [3], len(velocity), zero_before_go=True)
+    go_bin = table[3]["go_bin"]
+    before = table[3]["bins"][table[3]["bins"] < go_bin]
+    print(f"\nlast pre-go bin: {causal[go_bin - 1]}; go bin: {causal[go_bin]} (template {templates[0][0]})")
+    assert np.all(causal[before] == 0.0)
+    assert np.array_equal(causal[go_bin - 1], [0.0, 0.0])
+    assert np.array_equal(causal[go_bin], templates[0][0])
+    # Without the flag (the oracle's behavior) the pre-go template value is used.
+    uncausal = template.predict(templates, table, aligned, [3], len(velocity))
+    assert np.array_equal(uncausal[go_bin - 1], templates[0][-1])

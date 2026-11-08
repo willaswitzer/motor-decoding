@@ -150,3 +150,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Same pre-set rule (entry "H2 decision rule"); the result and the connector-bank caveat match the bin-center Finding.
 - **Reference:** `results/channel_loss_structured_h2.csv`; `results.csv` experiment `channel_loss_structured`, commit 4eff1a2.
 - **Revisit if:** electrode-level loss (item 16) or another session shows within-array effects.
+
+## 2026-11-08 — Amendment to "Template baselines: alignment rule": fair template is zero before the go bin (found during code review, before any result)
+- **Decision:** The fair template predicts zero velocity for bins strictly before the go bin. The go bin and later bins use the template. The go bin is the bin whose interval [start, end) contains the go cue, so with bin-end labels the cue has occurred by that bin's label time. The fair template uses the test trial's target identity, which is available online from target onset (before the go cue), and the go-cue time from the go bin on; it uses nothing from the test trial's kinematics. The oracle template is unchanged.
+- **Alternatives:** Keeping the rule as written (template values at negative offsets from the go cue) is rejected: it uses the future go-cue time for pre-go bins, which an online decoder cannot know. Aligning the pre-go part to target onset is rejected as an added design choice; pre-go velocity is near zero (hand holding).
+- **Rationale:** The original rule called the go cue "a task event available online"; that is true only from the go cue onward. The issue was found while reviewing the code on 2026-11-08, before any template result was computed (the quick runs' R² values were not looked at as results). The amendment makes the fair template strictly causal.
+- **Reference:** None — judgment call (correctness of the project's own baseline). Code: `experiments/template_baseline.py`; tests in `tests/test_template_baseline.py` check both sides of the boundary.
+- **Revisit if:** the go cue is missing for a trial, or a task with a different cue structure is analysed.
