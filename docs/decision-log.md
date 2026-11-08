@@ -194,3 +194,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Definitions fixed before any residual result (cafb541, amendment 2f1cb38). The reference is given each test trial's true movement onset; inferring timing from spikes is itself part of intent decoding. Negative post-go values mean decoders are less accurate than perfect-timing replay, not that they decode nothing beyond task structure. The positive movement-subset values are largely carried by pre-go movement bins (38% of > 10 cm/s bins, 51% of > 5), where T = 0 and the residual is the raw velocity.
 - **Reference:** `results.csv` experiment `within_target_residual`, commit 2f1cb38 (rows in a735176).
 - **Revisit if:** a moving ∩ post-go split, or a fair-template reference, changes the reading.
+
+## 2026-11-08 — Amendment to frozen rule 3: smoothed inputs for all decoders (logged after results)
+- **Decision:** Every decoder, the deep ones included, gets the same causally smoothed spike counts (50 ms half-Gaussian, 20 ms bins), so the decoder comparison is fair. This amends frozen rule 3 as pre-registered on 2026-11-07 ("deep decoders get raw bins").
+- **Alternatives:** Raw bins for the deep decoders, as pre-registered, is rejected: it would change two things at once between linear and deep decoders (architecture and input), so differences could not be attributed to the architecture.
+- **Rationale:** Honest timing: the choice was recorded in `decoders/rnn.py`'s docstring in commit 2cf8e99, the same commit as the first GRU results, so git cannot show it preceded them; it is logged as an amendment after results, on 2026-11-08. Evidence it does not drive the main result: the raw-bin sensitivity check on bin-end labels (4e55c67, seed 1) shows the H1 pattern holds on raw bins (plain GRU kept fraction minus Kalman's −0.201, 2·SE 0.117; GRU+dropout +0.209, 0.067).
+- **Reference:** Pending: dated note owed; literature pass to follow.
+- **Revisit if:** a multi-seed raw-bin run disagrees, or the literature pass shows raw-bin inputs are the standard for deep decoders on this kind of data.

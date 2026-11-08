@@ -36,6 +36,7 @@ Each hypothesis is reported as supported, not supported or inconclusive, with th
 ## Fixed analysis choices
 
 - 20 ms bins. Linear decoders get spikes smoothed with a 50 ms Gaussian; deep decoders get raw bins.
+  - *Amendment 2026-11-08 (logged after results):* every decoder, the deep ones included, gets the same causally smoothed inputs (50 ms half-Gaussian), for a fair comparison. The original line above is kept as pre-registered. See `docs/decision-log.md`, "Amendment to frozen rule 3".
 - Rewarded trials only (`result == "R"`).
 - Within a session, trials are split 70/15/15 into train/validation/test in time order. All model selection uses validation only; test is touched once per model.
 - 5 seeds per condition, reported as mean ± SD.

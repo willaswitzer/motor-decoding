@@ -34,7 +34,7 @@ Plan renumbered 2026-11-07. Letters live only here and in the decision log/noteb
 1. Pre-registered hypotheses H1–H5 stand as written on 2026-11-07. Each is reported as supported, not supported or inconclusive, with the numbers, whatever the outcome. Changes go in a dated amendment, never by editing the original text.
 2. Data: DANDI 000688 version `0.250122.1735`, subject M, center-out sessions only.
 3. 20 ms bins. Linear decoders get spikes smoothed with a 50 ms Gaussian; deep decoders get raw bins.
-   - **Amended 2026-11-07:** every decoder gets the same causally smoothed inputs (50 ms half-Gaussian), so the comparison is fair. See the decision log entry of that date.
+   - **Amended (logged 2026-11-08):** every decoder gets the same causally smoothed inputs (50 ms half-Gaussian), so the comparison is fair. See the decision-log entry "Amendment to frozen rule 3: smoothed inputs for all decoders (logged after results)".
 4. Rewarded trials only (`result == "R"`).
 5. Within a session, trials split 70/15/15 train/validation/test in time order. All model selection uses validation only; test is touched once per model.
 6. 5 seeds per condition, reported as mean ± SD.
