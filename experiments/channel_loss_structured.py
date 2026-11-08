@@ -40,6 +40,17 @@ N_DRAWS = 10
 DRAW_SEED = 4321
 DRAWS_CSV = ROOT / "results" / "channel_loss_structured_draws.csv"
 
+# H2 decision rule (decision log, 2026-11-07): in zeroed mode against the same-array
+# control, H2 is supported if at least MIN_POSITIVE_BANKS of the 6 banks are positive for
+# at least MIN_SUPPORTING_DECODERS of the 6 decoders. A bank is positive only if its
+# effect exceeds SE_MULTIPLIER standard errors.
+H2_MODE = "zeroed"
+H2_CONTROL = "same_array"
+SE_MULTIPLIER = 2.0
+MIN_POSITIVE_BANKS = 5
+MIN_SUPPORTING_DECODERS = 4
+H2_CSV = ROOT / "results" / "channel_loss_structured_h2.csv"
+
 
 def conditions(unit_array, unit_bank):
     """{name: unit indices} for each bank (array-bank) and each whole array."""
@@ -146,6 +157,168 @@ def summarize(rows):
     for control, label in [("random", "random units anywhere"),
                            ("same_array", "random units in the same array (fair H2 test)")]:
         _summarize(rows, control, label)
+
+    # Bank effects with their noise thresholds against the same-array control, both
+    # modes; then the H2 verdict, which reads its mode and control from the H2 constants.
+    all_effects = []
+    for mode in MODES:
+        effects = bank_effects(rows, mode, H2_CONTROL)
+        print_bank_effects(effects, mode, "random units in the same array")
+        all_effects += effects
+    print_h2_verdict(rows)
+    save_bank_effects(all_effects, H2_CSV)
+
+
+def save_bank_effects(effects, path):
+    """Write bank_effects output (one row per mode x decoder x bank) to a CSV."""
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(effects[0]))
+        writer.writeheader()
+        writer.writerows(effects)
+    print(f"  bank effects saved to {path}")
+
+
+def bank_effects(draw_rows, mode, control):
+    """
+    Effect of losing each connector bank, with its noise threshold, for every decoder.
+    draw_rows: per-draw rows as in results/channel_loss_structured_draws.csv (keys
+        decoder, seed, mode, condition, kind, draw, r2; values may be strings).
+    mode: "zeroed" or "imputed". control: "same_array" (the H2 test) or "random".
+    Returns one dict per decoder x bank: mode, control, decoder, bank, n_seeds, n_draws, effect, se,
+    threshold, positive.
+
+    For seed s, e_s = (mean over draws of R² with the control units lost) - R² with the
+    bank lost; positive means losing the bank hurts more. effect = mean of e_s over seeds.
+    SE = sqrt(var_draws / n_draws + var_seeds(e_s) / n_seeds), where var_draws is the
+    sample variance of the control R² over draws, averaged over seeds. The same draws
+    are used for every seed and decoder, so averaging over seeds does not shrink the
+    draw term; var_seeds is 0 for one-seed decoders (Wiener, Kalman).
+    """
+    # Collect R² per (decoder, bank, seed): one structured value and the control draws.
+    structured_r2 = {}
+    control_r2 = {}
+    for row in draw_rows:
+        if row["mode"] != mode or not row["condition"].startswith("bank"):
+            continue
+        key = (row["decoder"], row["condition"], int(row["seed"]))
+        if row["kind"] == "structured":
+            structured_r2[key] = float(row["r2"])
+        elif row["kind"] == control:
+            control_r2.setdefault(key, []).append(float(row["r2"]))
+
+    # Group the seeds of each (decoder, bank) pair.
+    seeds_of_pair = {}
+    for decoder, bank, seed in control_r2:
+        seeds_of_pair.setdefault((decoder, bank), []).append(seed)
+
+    effects = []
+    for decoder in DECODERS:
+        banks = []
+        for pair_decoder, bank in seeds_of_pair:
+            if pair_decoder == decoder:
+                banks.append(bank)
+        for bank in sorted(banks):
+            seeds = sorted(seeds_of_pair[(decoder, bank)])
+
+            # Per-seed effects, and the per-seed sample variance of the control draws.
+            seed_effects = []
+            draw_variances = []
+            for seed in seeds:
+                draws = np.array(control_r2[(decoder, bank, seed)])
+                seed_effects.append(draws.mean() - structured_r2[(decoder, bank, seed)])
+                draw_variances.append(draws.var(ddof=1))
+            n_seeds = len(seeds)
+            n_draws = len(control_r2[(decoder, bank, seeds[0])])
+            var_draws = float(np.mean(draw_variances))
+            if n_seeds > 1:
+                var_seeds = float(np.var(seed_effects, ddof=1))
+            else:
+                var_seeds = 0.0
+
+            effect = float(np.mean(seed_effects))
+            se = float(np.sqrt(var_draws / n_draws + var_seeds / n_seeds))
+            threshold = SE_MULTIPLIER * se
+            effects.append({"mode": mode, "control": control, "decoder": decoder,
+                            "bank": bank.split()[1], "n_seeds": n_seeds,
+                            "n_draws": n_draws, "effect": round(effect, 4),
+                            "se": round(se, 4), "threshold": round(threshold, 4),
+                            "positive": effect > threshold})
+    return effects
+
+
+def print_bank_effects(effects, mode, control_label):
+    """Table of bank effects: one row per decoder, each cell 'effect (threshold)', with
+    '*' marking a positive bank, and the count of positive banks."""
+    banks = []
+    for effect in effects:
+        if effect["bank"] not in banks:
+            banks.append(effect["bank"])
+    print(f"\n  {mode}, control = {control_label}")
+    print(f"  cell = effect (2 SE threshold); * = effect > threshold, i.e. losing the bank "
+          f"hurts more than the control")
+    header = f"  {'decoder':20s}"
+    for bank in banks:
+        header += f" {bank:>16s}"
+    print(header + " | positive banks")
+    for decoder in DECODERS:
+        line = f"  {decoder:20s}"
+        n_positive = 0
+        n_banks = 0
+        for effect in effects:
+            if effect["decoder"] != decoder:
+                continue
+            mark = " "
+            if effect["positive"]:
+                mark = "*"
+                n_positive += 1
+            n_banks += 1
+            line += f" {effect['effect']:+7.3f} ({effect['threshold']:.3f}){mark}"
+        if n_banks > 0:
+            print(line + f" | {n_positive}/{n_banks}")
+
+
+def count_supporting_decoders(effects):
+    """
+    Number of decoders with at least MIN_POSITIVE_BANKS positive banks.
+    effects: bank_effects output for one mode and one control.
+    Returns (n_supporting, n_decoders).
+    """
+    n_supporting = 0
+    n_decoders = 0
+    for decoder in DECODERS:
+        n_positive = 0
+        n_banks = 0
+        for effect in effects:
+            if effect["decoder"] == decoder:
+                n_banks += 1
+                if effect["positive"]:
+                    n_positive += 1
+        if n_banks == 0:
+            continue
+        n_decoders += 1
+        if n_positive >= MIN_POSITIVE_BANKS:
+            n_supporting += 1
+    return n_supporting, n_decoders
+
+
+def print_h2_verdict(draw_rows):
+    """
+    The H2 verdict (decision log, 2026-11-07). Mode and control come only from H2_MODE
+    and H2_CONTROL, so the verdict cannot be computed against the wrong control; draw
+    rows without same-array draws raise an error instead of giving a verdict.
+    Supported if at least MIN_SUPPORTING_DECODERS decoders have at least
+    MIN_POSITIVE_BANKS positive banks.
+    """
+    effects = bank_effects(draw_rows, H2_MODE, H2_CONTROL)
+    if len(effects) == 0:
+        raise ValueError(f"no {H2_CONTROL} draws in {H2_MODE} mode: cannot compute the H2 verdict")
+    n_supporting, n_decoders = count_supporting_decoders(effects)
+    if n_supporting >= MIN_SUPPORTING_DECODERS:
+        verdict = "supported"
+    else:
+        verdict = "not supported"
+    print(f"  H2 verdict ({H2_MODE}, control {H2_CONTROL}): {verdict} ({n_supporting}/{n_decoders} "
+          f"decoders with at least {MIN_POSITIVE_BANKS} positive banks; needs {MIN_SUPPORTING_DECODERS})")
 
 
 def _summarize(rows, control, label):

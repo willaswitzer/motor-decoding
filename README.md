@@ -31,6 +31,8 @@ Written 2026-11-07, before any decoder beyond a loader sanity check was trained.
 
 Each hypothesis is reported as supported, not supported or inconclusive, with the numbers, whatever the outcome.
 
+*Amendment 2026-11-07 (H2 decision rule, set before any same-array result).* H2 is tested against a same-array control in zeroed mode: random units drawn from the bank's own array, holding array identity fixed. H2 is supported if at least 5 of 6 banks show an effect above 2 SE for at least 4 of 6 decoders. The full definition is in `docs/decision-log.md`.
+
 ## Fixed analysis choices
 
 - 20 ms bins. Linear decoders get spikes smoothed with a 50 ms Gaussian; deep decoders get raw bins.
