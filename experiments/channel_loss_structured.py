@@ -31,7 +31,7 @@ import time
 
 import numpy as np
 
-from common import FIGURES, ROOT, log_result, metrics, split_trials
+from common import FIGURES, ROOT, log_result, metrics, split_trials, start_run
 from decoders import active_units, causal_gaussian_smooth
 from channel_loss_random import (DECODERS, MIN_RATE_HZ, MODES, SMOOTH_SD_BINS,
                                 TRAIN_DROPOUT, WARMUP_BINS, get_model)
@@ -395,6 +395,8 @@ def plot_figure(rows, session_name):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
+    ap.add_argument("--allow-dirty", action="store_true",
+                    help="run on a dirty tree (quick checks only); rows carry -dirty")
     ap.add_argument("--session", type=int, default=0)
     ap.add_argument("--quick", action="store_true", help="1 seed, 2 draws: check it runs")
     ap.add_argument("--plot-only", action="store_true", help="redraw from results/channel_loss_structured_draws.csv")
@@ -407,4 +409,5 @@ if __name__ == "__main__":
         plot_figure(rows, get_session(list_sessions().path[args.session])["session"])
     else:
         from data import get_session, list_sessions
+        start_run([DRAWS_CSV, H2_CSV, FIGURES / "channel_loss_structured.png"], allow_dirty=args.allow_dirty)
         run(get_session(list_sessions().path[args.session]), quick=args.quick)

@@ -15,7 +15,7 @@ import time
 
 import numpy as np
 
-from common import FIGURES, RESULTS, log_result, metrics, split_trials
+from common import FIGURES, RESULTS, log_result, metrics, split_trials, start_run
 from decoders import active_units, causal_gaussian_smooth
 from decoders.transformer import TransformerDecoder
 
@@ -137,7 +137,10 @@ if __name__ == "__main__":
     from data import get_session, list_sessions
 
     ap = argparse.ArgumentParser()
+    ap.add_argument("--allow-dirty", action="store_true",
+                    help="run on a dirty tree (quick checks only); rows carry -dirty")
     ap.add_argument("--session", type=int, default=0)
     ap.add_argument("--quick", action="store_true", help="1 seed, 2 sizes: check it runs")
     args = ap.parse_args()
+    start_run([FIGURES / "baselines_all.png"], allow_dirty=args.allow_dirty)
     run(get_session(list_sessions().path[args.session]), quick=args.quick)

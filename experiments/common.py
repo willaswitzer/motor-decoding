@@ -40,12 +40,57 @@ def metrics(y_true, y_pred):
     }
 
 
+# Files the current run is allowed to change (repo-relative), set by start_run. Any other
+# change to the working tree while rows are logged marks those rows "-dirty".
+_run_outputs = set()
+
+
+def _dirty_paths(allowed):
+    """Repo-relative paths that git reports as modified or untracked, minus `allowed`."""
+    status = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT,
+                                     stderr=subprocess.DEVNULL).decode()
+    dirty = []
+    for line in status.splitlines():
+        # Porcelain lines are "XY path" (or "XY old -> new" for a rename).
+        path = line[3:].split(" -> ")[-1]
+        if path not in allowed:
+            dirty.append(path)
+    return dirty
+
+
+def start_run(outputs, allow_dirty=False):
+    """
+    Call once at the start of every run that logs results (full or --quick).
+    outputs: paths (absolute or repo-relative) the run itself writes; results.csv is
+        always included. These may change during the run without marking rows dirty.
+    allow_dirty: the explicit override for quick checks. Without it, a run refuses to
+        start unless the working tree is fully clean, results.csv included, so a run can
+        never start on top of uncommitted code or leftover uncommitted rows.
+    """
+    dirty = _dirty_paths(set())
+    if len(dirty) > 0:
+        if allow_dirty:
+            print(f"  WARNING: dirty tree ({len(dirty)} paths); rows will carry '-dirty'")
+        else:
+            raise SystemExit("refusing to start: the working tree is not clean "
+                             f"(commit first, or pass --allow-dirty for a quick check): {dirty}")
+    _run_outputs.clear()
+    _run_outputs.add("results.csv")
+    for path in outputs:
+        _run_outputs.add(str(Path(path).resolve().relative_to(ROOT)))
+
+
 def _git_commit():
+    """Short HEAD hash, with '-dirty' if anything besides this run's outputs has changed."""
     try:
-        return subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
-                                       stderr=subprocess.DEVNULL).decode().strip()
+        commit = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT,
+                                         stderr=subprocess.DEVNULL).decode().strip()
     except Exception:
         return "nogit"
+    if len(_dirty_paths(_run_outputs)) > 0:
+        return commit + "-dirty"
+    else:
+        return commit
 
 
 FIELDS = ["timestamp", "commit", "experiment", "session", "decoder", "condition", "seed",

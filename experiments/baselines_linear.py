@@ -14,7 +14,7 @@ import json
 
 import numpy as np
 
-from common import FIGURES, log_result, metrics, split_trials
+from common import FIGURES, log_result, metrics, split_trials, start_run
 from decoders import KalmanDecoder, WienerDecoder, active_units, causal_gaussian_smooth
 
 SMOOTH_SD_BINS = 2.5                       # 50 ms at 20 ms bins
@@ -144,7 +144,10 @@ if __name__ == "__main__":
     from data import get_session, list_sessions
 
     ap = argparse.ArgumentParser()
+    ap.add_argument("--allow-dirty", action="store_true",
+                    help="run on a dirty tree (quick checks only); rows carry -dirty")
     ap.add_argument("--session", type=int, default=0, help="index into list_sessions() (0 = day 0)")
     args = ap.parse_args()
     sessions = list_sessions()
+    start_run([FIGURES / "baselines_linear.png"], allow_dirty=args.allow_dirty)
     run(get_session(sessions.path[args.session]))
