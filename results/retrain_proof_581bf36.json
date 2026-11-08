@@ -1,0 +1,70 @@
+{
+  "torch": "2.15.0",
+  "numpy": "2.5.4",
+  "threads": 4,
+  "seed": 1,
+  "code": "581bf36",
+  "n_units": 100,
+  "models": {
+    "GRU": {
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "differing_tensors": [],
+      "normalization_equal": true,
+      "history_equal": true,
+      "epochs_run": [
+        25,
+        25
+      ],
+      "val_r2": [
+        0.7141784429550171,
+        0.7141784429550171
+      ]
+    },
+    "GRU+dropout": {
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "differing_tensors": [],
+      "normalization_equal": true,
+      "history_equal": true,
+      "epochs_run": [
+        29,
+        29
+      ],
+      "val_r2": [
+        0.7281776666641235,
+        0.7281776666641235
+      ]
+    },
+    "Transformer": {
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "differing_tensors": [],
+      "normalization_equal": true,
+      "history_equal": true,
+      "epochs_run": [
+        29,
+        29
+      ],
+      "val_r2": [
+        0.6710954308509827,
+        0.6710954308509827
+      ]
+    },
+    "Transformer+dropout": {
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "differing_tensors": [],
+      "normalization_equal": true,
+      "history_equal": true,
+      "epochs_run": [
+        70,
+        70
+      ],
+      "val_r2": [
+        0.7163829803466797,
+        0.7163829803466797
+      ]
+    }
+  }
+}
