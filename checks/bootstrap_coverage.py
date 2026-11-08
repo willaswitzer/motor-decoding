@@ -57,7 +57,7 @@ ERROR_RHO = 0.9                # lag-1 correlation within a trial
 OFFSET_SHARE = 0.25            # share of error variance that is a per-trial constant
 
 
-def simulate_velocity(rng, n_trials):
+def simulate_velocity(rng, n_trials, peak_log_sd=PEAK_SPEED_LOG_SD):
     """True velocity [n_trials, BINS_PER_TRIAL, 2]; targets cycle 0..7 (28 trials: four
     targets get 4 trials, four get 3)."""
     targets = np.resize(np.arange(N_TARGETS), n_trials)
@@ -66,37 +66,51 @@ def simulate_velocity(rng, n_trials):
     for k in range(n_trials):
         onset = rng.uniform(*ONSET_RANGE)
         width = rng.uniform(*WIDTH_RANGE)
-        peak = PEAK_SPEED * np.exp(rng.normal(0, PEAK_SPEED_LOG_SD))
+        peak = PEAK_SPEED * np.exp(rng.normal(0, peak_log_sd))
         direction = 2 * np.pi * targets[k] / N_TARGETS + rng.normal(0, DIRECTION_SD)
         speed = peak * np.exp(-0.5 * ((t - onset - 3 * width) / width) ** 2)
         velocity[k] = speed[:, None] * [np.cos(direction), np.sin(direction)]
     return velocity + rng.normal(0, HOLD_NOISE_SD, velocity.shape)
 
 
-GENERATORS = {"G1": 0.0, "G2": 0.5}     # share of error variance that is speed-proportional
+# Generator parameters. speed_share: share of error variance that is speed-proportional;
+# scale_log_sd: log-SD of a per-trial error-scale multiplier (normalized so the mean
+# squared multiplier is 1; 0 = none). G3 is defined below.
+GENERATORS = {
+    "G1": {"speed_share": 0.0, "rho": ERROR_RHO, "offset_share": OFFSET_SHARE,
+           "scale_log_sd": 0.0, "peak_log_sd": PEAK_SPEED_LOG_SD},
+    "G2": {"speed_share": 0.5, "rho": ERROR_RHO, "offset_share": OFFSET_SHARE,
+           "scale_log_sd": 0.0, "peak_log_sd": PEAK_SPEED_LOG_SD},
+}
 
 
-def ar1(rng, n_trials, sd):
+def ar1(rng, n_trials, sd, rho=ERROR_RHO):
     """AR(1) noise [n_trials, BINS_PER_TRIAL, 2], stationary SD sd from the first bin."""
-    innovation_sd = sd * np.sqrt(1 - ERROR_RHO ** 2)
+    innovation_sd = sd * np.sqrt(1 - rho ** 2)
     noise = np.zeros((n_trials, BINS_PER_TRIAL, 2))
     noise[:, 0] = rng.normal(0, sd, (n_trials, 2))
     for b in range(1, BINS_PER_TRIAL):
-        noise[:, b] = ERROR_RHO * noise[:, b - 1] + rng.normal(0, innovation_sd, (n_trials, 2))
+        noise[:, b] = rho * noise[:, b - 1] + rng.normal(0, innovation_sd, (n_trials, 2))
     return noise
 
 
-def simulate_error(rng, velocity, error_sd, speed_share, rms_speed):
+def simulate_error(rng, velocity, error_sd, params, rms_speed):
     """Decoder error [n_trials, BINS_PER_TRIAL, 2] with total SD about error_sd per axis.
-    A share 1 - speed_share is G1's error (AR(1) plus a per-trial offset, OFFSET_SHARE of
-    it); a share speed_share is speed(t) / rms_speed x unit AR(1) noise (G2)."""
+    A share 1 - speed_share is AR(1) (lag-1 correlation rho) plus a per-trial offset
+    (offset_share of it); a share speed_share is speed(t) / rms_speed x unit AR(1) noise;
+    if scale_log_sd > 0, each trial's error is multiplied by exp(scale_log_sd z - scale_log_sd²)
+    (mean square 1). G1 and G2 draw no multiplier, so their random streams are unchanged."""
     n_trials = len(velocity)
+    rho, offset_share, speed_share = params["rho"], params["offset_share"], params["speed_share"]
     base_sd = error_sd * np.sqrt(1 - speed_share)
-    error = (ar1(rng, n_trials, base_sd * np.sqrt(1 - OFFSET_SHARE))
-             + rng.normal(0, base_sd * np.sqrt(OFFSET_SHARE), (n_trials, 1, 2)))
+    error = (ar1(rng, n_trials, base_sd * np.sqrt(1 - offset_share), rho)
+             + rng.normal(0, base_sd * np.sqrt(offset_share), (n_trials, 1, 2)))
     if speed_share > 0:
         speed = np.linalg.norm(velocity, axis=-1, keepdims=True)
-        error += error_sd * np.sqrt(speed_share) * speed / rms_speed * ar1(rng, n_trials, 1.0)
+        error += error_sd * np.sqrt(speed_share) * speed / rms_speed * ar1(rng, n_trials, 1.0, rho)
+    if params["scale_log_sd"] > 0:
+        sigma = params["scale_log_sd"]
+        error *= np.exp(sigma * rng.normal(size=(n_trials, 1, 1)) - sigma ** 2)
     return error
 
 
@@ -109,26 +123,31 @@ def stats_of(velocity, error):
     return bootstrap.trial_stats(y_true, y_pred, trial_bins)
 
 
-def run_generator(name, speed_share):
-    """Coverage for one generator (its own random stream, so G1 does not depend on G2)."""
-    rng = np.random.default_rng([SEED, list(GENERATORS).index(name)])
-    # Error scale from a calibration population: error variance = (1 - TARGET_R2) x the
-    # pooled velocity variance; RMS speed (over all bins) normalizes G2's speed component.
-    calibration = simulate_velocity(rng, N_POPULATION)
+def calibrated(rng, params):
+    """Error SD (error variance = (1 - TARGET_R2) x pooled velocity variance) and RMS speed
+    (normalizes the speed-proportional component), from a calibration population."""
+    calibration = simulate_velocity(rng, N_POPULATION, params["peak_log_sd"])
     error_sd = float(np.sqrt((1 - TARGET_R2) * calibration.reshape(-1, 2).var(0).mean()))
     rms_speed = float(np.sqrt((np.linalg.norm(calibration, axis=-1) ** 2).mean()))
+    return error_sd, rms_speed
+
+
+def run_generator(name, params):
+    """Coverage for one generator (its own random stream, so G1 does not depend on G2)."""
+    rng = np.random.default_rng([SEED, list(GENERATORS).index(name)])
+    error_sd, rms_speed = calibrated(rng, params)
 
     # True value: pooled R² on a fresh population from the same generator.
-    population = simulate_velocity(rng, N_POPULATION)
+    population = simulate_velocity(rng, N_POPULATION, params["peak_log_sd"])
     true_r2 = float(bootstrap.r2_from_counts(
-        stats_of(population, simulate_error(rng, population, error_sd, speed_share, rms_speed)),
+        stats_of(population, simulate_error(rng, population, error_sd, params, rms_speed)),
         np.ones((1, N_POPULATION)))[0])
 
     counts = bootstrap.resample_counts(N_TRIALS, N_RESAMPLES, seed=SEED + 1)
     covered, below, above, widths, points = 0, 0, 0, [], []
     for _ in range(N_SETS):
-        velocity = simulate_velocity(rng, N_TRIALS)
-        stats = stats_of(velocity, simulate_error(rng, velocity, error_sd, speed_share, rms_speed))
+        velocity = simulate_velocity(rng, N_TRIALS, params["peak_log_sd"])
+        stats = stats_of(velocity, simulate_error(rng, velocity, error_sd, params, rms_speed))
         point, (low, high) = bootstrap.interval([stats], counts)
         points.append(point)
         widths.append(high - low)
@@ -139,7 +158,7 @@ def run_generator(name, speed_share):
         else:
             above += 1
     coverage = covered / N_SETS
-    result = {"speed_share": speed_share, "error_sd_cm_s": error_sd, "true_r2": true_r2,
+    result = {**params, "error_sd_cm_s": error_sd, "true_r2": true_r2,
               "mean_point_r2": float(np.mean(points)), "sd_point_r2": float(np.std(points, ddof=1)),
               "mean_ci_width": float(np.mean(widths)), "coverage": coverage,
               "coverage_se": float(np.sqrt(coverage * (1 - coverage) / N_SETS)),
@@ -154,8 +173,8 @@ def main():
     result = {"seed": SEED, "n_trials": N_TRIALS, "bins_per_trial": BINS_PER_TRIAL,
               "n_targets": N_TARGETS, "n_sets": N_SETS, "n_resamples": N_RESAMPLES,
               "threshold": THRESHOLD, "generators": {}}
-    for name, speed_share in GENERATORS.items():
-        result["generators"][name] = run_generator(name, speed_share)
+    for name, params in GENERATORS.items():
+        result["generators"][name] = run_generator(name, params)
     reported = min(g["coverage"] for g in result["generators"].values())
     result["coverage_reported"] = reported
     result["below_threshold"] = reported < THRESHOLD

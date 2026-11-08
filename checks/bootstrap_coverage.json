@@ -9,6 +9,10 @@
   "generators": {
     "G1": {
       "speed_share": 0.0,
+      "rho": 0.9,
+      "offset_share": 0.25,
+      "scale_log_sd": 0.0,
+      "peak_log_sd": 0.2,
       "error_sd_cm_s": 2.0957073751108584,
       "true_r2": 0.7750701293017179,
       "mean_point_r2": 0.7793256552166856,
@@ -21,6 +25,10 @@
     },
     "G2": {
       "speed_share": 0.5,
+      "rho": 0.9,
+      "offset_share": 0.25,
+      "scale_log_sd": 0.0,
+      "peak_log_sd": 0.2,
       "error_sd_cm_s": 2.103819943853892,
       "true_r2": 0.7771594046977545,
       "mean_point_r2": 0.7772236512133481,

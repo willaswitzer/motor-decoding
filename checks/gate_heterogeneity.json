@@ -1,0 +1,31 @@
+{
+  "real": {
+    "peak_speed_log_sd": 0.189857617020607,
+    "n_trials_peak": 154,
+    "n_val_trials": 27,
+    "log_sd_error_mean_square": 0.6172109246253967,
+    "offset_share": 0.09582957625389099,
+    "lag1_autocorrelation": 0.9751457571983337
+  },
+  "simulated": {
+    "G1": {
+      "log_sd_error_mean_square": 0.2904945799587316,
+      "offset_share": 0.28627837659899885,
+      "lag1_autocorrelation": 0.8864977716790917,
+      "peak_speed_log_sd": 0.19192056666814492
+    },
+    "G2": {
+      "log_sd_error_mean_square": 0.39204045259742226,
+      "offset_share": 0.16766763885742256,
+      "lag1_autocorrelation": 0.875780016353531,
+      "peak_speed_log_sd": 0.1943971381042798
+    }
+  },
+  "gate_peak_speed_log_sd": 0.2,
+  "exceeds": {
+    "peak_speed_log_sd": false,
+    "log_sd_error_mean_square": true,
+    "offset_share": false
+  },
+  "add_G3": true
+}

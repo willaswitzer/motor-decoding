@@ -1,0 +1,6641 @@
+{
+  "real": {
+    "lag1_autocorrelation": 0.9751457571983337,
+    "offset_share": 0.09582957625389099,
+    "log_sd_error_mean_square": 0.6172109246253967
+  },
+  "n_trials": 27,
+  "n_sets": 100,
+  "best": {
+    "params": {
+      "speed_share": 0.75,
+      "rho": 0.95,
+      "offset_share": 0.1,
+      "scale_log_sd": 0.1,
+      "peak_log_sd": 0.189857617020607
+    },
+    "simulated": {
+      "lag1_autocorrelation": 0.9214925055721801,
+      "offset_share": 0.09834264954602351,
+      "log_sd_error_mean_square": 0.6060869082216513
+    },
+    "distance": 0.00403983217443265
+  },
+  "grid": [
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7781205077141142,
+        "offset_share": 0.028641799883635233,
+        "log_sd_error_mean_square": 0.29764261841415174
+      },
+      "distance": 0.800465879998956
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7787042711754346,
+        "offset_share": 0.028260387641737723,
+        "log_sd_error_mean_square": 0.3563315236039296
+      },
+      "distance": 0.7163976714802768
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7787042711754346,
+        "offset_share": 0.02831547295108373,
+        "log_sd_error_mean_square": 0.4913692287497258
+      },
+      "distance": 0.5785037212399868
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7787042711754346,
+        "offset_share": 0.02834780015730125,
+        "log_sd_error_mean_square": 0.6590766974414056
+      },
+      "distance": 0.541059312965338
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7787042711754346,
+        "offset_share": 0.028352929722962772,
+        "log_sd_error_mean_square": 0.8400717065644635
+      },
+      "distance": 0.6667596735022084
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7787042711754346,
+        "offset_share": 0.028332331107446204,
+        "log_sd_error_mean_square": 1.027350307662638
+      },
+      "distance": 0.9782518092348663
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7787042711754346,
+        "offset_share": 0.028293884258593135,
+        "log_sd_error_mean_square": 1.2180181326424635
+      },
+      "distance": 1.4848030393199712
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7776636846111877,
+        "offset_share": 0.05221429012918551,
+        "log_sd_error_mean_square": 0.2995336800519272
+      },
+      "distance": 0.5130734034351065
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7782796063604488,
+        "offset_share": 0.05144272557945584,
+        "log_sd_error_mean_square": 0.35855573247722533
+      },
+      "distance": 0.43091818884862276
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7782796063604488,
+        "offset_share": 0.051469130073071155,
+        "log_sd_error_mean_square": 0.49268564381775365
+      },
+      "distance": 0.2957475317378062
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7782796063604488,
+        "offset_share": 0.05147957800917849,
+        "log_sd_error_mean_square": 0.6598520308255929
+      },
+      "distance": 0.25971457756956656
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7782796063604487,
+        "offset_share": 0.051467289950618555,
+        "log_sd_error_mean_square": 0.8405216612815802
+      },
+      "distance": 0.3859640244786281
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7782796063604487,
+        "offset_share": 0.051428089849219406,
+        "log_sd_error_mean_square": 1.0275900223006125
+      },
+      "distance": 0.6975216312246304
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7782796063604487,
+        "offset_share": 0.051359338314093464,
+        "log_sd_error_mean_square": 1.2181128283192255
+      },
+      "distance": 1.20395527965297
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7771699023997192,
+        "offset_share": 0.0758554495570536,
+        "log_sd_error_mean_square": 0.303475930758415
+      },
+      "distance": 0.34304241490970666
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7778204881431325,
+        "offset_share": 0.07495239466524252,
+        "log_sd_error_mean_square": 0.362819839592155
+      },
+      "distance": 0.25828701978745555
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7778204881431325,
+        "offset_share": 0.07502579305385508,
+        "log_sd_error_mean_square": 0.4958498700806767
+      },
+      "distance": 0.12673874232590968
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7778204881431325,
+        "offset_share": 0.07507451854992903,
+        "log_sd_error_mean_square": 0.6622667157256611
+      },
+      "distance": 0.09318445561514238
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7778204881431325,
+        "offset_share": 0.07508628058616093,
+        "log_sd_error_mean_square": 0.8424616074685474
+      },
+      "distance": 0.2209904250323222
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7778204881431325,
+        "offset_share": 0.07504942492829972,
+        "log_sd_error_mean_square": 1.0292148882947827
+      },
+      "distance": 0.5335592424392105
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7778204881431325,
+        "offset_share": 0.07495383289078689,
+        "log_sd_error_mean_square": 1.2195166897817353
+      },
+      "distance": 1.0406874589422002
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.878769584865379,
+        "offset_share": 0.0536552485769616,
+        "log_sd_error_mean_square": 0.3587767275232855
+      },
+      "distance": 0.37877394093303046
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8790229532423035,
+        "offset_share": 0.05268036022482948,
+        "log_sd_error_mean_square": 0.40195799496588913
+      },
+      "distance": 0.3340872313335705
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8790229532423035,
+        "offset_share": 0.052706387837139206,
+        "log_sd_error_mean_square": 0.5262140092375476
+      },
+      "distance": 0.2339517783193494
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8790229532423035,
+        "offset_share": 0.05268678770175599,
+        "log_sd_error_mean_square": 0.6861609813446602
+      },
+      "distance": 0.22487921168783798
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8790229532423035,
+        "offset_share": 0.052624710130368804,
+        "log_sd_error_mean_square": 0.8620474708934849
+      },
+      "distance": 0.37033998207670965
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8790229532423035,
+        "offset_share": 0.052531582006268195,
+        "log_sd_error_mean_square": 1.0458490482406604
+      },
+      "distance": 0.6961572955960688
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8790229532423035,
+        "offset_share": 0.05242539193099778,
+        "log_sd_error_mean_square": 1.234036594426541
+      },
+      "distance": 1.2136150811271589
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.878379675411088,
+        "offset_share": 0.07572450090464773,
+        "log_sd_error_mean_square": 0.36039622417858885
+      },
+      "distance": 0.22699333567729477
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8786589812927751,
+        "offset_share": 0.07504338181380807,
+        "log_sd_error_mean_square": 0.4053086981357191
+      },
+      "distance": 0.17470950773974847
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8786589812927751,
+        "offset_share": 0.07502122324048148,
+        "log_sd_error_mean_square": 0.5282173310904259
+      },
+      "distance": 0.07772952185920029
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8786589812927751,
+        "offset_share": 0.07497678071824698,
+        "log_sd_error_mean_square": 0.6873022466141562
+      },
+      "distance": 0.07003752827918724
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8786589812927751,
+        "offset_share": 0.07490520841581783,
+        "log_sd_error_mean_square": 0.8626571292525758
+      },
+      "distance": 0.2156082891524702
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8786589812927751,
+        "offset_share": 0.07480018883358926,
+        "log_sd_error_mean_square": 1.046111952653547
+      },
+      "distance": 0.54083533641736
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8786589812927751,
+        "offset_share": 0.07465411905382485,
+        "log_sd_error_mean_square": 1.2340593089505825
+      },
+      "distance": 1.0574436083925407
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8779567971830348,
+        "offset_share": 0.09820636198409632,
+        "log_sd_error_mean_square": 0.3644554029720528
+      },
+      "distance": 0.17824887696771466
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8782641224233275,
+        "offset_share": 0.09773401030157246,
+        "log_sd_error_mean_square": 0.41012263929652787
+      },
+      "distance": 0.12284104059995292
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8782641224233274,
+        "offset_share": 0.09775978458750352,
+        "log_sd_error_mean_square": 0.5318743968319021
+      },
+      "distance": 0.029392561749453774
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8782641224233275,
+        "offset_share": 0.09776512611457623,
+        "log_sd_error_mean_square": 0.6900971220904597
+      },
+      "distance": 0.02422371517924169
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8782641224233275,
+        "offset_share": 0.09773558807838238,
+        "log_sd_error_mean_square": 0.8648786067566318
+      },
+      "distance": 0.171283106285928
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8782641224233274,
+        "offset_share": 0.09765115280365247,
+        "log_sd_error_mean_square": 1.0479429023091649
+      },
+      "distance": 0.4972521820336993
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8782641224233274,
+        "offset_share": 0.09749048054397713,
+        "log_sd_error_mean_square": 1.2356122701460601
+      },
+      "distance": 1.0140321398133159
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9094662502234843,
+        "offset_share": 0.07187368169856431,
+        "log_sd_error_mean_square": 0.3915226494474562
+      },
+      "distance": 0.2007346401206658
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9095702456683477,
+        "offset_share": 0.07054375707524736,
+        "log_sd_error_mean_square": 0.42746277311599046
+      },
+      "distance": 0.168657699494424
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9095702456683474,
+        "offset_share": 0.07056142914753176,
+        "log_sd_error_mean_square": 0.5465204524811501
+      },
+      "distance": 0.08716581453354562
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9095702456683474,
+        "offset_share": 0.07052390983762201,
+        "log_sd_error_mean_square": 0.7023944272992108
+      },
+      "distance": 0.09330258787763702
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9095702456683477,
+        "offset_share": 0.07044066538667086,
+        "log_sd_error_mean_square": 0.8754850202863164
+      },
+      "distance": 0.24981773188035997
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9095702456683474,
+        "offset_share": 0.07032936141418211,
+        "log_sd_error_mean_square": 1.0573369934920636
+      },
+      "distance": 0.5838264957656262
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9095702456683474,
+        "offset_share": 0.07021303179218771,
+        "log_sd_error_mean_square": 1.2441124053997126
+      },
+      "distance": 1.1076263027366677
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9091269875128838,
+        "offset_share": 0.09277516915379849,
+        "log_sd_error_mean_square": 0.39313045868121405
+      },
+      "distance": 0.13740709554816752
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9092473838866749,
+        "offset_share": 0.09234656437623072,
+        "log_sd_error_mean_square": 0.43178188398567896
+      },
+      "distance": 0.09614634444360963
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9092473838866749,
+        "offset_share": 0.09228557018962513,
+        "log_sd_error_mean_square": 0.5491815962179148
+      },
+      "distance": 0.018083048957379156
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9092473838866749,
+        "offset_share": 0.09219565693873145,
+        "log_sd_error_mean_square": 0.7039458704743385
+      },
+      "distance": 0.025752662006996215
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9092473838866749,
+        "offset_share": 0.0920776784175504,
+        "log_sd_error_mean_square": 0.8763353632693671
+      },
+      "distance": 0.18235792852873314
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9092473838866749,
+        "offset_share": 0.09192657916342752,
+        "log_sd_error_mean_square": 1.0577248989971972
+      },
+      "distance": 0.5156176548508481
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9092473838866749,
+        "offset_share": 0.0917320203013737,
+        "log_sd_error_mean_square": 1.244178189339647
+      },
+      "distance": 1.0382592434484654
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9087583716651393,
+        "offset_share": 0.11433856774270407,
+        "log_sd_error_mean_square": 0.3973995321919185
+      },
+      "distance": 0.16877302283917994
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.908896436033891,
+        "offset_share": 0.11442699319248309,
+        "log_sd_error_mean_square": 0.4371585546390682
+      },
+      "distance": 0.12737797063062112
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9088964360338911,
+        "offset_share": 0.11440665042436703,
+        "log_sd_error_mean_square": 0.5533081610884376
+      },
+      "distance": 0.05291488203404075
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.908896436033891,
+        "offset_share": 0.11436271677814094,
+        "log_sd_error_mean_square": 0.7071016864940363
+      },
+      "distance": 0.06322899101798275
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.908896436033891,
+        "offset_share": 0.11428480967724465,
+        "log_sd_error_mean_square": 0.8788280359775479
+      },
+      "distance": 0.22136977418990944
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.908896436033891,
+        "offset_share": 0.11415126892753662,
+        "log_sd_error_mean_square": 1.0597594461565762
+      },
+      "distance": 0.5552775707376488
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.908896436033891,
+        "offset_share": 0.11393494469720208,
+        "log_sd_error_mean_square": 1.2458840216155516
+      },
+      "distance": 1.0777979398893545
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9300512415576488,
+        "offset_share": 0.09372651813512531,
+        "log_sd_error_mean_square": 0.42184854023388796
+      },
+      "distance": 0.10280787879488723
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9300966100847262,
+        "offset_share": 0.09204460205747753,
+        "log_sd_error_mean_square": 0.45277589906713617
+      },
+      "distance": 0.07467182554007877
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9300966100847259,
+        "offset_share": 0.09206921986724133,
+        "log_sd_error_mean_square": 0.5669614639209729
+      },
+      "distance": 0.010302175564600452
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9300966100847261,
+        "offset_share": 0.09203473734536867,
+        "log_sd_error_mean_square": 0.7187790393789476
+      },
+      "distance": 0.030782276989599153
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9300966100847262,
+        "offset_share": 0.09195525379454925,
+        "log_sd_error_mean_square": 0.8890112390997794
+      },
+      "distance": 0.19769323212916018
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9300966100847262,
+        "offset_share": 0.09185136431781171,
+        "log_sd_error_mean_square": 1.068845926543145
+      },
+      "distance": 0.5392940614158694
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9300966100847261,
+        "offset_share": 0.09174711624985768,
+        "log_sd_error_mean_square": 1.2541505984950505
+      },
+      "distance": 1.0688994920860773
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9297596588646186,
+        "offset_share": 0.11330800844540243,
+        "log_sd_error_mean_square": 0.42392377162942724
+      },
+      "distance": 0.13350322665217867
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.929814287653263,
+        "offset_share": 0.11313687509987214,
+        "log_sd_error_mean_square": 0.45824508636152983
+      },
+      "distance": 0.10111383159335109
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.929814287653263,
+        "offset_share": 0.11304504927205081,
+        "log_sd_error_mean_square": 0.5704511776887857
+      },
+      "distance": 0.04017352763690631
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9298142876532629,
+        "offset_share": 0.11291757574932211,
+        "log_sd_error_mean_square": 0.7208945494764178
+      },
+      "distance": 0.062177569170577734
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9298142876532629,
+        "offset_share": 0.11276266326396034,
+        "log_sd_error_mean_square": 0.8902366346009355
+      },
+      "distance": 0.22906096693007166
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9298142876532629,
+        "offset_share": 0.11257737309580308,
+        "log_sd_error_mean_square": 1.0694756058091632
+      },
+      "distance": 0.5696349268397649
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.929814287653263,
+        "offset_share": 0.11234831892946305,
+        "log_sd_error_mean_square": 1.2543616954802297
+      },
+      "distance": 1.0975310464037606
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.929442361466251,
+        "offset_share": 0.13379084541377678,
+        "log_sd_error_mean_square": 0.42855960624608486
+      },
+      "distance": 0.25254079878975116
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9295068061076143,
+        "offset_share": 0.13443876324036272,
+        "log_sd_error_mean_square": 0.46433377626047945
+      },
+      "distance": 0.2258647117941942
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9295068061076143,
+        "offset_share": 0.13437745805087076,
+        "log_sd_error_mean_square": 0.5751759084163052
+      },
+      "distance": 0.1686374182012056
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9295068061076143,
+        "offset_share": 0.13428649785101243,
+        "log_sd_error_mean_square": 0.7245215994322851
+      },
+      "distance": 0.19346507039678543
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9295068061076143,
+        "offset_share": 0.13416258311505588,
+        "log_sd_error_mean_square": 0.8930930126257113
+      },
+      "distance": 0.36199304947316857
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9295068061076143,
+        "offset_share": 0.13398505958665805,
+        "log_sd_error_mean_square": 1.0717911640840416
+      },
+      "distance": 0.7031643928639697
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9295068061076143,
+        "offset_share": 0.13372221019854932,
+        "log_sd_error_mean_square": 1.2562856910569595
+      },
+      "distance": 1.230647030298861
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507377362910916,
+        "offset_share": 0.1383951462683275,
+        "log_sd_error_mean_square": 0.4673517686485043
+      },
+      "distance": 0.25687438631944437
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507818229948019,
+        "offset_share": 0.1361063886008539,
+        "log_sd_error_mean_square": 0.49359140424754194
+      },
+      "distance": 0.2173882003709781
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507818229948019,
+        "offset_share": 0.13618699320231403,
+        "log_sd_error_mean_square": 0.6003890887752876
+      },
+      "distance": 0.1787237544065287
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507818229948019,
+        "offset_share": 0.13621851258450066,
+        "log_sd_error_mean_square": 0.7455392065387497
+      },
+      "distance": 0.22148731778576322
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507818229948019,
+        "offset_share": 0.13621167970038503,
+        "log_sd_error_mean_square": 0.9108770780307968
+      },
+      "distance": 0.40457930070749626
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507818229948019,
+        "offset_share": 0.13617793247510027,
+        "log_sd_error_mean_square": 1.0872002217669416
+      },
+      "distance": 0.757742054458842
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507818229948019,
+        "offset_share": 0.13612798900214598,
+        "log_sd_error_mean_square": 1.2699272758173286
+      },
+      "distance": 1.2958231019686723
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505135899853844,
+        "offset_share": 0.15552843056494742,
+        "log_sd_error_mean_square": 0.47076712911943974
+      },
+      "distance": 0.44502406687186297
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505642481088391,
+        "offset_share": 0.15557671004518128,
+        "log_sd_error_mean_square": 0.5005611626832771
+      },
+      "distance": 0.425072871461381
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505642481088391,
+        "offset_share": 0.15548441132265445,
+        "log_sd_error_mean_square": 0.6050309783777732
+      },
+      "distance": 0.3885431223909276
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505642481088391,
+        "offset_share": 0.15535551181331989,
+        "log_sd_error_mean_square": 0.7484893688379239
+      },
+      "distance": 0.4317205339578038
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505642481088391,
+        "offset_share": 0.15520626650396543,
+        "log_sd_error_mean_square": 0.9126914498509481
+      },
+      "distance": 0.6137357432966087
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505642481088391,
+        "offset_share": 0.15503329686448825,
+        "log_sd_error_mean_square": 1.0882354586633567
+      },
+      "distance": 0.9647129364510448
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505642481088391,
+        "offset_share": 0.15481323010095357,
+        "log_sd_error_mean_square": 1.270405997918726
+      },
+      "distance": 1.499484223931256
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9502691185474346,
+        "offset_share": 0.1738785468579173,
+        "log_sd_error_mean_square": 0.476169111970665
+      },
+      "distance": 0.7162083245445912
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9503266974849105,
+        "offset_share": 0.17514476548014937,
+        "log_sd_error_mean_square": 0.5077990683815338
+      },
+      "distance": 0.7171081065416661
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9503266974849105,
+        "offset_share": 0.1750653499887746,
+        "log_sd_error_mean_square": 0.6107622698620492
+      },
+      "distance": 0.6844221429350648
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9503266974849105,
+        "offset_share": 0.1749505807875964,
+        "log_sd_error_mean_square": 0.7529446576634623
+      },
+      "distance": 0.7306963625766734
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9503266974849105,
+        "offset_share": 0.17480839811449228,
+        "log_sd_error_mean_square": 0.9162101000704739
+      },
+      "distance": 0.914564299184992
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9503266974849105,
+        "offset_share": 0.1746212341222343,
+        "log_sd_error_mean_square": 1.0910777425660687
+      },
+      "distance": 1.2661184340694975
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9503266974849105,
+        "offset_share": 0.1743500057246904,
+        "log_sd_error_mean_square": 1.2727498543764706
+      },
+      "distance": 1.8000780608097433
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9611267651506025,
+        "offset_share": 0.1854671839657619,
+        "log_sd_error_mean_square": 0.5042731639370267
+      },
+      "distance": 0.9086349186801733
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9612085169036384,
+        "offset_share": 0.1825990935687196,
+        "log_sd_error_mean_square": 0.5287654837955038
+      },
+      "distance": 0.8405903142582701
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9612085169036384,
+        "offset_share": 0.18277452195468438,
+        "log_sd_error_mean_square": 0.6298777283710995
+      },
+      "distance": 0.8237954751515141
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9612085169036384,
+        "offset_share": 0.18289690993690755,
+        "log_sd_error_mean_square": 0.7694920796636652
+      },
+      "distance": 0.8865664537688941
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9612085169036384,
+        "offset_share": 0.18295851516724737,
+        "log_sd_error_mean_square": 0.9305456802181576
+      },
+      "distance": 1.0845830466089628
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9612085169036384,
+        "offset_share": 0.18295100394799757,
+        "log_sd_error_mean_square": 1.1037058575039105
+      },
+      "distance": 1.4480023975527223
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9612085169036384,
+        "offset_share": 0.18286690388026536,
+        "log_sd_error_mean_square": 1.2840763817139504
+      },
+      "distance": 1.992496416859913
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9609506761424117,
+        "offset_share": 0.20025434317606672,
+        "log_sd_error_mean_square": 0.5087121260762743
+      },
+      "distance": 1.21854328520909
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.961043362233254,
+        "offset_share": 0.20018958983877677,
+        "log_sd_error_mean_square": 0.5356601006876861
+      },
+      "distance": 1.2036244234402476
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.961043362233254,
+        "offset_share": 0.20015417765364169,
+        "log_sd_error_mean_square": 0.6344672354216576
+      },
+      "distance": 1.1861435849838053
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.961043362233254,
+        "offset_share": 0.2000724214962787,
+        "log_sd_error_mean_square": 0.7723503833473425
+      },
+      "distance": 1.2466847611719756
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.961043362233254,
+        "offset_share": 0.19995567107885756,
+        "log_sd_error_mean_square": 0.9322139637019892
+      },
+      "distance": 1.4413287708810272
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9610433622332542,
+        "offset_share": 0.1997948083964795,
+        "log_sd_error_mean_square": 1.1045448502147126
+      },
+      "distance": 1.8006386071619065
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.961043362233254,
+        "offset_share": 0.1995590056159444,
+        "log_sd_error_mean_square": 1.2843168364868536
+      },
+      "distance": 2.3400917826118888
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.960758207360989,
+        "offset_share": 0.2164209027119578,
+        "log_sd_error_mean_square": 0.514671466761777
+      },
+      "distance": 1.6113725320654158
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9608627598173572,
+        "offset_share": 0.2178098889386855,
+        "log_sd_error_mean_square": 0.5432604781439683
+      },
+      "distance": 1.6348136341875574
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9608627598173572,
+        "offset_share": 0.21776776050421134,
+        "log_sd_error_mean_square": 0.6405608071468087
+      },
+      "distance": 1.62077049390222
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9608627598173572,
+        "offset_share": 0.21767389119229189,
+        "log_sd_error_mean_square": 0.7771233723300184
+      },
+      "distance": 1.6839744229328086
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9608627598173572,
+        "offset_share": 0.21753719149648756,
+        "log_sd_error_mean_square": 0.9359875525659637
+      },
+      "distance": 1.879972777589161
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9608627598173572,
+        "offset_share": 0.2173421652147215,
+        "log_sd_error_mean_square": 1.1075810055648028
+      },
+      "distance": 2.2392766525299486
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9608627598173572,
+        "offset_share": 0.2170496101987576,
+        "log_sd_error_mean_square": 1.2868017048984666
+      },
+      "distance": 2.7772568497905286
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9716615030785235,
+        "offset_share": 0.28478890823063424,
+        "log_sd_error_mean_square": 0.5706073322890381
+      },
+      "distance": 3.8938151831428702
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9717490121081944,
+        "offset_share": 0.2810215199599561,
+        "log_sd_error_mean_square": 0.5948405592991438
+      },
+      "distance": 3.735933962824437
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9717490121081944,
+        "offset_share": 0.28135001902175816,
+        "log_sd_error_mean_square": 0.6868227331534947
+      },
+      "distance": 3.7606015246187874
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9717490121081944,
+        "offset_share": 0.28146016784632544,
+        "log_sd_error_mean_square": 0.817069878084901
+      },
+      "distance": 3.8571857382845978
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9717490121081945,
+        "offset_share": 0.2812918752102015,
+        "log_sd_error_mean_square": 0.9704326126239744
+      },
+      "distance": 4.07304454646661
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9717490121081944,
+        "offset_share": 0.280797666854945,
+        "log_sd_error_mean_square": 1.1376606650897643
+      },
+      "distance": 4.436631287256708
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9717490121081945,
+        "offset_share": 0.27995155368108693,
+        "log_sd_error_mean_square": 1.3134822428802435
+      },
+      "distance": 4.964184579062098
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9715542861342548,
+        "offset_share": 0.2952665554830135,
+        "log_sd_error_mean_square": 0.5754889897266909
+      },
+      "distance": 4.335822893518323
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9716500997402872,
+        "offset_share": 0.2944011521622279,
+        "log_sd_error_mean_square": 0.6007992078005651
+      },
+      "distance": 4.2944528311332
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9716500997402872,
+        "offset_share": 0.29446648857179264,
+        "log_sd_error_mean_square": 0.6907789118773615
+      },
+      "distance": 4.310779079418596
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9716500997402872,
+        "offset_share": 0.29432601148797394,
+        "log_sd_error_mean_square": 0.8194178782810859
+      },
+      "distance": 4.397827810195509
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9716500997402872,
+        "offset_share": 0.29395525620053187,
+        "log_sd_error_mean_square": 0.9716094412405818
+      },
+      "distance": 4.604182345686796
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9716500997402872,
+        "offset_share": 0.29332618057350607,
+        "log_sd_error_mean_square": 1.1379884177612447
+      },
+      "distance": 4.959313047281122
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9716500997402872,
+        "offset_share": 0.29240809430732023,
+        "log_sd_error_mean_square": 1.3131809350240247
+      },
+      "distance": 5.479478792492063
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9714363663214364,
+        "offset_share": 0.30702280152580763,
+        "log_sd_error_mean_square": 0.5817007382940699
+      },
+      "distance": 4.86024320547471
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.971541092763192,
+        "offset_share": 0.30774513289401617,
+        "log_sd_error_mean_square": 0.6077975903577958
+      },
+      "distance": 4.890445388278968
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9715410927631922,
+        "offset_share": 0.30776079021838415,
+        "log_sd_error_mean_square": 0.6964378953018656
+      },
+      "distance": 4.907412460183189
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9715410927631922,
+        "offset_share": 0.3075604494885516,
+        "log_sd_error_mean_square": 0.8238655163563048
+      },
+      "distance": 4.993797391105971
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9715410927631922,
+        "offset_share": 0.30712858653918146,
+        "log_sd_error_mean_square": 0.9751088349200709
+      },
+      "distance": 5.198040467746515
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.971541092763192,
+        "offset_share": 0.3064448678322128,
+        "log_sd_error_mean_square": 1.1407678835912405
+      },
+      "distance": 5.54993609646735
+    },
+    {
+      "params": {
+        "speed_share": 0.5,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.971541092763192,
+        "offset_share": 0.3054829025716119,
+        "log_sd_error_mean_square": 1.3154102701239945
+      },
+      "distance": 6.066014216977428
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7666158575352413,
+        "offset_share": 0.027558161061870166,
+        "log_sd_error_mean_square": 0.4287317870290389
+      },
+      "distance": 0.6465316966120285
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7679981169423138,
+        "offset_share": 0.02712630460157238,
+        "log_sd_error_mean_square": 0.4716231845469907
+      },
+      "distance": 0.6147560007191979
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7679981169423138,
+        "offset_share": 0.027122415030755867,
+        "log_sd_error_mean_square": 0.5778830172048107
+      },
+      "distance": 0.5632348843056746
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7679981169423138,
+        "offset_share": 0.02708302792478858,
+        "log_sd_error_mean_square": 0.7240225970142525
+      },
+      "distance": 0.5897125081704737
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7679981169423138,
+        "offset_share": 0.02700428914090093,
+        "log_sd_error_mean_square": 0.8905449902834008
+      },
+      "distance": 0.7570631909069921
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7679981169423138,
+        "offset_share": 0.026889871012857367,
+        "log_sd_error_mean_square": 1.0679046509006636
+      },
+      "distance": 1.0958673321381105
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7679981169423137,
+        "offset_share": 0.02675029850417513,
+        "log_sd_error_mean_square": 1.25148039639736
+      },
+      "distance": 1.6207981429859655
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7660433042758037,
+        "offset_share": 0.039774159151480776,
+        "log_sd_error_mean_square": 0.42936993753074537
+      },
+      "distance": 0.480768305935291
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7674654485780785,
+        "offset_share": 0.03892582279510774,
+        "log_sd_error_mean_square": 0.47238898400103907
+      },
+      "distance": 0.453013671407275
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7674654485780785,
+        "offset_share": 0.03896644703419829,
+        "log_sd_error_mean_square": 0.5783806137000911
+      },
+      "distance": 0.4014127867281002
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7674654485780785,
+        "offset_share": 0.03898886538799355,
+        "log_sd_error_mean_square": 0.7243278445777773
+      },
+      "distance": 0.4272968058855144
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7674654485780785,
+        "offset_share": 0.0389860051069763,
+        "log_sd_error_mean_square": 0.8907222133637498
+      },
+      "distance": 0.5935863231817866
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7674654485780785,
+        "offset_share": 0.03895596162769195,
+        "log_sd_error_mean_square": 1.067994030063761
+      },
+      "distance": 0.9310031364214231
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7674654485780785,
+        "offset_share": 0.03890048246274765,
+        "log_sd_error_mean_square": 1.2515069940119314
+      },
+      "distance": 1.454400846445547
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7654425011883683,
+        "offset_share": 0.05189994451185662,
+        "log_sd_error_mean_square": 0.4304358553250682
+      },
+      "distance": 0.34796287170263707
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7669065844036344,
+        "offset_share": 0.050880412182689634,
+        "log_sd_error_mean_square": 0.47371664040459566
+      },
+      "distance": 0.31966383538582244
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7669065844036344,
+        "offset_share": 0.050986643814609954,
+        "log_sd_error_mean_square": 0.5795192625700382
+      },
+      "distance": 0.26830361125779467
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7669065844036344,
+        "offset_share": 0.051083892518235016,
+        "log_sd_error_mean_square": 0.7252824140086974
+      },
+      "distance": 0.29428442018581846
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7669065844036344,
+        "offset_share": 0.051162747001637233,
+        "log_sd_error_mean_square": 0.8915359864615918
+      },
+      "distance": 0.46040182950326
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7669065844036344,
+        "offset_share": 0.051216654323538766,
+        "log_sd_error_mean_square": 1.0687043003791967
+      },
+      "distance": 0.7974345276797757
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7669065844036344,
+        "offset_share": 0.051240691261323336,
+        "log_sd_error_mean_square": 1.2521403355705392
+      },
+      "distance": 1.320339098838706
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8685618391225196,
+        "offset_share": 0.04859187807127719,
+        "log_sd_error_mean_square": 0.5063942330932646
+      },
+      "distance": 0.287167106689391
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8694802364600989,
+        "offset_share": 0.047629921606210664,
+        "log_sd_error_mean_square": 0.5341761718642124
+      },
+      "distance": 0.2828219967481831
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8694802364600989,
+        "offset_share": 0.04756123496886264,
+        "log_sd_error_mean_square": 0.6308485007377334
+      },
+      "distance": 0.26593282374906263
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8694802364600989,
+        "offset_share": 0.04743132619176484,
+        "log_sd_error_mean_square": 0.7677480407864147
+      },
+      "distance": 0.32629879015122976
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8694802364600989,
+        "offset_share": 0.04724240448233756,
+        "log_sd_error_mean_square": 0.9271214100026185
+      },
+      "distance": 0.5209261475455256
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.869480236460099,
+        "offset_share": 0.047006214770688996,
+        "log_sd_error_mean_square": 1.0991715248854326
+      },
+      "distance": 0.8810683293450272
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.869480236460099,
+        "offset_share": 0.04674264491199136,
+        "log_sd_error_mean_square": 1.2787653537168984
+      },
+      "distance": 1.42297441024919
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8680316475273525,
+        "offset_share": 0.05998307458124609,
+        "log_sd_error_mean_square": 0.5065511182897059
+      },
+      "distance": 0.1841353998608996
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8689848416054364,
+        "offset_share": 0.059149286105191025,
+        "log_sd_error_mean_square": 0.5356029546946188
+      },
+      "distance": 0.1758439398445263
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8689848416054364,
+        "offset_share": 0.05914456760428446,
+        "log_sd_error_mean_square": 0.6318315955017579
+      },
+      "distance": 0.1589604962142287
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8689848416054364,
+        "offset_share": 0.059117457002958285,
+        "log_sd_error_mean_square": 0.7683791645977455
+      },
+      "distance": 0.21860259396342338
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8689848416054364,
+        "offset_share": 0.05906221666118796,
+        "log_sd_error_mean_square": 0.9275038069264862
+      },
+      "distance": 0.4117994605947846
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8689848416054364,
+        "offset_share": 0.05897322416288785,
+        "log_sd_error_mean_square": 1.0993790359395264
+      },
+      "distance": 0.7700523808808114
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8689848416054364,
+        "offset_share": 0.058845655035632605,
+        "log_sd_error_mean_square": 1.2788466788954178
+      },
+      "distance": 1.3099313809830802
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8674728373967181,
+        "offset_share": 0.0715008861110496,
+        "log_sd_error_mean_square": 0.5077309763418443
+      },
+      "distance": 0.10810738808888208
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8684628377063415,
+        "offset_share": 0.07075776473135399,
+        "log_sd_error_mean_square": 0.5373776422714881
+      },
+      "distance": 0.09714880585799374
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8684628377063415,
+        "offset_share": 0.07083704762029583,
+        "log_sd_error_mean_square": 0.6333572982456964
+      },
+      "distance": 0.08067075328600362
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8684628377063415,
+        "offset_share": 0.07091688701097101,
+        "log_sd_error_mean_square": 0.7696537589720555
+      },
+      "distance": 0.14055490761772635
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8684628377063415,
+        "offset_share": 0.07098555945763832,
+        "log_sd_error_mean_square": 0.9285779634116785
+      },
+      "distance": 0.33367474530853797
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8684628377063415,
+        "offset_share": 0.07102598009489061,
+        "log_sd_error_mean_square": 1.1003014458788922
+      },
+      "distance": 0.6915800166147725
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8684628377063415,
+        "offset_share": 0.07101878139248735,
+        "log_sd_error_mean_square": 1.2796541016130913
+      },
+      "distance": 1.2309413259460116
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9004024365998631,
+        "offset_share": 0.062284107014526614,
+        "log_sd_error_mean_square": 0.547240552653234
+      },
+      "distance": 0.1412640724743489
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9009144303676231,
+        "offset_share": 0.06108595707223099,
+        "log_sd_error_mean_square": 0.5680187935803991
+      },
+      "distance": 0.14359404774499349
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9009144303676231,
+        "offset_share": 0.06100067378118095,
+        "log_sd_error_mean_square": 0.6605284546726654
+      },
+      "distance": 0.14281356496043296
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9009144303676231,
+        "offset_share": 0.06084829032871361,
+        "log_sd_error_mean_square": 0.793044427714825
+      },
+      "distance": 0.22020523110515053
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9009144303676231,
+        "offset_share": 0.06063519733158238,
+        "log_sd_error_mean_square": 0.9488372832350759
+      },
+      "distance": 0.4293641586025606
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9009144303676231,
+        "offset_share": 0.06037602141982543,
+        "log_sd_error_mean_square": 1.1181321213222404
+      },
+      "distance": 0.8013442469003749
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9009144303676231,
+        "offset_share": 0.06009288094072141,
+        "log_sd_error_mean_square": 1.2956097848358334
+      },
+      "distance": 1.352963888747105
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8999214514937115,
+        "offset_share": 0.07300857697082226,
+        "log_sd_error_mean_square": 0.5471612326330851
+      },
+      "distance": 0.0755430735936871
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9004541635513954,
+        "offset_share": 0.07243609484720034,
+        "log_sd_error_mean_square": 0.5700713519247798
+      },
+      "distance": 0.07129236375698379
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9004541635513955,
+        "offset_share": 0.07240625576741984,
+        "log_sd_error_mean_square": 0.6619996824433296
+      },
+      "distance": 0.07087720027854079
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9004541635513955,
+        "offset_share": 0.07235619310091874,
+        "log_sd_error_mean_square": 0.7940283593774322
+      },
+      "distance": 0.14793670054616379
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9004541635513954,
+        "offset_share": 0.07228411041297735,
+        "log_sd_error_mean_square": 0.949463207212105
+      },
+      "distance": 0.35601626422388283
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9004541635513954,
+        "offset_share": 0.07218226294438511,
+        "log_sd_error_mean_square": 1.1185009432824975
+      },
+      "distance": 0.7264053940105778
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9004541635513955,
+        "offset_share": 0.0720390497463762,
+        "log_sd_error_mean_square": 1.2957911273290892
+      },
+      "distance": 1.2762455365697523
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8994133719630546,
+        "offset_share": 0.08402572640243358,
+        "log_sd_error_mean_square": 0.5484388837170969
+      },
+      "distance": 0.033618955151321205
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8999679463813025,
+        "offset_share": 0.08379732395610759,
+        "log_sd_error_mean_square": 0.5722581984962415
+      },
+      "distance": 0.027013004940118622
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8999679463813025,
+        "offset_share": 0.0838535611763722,
+        "log_sd_error_mean_square": 0.6638777073401074
+      },
+      "distance": 0.027278217846199652
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8999679463813025,
+        "offset_share": 0.08391842556370896,
+        "log_sd_error_mean_square": 0.7955913246551581
+      },
+      "distance": 0.10491978847472798
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8999679463813025,
+        "offset_share": 0.08398297654061676,
+        "log_sd_error_mean_square": 0.9507698757326355
+      },
+      "distance": 0.3132897316602243
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8999679463813025,
+        "offset_share": 0.08402494246752017,
+        "log_sd_error_mean_square": 1.119611166669992
+      },
+      "distance": 0.6836887488535635
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8999679463813025,
+        "offset_share": 0.0840140710717365,
+        "log_sd_error_mean_square": 1.296751421092869
+      },
+      "distance": 1.2333154872267607
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9221233305423949,
+        "offset_share": 0.0775139650749182,
+        "log_sd_error_mean_square": 0.5835882850784312
+      },
+      "distance": 0.04245355130467126
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.922359460712275,
+        "offset_share": 0.07620551620084443,
+        "log_sd_error_mean_square": 0.6003906160131214
+      },
+      "distance": 0.04560810694394825
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.922359460712275,
+        "offset_share": 0.07613104225545367,
+        "log_sd_error_mean_square": 0.6892548818072031
+      },
+      "distance": 0.05880905361298393
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.922359460712275,
+        "offset_share": 0.07599602207008303,
+        "log_sd_error_mean_square": 0.8177200459066875
+      },
+      "distance": 0.15130165940645016
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.922359460712275,
+        "offset_share": 0.07581101420186194,
+        "log_sd_error_mean_square": 0.9700906986100093
+      },
+      "distance": 0.37344689589584074
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.922359460712275,
+        "offset_share": 0.07559126029119607,
+        "log_sd_error_mean_square": 1.136699570064703
+      },
+      "distance": 0.7559421258914136
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.922359460712275,
+        "offset_share": 0.07535669056353309,
+        "log_sd_error_mean_square": 1.3120889476153836
+      },
+      "distance": 1.316077410619903
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9216945593807947,
+        "offset_share": 0.08748709393898467,
+        "log_sd_error_mean_square": 0.5837000187801551
+      },
+      "distance": 0.01353101628172554
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.921938400499921,
+        "offset_share": 0.08731317388956207,
+        "log_sd_error_mean_square": 0.6033383866561121
+      },
+      "distance": 0.011380281474186921
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.921938400499921,
+        "offset_share": 0.08727591082441696,
+        "log_sd_error_mean_square": 0.6914466545514517
+      },
+      "distance": 0.02541071134246524
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.921938400499921,
+        "offset_share": 0.08722734891045732,
+        "log_sd_error_mean_square": 0.8192541054468456
+      },
+      "distance": 0.11819224744235825
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.921938400499921,
+        "offset_share": 0.0871719995312399,
+        "log_sd_error_mean_square": 0.9711278519456549
+      },
+      "distance": 0.33994188237837225
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.921938400499921,
+        "offset_share": 0.08710146384191658,
+        "log_sd_error_mean_square": 1.1373733359261669
+      },
+      "distance": 0.721521803390651
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.921938400499921,
+        "offset_share": 0.08699687238176013,
+        "log_sd_error_mean_square": 1.312494685177851
+      },
+      "distance": 1.2804590458320122
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9212406900390568,
+        "offset_share": 0.09791824587643518,
+        "log_sd_error_mean_square": 0.5852080033531668
+      },
+      "distance": 0.0062193296235150235
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9214925055721801,
+        "offset_share": 0.09834264954602351,
+        "log_sd_error_mean_square": 0.6060869082216513
+      },
+      "distance": 0.00403983217443265
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9214925055721801,
+        "offset_share": 0.0983889059606418,
+        "log_sd_error_mean_square": 0.6938095626235445
+      },
+      "distance": 0.01914247280364475
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9214925055721801,
+        "offset_share": 0.09845579391439607,
+        "log_sd_error_mean_square": 0.8212209785088064
+      },
+      "distance": 0.11303196593810512
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9214925055721801,
+        "offset_share": 0.09854059506996465,
+        "log_sd_error_mean_square": 0.9727668183366641
+      },
+      "distance": 0.3356827519326911
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9214925055721801,
+        "offset_share": 0.09861917513158824,
+        "log_sd_error_mean_square": 1.1387575714677665
+      },
+      "distance": 0.7179090272430595
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9214925055721801,
+        "offset_share": 0.09865183427855609,
+        "log_sd_error_mean_square": 1.3136828148654827
+      },
+      "distance": 1.2772217171899003
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.944484207180409,
+        "offset_share": 0.10650567244855293,
+        "log_sd_error_mean_square": 0.6333346866214192
+      },
+      "distance": 0.014082650923098954
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9446689452613595,
+        "offset_share": 0.10524667547444799,
+        "log_sd_error_mean_square": 0.6462728329150897
+      },
+      "distance": 0.012850708363284554
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9446689452613595,
+        "offset_share": 0.10525882455844365,
+        "log_sd_error_mean_square": 0.7303828967438767
+      },
+      "distance": 0.04427955756765818
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9446689452613595,
+        "offset_share": 0.10526201701021995,
+        "log_sd_error_mean_square": 0.8531726224740985
+      },
+      "distance": 0.1568208395688882
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9446689452613595,
+        "offset_share": 0.10526942896838486,
+        "log_sd_error_mean_square": 1.0004974616066036
+      },
+      "distance": 0.3963184396928342
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9446689452613595,
+        "offset_share": 0.10528949969844162,
+        "log_sd_error_mean_square": 1.1630358765136983
+      },
+      "distance": 0.7927807362208105
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9446689452613595,
+        "offset_share": 0.1053252772965304,
+        "log_sd_error_mean_square": 1.3352163123887877
+      },
+      "distance": 1.3640771719487188
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9441363753501419,
+        "offset_share": 0.11509677619123636,
+        "log_sd_error_mean_square": 0.6345550985888471
+      },
+      "distance": 0.04222477042964872
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9443280605896922,
+        "offset_share": 0.11567645957927883,
+        "log_sd_error_mean_square": 0.6508820639181895
+      },
+      "distance": 0.04686777510594584
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9443280605896922,
+        "offset_share": 0.11568816788803954,
+        "log_sd_error_mean_square": 0.7339543761415996
+      },
+      "distance": 0.07971879150766933
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9443280605896922,
+        "offset_share": 0.11573258756669384,
+        "log_sd_error_mean_square": 0.8558097077058398
+      },
+      "distance": 0.19357543788952708
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9443280605896922,
+        "offset_share": 0.11582459447748843,
+        "log_sd_error_mean_square": 1.002410225438133
+      },
+      "distance": 0.43403104423114264
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9443280605896922,
+        "offset_share": 0.11595540170308687,
+        "log_sd_error_mean_square": 1.1644083246431882
+      },
+      "distance": 0.8311027512953999
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9443280605896922,
+        "offset_share": 0.11609196273142003,
+        "log_sd_error_mean_square": 1.336183679383154
+      },
+      "distance": 1.4026370984916654
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9437669890378311,
+        "offset_share": 0.12438430261034245,
+        "log_sd_error_mean_square": 0.6367674343313859
+      },
+      "distance": 0.090827947201552
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9439661171199643,
+        "offset_share": 0.12589682491817616,
+        "log_sd_error_mean_square": 0.6547718010487897
+      },
+      "distance": 0.10316956039925732
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9439661171199643,
+        "offset_share": 0.1259807492602422,
+        "log_sd_error_mean_square": 0.7373119242042894
+      },
+      "distance": 0.1378804135277446
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9439661171199643,
+        "offset_share": 0.12612673167701302,
+        "log_sd_error_mean_square": 0.858620454687898
+      },
+      "distance": 0.2539598201308779
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9439661171199643,
+        "offset_share": 0.1263443731944326,
+        "log_sd_error_mean_square": 1.0047595349836866
+      },
+      "distance": 0.4966808105668737
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9439661171199643,
+        "offset_share": 0.12661151774932175,
+        "log_sd_error_mean_square": 1.1663921276498987
+      },
+      "distance": 0.8959080641412552
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9439661171199643,
+        "offset_share": 0.12687607816853855,
+        "log_sd_error_mean_square": 1.3378815680230796
+      },
+      "distance": 1.469330083700509
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9561187078525955,
+        "offset_share": 0.13565314165752798,
+        "log_sd_error_mean_square": 0.6682210917961552
+      },
+      "distance": 0.17990666958135987
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9565111043398101,
+        "offset_share": 0.1344761384058941,
+        "log_sd_error_mean_square": 0.6786306215786004
+      },
+      "distance": 0.17290596647926446
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9565111043398101,
+        "offset_share": 0.13462478508742645,
+        "log_sd_error_mean_square": 0.7597021919858181
+      },
+      "distance": 0.21755471281241084
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9565111043398101,
+        "offset_share": 0.13482367839442955,
+        "log_sd_error_mean_square": 0.8786751817150379
+      },
+      "distance": 0.34539746169829133
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9565111043398105,
+        "offset_share": 0.13507606609856723,
+        "log_sd_error_mean_square": 1.0224409125225018
+      },
+      "distance": 0.5991502268134183
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9565111043398103,
+        "offset_share": 0.1353748588745363,
+        "log_sd_error_mean_square": 1.182012329868779
+      },
+      "distance": 1.0080389662510674
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9565111043398101,
+        "offset_share": 0.1357024290052434,
+        "log_sd_error_mean_square": 1.3518065245518074
+      },
+      "distance": 1.5900303983928936
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9558355392540769,
+        "offset_share": 0.14292454391753115,
+        "log_sd_error_mean_square": 0.6706048466108487
+      },
+      "distance": 0.24939403989545025
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9562466271916137,
+        "offset_share": 0.14400563920957984,
+        "log_sd_error_mean_square": 0.683447649095204
+      },
+      "distance": 0.26462626738171213
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9562466271916137,
+        "offset_share": 0.14411715471105033,
+        "log_sd_error_mean_square": 0.7633972907699237
+      },
+      "distance": 0.31037877891182636
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9562466271916137,
+        "offset_share": 0.14431012273110738,
+        "log_sd_error_mean_square": 0.8813509707015902
+      },
+      "distance": 0.43946189237612926
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9562466271916137,
+        "offset_share": 0.14459932382239807,
+        "log_sd_error_mean_square": 1.0243249905501073
+      },
+      "distance": 0.6944527573033564
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9562466271916137,
+        "offset_share": 0.14497308093302932,
+        "log_sd_error_mean_square": 1.183306896232189
+      },
+      "distance": 1.1045883610923122
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9562466271916137,
+        "offset_share": 0.1453901473911561,
+        "log_sd_error_mean_square": 1.3526593724555929
+      },
+      "distance": 1.6876776149288575
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.955534332524595,
+        "offset_share": 0.15104991740635293,
+        "log_sd_error_mean_square": 0.6735514666369917
+      },
+      "distance": 0.34078355218751866
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9559655407961543,
+        "offset_share": 0.15325473571330522,
+        "log_sd_error_mean_square": 0.6877730014608232
+      },
+      "distance": 0.37254850142480656
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9559655407961543,
+        "offset_share": 0.15342023521194206,
+        "log_sd_error_mean_square": 0.7671235140946361
+      },
+      "distance": 0.4205454505976317
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9559655407961543,
+        "offset_share": 0.15368874036289606,
+        "log_sd_error_mean_square": 0.8844647601428486
+      },
+      "distance": 0.5524179722272625
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9559655407961543,
+        "offset_share": 0.1540738379590523,
+        "log_sd_error_mean_square": 1.026921001109018
+      },
+      "distance": 0.810437796247933
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9559655407961543,
+        "offset_share": 0.1545568925937854,
+        "log_sd_error_mean_square": 1.1854911006879718
+      },
+      "distance": 1.22367895828996
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9559655407961543,
+        "offset_share": 0.15508451614110164,
+        "log_sd_error_mean_square": 1.3545195531883303
+      },
+      "distance": 1.8097515765188084
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9684740057806515,
+        "offset_share": 0.1953616945561372,
+        "log_sd_error_mean_square": 0.7208681992057752
+      },
+      "distance": 1.1070184862736063
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9687635274487719,
+        "offset_share": 0.19421453421890514,
+        "log_sd_error_mean_square": 0.73746568278035
+      },
+      "distance": 1.0920466743991046
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9687635274487719,
+        "offset_share": 0.19463905099414955,
+        "log_sd_error_mean_square": 0.8131759413943724
+      },
+      "distance": 1.1640082231996072
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9687635274487719,
+        "offset_share": 0.19508861702340344,
+        "log_sd_error_mean_square": 0.9255933505632818
+      },
+      "distance": 1.3225365619221348
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9687635274487719,
+        "offset_share": 0.19552402813675102,
+        "log_sd_error_mean_square": 1.0631651340412713
+      },
+      "distance": 1.6043823128193115
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9687635274487719,
+        "offset_share": 0.19589687024194213,
+        "log_sd_error_mean_square": 1.2174479788896766
+      },
+      "distance": 2.0361956155920375
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9687635274487719,
+        "offset_share": 0.19615692172615096,
+        "log_sd_error_mean_square": 1.3828922742830236
+      },
+      "distance": 2.635081563609466
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9682886124927508,
+        "offset_share": 0.20021223460251353,
+        "log_sd_error_mean_square": 0.7243975826927384
+      },
+      "distance": 1.2166804713639718
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9685883779400021,
+        "offset_share": 0.20160816870391685,
+        "log_sd_error_mean_square": 0.7406682198290239
+      },
+      "distance": 1.2584733648495423
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9685883779400021,
+        "offset_share": 0.20192446227283983,
+        "log_sd_error_mean_square": 0.8153299535826054
+      },
+      "distance": 1.3287960602929612
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9685883779400021,
+        "offset_share": 0.2022863088863063,
+        "log_sd_error_mean_square": 0.9268087525856719
+      },
+      "distance": 1.4857464697398963
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9685883779400021,
+        "offset_share": 0.2026771476722651,
+        "log_sd_error_mean_square": 1.0636467511807062
+      },
+      "distance": 1.76639391119652
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9685883779400021,
+        "offset_share": 0.20306493878909102,
+        "log_sd_error_mean_square": 1.2173809800671824
+      },
+      "distance": 2.1977978197187067
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9685883779400021,
+        "offset_share": 0.20340007395070794,
+        "log_sd_error_mean_square": 1.382414505148163
+      },
+      "distance": 2.7971392915423436
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9680909673447902,
+        "offset_share": 0.20599277608815597,
+        "log_sd_error_mean_square": 0.7280097003322139
+      },
+      "distance": 1.3537987001402674
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9684015793358488,
+        "offset_share": 0.20866091802170206,
+        "log_sd_error_mean_square": 0.7442534634721943
+      },
+      "distance": 1.4287252088493176
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9684015793358488,
+        "offset_share": 0.20898641607503296,
+        "log_sd_error_mean_square": 0.818345412159706
+      },
+      "distance": 1.5005633642985812
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9684015793358488,
+        "offset_share": 0.20936746693259964,
+        "log_sd_error_mean_square": 0.929257445629812
+      },
+      "distance": 1.6593806180759265
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9684015793358488,
+        "offset_share": 0.2097941096158048,
+        "log_sd_error_mean_square": 1.0656195689143195
+      },
+      "distance": 1.9421575849296304
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9684015793358488,
+        "offset_share": 0.21024002111841852,
+        "log_sd_error_mean_square": 1.218976716643917
+      },
+      "distance": 2.376010980623345
+    },
+    {
+      "params": {
+        "speed_share": 0.75,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9684015793358488,
+        "offset_share": 0.21065711497934092,
+        "log_sd_error_mean_square": 1.3837140939402552
+      },
+      "distance": 2.978115647011397
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7557141934973478,
+        "offset_share": 0.026830583919157686,
+        "log_sd_error_mean_square": 0.5236495116305409
+      },
+      "distance": 0.5920402225850622
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.757877310799977,
+        "offset_share": 0.026365140863723203,
+        "log_sd_error_mean_square": 0.5598134196332
+      },
+      "distance": 0.5837339628424757
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.757877310799977,
+        "offset_share": 0.026323413287186646,
+        "log_sd_error_mean_square": 0.6500645551061156
+      },
+      "distance": 0.5785507073905072
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.757877310799977,
+        "offset_share": 0.026240286783539263,
+        "log_sd_error_mean_square": 0.781385651668214
+      },
+      "distance": 0.6477295295100071
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.757877310799977,
+        "offset_share": 0.026112284437651248,
+        "log_sd_error_mean_square": 0.9366398572887455
+      },
+      "distance": 0.8467617902055103
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.757877310799977,
+        "offset_share": 0.02594378324193144,
+        "log_sd_error_mean_square": 1.1057305768762848
+      },
+      "distance": 1.2079447881361216
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.757877310799977,
+        "offset_share": 0.02574575762631786,
+        "log_sd_error_mean_square": 1.2831586715445353
+      },
+      "distance": 1.7486591026004747
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7553081471683375,
+        "offset_share": 0.03193387676647665,
+        "log_sd_error_mean_square": 0.5239731390756659
+      },
+      "distance": 0.518217659273074
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7575016401721758,
+        "offset_share": 0.03115601453282046,
+        "log_sd_error_mean_square": 0.5600854641166777
+      },
+      "distance": 0.5138450513643296
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7575016401721758,
+        "offset_share": 0.031165225278375345,
+        "log_sd_error_mean_square": 0.650245999806463
+      },
+      "distance": 0.5080137759150116
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7575016401721758,
+        "offset_share": 0.031146866843277117,
+        "log_sd_error_mean_square": 0.7814977821448523
+      },
+      "distance": 0.5762573954225589
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7575016401721758,
+        "offset_share": 0.031094390189692796,
+        "log_sd_error_mean_square": 0.9367056839345475
+      },
+      "distance": 0.7741011811346541
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7575016401721758,
+        "offset_share": 0.031007732559005175,
+        "log_sd_error_mean_square": 1.1057646225453899
+      },
+      "distance": 1.1339221261550432
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7575016401721758,
+        "offset_share": 0.030892017297612505,
+        "log_sd_error_mean_square": 1.2831698204993234
+      },
+      "distance": 1.6732048908186146
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7548919868641992,
+        "offset_share": 0.03691305230511754,
+        "log_sd_error_mean_square": 0.5242355426696955
+      },
+      "distance": 0.45169339466214237
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7571167583975076,
+        "offset_share": 0.036000978074955295,
+        "log_sd_error_mean_square": 0.5604033197652339
+      },
+      "distance": 0.4482410159447145
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7571167583975076,
+        "offset_share": 0.03605573060067895,
+        "log_sd_error_mean_square": 0.6505423867754742
+      },
+      "distance": 0.4419730714905865
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7571167583975076,
+        "offset_share": 0.03609205693058365,
+        "log_sd_error_mean_square": 0.7817660841440399
+      },
+      "distance": 0.5096653303123285
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7571167583975076,
+        "offset_share": 0.03610226926915741,
+        "log_sd_error_mean_square": 0.9369496181488121
+      },
+      "distance": 0.7068144442208445
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7571167583975076,
+        "offset_share": 0.03608391591995292,
+        "log_sd_error_mean_square": 1.1059889117825639
+      },
+      "distance": 1.0658177026376057
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.8,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.7571167583975076,
+        "offset_share": 0.03603842253053817,
+        "log_sd_error_mean_square": 1.2833785116003196
+      },
+      "distance": 1.6042119418581915
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8580328589802524,
+        "offset_share": 0.04539167426921925,
+        "log_sd_error_mean_square": 0.6198913005397139
+      },
+      "distance": 0.2914647525615916
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8596773635282193,
+        "offset_share": 0.04444880030932561,
+        "log_sd_error_mean_square": 0.6399444986982064
+      },
+      "distance": 0.30285430509992045
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8596773635282194,
+        "offset_share": 0.044323056489101204,
+        "log_sd_error_mean_square": 0.720986721206724
+      },
+      "distance": 0.33117639720177017
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8596773635282193,
+        "offset_share": 0.04412782969443608,
+        "log_sd_error_mean_square": 0.8420008190572085
+      },
+      "distance": 0.43774416281878964
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8596773635282194,
+        "offset_share": 0.04386368090311438,
+        "log_sd_error_mean_square": 0.988382112861657
+      },
+      "distance": 0.6697264771911394
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8596773635282194,
+        "offset_share": 0.043540395540990894,
+        "log_sd_error_mean_square": 1.1504266127316047
+      },
+      "distance": 1.058095877805884
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8596773635282193,
+        "offset_share": 0.043176078162951874,
+        "log_sd_error_mean_square": 1.3223478239347668
+      },
+      "distance": 1.6211236905567452
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8576206711693644,
+        "offset_share": 0.050119436098287576,
+        "log_sd_error_mean_square": 0.6198313413443571
+      },
+      "distance": 0.2420665720165614
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8592957542419408,
+        "offset_share": 0.04921152976086578,
+        "log_sd_error_mean_square": 0.6404979771911485
+      },
+      "distance": 0.25218896966330107
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8592957542419408,
+        "offset_share": 0.04916348035553123,
+        "log_sd_error_mean_square": 0.7214011955029082
+      },
+      "distance": 0.27974975323799317
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8592957542419408,
+        "offset_share": 0.04907705995713028,
+        "log_sd_error_mean_square": 0.8422905599655279
+      },
+      "distance": 0.38511844408667906
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8592957542419408,
+        "offset_share": 0.04894772833437605,
+        "log_sd_error_mean_square": 0.9885767200323798
+      },
+      "distance": 0.6154747088291902
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8592957542419408,
+        "offset_share": 0.048773442142603776,
+        "log_sd_error_mean_square": 1.150551319214149
+      },
+      "distance": 1.001926588223136
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8592957542419408,
+        "offset_share": 0.048555235026088044,
+        "log_sd_error_mean_square": 1.3224208092370902
+      },
+      "distance": 1.562953620315694
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.857196479440329,
+        "offset_share": 0.05484066710082934,
+        "log_sd_error_mean_square": 0.6200746847744368
+      },
+      "distance": 0.19760226337995795
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8589032734446491,
+        "offset_share": 0.05395885316491794,
+        "log_sd_error_mean_square": 0.6410177290246257
+      },
+      "distance": 0.2066046272338541
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8589032734446491,
+        "offset_share": 0.05397377477026945,
+        "log_sd_error_mean_square": 0.7218805374361197
+      },
+      "distance": 0.23373983220381708
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8589032734446491,
+        "offset_share": 0.05396982129905509,
+        "log_sd_error_mean_square": 0.8427170513436658
+      },
+      "distance": 0.33850708630391535
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8589032734446491,
+        "offset_share": 0.053939704160307585,
+        "log_sd_error_mean_square": 0.9889554743562279
+      },
+      "distance": 0.568053703799281
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8589032734446491,
+        "offset_share": 0.053874782888273576,
+        "log_sd_error_mean_square": 1.1508909314336315
+      },
+      "distance": 0.9535279204975408
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.9,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8589032734446491,
+        "offset_share": 0.05376669730606887,
+        "log_sd_error_mean_square": 1.3227291006761737
+      },
+      "distance": 1.5134928350650712
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8906378817454691,
+        "offset_share": 0.05627271964612713,
+        "log_sd_error_mean_square": 0.6712672426415688
+      },
+      "distance": 0.18557092228693392
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8915787967626199,
+        "offset_share": 0.0551576732190066,
+        "log_sd_error_mean_square": 0.6841822323746964
+      },
+      "distance": 0.1992491634766127
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8915787967626198,
+        "offset_share": 0.055006851748694234,
+        "log_sd_error_mean_square": 0.7612917893082088
+      },
+      "distance": 0.24330754415852446
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8915787967626199,
+        "offset_share": 0.05478036417148676,
+        "log_sd_error_mean_square": 0.8774829350592236
+      },
+      "distance": 0.36865607547513074
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8915787967626199,
+        "offset_share": 0.05448061126329967,
+        "log_sd_error_mean_square": 1.0194653277375438
+      },
+      "distance": 0.6182737191285762
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8915787967626199,
+        "offset_share": 0.05411684347778747,
+        "log_sd_error_mean_square": 1.1778705524551096
+      },
+      "distance": 1.021960018196669
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8915787967626199,
+        "offset_share": 0.053706089330346096,
+        "log_sd_error_mean_square": 1.34686263192505
+      },
+      "distance": 1.5981020031118478
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8902454275436712,
+        "offset_share": 0.06068549583423415,
+        "log_sd_error_mean_square": 0.6709102114808632
+      },
+      "distance": 0.1496444479775301
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8912047234908169,
+        "offset_share": 0.05992385700324212,
+        "log_sd_error_mean_square": 0.6849968400427529
+      },
+      "distance": 0.15985903965592194
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8912047234908169,
+        "offset_share": 0.0598523232393616,
+        "log_sd_error_mean_square": 0.7619316932073643
+      },
+      "distance": 0.2033358919723353
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8912047234908169,
+        "offset_share": 0.05974412904596863,
+        "log_sd_error_mean_square": 0.8779521035764835
+      },
+      "distance": 0.32767078392614263
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8912047234908169,
+        "offset_share": 0.059597317057240265,
+        "log_sd_error_mean_square": 1.0197941152034422
+      },
+      "distance": 0.5758079610293841
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8912047234908168,
+        "offset_share": 0.0594066424697312,
+        "log_sd_error_mean_square": 1.178091339827612
+      },
+      "distance": 0.9776679631971741
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8912047234908169,
+        "offset_share": 0.059165820481326695,
+        "log_sd_error_mean_square": 1.3470015681891476
+      },
+      "distance": 1.5518589711059394
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8898406173309802,
+        "offset_share": 0.06518599600523217,
+        "log_sd_error_mean_square": 0.6711125770601825
+      },
+      "distance": 0.11753324414695127
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8908190624061281,
+        "offset_share": 0.0646073549285221,
+        "log_sd_error_mean_square": 0.6856779160563208
+      },
+      "distance": 0.12593555224291003
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8908190624061281,
+        "offset_share": 0.06460287027087881,
+        "log_sd_error_mean_square": 0.7625593944649728
+      },
+      "distance": 0.16911732322303966
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8908190624061281,
+        "offset_share": 0.06458614606950017,
+        "log_sd_error_mean_square": 0.8785075251884833
+      },
+      "distance": 0.2930001399818976
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8908190624061281,
+        "offset_share": 0.06455235521825772,
+        "log_sd_error_mean_square": 1.020281428665759
+      },
+      "distance": 0.5404807078724799
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8908190624061281,
+        "offset_share": 0.0644880003644653,
+        "log_sd_error_mean_square": 1.1785216713053637
+      },
+      "distance": 0.9415080394922327
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.93,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.8908190624061281,
+        "offset_share": 0.06437440645689614,
+        "log_sd_error_mean_square": 1.347386002384077
+      },
+      "distance": 1.5147648630415482
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9132266729920245,
+        "offset_share": 0.06737422033910728,
+        "log_sd_error_mean_square": 0.7172308216461839
+      },
+      "distance": 0.11846419763151199
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9136092364769381,
+        "offset_share": 0.06626950915811493,
+        "log_sd_error_mean_square": 0.7270249391324692
+      },
+      "distance": 0.13078830832081992
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9136092364769381,
+        "offset_share": 0.06612318060762505,
+        "log_sd_error_mean_square": 0.8007425840498282
+      },
+      "distance": 0.18849810117126017
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9136092364769381,
+        "offset_share": 0.06590682577924854,
+        "log_sd_error_mean_square": 0.9125556988363147
+      },
+      "distance": 0.33045881318346515
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9136092364769379,
+        "offset_share": 0.06562599511960839,
+        "log_sd_error_mean_square": 1.050393364730372
+      },
+      "distance": 0.5958981623558423
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9136092364769381,
+        "offset_share": 0.06528862497546661,
+        "log_sd_error_mean_square": 1.2052828373549562
+      },
+      "distance": 1.013359648120261
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9136092364769381,
+        "offset_share": 0.06490710606693124,
+        "log_sd_error_mean_square": 1.3713969689734995
+      },
+      "distance": 1.601208868869531
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.912859296418694,
+        "offset_share": 0.07143183489786713,
+        "log_sd_error_mean_square": 0.7168247465025805
+      },
+      "distance": 0.0949464140772096
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9132486859125258,
+        "offset_share": 0.07101504733695797,
+        "log_sd_error_mean_square": 0.7282950919830019
+      },
+      "distance": 0.10347317271308684
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9132486859125258,
+        "offset_share": 0.07094270884033498,
+        "log_sd_error_mean_square": 0.8017777029568629
+      },
+      "distance": 0.16089379557655334
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9132486859125257,
+        "offset_share": 0.07084303307738452,
+        "log_sd_error_mean_square": 0.913351857562831
+      },
+      "distance": 0.3022269623866284
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9132486859125258,
+        "offset_share": 0.07071899711793299,
+        "log_sd_error_mean_square": 1.0509845950922965
+      },
+      "distance": 0.5666136037953168
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9132486859125258,
+        "offset_share": 0.07056357561790379,
+        "log_sd_error_mean_square": 1.2057113956761896
+      },
+      "distance": 0.9826741938128561
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9132486859125258,
+        "offset_share": 0.07036245812234196,
+        "log_sd_error_mean_square": 1.3716996907988008
+      },
+      "distance": 1.568956255808611
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.912479403735024,
+        "offset_share": 0.07567386542252781,
+        "log_sd_error_mean_square": 0.7170661328772957
+      },
+      "distance": 0.07454222133346437
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9128760863313484,
+        "offset_share": 0.07560274491833288,
+        "log_sd_error_mean_square": 0.7292325957041911
+      },
+      "distance": 0.08156960584703381
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9128760863313484,
+        "offset_share": 0.07559825382428881,
+        "log_sd_error_mean_square": 0.8026397192988529
+      },
+      "distance": 0.13890668226090763
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9128760863313484,
+        "offset_share": 0.07559370073183883,
+        "log_sd_error_mean_square": 0.9141134881148258
+      },
+      "distance": 0.28006702553851287
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9128760863313485,
+        "offset_share": 0.07558956262676836,
+        "log_sd_error_mean_square": 1.0516493982385007
+      },
+      "distance": 0.5441247269704356
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9128760863313484,
+        "offset_share": 0.07557009615889149,
+        "log_sd_error_mean_square": 1.2062936359085525
+      },
+      "distance": 0.9597032490658539
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.95,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9128760863313484,
+        "offset_share": 0.07550717227209022,
+        "log_sd_error_mean_square": 1.372214686367225
+      },
+      "distance": 1.5453931396136238
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9370031061942705,
+        "offset_share": 0.08655685914229501,
+        "log_sd_error_mean_square": 0.779832145689367
+      },
+      "distance": 0.08031338453667765
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9373837914910566,
+        "offset_share": 0.08580202585994506,
+        "log_sd_error_mean_square": 0.7848991419213391
+      },
+      "distance": 0.08626284279253095
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9373837914910566,
+        "offset_share": 0.08573060155310788,
+        "log_sd_error_mean_square": 0.8545227908469176
+      },
+      "distance": 0.16043863002923597
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9373837914910566,
+        "offset_share": 0.08563874268401106,
+        "log_sd_error_mean_square": 0.9607279269642953
+      },
+      "distance": 0.3225712826216804
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9373837914910566,
+        "offset_share": 0.08553783686681352,
+        "log_sd_error_mean_square": 1.0929632329334946
+      },
+      "distance": 0.6071814861663755
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9373837914910566,
+        "offset_share": 0.08543279846726405,
+        "log_sd_error_mean_square": 1.242924743150239
+      },
+      "distance": 1.0410125985671448
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9373837914910566,
+        "offset_share": 0.08532256999556186,
+        "log_sd_error_mean_square": 1.4049135820167178
+      },
+      "distance": 1.642282276172901
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9366798280996232,
+        "offset_share": 0.08996415154571201,
+        "log_sd_error_mean_square": 0.7800838768133791
+      },
+      "distance": 0.07493779450284499
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9370732429686417,
+        "offset_share": 0.09038134998605059,
+        "log_sd_error_mean_square": 0.7875133684317638
+      },
+      "distance": 0.08088992564768308
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9370732429686419,
+        "offset_share": 0.09036673891165245,
+        "log_sd_error_mean_square": 0.8567531827360493
+      },
+      "distance": 0.15539900715064373
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9370732429686417,
+        "offset_share": 0.09036992995123834,
+        "log_sd_error_mean_square": 0.9625552040843623
+      },
+      "distance": 0.31783723174137923
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9370732429686421,
+        "offset_share": 0.09040333692038675,
+        "log_sd_error_mean_square": 1.094436119550322
+      },
+      "distance": 0.6025631053479715
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9370732429686419,
+        "offset_share": 0.0904596745685197,
+        "log_sd_error_mean_square": 1.2441094117609044
+      },
+      "distance": 1.0363021472642642
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9370732429686417,
+        "offset_share": 0.09051267854437833,
+        "log_sd_error_mean_square": 1.4058698853624068
+      },
+      "distance": 1.6373210498571693
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9363440596396494,
+        "offset_share": 0.0937044634655018,
+        "log_sd_error_mean_square": 0.780724963401291
+      },
+      "distance": 0.07225984037350179
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.93675131498449,
+        "offset_share": 0.09469206448157384,
+        "log_sd_error_mean_square": 0.7892403388262464
+      },
+      "distance": 0.07937632233589528
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.93675131498449,
+        "offset_share": 0.09474069839913149,
+        "log_sd_error_mean_square": 0.8583283311417036
+      },
+      "distance": 0.1542917790369835
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.93675131498449,
+        "offset_share": 0.09483305733788992,
+        "log_sd_error_mean_square": 0.9639447501395721
+      },
+      "distance": 0.31724981067696073
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9367513149844902,
+        "offset_share": 0.09497993757012532,
+        "log_sd_error_mean_square": 1.0956493931978057
+      },
+      "distance": 0.6025050048515302
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9367513149844902,
+        "offset_share": 0.09516641204103798,
+        "log_sd_error_mean_square": 1.245171559724268
+      },
+      "distance": 1.0367346456445965
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.97,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9367513149844902,
+        "offset_share": 0.09535354353205854,
+        "log_sd_error_mean_square": 1.4068074023311887
+      },
+      "distance": 1.6381773566848796
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9499199037413628,
+        "offset_share": 0.10441842315363338,
+        "log_sd_error_mean_square": 0.8206842975466274
+      },
+      "distance": 0.11738164424822961
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507972220634312,
+        "offset_share": 0.10404234804888804,
+        "log_sd_error_mean_square": 0.8204178897226229
+      },
+      "distance": 0.11636344381429144
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507972220634312,
+        "offset_share": 0.10408116606702056,
+        "log_sd_error_mean_square": 0.8878202077179624
+      },
+      "distance": 0.2002665341427958
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507972220634312,
+        "offset_share": 0.10416616310872859,
+        "log_sd_error_mean_square": 0.9908137913331794
+      },
+      "distance": 0.37458947418296923
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507972220634312,
+        "offset_share": 0.1043044125676652,
+        "log_sd_error_mean_square": 1.1196785335357067
+      },
+      "distance": 0.6711932519649317
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507972220634312,
+        "offset_share": 0.1044913823324328,
+        "log_sd_error_mean_square": 1.2665636666842266
+      },
+      "distance": 1.115657086381965
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9507972220634312,
+        "offset_share": 0.10471291244808595,
+        "log_sd_error_mean_square": 1.4259125815802551
+      },
+      "distance": 1.7259761110042602
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9496461380643494,
+        "offset_share": 0.10721229984946151,
+        "log_sd_error_mean_square": 0.8219917995176871
+      },
+      "distance": 0.12487350223569196
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505502724515467,
+        "offset_share": 0.1083146516375092,
+        "log_sd_error_mean_square": 0.8234476683223556
+      },
+      "distance": 0.12926170986679442
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505502724515467,
+        "offset_share": 0.1083872116303804,
+        "log_sd_error_mean_square": 0.8903933264214798
+      },
+      "distance": 0.21370970964414662
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505502724515464,
+        "offset_share": 0.10853466476003133,
+        "log_sd_error_mean_square": 0.9929089166658084
+      },
+      "distance": 0.3887326808250541
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505502724515467,
+        "offset_share": 0.10876965835011881,
+        "log_sd_error_mean_square": 1.1213564767727044
+      },
+      "distance": 0.686052410793207
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505502724515467,
+        "offset_share": 0.10908263487170687,
+        "log_sd_error_mean_square": 1.267905477490873
+      },
+      "distance": 1.1312054044416484
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9505502724515467,
+        "offset_share": 0.10944353917659454,
+        "log_sd_error_mean_square": 1.4269895052449615
+      },
+      "distance": 1.7421532858336723
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9493611787163131,
+        "offset_share": 0.1104482189158459,
+        "log_sd_error_mean_square": 0.8232577648172543
+      },
+      "distance": 0.13541622008083687
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9502939263654544,
+        "offset_share": 0.11225486252182934,
+        "log_sd_error_mean_square": 0.825550336155481
+      },
+      "distance": 0.14396765811593337
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9502939263654544,
+        "offset_share": 0.1123795424773679,
+        "log_sd_error_mean_square": 0.8922939397957127
+      },
+      "distance": 0.229112592384917
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9502939263654544,
+        "offset_share": 0.11259921190734605,
+        "log_sd_error_mean_square": 0.9945746425561778
+      },
+      "distance": 0.40508438409764935
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9502939263654544,
+        "offset_share": 0.11292668986056052,
+        "log_sd_error_mean_square": 1.122804814338484
+      },
+      "distance": 0.7035017005871097
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9502939263654544,
+        "offset_share": 0.11334823504987439,
+        "log_sd_error_mean_square": 1.2691702746086488
+      },
+      "distance": 1.1498370082947602
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.98,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9502939263654544,
+        "offset_share": 0.11382576602407686,
+        "log_sd_error_mean_square": 1.4281037755640966
+      },
+      "distance": 1.7619912533921709
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9643256760877817,
+        "offset_share": 0.1389553446006521,
+        "log_sd_error_mean_square": 0.8751498835340961
+      },
+      "distance": 0.37729544362100226
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9648449195301445,
+        "offset_share": 0.13902450494916746,
+        "log_sd_error_mean_square": 0.8877364227525176
+      },
+      "distance": 0.3953944286984939
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9648449195301445,
+        "offset_share": 0.13929600508737275,
+        "log_sd_error_mean_square": 0.9511334798405477
+      },
+      "distance": 0.49854793528557534
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9648449195301445,
+        "offset_share": 0.13963311597430897,
+        "log_sd_error_mean_square": 1.0484632492070014
+      },
+      "distance": 0.6972481278580313
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9648449195301444,
+        "offset_share": 0.14000859204798044,
+        "log_sd_error_mean_square": 1.1712900045545955
+      },
+      "distance": 1.018538782008802
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9648449195301445,
+        "offset_share": 0.1403904821010864,
+        "log_sd_error_mean_square": 1.312522420719365
+      },
+      "distance": 1.4854256987504337
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.0,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9648449195301444,
+        "offset_share": 0.14075156841815004,
+        "log_sd_error_mean_square": 1.4668976597416505
+      },
+      "distance": 2.1150365368675774
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9641380402796013,
+        "offset_share": 0.1406516319326791,
+        "log_sd_error_mean_square": 0.8776087958069284
+      },
+      "distance": 0.3968906696064515
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.96466852420833,
+        "offset_share": 0.14247856124892455,
+        "log_sd_error_mean_square": 0.8891021100981981
+      },
+      "distance": 0.4311352164344461
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9646685242083302,
+        "offset_share": 0.14272861253796879,
+        "log_sd_error_mean_square": 0.9520379412335519
+      },
+      "distance": 0.5339170543763367
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.96466852420833,
+        "offset_share": 0.14305727406005203,
+        "log_sd_error_mean_square": 1.048914409388078
+      },
+      "distance": 0.7322165860206455
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9646685242083302,
+        "offset_share": 0.14344867398078498,
+        "log_sd_error_mean_square": 1.1713574179246962
+      },
+      "distance": 1.0531264716628157
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9646685242083302,
+        "offset_share": 0.14388157750310648,
+        "log_sd_error_mean_square": 1.3122897574679382
+      },
+      "distance": 1.5197877895464358
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.05,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.96466852420833,
+        "offset_share": 0.1443342078112863,
+        "log_sd_error_mean_square": 1.46643677208144
+      },
+      "distance": 2.1494330558187693
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.0,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.963942315311737,
+        "offset_share": 0.14288378726845644,
+        "log_sd_error_mean_square": 0.8795831573616794
+      },
+      "distance": 0.4219366745474827
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.1,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9644846777892859,
+        "offset_share": 0.1455384096175734,
+        "log_sd_error_mean_square": 0.890467798521983
+      },
+      "distance": 0.46519975061999375
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.2,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9644846777892859,
+        "offset_share": 0.1458092312213509,
+        "log_sd_error_mean_square": 0.9532003292987227
+      },
+      "distance": 0.5684667798590193
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.3,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9644846777892859,
+        "offset_share": 0.1461684037151159,
+        "log_sd_error_mean_square": 1.049858906186155
+      },
+      "distance": 0.7674173597905186
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.4,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9644846777892859,
+        "offset_share": 0.146604408724769,
+        "log_sd_error_mean_square": 1.1721093442072341
+      },
+      "distance": 1.0891315229586578
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.5,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9644846777892859,
+        "offset_share": 0.14710053237238813,
+        "log_sd_error_mean_square": 1.312886075336892
+      },
+      "distance": 1.556783808337163
+    },
+    {
+      "params": {
+        "speed_share": 0.9,
+        "rho": 0.99,
+        "offset_share": 0.1,
+        "scale_log_sd": 0.6,
+        "peak_log_sd": 0.189857617020607
+      },
+      "simulated": {
+        "lag1_autocorrelation": 0.9644846777892859,
+        "offset_share": 0.14763774622955558,
+        "log_sd_error_mean_square": 1.4669108814736231
+      },
+      "distance": 2.1876373565001757
+    }
+  ]
+}
