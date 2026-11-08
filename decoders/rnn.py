@@ -10,7 +10,7 @@ chunk starts from a zero hidden state; the first `burn_in` bins only warm the st
 are left out of the loss. Loss is MSE on z-scored velocity, counted only on training bins.
 The epoch with the best validation R² is kept (early stopping).
 
-`unit_dropout` (default 0; Experiment B uses 0.5): channel-dropout training. For each
+`unit_dropout` (default 0; the channel-loss experiments use 0.5): channel-dropout training. For each
 training chunk a loss rate r is drawn uniformly from [0, unit_dropout], and each unit is
 silenced with probability r for the whole chunk. A silenced unit reads exactly what a dead
 channel reads (zero spikes, i.e. -mean/sd after z-scoring), with no 1/(1-r) rescaling, so
@@ -27,6 +27,32 @@ import time
 import numpy as np
 import torch
 from torch import nn
+
+
+def silence_units(batch, dead_value, max_rate):
+    """
+    Channel dropout for one training batch: simulates dead recording channels.
+    batch [B, T, N]: B chunks of T bins, N units, already z-scored.
+    dead_value [N]: what each unit reads when its channel is dead, i.e. zero raw spikes,
+        which is -mean/sd after z-scoring (not 0, which would be mean-imputation).
+    max_rate: float, the upper end of the per-chunk loss rate.
+    Returns (silenced [B, T, N], dead [B, 1, N]); dead is True for a silenced unit.
+    """
+    n_chunks = batch.shape[0]
+    n_units = batch.shape[2]
+
+    # Each chunk gets its own loss rate r ~ U(0, max_rate), so training covers a range of
+    # loss levels rather than one fixed level.
+    rate = torch.rand(n_chunks, 1, 1) * max_rate
+
+    # Each unit dies with probability r for the whole chunk (the time axis has size 1 and
+    # broadcasts), like a channel that fails and stays failed.
+    dead = torch.rand(n_chunks, 1, n_units) < rate
+
+    # Dead units read their dead value; live units pass through unchanged. There is no
+    # 1/(1-r) rescaling of the survivors, because a real array doesn't rescale either.
+    silenced = torch.where(dead, dead_value, batch)
+    return silenced, dead
 
 
 class _Net(nn.Module):
@@ -96,9 +122,7 @@ class GRUDecoder:
                 xb, yb, wb = Xz[idx], yz[idx], w[idx].clone()
                 wb[:, :self.burn_in] = 0
                 if self.unit_dropout > 0:
-                    rate = torch.rand(len(idx), 1, 1) * self.unit_dropout
-                    dead = torch.rand(len(idx), 1, N) < rate
-                    xb = torch.where(dead, zero_z, xb)
+                    xb, _ = silence_units(xb, zero_z, self.unit_dropout)
                 pred, _ = self.net(xb)
                 loss = (((pred - yb) ** 2).sum(-1) * wb).sum() / wb.sum().clamp(min=1)
                 opt.zero_grad()
