@@ -49,7 +49,8 @@ def val_r2(features, lag, q_scale, r_shrink):
 
 
 smoothed = causal_gaussian_smooth(session["spikes"][:, keep], channel_loss.SMOOTH_SD_BINS)
-kept_val = val_r2(smoothed, **{k: v for k, v in channel_loss.CONFIG["Kalman"].items() if k != "state"})
+kept = channel_loss.CONFIG["Kalman"]
+kept_val = val_r2(smoothed, kept["lag"], kept["q_scale"], kept["r_shrink"])
 print(f"label time {session['label_time']}; kept Kalman (lag 2, q 0.1, r 0.5) val R² {kept_val:.4f}; test not scored")
 
 result = {"label_time": session["label_time"], "threshold": THRESHOLD, "kept_val_r2": kept_val, "variants": {}}

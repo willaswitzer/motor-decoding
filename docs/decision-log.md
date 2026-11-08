@@ -347,3 +347,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The Kalman (0.429) scores below the no-neural template (0.515); intercept and implementation are ruled out (inputs and state are centered on training bins; known-answer test 0e62af6), so inputs and lag are the remaining suspects.
 - **Reference:** L1 (Glaser 2020: z-scored binned inputs, no smoothing stated) and L5 (Wu 2006: lag estimation, §2.3) in `docs/library.md`.
 - **Revisit if:** a variant is adopted, or item 34's CIs show the Kalman gap to the template is within noise.
+
+## 2026-11-08 — Finding: no Kalman variant is adopted (item 25); the implementation checks out
+- **Decision:** Against the kept Kalman's val R² 0.3844, the best of each variant gains: current grid +0.002 (lag 0), finer lags +0.004 (lag 1), unsmoothed bins −0.121, unsmoothed with finer lags −0.121; none reaches +0.010, so the Kalman baseline is unchanged. Unsmoothed bins make it clearly worse, so smoothing is the stronger setting for this decoder.
+- **Alternatives:** Not applicable (result).
+- **Rationale:** Missing-intercept and implementation errors are ruled out: inputs and state are centered on training bins, the velocity-only filter's failure is poor tracking (val correlation 0.33) rather than an offset, and the fitted filter converges to the true-parameter filter on simulated PVA data (0e62af6). Its gap to the no-neural template (0.429 vs 0.515) therefore reflects the linear-Gaussian model on this task, not a broken implementation.
+- **Reference:** `checks/kalman_item25.py`, output `checks/kalman_item25.json`; `tests/test_kalman_known_answer.py`.
+- **Revisit if:** item 34's CIs or a different observation model (e.g. Poisson) changes the Kalman's standing.
