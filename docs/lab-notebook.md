@@ -61,4 +61,17 @@ One entry per session. Format: research-standards §5.
       - (36) Template Findings and README: state that the template is a diagnostic of task structure, not a usable decoder (real use has no cued target). The Findings are append-only: add a dated pointer line, as for the bin-center Findings.
       - (37) Decoder gain (descriptive): slope per axis per decoder on test post-go and moving bins. Direction to fix before computing: regressing true on decoded gives slope > 1 for outputs shrunk toward the mean; regressing decoded on true gives slope < 1 for shrinkage.
     - DEFERRED AUDIT ITEM (2026-11-08, Mode 4 audit finding 8, code part), due at the phase 2→3 boundary: readability batch B, plain control flow in decoders/rnn.py (2 conditional expressions), decoders/transformer.py:73-74 (nested conditional), experiments/channel_loss_random.py:154-176 and experiments/channel_loss_structured.py (12 comprehensions, 11 conditional expressions). Required proof: re-score from the cached models and reproduce the committed draws CSVs byte-identically (--plot-only alone is not enough: it exercises summarize/plot, not the scoring loop in run()), plus a same-seed refit for decoders/. Deferred because a source override for style alone is not worth it now.
+    - PRIORITIZED BACKLOG (Willa, 2026-11-08; logged, not started; none starts before phase B):
+      - PRIORITY, before any update to Neuralink:
+        - Items 9/11/34: trial-level bootstrap CIs and blocked 5-fold CV. The seed SD covers training noise only, not test-trial sampling (28 test trials).
+        - Item 25, moved up: Kalman investigation. Kalman (0.43) scores below the no-neural template (0.515), which a reviewer will read as a broken baseline. Check the lag, the state normalization and the noise estimates against Wu 2006 §2.3, then try unsmoothed inputs. Validation only; any change goes through rule 10 and recomputes the dependent results.
+        - Item 16: electrode-level loss. Neuralink records electrodes and threshold crossings, not sorted units; the H1 Finding now notes that the current result is unit-level loss.
+        - Item 17: out-of-distribution corruptions (noise, saturation, gain drift). Zeroing is the mild failure case.
+      - NEXT:
+        - Item 12: dropout-rate sweep, including test loss at 75% and 90% (beyond the U(0, 0.5) training range).
+        - Item 18: parameters and MACs per decoder, and the CPU model for latency. Latency is confirmed streaming, one bin at a time (2026-11-08); the transformer re-runs its whole 1 s window every bin.
+        - Item 13: H3 per-unit test, controlling for firing rate and unit count (M1 34 vs PMd 66).
+        - New: a minimum effect size for H2-style screens (logged as a known weakness of the frozen H2 rule, 2026-11-08); a future rule adds an effect floor fixed before results.
+        - New: dead-channel detection (how a decoder would know which units are dead). Scope it in phase 2, next to retrain-on-survivors.
+        - New: Experiment J reports bits per second alongside acquisition time.
     - Before phase B (plan only, show Willa before downloading or running): (15) scope replication on the other 000688 monkeys: subjects, CO sessions, arrays and banks, unit counts, file sizes; whether data.py handles other subjects; a pre-registered same-protocol replication plan naming the hypotheses each monkey can test.

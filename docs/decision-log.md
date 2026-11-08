@@ -145,6 +145,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Same pre-set rule (entry "H1 decision rule"), now on strictly causal labels. Headline clean R², seeds 1–5: GRU 0.776 ± 0.013, Transformer 0.724 ± 0.029.
 - **Reference:** `results/channel_loss_random_h1.csv`; `results.csv` experiment `channel_loss_random`, commit f919cce.
 - **Revisit if:** the bootstrap CIs (item 11) or electrode-level loss (item 16) disagree.
+- **Note (2026-11-08):** this is unit-level loss (silenced sorted units), not electrode or threshold-crossing loss, which is what an implant like Neuralink's records; electrode-level loss is backlog item 16 (priority).
 
 ## 2026-11-08 — Finding: H2 not supported on bin-end labels
 - **Decision:** 0 of 6 decoders have at least 5 of 6 banks above 2 SE against the same-array control in zeroed mode. The largest effect is Wiener M1-B, +0.111. Every deep-decoder effect is at most +0.055; ~~only GRU+dropout M1-B (+0.049, 2·SE 0.044) clears its threshold~~ **[corrected 2026-11-08, audit finding 5: Two deep-decoder banks clear their 2·SE threshold: GRU PMd-C (+0.021, 2·SE 0.013) and GRU+dropout M1-B (+0.049, 0.044).]**
@@ -324,3 +325,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The earlier long entries mostly carry definitions that had to be fixed in writing before results (the H1, H2, template and item 26/33 rules), so they are recorded here as a known deviation: the lint reports them (39 fields in 27 entries) but does not fail on them.
 - **Reference:** research-standards §4 and §2; `docs/specs/README.md`; `checks/decision_log_format.py`.
 - **Revisit if:** the lint's sentence count misjudges an entry often enough to need a better splitter.
+
+## 2026-11-08 — Known weakness of the frozen H2 screen: no minimum effect size
+- **Decision:** The H2 rule counts a bank as positive whenever its effect exceeds 2·SE, with no minimum effect size, so tiny effects can pass (Kalman PMd-A, +0.007 against 2·SE 0.003). The rule stays as frozen; any future screen of this kind adds an effect floor, fixed before results.
+- **Alternatives:** Changing the frozen H2 rule now is rejected: it was fixed before results, and the verdict (not supported) does not depend on the small passes.
+- **Rationale:** A 2·SE screen alone tests detectability, not importance, and one-fit decoders (Wiener, Kalman) have draw-only SEs that can be tiny.
+- **Reference:** None — judgment call (evaluation design for this project's own rule).
+- **Revisit if:** a new hypothesis uses a screen of this kind.
