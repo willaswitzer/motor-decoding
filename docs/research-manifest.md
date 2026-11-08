@@ -7,7 +7,7 @@
 - `README.md` — the pre-registration record: H1–H5 as written 2026-11-07, data version, fixed analysis choices. Before any phase that tests H6–H11 runs, that hypothesis is added to the README, dated. README's experiment table and scope still show the old A–E plan (speech and human data are now in scope); update when H6 is added.
 
 ## Plan sync
-- `docs/plan.md` is exported from a claude.ai plan doc that also holds the application strategy, which stays out of this repo. Any change to the plan is made in `docs/plan.md` and reported to Willa, who syncs the doc.
+- `docs/plan.md` is exported from a claude.ai plan doc that also holds the application strategy, which stays out of this repo. Workflow (2026-11-08): Willa edits the claude.ai doc, exports it to `docs/plan.md` (Markdown), and Claude commits it after diffing against the current file and keeping, and listing, anything the export lacks. If Claude changes `docs/plan.md` directly, it tells Willa exactly what changed so she can mirror it in the doc.
 
 ## Constraints (recorded 2026-11-07)
 - **Disk.** All 22 subject-M CO sessions are already in `data/sub-M` (2.7 GB), so Experiment E is not disk-blocked. The external SSD is needed only for speech data (11.6 GB), NSD, and other monkeys' full session histories; download none of those until Willa has it. FALCON M2 data (`~/falcon-challenge/data`, 6.2 GB) can be re-downloaded and may be deleted to free space. (`docs/plan.md` still says the SSD is needed before Experiment E; Willa is fixing the plan doc and will send the change.)
