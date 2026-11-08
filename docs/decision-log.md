@@ -29,3 +29,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The selection seed's model is the one whose validation score picked the architecture. Reporting it biases deep-decoder numbers upward. Committed results that include seed 0 (baselines, channel_loss_random) are rerun on seeds 1–5 under backlog item 8.
 - **Reference:** None — judgment call (applies the project's own frozen rule 9).
 - **Revisit if:** a hyperparameter search uses a seed other than 0.
+
+## 2026-11-07 — Finding: the chunk_starts / chunk_loss refactor leaves deep-decoder training bit-identical
+- **Decision:** Commit after 2736894 moves the training-chunk start rule and the training loss out of `GRUDecoder.fit` into `chunk_starts` and `chunk_loss`. Short same-seed fits give bit-identical weights to the original code from before both refactors. GRU with unit dropout 0.5 matches on 6/6 tensors. GRU without dropout matches on 6/6. Transformer with unit dropout 0.5 matches on 19/19.
+- **Alternatives:** Not applicable (result).
+- **Rationale:** The check uses the same synthetic setup as the silence_units check (3000 bins × 20 units, 3 epochs, seed 0, `torch.equal` on every `state_dict` tensor). The baseline weights come from the code before commit bcf3492. The only other change is naming the bare 10 as `MIN_LOSS_BINS`. So the cached models and committed results still match the current code.
+- **Reference:** This commit's message. The check script stays untracked in `scratch/refactor_check/`.
+- **Revisit if:** `chunk_starts`, `chunk_loss` or the batch loop in `GRUDecoder.fit` changes again.

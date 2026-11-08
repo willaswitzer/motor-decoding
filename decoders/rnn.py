@@ -29,6 +29,41 @@ import torch
 from torch import nn
 
 
+MIN_LOSS_BINS = 10   # a training chunk needs at least this many loss bins after burn-in
+
+
+def chunk_starts(train, chunk, burn_in):
+    """
+    Bins where a training chunk may start.
+    train [T]: boolean mask, True on training bins (one time-ordered block plus gaps).
+    chunk: chunk length in bins; burn_in: leading bins that only warm up the state.
+    Returns an int array of start bins. Every chunk ends at or before the last training
+    bin, so no validation or test bin is ever a training input, and its loss window
+    (bins burn_in..chunk-1) holds at least MIN_LOSS_BINS training bins.
+    """
+    last_train_bin = np.flatnonzero(train)[-1]
+
+    # Candidate starts: the chunk [start, start + chunk) must end at last_train_bin or before.
+    starts = np.arange(0, last_train_bin - chunk + 2)
+
+    # Count training bins in each chunk's loss window with a running sum over the mask.
+    running_count = np.concatenate([[0], np.cumsum(train)])
+    n_loss_bins = running_count[starts + chunk] - running_count[starts + burn_in]
+    return starts[n_loss_bins >= MIN_LOSS_BINS]
+
+
+def chunk_loss(prediction, target, weight):
+    """
+    Training loss: squared error summed over the 2 velocity axes, averaged over the bins
+    that count (weight 1: training bins after burn-in; weight 0: burn-in and gap bins).
+    prediction [B, T, 2], target [B, T, 2]: z-scored velocity; weight [B, T].
+    Returns a scalar tensor. An untrained model predicting about 0 scores about 2, since
+    z-scored targets have variance 1 per axis.
+    """
+    squared_error = ((prediction - target) ** 2).sum(-1)          # [B, T]
+    return (squared_error * weight).sum() / weight.sum().clamp(min=1)
+
+
 def silence_units(batch, dead_value, max_rate):
     """
     Channel dropout for one training batch: simulates dead recording channels.
@@ -98,13 +133,7 @@ class GRUDecoder:
         yz = torch.from_numpy(((y - self.y_mu) / self.y_sd).astype(np.float32))
         w = torch.from_numpy(train.astype(np.float32))
 
-        # chunk starts: anywhere before the end of the training block whose loss window
-        # (after burn-in) holds at least a few training bins
-        last = np.flatnonzero(train)[-1]
-        csum = np.concatenate([[0], np.cumsum(train)])
-        starts = np.arange(0, last - self.chunk + 2)
-        n_lossbins = csum[starts + self.chunk] - csum[starts + self.burn_in]
-        starts = starts[n_lossbins >= 10]
+        starts = chunk_starts(train, self.chunk, self.burn_in)
         per_epoch = max(1, int(train.sum() // (self.chunk - self.burn_in)))
 
         N = X.shape[1]
@@ -124,7 +153,7 @@ class GRUDecoder:
                 if self.unit_dropout > 0:
                     xb, _ = silence_units(xb, zero_z, self.unit_dropout)
                 pred, _ = self.net(xb)
-                loss = (((pred - yb) ** 2).sum(-1) * wb).sum() / wb.sum().clamp(min=1)
+                loss = chunk_loss(pred, yb, wb)
                 opt.zero_grad()
                 loss.backward()
                 nn.utils.clip_grad_norm_(self.net.parameters(), 1.0)
