@@ -203,6 +203,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Honest timing: the choice was recorded in `decoders/rnn.py`'s docstring in commit 2cf8e99, the same commit as the first GRU results, so git cannot show it preceded them; it is logged as an amendment after results, on 2026-11-08. Evidence it does not drive the main result: the raw-bin sensitivity check on bin-end labels (4e55c67, seed 1) shows the H1 pattern holds on raw bins (plain GRU kept fraction minus Kalman's −0.201, 2·SE 0.117; GRU+dropout +0.209, 0.067).
 - **Reference:** Pending: dated note owed; literature pass to follow.
 - **Revisit if:** a multi-seed raw-bin run disagrees, or the literature pass shows raw-bin inputs are the standard for deep decoders on this kind of data.
+- **Reference note (2026-11-08):** see `docs/library.md`: Glaser 2020 (L1e) z-scores binned inputs and states no smoothing: smoothing is this project's choice, not the standard; the raw-bin check (4e55c67) is the setup closest to the standard approach.
 
 ## 2026-11-08 — Backfilled after results: Wiener filter grid and selection
 - **Decision:** Wiener = ridge regression on lagged smoothed bins, selected on validation R²: n_lags 40 (800 ms) and α 1e5, from lags {25, 30, 40} × α {1e2 … 1e7} (18 settings; `experiments/baselines_linear.py:22–23`). α 1e5 is interior; n_lags 40 is at the top edge (see "Wiener history stopped at 800 ms (post hoc)").
@@ -210,6 +211,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Recorded at the time: the lag comment "500–800 ms of history" and validation-only selection (script docstring). The Experiment A linear rows carry commit 8bd5032 but record n_lags 40, so they were produced by the extended grid before it was committed (143fc43, 3 minutes later).
 - **Reference:** Pending.
 - **Revisit if:** the post hoc 800 ms stop is reopened (backlog: grid rule, frozen rule 10).
+- **Reference note (2026-11-08):** see `docs/library.md`: L3a Carmena 2003 (Wiener decoding of hand movement): supports; L3b ("standard baseline"): partly; L1b Glaser 2020 (700 ms history): partly for 800 ms; L4 Serruya 2002: inaccessible.
 
 ## 2026-11-08 — Backfilled after results: Wiener history stopped at 800 ms (post hoc)
 - **Decision:** The Wiener lag grid stopped at 40 bins (800 ms) with the selected value at the top edge. The stop was decided post hoc, before frozen rule 10 (extend once at an edge; stop when the next step gains < 0.01 val R²) existed.
@@ -217,6 +219,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** No reason for stopping at 800 ms was recorded. Under rule 10, adopted later the same day, the grid was already extended once (from {15…30}), but the < 0.01 gain test was never computed. The bin-end rerun kept this setting (decision "Experiment A settings kept").
 - **Reference:** Pending.
 - **Revisit if:** a lag-50 validation check gains ≥ 0.01 val R² (seconds to run).
+- **Reference note (2026-11-08):** see `docs/library.md`: L1b Glaser 2020 used 700 ms for M1 velocity: partly (same order of history; it does not justify stopping at 800 ms).
 
 ## 2026-11-08 — Backfilled after results: Kalman filter state, grid and selection
 - **Decision:** Steady-state Kalman filter tracking position, velocity and acceleration (PVA), selected on validation R²: lag 2 (40 ms), q_scale 0.1, r_shrink 0.5, from state {vel, pva} × lag {0, 2, 4, 6} × q_scale {0.01, 0.03, 0.1, 1} × r_shrink {0, 0.5} (64 settings; `baselines_linear.py:24–26`). Lag 2 and q 0.1 are interior; **r_shrink 0.5 is at the edge of a 2-value grid and was never extended: a known gap under frozen rule 10.**
@@ -224,6 +227,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Recorded at the time (`decoders/linear.py` docstring): PVA is "the standard choice in the BCI literature (e.g. Wu et al. 2006; Glaser et al. 2020)"; without position in the state the filter "has nothing to stop it inventing motion during holds"; the lag matches neurons firing ~100 ms before movement; q_scale trades trust in neurons against the smooth-kinematics prior, r_shrink blends R toward its diagonal. The two citations in the docstring are not shelved or verified.
 - **Reference:** Pending.
 - **Revisit if:** extending r_shrink (e.g. 0.75, 1.0) gains ≥ 0.01 val R², or item 25 (Kalman on unsmoothed bins) changes the ranking.
+- **Reference note (2026-11-08):** see `docs/library.md`: L1c Glaser 2020 (Kalman state with position, velocity and acceleration): supports the PVA state; L5 Wu 2006 and L6 Gilja 2012: inaccessible. The docstring's "Wu et al. 2006" citation is unverified.
 
 ## 2026-11-08 — Backfilled after results: GRU architecture and training settings
 - **Decision:** One-layer GRU, hidden size 256 selected on validation (seed 0) from {128, 256, 512} (`baselines_gru.py:26`; interior; grid set once in 2cf8e99, never changed). Everything else is a default, not searched: n_layers 1, output dropout 0.2, AdamW lr 2e-3, weight decay 1e-4, batch 32, chunk 100 bins (2 s), burn-in 10 bins, max_epochs 60, patience 8, gradient clip 1.0 (`decoders/rnn.py:109–110`).
@@ -231,6 +235,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Recorded at the time (`decoders/rnn.py` docstring): training on random 2 s chunks with a 10-bin burn-in that warms the hidden state and is left out of the loss; early stopping on validation R². No seed 1–5 model hit the epoch cap: stop epochs GRU 19–30, GRU+dropout 29–40 (bin-end cache, 2026-11-08).
 - **Reference:** Pending.
 - **Revisit if:** a learning-rate or weight-decay check changes validation R² by ≥ 0.01, or a model hits the cap.
+- **Reference note (2026-11-08):** see `docs/library.md`: L1a Glaser 2020 (validation-only tuning): supports; L7 Sussillo 2012 (RNN decoders): inaccessible.
 
 ## 2026-11-08 — Backfilled after results: causal transformer architecture and training settings
 - **Decision:** Causal transformer, d_model 64 selected on validation (seed 0) from {32, 64, 128} (`baselines_transformer.py:23`; interior; grid set once in 18ea999). Fixed at the time as stated in the script docstring: window 50 bins (1 s), 2 layers, 4 heads. Defaults, not searched: dropout 0.1, AdamW lr 1e-3, weight decay 1e-2, patience 8. max_epochs 100 is set in `channel_loss_random.py` CONFIG; no reason for 100 was recorded.
@@ -238,6 +243,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** No seed 1–5 model hit the 100-epoch cap: stop epochs Transformer 27–47, Transformer+dropout 22–70. Transformer+dropout seed 3 stopped at epoch 22 with best val R² 0.627, against 0.656–0.713 for the other seeds: an unstable seed.
 - **Reference:** Pending.
 - **Revisit if:** a window or depth check changes validation R² by ≥ 0.01, or a model hits the cap.
+- **Reference note (2026-11-08):** see `docs/library.md`: L1a Glaser 2020 (validation-only tuning): supports; L8 Ye & Pandarinath 2021: partly for transformers on motor cortex, doesn't support a causal transformer decoder of kinematics (non-causal; kinematics by a separate linear map). The causal transformer decoder is this project's own design.
 
 ## 2026-11-08 — Backfilled after results: channel-dropout training scheme
 - **Decision:** For each training chunk, a loss rate r ~ U(0, TRAIN_DROPOUT) with TRAIN_DROPOUT = 0.5, and each unit is dead for the whole chunk with probability r. A dead unit reads zero raw spikes, which is −μ/σ after z-scoring with training-bin statistics (`decoders/rnn.py::silence_units`; `channel_loss_random.py:46`). Survivors are not rescaled. TRAIN_DROPOUT 0.5 was not searched.
@@ -245,6 +251,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Recorded at the time (`decoders/rnn.py` docstring): a silenced unit reads exactly what a dead channel reads, with no rescaling, so training sees what a dead channel looks like at test; drawing r per chunk exposes the model to a range of loss levels. H1's dropout result therefore reflects this one untuned scheme (backlog item 12: rate sweep 0.25 / 0.5 / 0.75).
 - **Reference:** Pending.
 - **Revisit if:** item 12's sweep shows a clearly better rate, or item 17's corruptions show the scheme fails off its training distribution.
+- **Reference note (2026-11-08):** see `docs/library.md`: L2a Sussillo 2016 (training-time input perturbation for robustness): supports the idea; L2c: doesn't support the scheme itself (their method is per-electrode spike-count scaling). The zero-channel U(0, 0.5) training is this project's own input-dropout-style variant.
 
 ## 2026-11-08 — Backfilled after results: channel-loss failure modes (zeroed and imputed)
 - **Decision:** At test time a lost unit either reads zero (zeroed: the channel reads zero spikes and the decoder is not told) or is filled with its training-set mean of the smoothed input (imputed: `x_mean = X[train].mean(0)` in `channel_loss_random.py`). Loss fractions 10/25/50/75/90%, 10 random unit subsets per fraction shared across decoders and seeds; prediction starts 500 bins (10 s) before the first test bin.
@@ -252,6 +259,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Recorded at the time (script docstring): zeroed is "a silent failure"; imputed is "the cheapest fix a deployed system could apply"; shared subsets mean "differences between decoders are not luck of the draw"; the 10 s warm-up is "far longer than their memory".
 - **Reference:** Pending.
 - **Revisit if:** items 16 or 17 change the H1 pattern.
+- **Reference note (2026-11-08):** see `docs/library.md`: L2b Sussillo 2016 (electrodes' input firing rates set to zero, compared against a FIT-KF Kalman decoder, closed loop): supports the zeroed-channel test against a Kalman filter. No source yet for the imputed mode.
 
 ## 2026-11-08 — Backfilled after results: unit filter (≥ 0.5 Hz on training bins)
 - **Decision:** Units firing below 0.5 Hz on training bins are dropped (`decoders/linear.py::active_units`; `MIN_RATE_HZ = 0.5`), leaving 100 of 114 day-0 units. The rate is computed on training bins only, the same filter for every decoder.
@@ -266,6 +274,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Both directions are stated. (1) Larger linear searches strengthen the deep-vs-linear gap: the deep decoders win with less tuning. (2) The deep decoders' fixed settings were never tuned, TRAIN_DROPOUT 0.5 in particular, so H1's dropout result reflects one untuned scheme (backlog item 12).
 - **Reference:** Pending.
 - **Revisit if:** items 10 (MLP on Wiener inputs) or 12 (dropout sweep) change the ranking or the dropout result.
+- **Reference note (2026-11-08):** see `docs/library.md`: L1d Glaser 2020 tuned hyperparameters with Bayesian optimization on validation (no per-decoder statement): partly; unlike this project's small grids and fixed deep-decoder settings.
 
 ## 2026-11-08 — Backfilled after results: plan renumbered to experiments A–J
 - **Decision:** On 2026-11-07 the plan was renumbered from A–E to A–J (docs/plan.md, exported from Willa's plan doc), with hypotheses H6–H11 added; channel loss moved from C to D, drift from D to E. Letters live only in the manifest's phase→slug mapping; committed names use slugs (9209e17).
