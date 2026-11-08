@@ -428,3 +428,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The old rule only capped chunks at the last training bin, which suffices only when training comes first; under blocked CV it let test-block spikes into the state behind training bins. On the Experiment A split the fixes are bit-identical (`checks/cv_gap_bit_identity.json`), and `tests/test_cv_gaps.py` pairs every check with a failing mutant, including a constructed layout where every unfixed chunk crosses the block.
 - **Reference:** None — judgment call (correctness of the project's own training pipeline). Spec `docs/specs/uncertainty-and-blocked-cv-v1.md`, code precondition 1.
 - **Revisit if:** a new decoder fits on chunks or lag windows without taking these masks.
+
+## 2026-11-08 — Coverage gate: G3 added after a heterogeneity check; reported coverage 0.946 stands
+- **Decision:** A third generator, G3, was added to the bootstrap coverage gate after G1 and G2 were seen. On training and validation trials, the real per-trial GRU error-variance spread (log-SD 0.617) exceeded G2's (0.392), and G3 was calibrated to it on simulated data. Coverage is G1 0.951, G2 0.946, G3 0.946 (± 0.007), so 0.946 is reported next to every CI, with no flag and no change of method.
+- **Alternatives:** Keeping G1 and G2 alone is rejected because the real errors are more heterogeneous than either; switching to BCa or bootstrap-t is rejected under the no-method-switch rule (the iid preview counts as a result seen).
+- **Rationale:** The lowest-of-generators rule makes an added generator conservative in direction: it can only lower the reported coverage. G3 matches the spread (0.606) and offset share (0.098) but under-reaches the lag-1 autocorrelation (0.921 vs 0.975). Commit 4d0f46a's message wrongly says G3 was added (a failed edit left it out); a387ca7 added G3 and the rerun followed.
+- **Reference:** None — judgment call (validation of the project's own interval method). Evidence: `checks/gate_heterogeneity.json`, `checks/gate_g3_calibration.json`, `checks/bootstrap_coverage.json`.
+- **Revisit if:** another phase's test set differs in size or heterogeneity.
