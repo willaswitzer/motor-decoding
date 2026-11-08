@@ -273,3 +273,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Willa's planning-chat decision of 2026-11-07, recorded in the manifest that day. H6–H11 are added to the README, dated, before the phase that tests each one.
 - **Reference:** None — judgment call (scope and organization).
 - **Revisit if:** the plan is renumbered again.
+
+## 2026-11-08 — Grid-edge check for Wiener n_lags and Kalman r_shrink: decision rule (fixed before running)
+- **Decision:** Validation-only, on bin-end labels; test untouched. Wiener: at n_lags 50, re-select α over the same grid {1e2 … 1e7}; compare best@50 against best@40 (α also re-selected at 40). Kalman: at r_shrink 0.75 and 1.0, re-select lag {0, 2, 4, 6} and q_scale {0.01, 0.03, 0.1, 1} (state pva); compare the best against the best at r_shrink 0.5. Extend (adopt the new setting) only if the best new setting beats the current best by ≥ 0.010 val R². Differences are reported to 3 decimals. The threshold is not changed after seeing numbers. If a setting would change, the validation results are shown to Willa before any test number or verdict is recomputed.
+- **Alternatives:** Reusing the α that was best at 40 lags is rejected (the best α usually shifts with more lags). Comparing only at the selected lag and q is rejected (re-selecting them is seconds).
+- **Rationale:** Frozen rule 10 requires one extension at a grid edge with a < 0.01 val R² stopping test; both selections were at an edge without it (review mistake 4). r_shrink 1.0 makes the observation-noise matrix fully diagonal, the top of its valid range [0, 1]; if 1.0 wins it is a true boundary, not a gap.
+- **Reference:** None — judgment call (applies the project's own frozen rule 10).
+- **Revisit if:** the check is rerun on another session.
