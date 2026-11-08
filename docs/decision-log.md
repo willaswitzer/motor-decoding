@@ -43,3 +43,17 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The original assertion assumed an untrained model outputs about 0. A randomly initialized readout gives E|pred|² ≈ 0.32 (observed 0.3245; mean output −0.37 on the y axis). So the expected total is 2 + E|pred|². The expectation is corrected by derivation, not by fitting the tolerance to the observed value. The 0.3 band is the original band. The 0.1 band on the target-only term is new and was set after the observed 1.996 was seen. The derivation says that term is 2 up to sampling noise. The decomposition shows the loss wiring is correct: target-only 1.996, output energy 0.325, cross term 0.077, which sum to the total 2.397.
 - **Reference:** `tests/test_rnn_gates.py::test_untrained_model_loss_matches_its_derivation`.
 - **Revisit if:** the readout initialization or the target normalization changes.
+
+## 2026-11-08 — Finding: H2 not supported on day 0
+- **Decision:** Against the same-array control in zeroed mode, 0 of 6 decoders have at least 5 of 6 banks above 2 SE. No decoder has more than 2. H2 is not supported. Within-array bank effects were all below 0.05 R² except one: Wiener M1-B, +0.112. For the deep decoders, every effect is at most +0.046 (GRU+dropout M1-B). The median 2·SE threshold is 0.020 (range 0.002–0.088). Imputed mode (secondary) gives 0–1 positive banks per decoder.
+- **Alternatives:** Not applicable (result).
+- **Rationale:** The rule was fixed before any same-array result (entry "H2 decision rule"). Against the anywhere-random control, bank effects are large and opposite in sign by array: every M1 bank is worse and every PMd bank is better, for every decoder. The same-array control removes those effects, so array identity drives them. The finding is: losing a connector bank is no worse than losing the same number of random units from that array. It is not evidence about spatially clustered loss. Banks are connector wiring groups. The files have no electrode positions, so whether a bank's electrodes are spatially clustered is unknown.
+- **Reference:** `results/channel_loss_structured_h2.csv`; `results.csv` experiment `channel_loss_structured`, commit 6a986b6 (rows committed in 623f95a).
+- **Revisit if:** electrode-level loss (backlog item 16), another session, or electrode position data shows within-array clustering effects.
+
+## 2026-11-08 — Finding: whole-array loss favors M1 over PMd (H3 evidence, not the H3 test)
+- **Decision:** Losing all 34 M1 units costs 0.20–0.44 R² more than losing 34 random units. Losing all 66 PMd units costs 0.22–0.52 R² less than losing 66 random units. This holds for all 6 decoders in both modes.
+- **Alternatives:** Not applicable (result).
+- **Rationale:** The result is consistent with H3. H3's pre-registered test is per-unit decoding from M1 alone vs PMd alone; backlog item 13 runs it.
+- **Reference:** `results.csv` experiment `channel_loss_structured`, conditions `*_array_M1` and `*_array_PMd` with `_matched_random`, commit 6a986b6.
+- **Revisit if:** backlog item 13 disagrees.
