@@ -180,3 +180,17 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The pre-go diagnostic (`checks/template_pre_go_diagnostic.py`, cafb541) showed the oracle's pre-go predictions are wrong (pre-go R² −0.163). With T zero before the go bin, the residual measures trial-specific velocity beyond target and onset timing during the reach, which is what item 33 is for. No residual result was computed before this amendment (the quick run's R² values were not inspected).
 - **Reference:** None — judgment call (evaluation design for this project's own baselines).
 - **Revisit if:** post-go and movement-subset residual R² disagree in decoder ranking.
+
+## 2026-11-08 — Finding: on moving bins, GRU, Transformer and Wiener beat the template floor; Kalman does not (item 26)
+- **Decision:** Movement-only R² (true speed > 10 cm/s, 828 test bins; seeds 1–5): GRU 0.862 ± 0.008, Transformer 0.816 ± 0.025, Wiener 0.709, Kalman 0.529, against the fair template 0.652 and the oracle 0.664. Above 5 cm/s: 0.829, 0.778, 0.711, 0.522 against 0.564 / 0.567.
+- **Alternatives:** Not applicable (result).
+- **Rationale:** Definition fixed before any result (cafb541). Unlike the full-trial comparison, where 74% of bins are pre-go holds, Wiener clears the template floor on moving bins; Kalman stays below it.
+- **Reference:** `results.csv` experiment `movement_only_r2`, commit 2f1cb38 (rows in a735176).
+- **Revisit if:** the bootstrap CIs (item 11) overlap the template floor.
+
+## 2026-11-08 — Finding: after the go cue, no decoder beats replaying the average reach at the true onset (item 33)
+- **Decision:** Residual R² against the oracle template (zero before the go bin), post-go bins (1,947): GRU −0.102 ± 0.053, Transformer −0.521 ± 0.176, Wiener −1.216, Kalman −2.319; template replay −0.001. Movement subsets: GRU 0.568 / 0.570 (> 10 / > 5 cm/s), Transformer 0.425 / 0.442, Wiener 0.092 / 0.273, Kalman −0.468 / −0.199. The decoder ranking is the same on every subset.
+- **Alternatives:** Not applicable (result).
+- **Rationale:** Definitions fixed before any residual result (cafb541, amendment 2f1cb38). The reference is given each test trial's true movement onset; inferring timing from spikes is itself part of intent decoding. Negative post-go values mean decoders are less accurate than perfect-timing replay, not that they decode nothing beyond task structure. The positive movement-subset values are largely carried by pre-go movement bins (38% of > 10 cm/s bins, 51% of > 5), where T = 0 and the residual is the raw velocity.
+- **Reference:** `results.csv` experiment `within_target_residual`, commit 2f1cb38 (rows in a735176).
+- **Revisit if:** a moving ∩ post-go split, or a fair-template reference, changes the reading.
