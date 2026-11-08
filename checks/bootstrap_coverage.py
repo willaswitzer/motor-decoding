@@ -17,8 +17,9 @@ that generator. N_SETS simulated test sets each get the N_RESAMPLES-resample per
 coverage = fraction of sets whose CI contains the true value, with its binomial SE, and the
 misses are split by side (true value below or above the CI).
 
-Rules fixed before running: (1) the coverage reported next to CIs is the LOWER of G1's and
-G2's; both are reported here. (2) From the spec: if that coverage is below 90%, it is
+Rules fixed before running: (1) the coverage reported next to CIs is the LOWER of the
+generators' (G1, G2, and G3, added after G1 and G2 were seen: see GENERATORS); all are
+reported here. (2) From the spec: if that coverage is below 90%, it is
 printed next to every CI reported under the spec. (3) The method is not changed (no BCa or
 bootstrap-t): the iid sanity test in tests/test_bootstrap.py (coverage 0.875 over 200 sets)
 counts as a result already seen.
@@ -81,6 +82,15 @@ GENERATORS = {
            "scale_log_sd": 0.0, "peak_log_sd": PEAK_SPEED_LOG_SD},
     "G2": {"speed_share": 0.5, "rho": ERROR_RHO, "offset_share": OFFSET_SHARE,
            "scale_log_sd": 0.0, "peak_log_sd": PEAK_SPEED_LOG_SD},
+    # G3: ADDED AFTER G1 AND G2 WERE SEEN (2026-11-08, Willa), because the real per-trial
+    # error-variance spread (checks/gate_heterogeneity.json: log-SD 0.617, training and
+    # validation trials only) exceeded G2's (0.392). Calibrated on simulated data to the
+    # measured statistics (checks/gate_g3_calibration.json: spread 0.606 vs 0.617, offset
+    # share 0.098 vs 0.096, lag-1 autocorrelation 0.921 vs 0.975; offset_share is on the
+    # extended grid's top edge, its statistic matched). Conservative in direction: under
+    # the lower-of-generators rule it can only lower the reported coverage.
+    "G3": {"speed_share": 0.75, "rho": 0.95, "offset_share": 0.1,
+           "scale_log_sd": 0.1, "peak_log_sd": 0.189857617020607},
 }
 
 
@@ -179,7 +189,7 @@ def main():
     result["coverage_reported"] = reported
     result["below_threshold"] = reported < THRESHOLD
     (REPO / "checks" / "bootstrap_coverage.json").write_text(json.dumps(result, indent=2) + "\n")
-    print(f"coverage reported next to CIs (lower of G1, G2): {reported:.3f}; below "
+    print(f"coverage reported next to CIs (lowest of {', '.join(GENERATORS)}): {reported:.3f}; below "
           f"{THRESHOLD:.0%}: {result['below_threshold']}"
           + ("  -> print it next to every CI" if result["below_threshold"] else ""))
 
