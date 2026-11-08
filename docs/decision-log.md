@@ -421,3 +421,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The seed SD covers training noise only, and 28 test trials leave test-trial sampling unmeasured; time-contiguous folds separate nonstationarity from decoder differences, and the purge and chunk rule keep test-period spikes out of every training input.
 - **Reference:** None — judgment call (evaluation design for the project's own results). Willa's confirmations, 2026-11-08.
 - **Revisit if:** the coverage gate fails badly, or a fit is found that pairs bins across a gap.
+
+## 2026-11-08 — Blocked-CV gap fixes: training chunks and linear lag windows kept off held-out data
+- **Decision:** `chunk_starts` takes an excluded mask (validation, test and purge), and no training chunk may contain one of its bins. Wiener and Kalman fits take a held-out mask (blocks plus the 10-bin smoothing reach) and raise if a lag window, Kalman's delayed input or its acceleration finite difference reaches it. The GRU's stateful validation scoring is kept for every fold, and the fold-1 carry-over of test-period spikes into validation is stated in the CV write-up.
+- **Alternatives:** Relying on the purge alone is rejected: chunks crossed the held-out block regardless of the purge. Checking the linear windows against the full purge is rejected because purged bins carry no held-out data; scoring fold 1's validation differently is rejected as a worse inconsistency.
+- **Rationale:** The old rule only capped chunks at the last training bin, which suffices only when training comes first; under blocked CV it let test-block spikes into the state behind training bins. On the Experiment A split the fixes are bit-identical (`checks/cv_gap_bit_identity.json`), and `tests/test_cv_gaps.py` pairs every check with a failing mutant, including a constructed layout where every unfixed chunk crosses the block.
+- **Reference:** None — judgment call (correctness of the project's own training pipeline). Spec `docs/specs/uncertainty-and-blocked-cv-v1.md`, code precondition 1.
+- **Revisit if:** a new decoder fits on chunks or lag windows without taking these masks.

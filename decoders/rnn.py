@@ -32,19 +32,29 @@ from torch import nn
 MIN_LOSS_BINS = 10   # a training chunk needs at least this many loss bins after burn-in
 
 
-def chunk_starts(train, chunk, burn_in):
+def chunk_starts(train, chunk, burn_in, excluded=None):
     """
     Bins where a training chunk may start.
-    train [T]: boolean mask, True on training bins (one time-ordered block plus gaps).
+    train [T]: boolean mask, True on training bins (time-ordered blocks plus gaps).
     chunk: chunk length in bins; burn_in: leading bins that only warm up the state.
+    excluded [T] or None: bins no chunk may contain (validation, test and purged bins).
+        Needed when training lies on both sides of a held-out block (blocked CV): a chunk
+        crossing that block would feed its spikes into the state behind training bins,
+        even though those bins carry no loss. None: only the end cap below applies, which
+        is enough when training comes first (the Experiment A split).
     Returns an int array of start bins. Every chunk ends at or before the last training
-    bin, so no validation or test bin is ever a training input, and its loss window
-    (bins burn_in..chunk-1) holds at least MIN_LOSS_BINS training bins.
+    bin, contains no excluded bin, and its loss window (bins burn_in..chunk-1) holds at
+    least MIN_LOSS_BINS training bins.
     """
     last_train_bin = np.flatnonzero(train)[-1]
 
     # Candidate starts: the chunk [start, start + chunk) must end at last_train_bin or before.
     starts = np.arange(0, last_train_bin - chunk + 2)
+
+    # Drop chunks containing an excluded bin (running sum over the excluded mask).
+    if excluded is not None:
+        running_excluded = np.concatenate([[0], np.cumsum(excluded)])
+        starts = starts[running_excluded[starts + chunk] - running_excluded[starts] == 0]
 
     # Count training bins in each chunk's loss window with a running sum over the mask.
     running_count = np.concatenate([[0], np.cumsum(train)])
@@ -129,11 +139,12 @@ class GRUDecoder:
         return _Net(n_in, self.hidden, self.n_layers, self.dropout)
 
     # ------------------------------------------------------------------ fitting
-    def fit(self, X, y, train, val):
+    def fit(self, X, y, train, val, excluded=None):
         """
         Train on random chunks of the training bins, with early stopping on validation R².
         X [T, N]: features (smoothed or raw spike counts) for the whole session; y [T, 2]:
-        velocity; train, val [T]: boolean bin masks. Inputs and targets are z-scored with
+        velocity; train, val [T]: boolean bin masks; excluded [T] or None: bins no training
+        chunk may contain (see chunk_starts). Inputs and targets are z-scored with
         training-bin statistics. Each "epoch" draws per_epoch chunk starts, enough chunks
         for their loss windows to cover about as many bins as the training set. After each
         epoch the whole session is predicted and validation R² recorded; the best epoch's
@@ -148,7 +159,7 @@ class GRUDecoder:
         yz = torch.from_numpy(((y - self.y_mu) / self.y_sd).astype(np.float32))
         w = torch.from_numpy(train.astype(np.float32))
 
-        starts = chunk_starts(train, self.chunk, self.burn_in)
+        starts = chunk_starts(train, self.chunk, self.burn_in, excluded)
         # Chunks per epoch: training bins / loss bins per chunk, so one epoch covers about
         # as many loss bins as there are training bins (chunks are drawn at random).
         per_epoch = max(1, int(train.sum() // (self.chunk - self.burn_in)))

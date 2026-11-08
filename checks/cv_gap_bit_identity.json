@@ -1,0 +1,69 @@
+{
+  "label_time": "bin_end",
+  "torch": "2.15.0",
+  "threads": 4,
+  "seed": 1,
+  "chunk_starts_equal": {
+    "100": true,
+    "50": true
+  },
+  "linear_equal": {
+    "Wiener W": true,
+    "Kalman A": true,
+    "Kalman Q": true,
+    "Kalman H": true,
+    "Kalman R": true,
+    "Kalman K": true
+  },
+  "models": {
+    "GRU": {
+      "cache_file": "GRU_52e712297f85.pt",
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "differing_tensors": [],
+      "normalization_equal": true,
+      "history_equal": true,
+      "epochs_run": [
+        29,
+        29
+      ]
+    },
+    "GRU+dropout": {
+      "cache_file": "GRU+dropout_96275df9b68c.pt",
+      "tensors_equal": 6,
+      "tensors_total": 6,
+      "differing_tensors": [],
+      "normalization_equal": true,
+      "history_equal": true,
+      "epochs_run": [
+        29,
+        29
+      ]
+    },
+    "Transformer": {
+      "cache_file": "Transformer_954521cf3c64.pt",
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "differing_tensors": [],
+      "normalization_equal": true,
+      "history_equal": true,
+      "epochs_run": [
+        31,
+        31
+      ]
+    },
+    "Transformer+dropout": {
+      "cache_file": "Transformer+dropout_bd8c2796635e.pt",
+      "tensors_equal": 31,
+      "tensors_total": 31,
+      "differing_tensors": [],
+      "normalization_equal": true,
+      "history_equal": true,
+      "epochs_run": [
+        70,
+        70
+      ]
+    }
+  },
+  "passed": true
+}

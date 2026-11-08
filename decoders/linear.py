@@ -43,6 +43,30 @@ def lagged(X, n_lags, rows=None):
     return out
 
 
+def rows_reaching(excluded, rows, first_offset, last_offset):
+    """Bins t in `rows` (boolean mask) whose window t + first_offset .. t + last_offset
+    (inclusive) contains a bin of `excluded` (boolean mask); window bins outside the
+    session are ignored. Returns their indices."""
+    T = len(excluded)
+    running = np.concatenate([[0], np.cumsum(excluded)])
+    t = np.flatnonzero(rows)
+    lo = np.clip(t + first_offset, 0, T)
+    hi = np.clip(t + last_offset + 1, 0, T)
+    return t[running[hi] - running[lo] > 0]
+
+
+def check_reach(held_out, rows, first_offset, last_offset, what):
+    """Raise if any training row's `what` (the window first_offset..last_offset around
+    it) reaches a held-out bin: those rows must be purged from the training mask first
+    (blocked CV). held_out None: no check."""
+    if held_out is None:
+        return
+    bad = rows_reaching(held_out, rows, first_offset, last_offset)
+    if len(bad):
+        raise ValueError(f"{len(bad)} training rows' {what} reach a held-out bin (first "
+                         f"at bin {bad[0]}); purge them from the training mask")
+
+
 def active_units(spikes, mask, bin_size, min_rate_hz=0.5):
     """Units firing at least min_rate_hz during training bins. Near-silent units have
     tiny training SDs, so after z-scoring their rare spikes become huge values."""
@@ -70,12 +94,16 @@ class WienerDecoder:
     def __init__(self, n_lags=10, alpha=100.0):
         self.n_lags, self.alpha = n_lags, alpha
 
-    def fit(self, X, y, mask):
-        return self.fit_path(X, y, mask, self.n_lags, [self.alpha])[0]
+    def fit(self, X, y, mask, held_out=None):
+        return self.fit_path(X, y, mask, self.n_lags, [self.alpha], held_out)[0]
 
     @classmethod
-    def fit_path(cls, X, y, mask, n_lags, alphas):
-        """Fit one decoder per ridge strength, sharing the lag matrix and Gram matrix."""
+    def fit_path(cls, X, y, mask, n_lags, alphas, held_out=None):
+        """Fit one decoder per ridge strength, sharing the lag matrix and Gram matrix.
+        held_out [T] or None: bins whose features carry held-out data (validation and
+        test blocks, plus the smoothing kernel's reach after each); no training row's
+        lag window may reach one (raises)."""
+        check_reach(held_out, mask, -(n_lags - 1), 0, f"{n_lags}-bin lag window")
         Z = lagged(X, n_lags, rows=mask)
         mu, sd = Z.mean(0), Z.std(0) + 1e-6
         Z -= mu
@@ -122,6 +150,13 @@ def kinematic_state(velocity, position, bin_size, state):
     return np.concatenate([position, velocity, acc], axis=1).astype(np.float64)
 
 
+def transition_pairs(mask):
+    """pair [T - 1]: True at t where bins t and t + 1 are both training bins. Adjacent
+    indices are adjacent 20 ms bins, so a pair never spans a gap in the training mask
+    (between trials, or across a held-out block)."""
+    return mask[1:] & mask[:-1]
+
+
 VEL_COLS = {"vel": [0, 1], "pva": [2, 3]}
 
 
@@ -165,9 +200,17 @@ class KalmanDecoder:
         Z[self.lag:] = X[: -self.lag]
         return Z
 
-    def fit(self, X, y, mask, position=None, bin_size=0.02):
+    def fit(self, X, y, mask, position=None, bin_size=0.02, held_out=None):
+        """Fit A, Q (from training transition pairs), H, R (from training bins) and the
+        steady-state gain. held_out [T] or None: bins whose features or kinematics carry
+        held-out data (as for WienerDecoder.fit_path); no training row may reach one
+        through its delayed neural input (bin t - lag) or, for 'pva', the finite
+        difference that builds its acceleration (bins t - 1 .. t + 1); raises if one does."""
         if self.state != "vel" and position is None:
             raise ValueError("state='pva' needs cursor position")
+        check_reach(held_out, mask, -self.lag, -self.lag, f"neural input (lag {self.lag})")
+        if self.state == "pva":
+            check_reach(held_out, mask, -1, 1, "acceleration finite difference")
         S = kinematic_state(y, position, bin_size, self.state)
         Z = self._shift(X)
         self.scaler = Standardizer().fit(Z, mask)
@@ -176,7 +219,7 @@ class KalmanDecoder:
         S = S - self.s_mean
         d = S.shape[1]
 
-        pair = mask[1:] & mask[:-1]
+        pair = transition_pairs(mask)
         S0, S1 = S[:-1][pair], S[1:][pair]
         self.A = np.linalg.lstsq(S0, S1, rcond=None)[0].T
         self.Q = self.q_scale * np.cov((S1 - S0 @ self.A.T).T) + 1e-9 * np.eye(d)

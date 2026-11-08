@@ -54,7 +54,7 @@ def index_hash(selection):
 
 
 def cache_config(decoder, input_spec, target_spec, session_name, kept_units, train, val,
-                 source=None):
+                 source=None, excluded=None):
     """
     Full configuration of an (untrained or trained) deep decoder.
     decoder: a GRUDecoder or TransformerDecoder instance (its settings are read, not its
@@ -64,6 +64,8 @@ def cache_config(decoder, input_spec, target_spec, session_name, kept_units, tra
     train, val [T]: boolean bin masks the model was fit and early-stopped on (CV folds
         and training-set fractions differ here).
     source: decoder source fingerprint; defaults to the current decoders/*.py.
+    excluded [T] or None: bins no training chunk could contain (blocked CV). Recorded only
+        when given, so configurations without it keep their existing keys.
     """
     training = {}
     for name in TRAINING_SETTINGS:
@@ -75,11 +77,14 @@ def cache_config(decoder, input_spec, target_spec, session_name, kept_units, tra
         n_units = int(len(kept_units))
     if source is None:
         source = source_fingerprint()
-    return {"decoder_class": type(decoder).__name__, "params": decoder.params(),
-            "training": training, "seed": decoder.seed, "input": dict(input_spec),
-            "target": dict(target_spec), "session": session_name, "n_units": n_units,
-            "kept_units_hash": index_hash(kept_units), "train_bins_hash": index_hash(train),
-            "val_bins_hash": index_hash(val), "source": source}
+    config = {"decoder_class": type(decoder).__name__, "params": decoder.params(),
+              "training": training, "seed": decoder.seed, "input": dict(input_spec),
+              "target": dict(target_spec), "session": session_name, "n_units": n_units,
+              "kept_units_hash": index_hash(kept_units), "train_bins_hash": index_hash(train),
+              "val_bins_hash": index_hash(val), "source": source}
+    if excluded is not None:
+        config["excluded_bins_hash"] = index_hash(excluded)
+    return config
 
 
 def cache_key(config):

@@ -23,5 +23,18 @@
       "decision log 2026-11-08: readability batch A (documentation only)"
     ],
     "applies_to": "every model cached under b1e64b7bb117 (the bin-end models of seeds 1-5 and the 2 raw-input models)"
+  },
+  {
+    "from_source": "b1e64b7bb117",
+    "to_source": "e8778fa8e002",
+    "from_code": "decoders/ before readability batch A (the code all 22 cached models were trained or migrated under)",
+    "to_code": "decoders/ with the blocked-CV gap fixes (chunk_starts excluded mask; Wiener/Kalman held-out guards; Kalman transition_pairs)",
+    "reason": "Two proven-identical steps: readability batch A (documentation only, b1e64b7bb117 -> ba664696b736) and the blocked-CV gap fixes (ba664696b736 -> e8778fa8e002). On the Experiment A split the gap fixes change nothing: chunk_starts returns the identical start array (the only path by which the change could reach deep training, for every seed), and the linear guards are silent with every fitted array equal.",
+    "evidence": [
+      "checks/doc_only_identity.py + checks/doc_only_identity.json (batch A step; see the ba664696b736 entry above)",
+      "checks/cv_gap_bit_identity.py + checks/cv_gap_bit_identity.json: chunk_starts equal for chunk 100 and 50; Wiener W and Kalman A, Q, H, R, K equal; seed-1 GRU, GRU+dropout, Transformer, Transformer+dropout retrained bit-identical to the cache (6/6, 6/6, 31/31, 31/31 tensors; normalization, val history and epochs equal)",
+      "tests/test_cv_gaps.py: gapped synthetic masks, each test paired with a failing mutant"
+    ],
+    "applies_to": "every model cached under b1e64b7bb117 (all 22 in models/ses-CO-20140203: the bin-end models of seeds 1-5 and the 2 raw-input models)"
   }
 ]
