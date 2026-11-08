@@ -64,7 +64,7 @@ One entry per session. Format: research-standards §5.
     - PRIORITIZED BACKLOG (Willa, 2026-11-08; logged, not started; none starts before phase B):
       - PRIORITY, before any update to Neuralink:
         - Items 9/11/34: trial-level bootstrap CIs and blocked 5-fold CV. The seed SD covers training noise only, not test-trial sampling (28 test trials). Blocked CV folds must be contiguous in time: the test set is the last 15% of the session, so within-session nonstationarity is confounded with decoder differences (phase-1 review, Q1).
-        - Item 25, moved up: Kalman investigation. Kalman (0.43) scores below the no-neural template (0.515), which a reviewer will read as a broken baseline. Check the lag, the state normalization and the noise estimates against Wu 2006 §2.3, then try unsmoothed inputs. Validation only; any change goes through rule 10 and recomputes the dependent results.
+        - Item 25 DONE 2026-11-08 (109e9da): implementation verified (known-answer test), no variant adopted. Original item: Kalman investigation. Kalman (0.43) scores below the no-neural template (0.515), which a reviewer will read as a broken baseline. Check the lag, the state normalization and the noise estimates against Wu 2006 §2.3, then try unsmoothed inputs. Validation only; any change goes through rule 10 and recomputes the dependent results.
         - Item 16: electrode-level loss. Neuralink records electrodes and threshold crossings, not sorted units; the H1 Finding now notes that the current result is unit-level loss.
         - Item 17: out-of-distribution corruptions (noise, saturation, gain drift). Zeroing is the mild failure case.
       - NEXT:

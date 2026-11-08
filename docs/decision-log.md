@@ -354,3 +354,17 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Missing-intercept and implementation errors are ruled out: inputs and state are centered on training bins, the velocity-only filter's failure is poor tracking (val correlation 0.33) rather than an offset, and the fitted filter converges to the true-parameter filter on simulated PVA data (0e62af6). Its gap to the no-neural template (0.429 vs 0.515) therefore reflects the linear-Gaussian model on this task, not a broken implementation.
 - **Reference:** `checks/kalman_item25.py`, output `checks/kalman_item25.json`; `tests/test_kalman_known_answer.py`.
 - **Revisit if:** item 34's CIs or a different observation model (e.g. Poisson) changes the Kalman's standing.
+
+## 2026-11-08 — Phase 1 claims wording v2: Kalman baseline and absolute test R²
+- **Decision:** Phase 1 claims now follow `docs/specs/phase1-claims-wording-v2.md` (sha256 09653af4337c), which replaces `docs/specs/phase1-claims-wording-v1.md` (sha256 270e4366eb3a) and adds two items: the Kalman baseline wording and "on the final 15% of the session" for every absolute test R².
+- **Alternatives:** Saying the Kalman's gap "reflects" the linear-Gaussian model is rejected: nothing run tests the cause. Quoting absolute test R² without the qualifier is rejected until blocked CV reports.
+- **Rationale:** The split check shows the test block has less hold (73.7% vs 80.2% pre-go) and higher velocity variance than validation, while moving-bin R² is flat across blocks, so full-trial R² depends on the hold/move mix (`checks/split_difficulty.json`).
+- **Reference:** None — judgment call (scope of claims). Phase-1 review, questions 2 and 3 (Willa's wording).
+- **Revisit if:** items 9/11/34 report.
+
+## 2026-11-08 — Finding: test R² exceeds validation R² because the test block has less hold, not easier reaches
+- **Decision:** Test minus validation R² on all bins: Wiener +0.080, GRU +0.066, Kalman +0.044, fair template +0.042, Transformer +0.031, oracle template −0.024. On moving bins (> 10 cm/s) the change is −0.018 to +0.022 for every decoder and template. The test block has 73.7% pre-go bins (validation 80.2%), 11.2% moving bins (8.4%), velocity variance 14.9 and 19.0 (12.2 and 12.2), and about the same peak reach speed (20.6 vs 20.0 cm/s).
+- **Alternatives:** Not applicable (result).
+- **Rationale:** More movement and less hold raise full-trial R², whose denominator is the velocity variance, without any reach being easier to decode; recording drift would lower moving-bin R² on the later block, which is not seen. Target 2 has a single test trial.
+- **Reference:** `checks/split_difficulty.py`, output `checks/split_difficulty.json`.
+- **Revisit if:** blocked CV (item 9) shows block-to-block variation larger than this.
