@@ -2,14 +2,29 @@
 
 One entry per session. Format: research-standards §5.
 
-## 2026-11-07 — Project organization, structured channel loss rerun, raw-bin sensitivity check
-<!-- In progress; Did/Why/Learned are filled at session end. -->
-- **Did:** (session in progress)
-- **Why:** (session in progress)
-- **Learned:** (session in progress)
+## 2026-11-07 to 2026-11-08 — Process cleanup, verification gates, bin-end labels, task-structure baselines
+- **Did:**
+  - Organization: research manifest with the phase→slug mapping (experiments renamed to slugs; 9209e17), frozen rules 9–12 (selection seed never reported; grid rule; loader freeze; suite after cache growth), decision log and this notebook started.
+  - H2 tested properly: same-array matched control from Willa's v2 script, decision rule fixed before the run with a 2 SE screen. H2 not supported (0/6 decoders); the anywhere-random "bank effects" are array identity (whole-array H3 evidence: losing M1 costs 0.20–0.44 R² more than random). H1 formalized (accuracy + paired fragility parts) and supported, on seeds 1–5.
+  - Verification gates for the deep decoders (tests/: dropout spec, eval hygiene, causality on smoothed and raw inputs for all four decoders, loss-scale derivation, determinism, test-period NaN leakage gate, overfit one raw batch), refactors proven bit-identical, a retrain proof that 581bf36's code reproduces the cached models, a configuration-keyed model cache (training-data identity, source fingerprint, logged overrides), a clean-tree guard with "-dirty" rows, and quick runs isolated to scratch/.
+  - Found and fixed a label-timing leak (item 31): kinematics were sampled at bin centers, so each bin used up to 10 ms of future spikes. data.py now samples at bin ends (unfrozen once under rule 11); all 1,514 bin-center rows archived; Experiment A, both channel-loss experiments and the raw-bin check rerun (037c8c4, f919cce, 4eff1a2, 4e55c67). Verdicts and ranking unchanged; linear decoders lose 0.003–0.004 R².
+  - Task-structure baselines (item 27): a fair template (cued target + go cue, zero before the go bin) scores R² 0.515, above Kalman (0.429); the oracle (true onset) 0.493. Movement-only R² (item 26) and within-target residual R² (item 33), definitions fixed and amended before results; post hoc descriptive splits.
+  - Experiment A headline on bin-end labels, seeds 1–5: GRU 0.776 ± 0.013, Transformer 0.724 ± 0.029, Wiener 0.578, Kalman 0.429.
+- **Why:** The results so far rested on unverified code, a selection-biased seed, a confounded control, labels that leaked 10 ms of the future, and no task-structure floor. Each of these could be what a reviewer finds first. Fixing them before phase B means every later experiment builds on a pipeline whose causality, reproducibility and provenance are tested, and every R² claim is stated against what the task alone predicts.
+- **Learned:**
+  - Channel-dropout training: silence a random subset of units per training chunk (rate ~ U(0, 0.5)) so the model learns not to rely on any one channel; it helps most for the failure mode it was trained on (zeroed beats imputed for dropout models).
+  - Paired comparisons with shared randomness: when the same random draws are used for every decoder and seed, pair per draw and do not divide the draw term by n_seeds; an independent-sum SE can be anti-conservative for a "not clearly worse" test.
+  - Matched controls and confounds: a random control drawn from the whole population mixes "correlated loss" with "which array"; holding array identity fixed isolates the question.
+  - Selection-seed bias: the seed whose validation score chose the architecture is optimistically selected (seed 0 was the best test seed); it is never reported.
+  - Verification gates as known-answer tests: derive the expected untrained loss (2 + E|ŷ|², not 2), overfit one batch, prove leakage-free training by setting test data to NaN, test causality by perturbing inputs and comparing against a rebuilt unperturbed prediction.
+  - Sub-bin label timing: labeling a bin at its center while counting spikes to its end is a small future-information leak; label at the bin end.
+  - Task-structure baselines: in a stereotyped center-out task, replaying the cued target's average reach explains much of R²; an oracle aligned to true onset is an upper bound only for the reach itself. Residual R² can be negative while residual correlation is positive (direction right, scale or timing wrong).
+  - Floating-point nondeterminism: identical inputs can give predictions differing by ~1 ulp depending on the process; gates should compare against a repeat, not assume bit-exactness.
 - **Next:**
-  - Report H3 from the structured-loss rerun's anywhere-random control. The old-script run already showed it: every M1 bank is worse than random loss of the same size, every PMd bank is better or tied, and whole-array M1 loss costs 0.19–0.42 R² more than random. Those rows came from an uncommitted script and were set aside in `scratch/`. The rerun reproduces them under the commit current when it starts (a4a57ed or later). H2 waits for the same-array control.
-  - Next phase: B (dynamics + delay-period target decoding). Add H6 to README, dated, before any B run.
+  - Step 5, owed: decision-log backfill: tuning grids and grid extensions (Wiener's 800 ms stop decided post hoc), the PVA Kalman choice (velocity-only val R² 0.07 vs 0.39), smoothed inputs (rule 3 amendment entry), channel-dropout training, zeroed vs imputed failure modes, the structured-loss controls, the plan renumbering; limitations (items 14, 19, 21). Each triggered entry needs a §3a reference; the library area `~/os/knowledge/library/motor-decoding/` does not exist yet. Precedent search for template/condition-averaged baselines owed as a dated note (Willa is helping find references).
+  - README: dated rule-3 note (fixed choices still say raw bins for deep decoders); state the bin-end label regime and the template floor next to the headline numbers. Application text: GRU 0.776 ± 0.013 on bin-end labels (flagged).
+  - Next phase: B (dynamics + delay-period target decoding). Add H6 to README, dated, before any B run. Phase A/D boundary review (/research-review, plus an /ml-engineer Mode 4 audit) before B starts.
+  - Done this session from the backlog: items 8 (A on seeds 1–5), 26, 27, 31, 33; item 19 partly (absolute drop reported, agrees).
   - Open: `docs/plan.md` asks for joint position/velocity/acceleration decoding (6 outputs) in A. It also asks for two more fixes in D: retraining on surviving units, and latent-model imputation. Neither is built yet.
   - Open: bring `experiments/channel_loss_structured.py` (v2, from zip) and the rest of `decoders/rnn.py` up to research-code-standards after H2 is reported.
   - Open: README fixed-choices still says raw bins for deep decoders; dated rule-3 note pending (step 6).
