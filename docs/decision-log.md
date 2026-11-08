@@ -203,3 +203,73 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Honest timing: the choice was recorded in `decoders/rnn.py`'s docstring in commit 2cf8e99, the same commit as the first GRU results, so git cannot show it preceded them; it is logged as an amendment after results, on 2026-11-08. Evidence it does not drive the main result: the raw-bin sensitivity check on bin-end labels (4e55c67, seed 1) shows the H1 pattern holds on raw bins (plain GRU kept fraction minus Kalman's −0.201, 2·SE 0.117; GRU+dropout +0.209, 0.067).
 - **Reference:** Pending: dated note owed; literature pass to follow.
 - **Revisit if:** a multi-seed raw-bin run disagrees, or the literature pass shows raw-bin inputs are the standard for deep decoders on this kind of data.
+
+## 2026-11-08 — Backfilled after results: Wiener filter grid and selection
+- **Decision:** Wiener = ridge regression on lagged smoothed bins, selected on validation R²: n_lags 40 (800 ms) and α 1e5, from lags {25, 30, 40} × α {1e2 … 1e7} (18 settings; `experiments/baselines_linear.py:22–23`). α 1e5 is interior; n_lags 40 is at the top edge (see "Wiener history stopped at 800 ms (post hoc)").
+- **Alternatives:** The first grid, lags {15, 20, 25, 30} (8bd5032), was extended once upward to {25, 30, 40} (143fc43); the selection on the first grid is not recorded, so the reason for extending is inferred only from the direction of the change. No rationale for the α range was recorded.
+- **Rationale:** Recorded at the time: the lag comment "500–800 ms of history" and validation-only selection (script docstring). The Experiment A linear rows carry commit 8bd5032 but record n_lags 40, so they were produced by the extended grid before it was committed (143fc43, 3 minutes later).
+- **Reference:** Pending.
+- **Revisit if:** the post hoc 800 ms stop is reopened (backlog: grid rule, frozen rule 10).
+
+## 2026-11-08 — Backfilled after results: Wiener history stopped at 800 ms (post hoc)
+- **Decision:** The Wiener lag grid stopped at 40 bins (800 ms) with the selected value at the top edge. The stop was decided post hoc, before frozen rule 10 (extend once at an edge; stop when the next step gains < 0.01 val R²) existed.
+- **Alternatives:** Extending to 50 or more lags is not run.
+- **Rationale:** No reason for stopping at 800 ms was recorded. Under rule 10, adopted later the same day, the grid was already extended once (from {15…30}), but the < 0.01 gain test was never computed. The bin-end rerun kept this setting (decision "Experiment A settings kept").
+- **Reference:** Pending.
+- **Revisit if:** a lag-50 validation check gains ≥ 0.01 val R² (seconds to run).
+
+## 2026-11-08 — Backfilled after results: Kalman filter state, grid and selection
+- **Decision:** Steady-state Kalman filter tracking position, velocity and acceleration (PVA), selected on validation R²: lag 2 (40 ms), q_scale 0.1, r_shrink 0.5, from state {vel, pva} × lag {0, 2, 4, 6} × q_scale {0.01, 0.03, 0.1, 1} × r_shrink {0, 0.5} (64 settings; `baselines_linear.py:24–26`). Lag 2 and q 0.1 are interior; **r_shrink 0.5 is at the edge of a 2-value grid and was never extended: a known gap under frozen rule 10.**
+- **Alternatives:** Velocity-only state (val R² 0.07 vs 0.39 for PVA, from Willa's planning notes; the run is not in results.csv). The first q grid {0.1, 1, 10} was extended once downward to {0.01, 0.03, 0.1, 1} (143fc43).
+- **Rationale:** Recorded at the time (`decoders/linear.py` docstring): PVA is "the standard choice in the BCI literature (e.g. Wu et al. 2006; Glaser et al. 2020)"; without position in the state the filter "has nothing to stop it inventing motion during holds"; the lag matches neurons firing ~100 ms before movement; q_scale trades trust in neurons against the smooth-kinematics prior, r_shrink blends R toward its diagonal. The two citations in the docstring are not shelved or verified.
+- **Reference:** Pending.
+- **Revisit if:** extending r_shrink (e.g. 0.75, 1.0) gains ≥ 0.01 val R², or item 25 (Kalman on unsmoothed bins) changes the ranking.
+
+## 2026-11-08 — Backfilled after results: GRU architecture and training settings
+- **Decision:** One-layer GRU, hidden size 256 selected on validation (seed 0) from {128, 256, 512} (`baselines_gru.py:26`; interior; grid set once in 2cf8e99, never changed). Everything else is a default, not searched: n_layers 1, output dropout 0.2, AdamW lr 2e-3, weight decay 1e-4, batch 32, chunk 100 bins (2 s), burn-in 10 bins, max_epochs 60, patience 8, gradient clip 1.0 (`decoders/rnn.py:109–110`).
+- **Alternatives:** No other architecture or training settings were tried.
+- **Rationale:** Recorded at the time (`decoders/rnn.py` docstring): training on random 2 s chunks with a 10-bin burn-in that warms the hidden state and is left out of the loss; early stopping on validation R². No seed 1–5 model hit the epoch cap: stop epochs GRU 19–30, GRU+dropout 29–40 (bin-end cache, 2026-11-08).
+- **Reference:** Pending.
+- **Revisit if:** a learning-rate or weight-decay check changes validation R² by ≥ 0.01, or a model hits the cap.
+
+## 2026-11-08 — Backfilled after results: causal transformer architecture and training settings
+- **Decision:** Causal transformer, d_model 64 selected on validation (seed 0) from {32, 64, 128} (`baselines_transformer.py:23`; interior; grid set once in 18ea999). Fixed at the time as stated in the script docstring: window 50 bins (1 s), 2 layers, 4 heads. Defaults, not searched: dropout 0.1, AdamW lr 1e-3, weight decay 1e-2, patience 8. max_epochs 100 is set in `channel_loss_random.py` CONFIG; no reason for 100 was recorded.
+- **Alternatives:** No other window, depth, head count or training settings were tried.
+- **Rationale:** No seed 1–5 model hit the 100-epoch cap: stop epochs Transformer 27–47, Transformer+dropout 22–70. Transformer+dropout seed 3 stopped at epoch 22 with best val R² 0.627, against 0.656–0.713 for the other seeds: an unstable seed.
+- **Reference:** Pending.
+- **Revisit if:** a window or depth check changes validation R² by ≥ 0.01, or a model hits the cap.
+
+## 2026-11-08 — Backfilled after results: channel-dropout training scheme
+- **Decision:** For each training chunk, a loss rate r ~ U(0, TRAIN_DROPOUT) with TRAIN_DROPOUT = 0.5, and each unit is dead for the whole chunk with probability r. A dead unit reads zero raw spikes, which is −μ/σ after z-scoring with training-bin statistics (`decoders/rnn.py::silence_units`; `channel_loss_random.py:46`). Survivors are not rescaled. TRAIN_DROPOUT 0.5 was not searched.
+- **Alternatives:** A fixed rate, standard 1/(1−r) dropout rescaling, and zero in z-space (which equals mean-imputation) were not used.
+- **Rationale:** Recorded at the time (`decoders/rnn.py` docstring): a silenced unit reads exactly what a dead channel reads, with no rescaling, so training sees what a dead channel looks like at test; drawing r per chunk exposes the model to a range of loss levels. H1's dropout result therefore reflects this one untuned scheme (backlog item 12: rate sweep 0.25 / 0.5 / 0.75).
+- **Reference:** Pending.
+- **Revisit if:** item 12's sweep shows a clearly better rate, or item 17's corruptions show the scheme fails off its training distribution.
+
+## 2026-11-08 — Backfilled after results: channel-loss failure modes (zeroed and imputed)
+- **Decision:** At test time a lost unit either reads zero (zeroed: the channel reads zero spikes and the decoder is not told) or is filled with its training-set mean of the smoothed input (imputed: `x_mean = X[train].mean(0)` in `channel_loss_random.py`). Loss fractions 10/25/50/75/90%, 10 random unit subsets per fraction shared across decoders and seeds; prediction starts 500 bins (10 s) before the first test bin.
+- **Alternatives:** Noisy channels and gain changes are not tested (backlog item 17); electrode-level loss is not tested (item 16).
+- **Rationale:** Recorded at the time (script docstring): zeroed is "a silent failure"; imputed is "the cheapest fix a deployed system could apply"; shared subsets mean "differences between decoders are not luck of the draw"; the 10 s warm-up is "far longer than their memory".
+- **Reference:** Pending.
+- **Revisit if:** items 16 or 17 change the H1 pattern.
+
+## 2026-11-08 — Backfilled after results: unit filter (≥ 0.5 Hz on training bins)
+- **Decision:** Units firing below 0.5 Hz on training bins are dropped (`decoders/linear.py::active_units`; `MIN_RATE_HZ = 0.5`), leaving 100 of 114 day-0 units. The rate is computed on training bins only, the same filter for every decoder.
+- **Alternatives:** No other threshold was tried.
+- **Rationale:** Recorded at the time (docstring): "near-silent units have tiny training SDs, so after z-scoring their rare spikes become huge values."
+- **Reference:** Pending.
+- **Revisit if:** the pipeline-level leakage gate (backlog) or another session's unit counts call for a different threshold.
+
+## 2026-11-08 — Backfilled after results: tuning budgets, linear vs deep decoders
+- **Decision:** The linear decoders got the larger searches: Kalman 64 settings (after one q extension), Wiener 18 (after one lag extension). The deep decoders got 3 sizes each, with every other setting fixed at defaults (see the GRU and transformer entries).
+- **Alternatives:** Equal search budgets were not attempted.
+- **Rationale:** Both directions are stated. (1) Larger linear searches strengthen the deep-vs-linear gap: the deep decoders win with less tuning. (2) The deep decoders' fixed settings were never tuned, TRAIN_DROPOUT 0.5 in particular, so H1's dropout result reflects one untuned scheme (backlog item 12).
+- **Reference:** Pending.
+- **Revisit if:** items 10 (MLP on Wiener inputs) or 12 (dropout sweep) change the ranking or the dropout result.
+
+## 2026-11-08 — Backfilled after results: plan renumbered to experiments A–J
+- **Decision:** On 2026-11-07 the plan was renumbered from A–E to A–J (docs/plan.md, exported from Willa's plan doc), with hypotheses H6–H11 added; channel loss moved from C to D, drift from D to E. Letters live only in the manifest's phase→slug mapping; committed names use slugs (9209e17).
+- **Alternatives:** Keeping the A–E letters is rejected: committed rows and files labeled "D" would have collided with the new drift experiment.
+- **Rationale:** Willa's planning-chat decision of 2026-11-07, recorded in the manifest that day. H6–H11 are added to the README, dated, before the phase that tests each one.
+- **Reference:** None — judgment call (scope and organization).
+- **Revisit if:** the plan is renumbered again.
