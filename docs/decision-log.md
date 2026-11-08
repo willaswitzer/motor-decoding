@@ -400,3 +400,17 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Willa's decision at the end of the phase-1 review (2026-11-08); the claims wording stays frozen at v5 until 9/11/34 report.
 - **Reference:** None — judgment call (scheduling).
 - **Revisit if:** items 9/11/34 show the splits need changing before B.
+
+## 2026-11-08 — H3 per-area protocol (item 13) frozen before any per-area result
+- **Decision:** Item 13 follows `docs/specs/h3-per-area-protocol-v1.md` (sha256 e6b2ce7e3d2c): all 34 M1 units vs 10 rate-matched 34-unit PMd draws, the four Experiment A decoders retrained per unit set (Wiener and Kalman re-selected on validation per set; deep settings kept), movement-period test R², and H3 supported if M1 beats the PMd mean by more than 2·SE for at least 3 of 4 decoders.
+- **Alternatives:** Including the dropout variants is rejected (robustness variants, not information measures); keeping the 100-unit Wiener and Kalman settings at 34 units is rejected as unfair to the smaller sets.
+- **Rationale:** Whole-array loss measures reliance, not information per unit, and is confounded by unit count and firing rate; equal-size, rate-matched sets with a rule fixed in advance are H3's direct test.
+- **Reference:** None — judgment call (evaluation design for the project's own hypothesis). Willa's confirmations, phase-1 review, 2026-11-08.
+- **Revisit if:** fewer than 34 PMd units can be rate-matched without heavy reuse across draws.
+
+## 2026-11-08 — H6 decision rule frozen before any phase B run
+- **Decision:** H6 is tested per `docs/specs/h6-delay-target-v1.md` (sha256 6482721d9677): mean rates over target onset + 200 ms to the go bin, blocked-CV folds pooled over all trials, a kinematic control, and both parts required (Part 1: neural accuracy's 95% CI above chance and the kinematic control; Part 2: PMd beats M1 per unit by more than 2·SE for logistic regression, on item 13's protocol).
+- **Alternatives:** The single 28-trial test block is rejected (too few for 8 classes); including the visual response to target onset is rejected for the primary window (kept as secondary).
+- **Rationale:** H6 predicts the reverse of H3 during the delay, so it reuses item 13's equal-size, rate-matched sets; the kinematic control guards against decoding small delay-period hand movements.
+- **Reference:** None — judgment call (evaluation design for the project's own hypothesis). Willa's choices, phase-1 review, 2026-11-08.
+- **Revisit if:** item 9's fold definition changes, or many trials have delay-period speed above 5 cm/s.

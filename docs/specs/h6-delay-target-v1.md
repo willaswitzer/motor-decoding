@@ -1,17 +1,21 @@
 # H6 delay-period target decoding (Experiment B) — v1
 
-DRAFT, not yet cited: frozen once a decision-log entry cites it with its SHA-256, after Willa approves. No phase B run happens before that; H6 is then added to the README, dated.
+Frozen once cited (decision log 2026-11-08, after Willa's approval). Fixed before any phase B run; H6 is added to the README, dated, at the same time.
 
 **Hypothesis (plan, H6):** "The reach target can be decoded from delay-period activity before the hand moves, and PMd carries more target information per unit than M1 during the delay, the reverse of hypothesis 3."
 
-**Data:** day 0, bin-end labels, rewarded trials, the Experiment A splits (70/15/15 by trial, in time order), units passing the 0.5 Hz training-bin filter. **Delay window:** for each trial, bins from target onset (`target_on_time`) up to, not including, the go bin. **Features:** spike counts summed over the delay window per unit (‡ or the mean rate per unit; see the choices below).
+**Data:** day 0, bin-end labels, rewarded trials, units passing the 0.5 Hz training-bin filter. **Evaluation:** the blocked-CV folds of item 9 (time-contiguous; defined and frozen in item 9's spec before any H6 run), with predictions pooled over all trials; 28 test trials (one target has a single trial) are too few for 8 classes.
 
-**Decoders (plan, Experiment B):** regularized multinomial logistic regression (L2, strength chosen on validation) and a small GRU classifier over the delay-window bins (size chosen on validation with seed 0; seeds 1–5 reported). 8 classes; chance = 12.5%.
+**Delay window (primary):** from target onset + 200 ms up to, not including, the go bin, to exclude the visual response to target onset. **Secondary:** the full window from target onset to the go bin. A trial whose primary window is empty is excluded and counted. **Features:** mean rate per unit over the window (equalizes delay lengths).
 
-**Part 1 — target decodable before movement:** supported if, for at least one decoder, test accuracy using all units exceeds chance by its CI: the lower bound of a 95% bootstrap CI over test trials (‡ 2,000 resamples of trials) is above 12.5%.
+**Decoders:** regularized multinomial logistic regression (L2, strength chosen on validation within each training fold) and a small GRU classifier over the window's bins (size chosen on validation within the training data with seed 0; seeds 1–5 reported). 8 classes; chance = 12.5%.
 
-**Part 2 — PMd carries more target information per unit than M1 during the delay:** item 13's protocol (`docs/specs/h3-per-area-protocol-v1.md`, once frozen): N = 34, all M1 units vs 10 rate-matched 34-unit PMd draws (unmatched draws secondary), the same draws, effect and SE definitions, with delay-period test accuracy in place of movement-period R². Effect = PMd draw mean minus M1 (sign reversed relative to H3). Supported if the effect exceeds 2·SE for ‡ both decoders.
+**Kinematic control (fixed now):** the same classifiers on hand velocity over the same window (logistic regression: mean vx and vy; GRU: the velocity sequence). The number of trials whose maximum speed in the window exceeds 5 cm/s is reported.
+
+**Part 1 — target decodable before movement:** supported if, for logistic regression or the GRU, the lower bound of the 95% bootstrap CI (2,000 resamples of trials, pooled CV predictions) of all-unit neural accuracy is above BOTH chance (12.5%) and the kinematic control's accuracy for the same decoder.
+
+**Part 2 — PMd carries more target information per unit than M1 during the delay:** item 13's protocol (`docs/specs/h3-per-area-protocol-v1.md`): N = 34, all M1 units vs 10 rate-matched 34-unit PMd draws (unmatched draws secondary), the same draws and SE definition, with delay-period accuracy in place of movement-period R². Effect = PMd draw mean minus M1. Logistic regression is primary and must exceed 2·SE; the GRU classifier is reported, not required (127 training trials is thin for it).
 
 **H6 is supported only if both parts hold.**
 
-**Known limits, stated in advance:** one session; 28 test trials (about 3–4 per target), so the bootstrap CI is wide; blocked CV (item 9) is scheduled before phase B and its folds can replace the single test block (‡ decide before the run); 2·SE is a noise screen with no minimum effect size.
+**Known limits, stated in advance:** one session; offline; sorted units; 2·SE is a noise screen with no minimum effect size.

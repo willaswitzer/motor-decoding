@@ -44,6 +44,10 @@ Each hypothesis is reported as supported, not supported or inconclusive, with th
 
 *Amendment 2026-11-07 (H2 decision rule, set before any same-array result).* H2 is tested against a same-array control in zeroed mode: random units drawn from the bank's own array, holding array identity fixed. H2 is supported if at least 5 of 6 banks show an effect above 2 SE for at least 4 of 6 decoders. The full definition is in `docs/decision-log.md`.
 
+*Added 2026-11-08, before any phase B run (from `docs/plan.md`):*
+
+6. **The reach target can be decoded from delay-period activity before the hand moves, and PMd carries more target information per unit than M1 during the delay**, the reverse of hypothesis 3. Decision rule fixed in advance in `docs/specs/h6-delay-target-v1.md`: delay-period target accuracy above chance and above a kinematic control by its 95% CI, and PMd above M1 per unit by more than 2·SE (logistic regression) using item 13's equal-size, rate-matched protocol. H3 is scoped to movement-period velocity (`docs/specs/h3-per-area-protocol-v1.md`).
+
 ## Fixed analysis choices
 
 - 20 ms bins. Linear decoders get spikes smoothed with a 50 ms Gaussian; deep decoders get raw bins.
