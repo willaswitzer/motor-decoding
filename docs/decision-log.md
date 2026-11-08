@@ -99,3 +99,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The bias has the same mechanism for every decoder. It is small for Wiener, which uses 800 ms of history. It is not yet measured for the deep decoders, which weight recent input more. The center-label run reproduces the committed Wiener test R² exactly (0.5820), so the measurement setup matches the experiments.
 - **Reference:** `checks/bin_timing_wiener.py`.
 - **Revisit if:** a GRU check shows a larger effect, or `data.py` switches to bin-end labels.
+
+## 2026-11-08 — Finding: the H1 pattern holds on raw bins (single-seed sensitivity check)
+- **Decision:** With GRU and GRU+dropout retrained on raw 20 ms bins (seed 1), the H1 pattern holds at 50% zeroed loss. Plain GRU kept fraction minus Kalman's is −0.191 (2·SE over draws 0.114); smoothed gives −0.230 (0.102). GRU+dropout gives +0.214 (0.067); smoothed gives +0.195 (0.114). Raw bins lower clean R² by about 0.01 (GRU 0.757 vs 0.766; GRU+dropout 0.761 vs 0.769).
+- **Alternatives:** Not applicable (result).
+- **Rationale:** The rule-3 amendment gave deep decoders smoothed inputs; this checks that H1 does not depend on it. It uses one seed, so the SE covers draws only. In imputed mode on raw bins the plain GRU is no longer below Kalman (+0.022, 2·SE 0.024).
+- **Reference:** `results/raw_input_sensitivity.csv`; `results.csv` experiment `raw_input_sensitivity`, commit 3e6b748 (rows in 9dc1b62); smoothed values checked 9/9 against committed channel_loss_random rows.
+- **Revisit if:** a multi-seed raw-bin run disagrees.
