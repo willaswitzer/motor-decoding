@@ -75,6 +75,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Reference:** `results/channel_loss_random_h1.csv`; `results.csv` experiment `channel_loss_random`, commit 5e23796 (rows committed in 23ac7e3).
 - **Revisit if:** the bootstrap CIs (item 11), electrode-level loss (item 16) or the out-of-distribution corruptions (item 17) disagree.
 - **Note (2026-11-08):** these are bin-center rows, now in `results/archive_bin_center.csv`; see "Finding: H1 supported on bin-end labels (seeds 1–5)".
+- **Note (2026-11-08, phase-1 review Q5):** "at ~0 clean cost" is withdrawn: on bin-end labels the paired clean-R² change vs the plain models is −0.007 (GRU, 2·SE 0.009) and −0.012 (transformer, 2·SE 0.038), SE over seeds only; see claims wording v4.
 
 ## 2026-11-08 — Finding: 581bf36's code reproduces the cached seed-1 deep models bit for bit
 - **Decision:** Retraining seed 1 of GRU, GRU+dropout, Transformer and Transformer+dropout with 581bf36's own code (decoders, preprocessing, get_model) gives bit-identical models to the cached files. Weights match on 6/6, 6/6, 31/31 and 31/31 tensors. Normalization statistics, val R² histories, epochs run (25, 29, 29, 70) and best val R² match too. Run on torch 2.15.0, numpy 2.5.4, 4 threads.
@@ -147,6 +148,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Revisit if:** the bootstrap CIs (item 11) or electrode-level loss (item 16) disagree.
 - **Note (2026-11-08):** this is unit-level loss (silenced sorted units), not electrode or threshold-crossing loss, which is what an implant like Neuralink's records; electrode-level loss is backlog item 16 (priority).
 - **Note (2026-11-08, phase-1 review Q2):** the fragility part does not depend on the Kalman baseline. Against Wiener (kept 0.478 vs Kalman 0.471), paired per draw on the committed draws: plain GRU −0.237 (2·SE 0.098), Transformer −0.254 (0.119), GRU+dropout +0.195 (0.085), Transformer+dropout +0.166 (0.086); descriptive, no new runs. The accuracy part is defined against Kalman, which is not yet shown to be well implemented (item 25).
+- **Note (2026-11-08, phase-1 review Q5; descriptive, post hoc):** under correlated zeroed loss (connector banks, whole arrays), which the dropout models were not trained on, their advantage over the plain models is largest where the loss hurts: M1 banks +0.16 to +0.40 kept fraction (both dropout models above both linear baselines). It shrinks on mild PMd losses (−0.02 to +0.10), and Transformer+dropout keeps 0.760 under whole-PMd loss vs Wiener 0.826 and Kalman 0.856. Whole-M1 loss is near-total failure for every decoder (kept ≤ 0.25); from the committed structured draws, no new runs.
 
 ## 2026-11-08 — Finding: H2 not supported on bin-end labels
 - **Decision:** 0 of 6 decoders have at least 5 of 6 banks above 2 SE against the same-array control in zeroed mode. The largest effect is Wiener M1-B, +0.111. Every deep-decoder effect is at most +0.055; ~~only GRU+dropout M1-B (+0.049, 2·SE 0.044) clears its threshold~~ **[corrected 2026-11-08, audit finding 5: Two deep-decoder banks clear their 2·SE threshold: GRU PMd-C (+0.021, 2·SE 0.013) and GRU+dropout M1-B (+0.049, 0.044).]**
@@ -375,3 +377,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Closed-loop work treats the velocity Kalman filter as the standard and finds it beats the static linear decoder (Gilja 2012 and Sussillo 2012, read from author manuscripts), the reverse of our offline order. The Cunningham 2011 clause stays marked unverified until the paper can be read.
 - **Reference:** L6, L7 and L9 in `docs/library.md`; phase-1 review, question 4 (Willa's wording).
 - **Revisit if:** Cunningham 2011 is read, or Experiment J reports.
+
+## 2026-11-08 — Phase 1 claims wording v4: channel-dropout result, without "~0 clean cost"
+- **Decision:** Phase 1 claims now follow `docs/specs/phase1-claims-wording-v4.md` (sha256 3d9a529c2b83), which replaces `docs/specs/phase1-claims-wording-v3.md` (sha256 59ba15b6824d) and adds the channel-dropout wording: one untuned scheme, in-distribution robustness at 50% loss, and the clean-R² change with its paired SE. "~0 clean cost" is dropped everywhere.
+- **Alternatives:** Defining a "~0" threshold now is rejected: the result is already known.
+- **Rationale:** The paired clean-R² change (GRU −0.0074, 2·SE 0.0086; transformer −0.0124, 2·SE 0.0384) is within 2·SE but not zero and has no trial-level SE; the correlated-loss check is descriptive and post hoc.
+- **Reference:** None — judgment call (scope of claims). Phase-1 review, question 5 (Willa's wording); results.csv `channel_loss_random` (f919cce) and `results/channel_loss_structured_draws.csv` (4eff1a2).
+- **Revisit if:** items 12, 17 or 34 report.
