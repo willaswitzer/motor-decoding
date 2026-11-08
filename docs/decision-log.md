@@ -50,6 +50,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The rule was fixed before any same-array result (entry "H2 decision rule"). Against the anywhere-random control, bank effects are large and opposite in sign by array: every M1 bank is worse and every PMd bank is better, for every decoder. The same-array control removes those effects, so array identity drives them. The finding is: losing a connector bank is no worse than losing the same number of random units from that array. It is not evidence about spatially clustered loss. Banks are connector wiring groups. The files have no electrode positions, so whether a bank's electrodes are spatially clustered is unknown.
 - **Reference:** `results/channel_loss_structured_h2.csv`; `results.csv` experiment `channel_loss_structured`, commit 6a986b6 (rows committed in 623f95a).
 - **Revisit if:** electrode-level loss (backlog item 16), another session, or electrode position data shows within-array clustering effects.
+- **Note (2026-11-08):** these are bin-center rows, now in `results/archive_bin_center.csv`; see "Finding: H2 not supported on bin-end labels".
 
 ## 2026-11-08 — Finding: whole-array loss favors M1 over PMd (H3 evidence, not the H3 test)
 - **Decision:** Losing all 34 M1 units costs 0.20–0.44 R² more than losing 34 random units. Losing all 66 PMd units costs 0.22–0.52 R² less than losing 66 random units. This holds for all 6 decoders in both modes.
@@ -71,6 +72,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The rule was fixed before this run (entry "H1 decision rule"), but after seeing seed 0–4 results. Seeds 1–4, Wiener and Kalman reproduce the committed 18ea999 rows exactly (216/216). The fragility claim is about silent failures. In imputed mode (dead channels known and filled with the training mean) the plain deep decoders keep only 0.03–0.06 less than Kalman, about the 2·SE line, and dropout's advantage shrinks to ~+0.07. The absolute R² drop agrees in direction: plain deep decoders lose 0.31–0.36 more than Kalman, and the dropout models about as much as Kalman (+0.02). Headline clean R² on seeds 1–5 is GRU 0.774 and Transformer 0.709. Seed 0, the selection seed, was the best test seed for both (GRU 0.796, Transformer 0.746). The verdict tests 50% loss only; the curves are descriptive. The SE covers seeds and draws, not test-trial sampling.
 - **Reference:** `results/channel_loss_random_h1.csv`; `results.csv` experiment `channel_loss_random`, commit 5e23796 (rows committed in 23ac7e3).
 - **Revisit if:** the bootstrap CIs (item 11), electrode-level loss (item 16) or the out-of-distribution corruptions (item 17) disagree.
+- **Note (2026-11-08):** these are bin-center rows, now in `results/archive_bin_center.csv`; see "Finding: H1 supported on bin-end labels (seeds 1–5)".
 
 ## 2026-11-08 — Finding: 581bf36's code reproduces the cached seed-1 deep models bit for bit
 - **Decision:** Retraining seed 1 of GRU, GRU+dropout, Transformer and Transformer+dropout with 581bf36's own code (decoders, preprocessing, get_model) gives bit-identical models to the cached files. Weights match on 6/6, 6/6, 31/31 and 31/31 tensors. Normalization statistics, val R² histories, epochs run (25, 29, 29, 70) and best val R² match too. Run on torch 2.15.0, numpy 2.5.4, 4 threads.
@@ -134,3 +136,17 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Bin-center labels let each bin use up to 10 ms of future spikes (item 31). On rerun, linear decoders lose 0.003–0.004 R² (Wiener 0.5820 → 0.5779, Kalman 0.4313 → 0.4285). Dropout-trained deep decoders lose 0.002–0.003 on average; plain deep decoders change by retraining variance (GRU −0.008 to +0.021 per seed, mean +0.002; Transformer −0.001 to +0.038, mean +0.014). The H1 and H2 verdicts and the decoder ranking are unchanged.
 - **Reference:** None — judgment call (correctness of the project's own data pipeline). Evidence: `checks/bin_timing.py`; `checks/compare_label_regimes.py`; docs/overnight-report-2026-11-08d.md.
 - **Revisit if:** a later result depends on sub-bin timing (e.g. item 22's decoder lag).
+
+## 2026-11-08 — Finding: H1 supported on bin-end labels (seeds 1–5)
+- **Decision:** All three parts hold against the PVA Kalman. Clean R²: GRU +0.347 (2·SE 0.012), Transformer +0.295 (0.025). Kept fraction at 50% zeroed: GRU −0.230 (0.114), Transformer −0.247 (0.135), GRU+dropout +0.202 (0.100), Transformer+dropout +0.173 (0.087). The verdict and the sizes match the bin-center result.
+- **Alternatives:** Not applicable (result).
+- **Rationale:** Same pre-set rule (entry "H1 decision rule"), now on strictly causal labels. Headline clean R², seeds 1–5: GRU 0.776 ± 0.013, Transformer 0.724 ± 0.029.
+- **Reference:** `results/channel_loss_random_h1.csv`; `results.csv` experiment `channel_loss_random`, commit f919cce.
+- **Revisit if:** the bootstrap CIs (item 11) or electrode-level loss (item 16) disagree.
+
+## 2026-11-08 — Finding: H2 not supported on bin-end labels
+- **Decision:** 0 of 6 decoders have at least 5 of 6 banks above 2 SE against the same-array control in zeroed mode. The largest effect is Wiener M1-B, +0.111. Every deep-decoder effect is at most +0.055; only GRU+dropout M1-B (+0.049, 2·SE 0.044) clears its threshold.
+- **Alternatives:** Not applicable (result).
+- **Rationale:** Same pre-set rule (entry "H2 decision rule"); the result and the connector-bank caveat match the bin-center Finding.
+- **Reference:** `results/channel_loss_structured_h2.csv`; `results.csv` experiment `channel_loss_structured`, commit 4eff1a2.
+- **Revisit if:** electrode-level loss (item 16) or another session shows within-array effects.
