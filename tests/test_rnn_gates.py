@@ -534,3 +534,34 @@ def test_overfit_one_raw_bin_batch(decoder_name):
     print(f"\n{decoder_name}, raw bins, {OVERFIT_CHUNKS} chunks: loss {losses[0]:.3f} at step 0, "
           f"{losses[OVERFIT_STEPS // 2]:.4f} at step {OVERFIT_STEPS // 2}, {losses[-1]:.4f} at step {OVERFIT_STEPS}")
     assert losses[-1] < OVERFIT_FINAL_LOSS
+
+
+# ----------------------------------------------------------------------------- transformer forward causality
+FORWARD_WINDOW = 50
+FORWARD_PERTURB_POSITION = 30
+
+
+@pytest.mark.parametrize("mode", ["eval", "train"])
+def test_transformer_forward_is_causal_within_a_window(mode):
+    """The training path: fit puts the loss on every position of a chunk, so the network's
+    forward pass itself must be causal. Perturbing the input at position p must leave every
+    output before p unchanged (exactly), and change position p. predict() reads only the last
+    position of a window, so the predict-level causality tests cannot see a missing mask."""
+    from decoders.transformer import _TNet
+    torch.manual_seed(SEED)
+    net = _TNet(n_in=PREDICT_UNITS, d_model=16, n_layers=2, n_heads=2, window=FORWARD_WINDOW, dropout=0.0)
+    if mode == "eval":
+        net.eval()
+    else:
+        net.train()
+    inputs = torch.randn(3, FORWARD_WINDOW, PREDICT_UNITS)
+    perturbed = inputs.clone()
+    perturbed[:, FORWARD_PERTURB_POSITION] += 3.0
+    with torch.no_grad():
+        original, _ = net(inputs)
+        changed, _ = net(perturbed)
+    change_before = float((changed[:, :FORWARD_PERTURB_POSITION] - original[:, :FORWARD_PERTURB_POSITION]).abs().max())
+    change_at = float((changed[:, FORWARD_PERTURB_POSITION] - original[:, FORWARD_PERTURB_POSITION]).abs().max())
+    print(f"\n_TNet forward ({mode}): max change before position {FORWARD_PERTURB_POSITION} = {change_before}; at = {change_at:.4f}")
+    assert change_before == 0.0
+    assert change_at > 0
