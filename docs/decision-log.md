@@ -157,3 +157,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The original rule called the go cue "a task event available online"; that is true only from the go cue onward. The issue was found while reviewing the code on 2026-11-08, before any template result was computed (the quick runs' R² values were not looked at as results). The amendment makes the fair template strictly causal.
 - **Reference:** None — judgment call (correctness of the project's own baseline). Code: `experiments/template_baseline.py`; tests in `tests/test_template_baseline.py` check both sides of the boundary.
 - **Revisit if:** the go cue is missing for a trial, or a task with a different cue structure is analysed.
+
+## 2026-11-08 — Finding: a no-neural template scores R² 0.515, above Kalman (item 27)
+- **Decision:** On day-0 test bins (bin-end labels), the fair template (target identity + go cue, zero before the go bin; training trials only) scores R² 0.515 (movement > 10 cm/s: 0.652, 828 bins). The oracle template (aligned to true movement onset) scores 0.493 (moving: 0.664). Experiment A, seeds 1–5: GRU 0.776, Transformer 0.724, Wiener 0.578, Kalman 0.429.
+- **Alternatives:** Not applicable (result).
+- **Rationale:** Task structure alone explains R² 0.515 on this session. Kalman scores below it, Wiener 0.06 above it, and the deep decoders 0.21–0.26 above it. Decoder R² claims should be stated relative to this floor. The oracle is below the fair template over the full trial but above it on moving bins; a likely cause is its predictions at large pre-onset offsets, where the fair template predicts zero (not yet tested).
+- **Reference:** `results.csv` experiment `template_baseline`, commit f0572e4 (rows in 7513d66); rule 8ef14d7 + amendment f0572e4. Precedent search for template/condition-averaged baselines still pending (dated note owed per the rule entry).
+- **Revisit if:** movement-only decoder R² (item 26) or the bootstrap CIs (item 11) change the comparison.
