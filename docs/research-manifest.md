@@ -10,7 +10,7 @@
 - `docs/plan.md` is exported from a claude.ai plan doc that also holds the application strategy, which stays out of this repo. Any change to the plan is made in `docs/plan.md` and reported to Willa, who syncs the doc.
 
 ## Constraints (recorded 2026-11-07)
-- **Disk.** Do not download speech data (11.6 GB) or NSD until Willa has an external SSD. All 22 subject-M CO sessions (the cross-day drift data) are already in `data/sub-M`, 2.7 GB. FALCON M2 data (`~/falcon-challenge/data`, 6.2 GB) can be re-downloaded and may be deleted to free space.
+- **Disk.** All 22 subject-M CO sessions are already in `data/sub-M` (2.7 GB), so Experiment E is not disk-blocked. The external SSD is needed only for speech data (11.6 GB), NSD, and other monkeys' full session histories; download none of those until Willa has it. FALCON M2 data (`~/falcon-challenge/data`, 6.2 GB) can be re-downloaded and may be deleted to free space. (`docs/plan.md` still says the SSD is needed before Experiment E; Willa is fixing the plan doc and will send the change.)
 - **NSD access.** The data access form was submitted 2026-11-07. Experiment I uses subject 1 only: prepared betas, visual ROIs, expdesign and stimuli.
 - **Compute.** The laptop CPU covers everything so far. LFADS, foundation models, speech and NSD go to Kaggle (about 30 free GPU h/week) and Colab.
 

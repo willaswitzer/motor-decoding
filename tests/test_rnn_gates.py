@@ -4,9 +4,15 @@ Run before any real training run after a change to model, loss or data-pipeline 
 (the /ml-engineer gates). Everything uses small synthetic Poisson spike counts, so the
 file runs in seconds without loading NWB data.
 
-This file starts with the channel-dropout spec (docstring of decoders/rnn.py): a dead unit
-reads zero raw spikes, i.e. -mean/sd after z-scoring; survivors are not rescaled; a unit
-is dead for a whole chunk; the per-chunk loss rate is drawn from U(0, max_rate).
+Gates in this file:
+  - Channel-dropout spec (docstring of decoders/rnn.py): a dead unit reads zero raw spikes,
+    i.e. -mean/sd after z-scoring; survivors are not rescaled; a unit is dead for a whole
+    chunk; the per-chunk loss rate is drawn from U(0, max_rate).
+  - Eval-mode hygiene: predicting twice gives identical output; the block size and the
+    rows argument only change float rounding (BLAS blocking depends on matrix shape).
+  - Causality: changing the spikes at bin t changes no prediction before the first bin
+    the decoder is meant to see it (t, or t + lag for the Kalman filter), and does change
+    that bin; for all four decoders, on smoothed and on raw inputs.
 
 Usage:  python -m pytest tests/test_rnn_gates.py -v -s
 """
@@ -14,12 +20,14 @@ import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 import torch
 
 # The tests import the decoders package from the repo root.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from decoders import rnn
+from decoders import KalmanDecoder, WienerDecoder, causal_gaussian_smooth, rnn
 from decoders.rnn import GRUDecoder, silence_units
+from decoders.transformer import TransformerDecoder
 
 SEED = 0
 N_CHUNKS = 2000          # enough chunks that the mean dead fraction is within ~0.005
@@ -153,3 +161,143 @@ def test_fit_passes_the_zero_spike_zscore_as_the_dead_value(monkeypatch):
     for dead_value in seen_dead_values:
         assert torch.allclose(dead_value, expected, atol=1e-6)
         assert bool((dead_value != 0).all())
+
+
+# ----------------------------------------------------------------------------- prediction
+PREDICT_BINS = 12000           # more than one 5000-bin GRU block, so blocks really split
+PREDICT_UNITS = 20
+BIN_SIZE = 0.02
+SMOOTH_SD_BINS = 2.5           # 50 ms at 20 ms bins, as in the experiments
+PERTURB_BIN = 7000             # inside the second GRU block
+PERTURB_SPIKES = 5.0
+BLOCK_TOLERANCE = 1e-4         # float32 rounding from shape-dependent BLAS blocking
+# Linear decoders at the settings Experiment A selected (params column of results.csv).
+WIENER_LAGS = 40
+WIENER_ALPHA = 1e5
+KALMAN_LAG = 2
+DEEP_DECODERS = ["GRU", "Transformer"]
+ALL_DECODERS = ["GRU", "Transformer", "Wiener", "Kalman"]
+INPUT_KINDS = ["smoothed", "raw"]
+# First bin whose prediction may depend on a spike at bin t: t itself, except that the
+# Kalman filter delays the neural data by KALMAN_LAG bins.
+FIRST_AFFECTED_OFFSET = {"GRU": 0, "Transformer": 0, "Wiener": 0, "Kalman": KALMAN_LAG}
+
+
+def make_features(raw_spikes, input_kind):
+    """Decoder input from raw counts [T, N]: causally smoothed, or raw bins (sd 0)."""
+    if input_kind == "smoothed":
+        return causal_gaussian_smooth(raw_spikes, SMOOTH_SD_BINS)
+    else:
+        return causal_gaussian_smooth(raw_spikes, 0)
+
+
+def make_predict_session():
+    """Synthetic session: Poisson counts [PREDICT_BINS, PREDICT_UNITS], velocity [T, 2]
+    driven by the units, position [T, 2] (integrated velocity, for the Kalman state), and
+    train/val masks over the first 10000 bins."""
+    rng = np.random.default_rng(SEED)
+    raw_spikes = rng.poisson(0.8, size=(PREDICT_BINS, PREDICT_UNITS)).astype(np.float32)
+    velocity = np.stack([raw_spikes[:, :10].sum(1), raw_spikes[:, 10:].sum(1)], axis=1)
+    velocity = velocity - velocity.mean(0)
+    position = np.cumsum(velocity, axis=0) * BIN_SIZE
+    train = np.zeros(PREDICT_BINS, bool)
+    train[:8000] = True
+    val = np.zeros(PREDICT_BINS, bool)
+    val[8000:10000] = True
+    return raw_spikes, velocity, position, train, val
+
+
+def fit_decoder(decoder_name, features, velocity, position, train, val):
+    """A fitted decoder of each kind. The deep ones are small and trained for one epoch,
+    which is enough to give non-trivial weights."""
+    if decoder_name == "GRU":
+        return GRUDecoder(hidden=8, max_epochs=1, seed=SEED).fit(features, velocity, train, val)
+    elif decoder_name == "Transformer":
+        decoder = TransformerDecoder(d_model=16, n_layers=1, n_heads=2, max_epochs=1, seed=SEED)
+        return decoder.fit(features, velocity, train, val)
+    elif decoder_name == "Wiener":
+        return WienerDecoder(n_lags=WIENER_LAGS, alpha=WIENER_ALPHA).fit(features, velocity, train)
+    else:
+        decoder = KalmanDecoder(lag=KALMAN_LAG, q_scale=0.1, r_shrink=0.5, state="pva")
+        return decoder.fit(features, velocity, train, position=position, bin_size=BIN_SIZE)
+
+
+@pytest.fixture(scope="module")
+def fitted():
+    """{(decoder name, input kind): (decoder, raw spikes)}, each decoder fitted once."""
+    raw_spikes, velocity, position, train, val = make_predict_session()
+    decoders = {}
+    for decoder_name in ALL_DECODERS:
+        for input_kind in INPUT_KINDS:
+            features = make_features(raw_spikes, input_kind)
+            decoder = fit_decoder(decoder_name, features, velocity, position, train, val)
+            decoders[(decoder_name, input_kind)] = (decoder, raw_spikes)
+    return decoders
+
+
+@pytest.mark.parametrize("input_kind", INPUT_KINDS)
+@pytest.mark.parametrize("decoder_name", DEEP_DECODERS)
+def test_predict_twice_is_identical(fitted, decoder_name, input_kind):
+    decoder, raw_spikes = fitted[(decoder_name, input_kind)]
+    features = make_features(raw_spikes, input_kind)
+    first = decoder.predict(features)
+    second = decoder.predict(features)
+    print(f"\n{decoder_name}, {input_kind}: max |first - second| = {float(np.abs(first - second).max())}")
+    assert first.shape == (PREDICT_BINS, 2)
+    assert np.array_equal(first, second)
+    # predict leaves the network in eval mode (no dropout active at test time).
+    assert not decoder.net.training
+
+
+@pytest.mark.parametrize("decoder_name", DEEP_DECODERS)
+def test_block_size_changes_only_rounding(fitted, decoder_name):
+    decoder, raw_spikes = fitted[(decoder_name, "smoothed")]
+    features = make_features(raw_spikes, "smoothed")
+    # Default blocks (GRU: 5000 bins carrying the hidden state; transformer: 2000 windows
+    # per batch) against the whole session in one block.
+    default_blocks = decoder.predict(features)
+    one_block = decoder.predict(features, block=PREDICT_BINS)
+    block_difference = float(np.abs(default_blocks - one_block).max())
+    print(f"\n{decoder_name}: max |default blocks - one block| = {block_difference:.2e}")
+    assert block_difference < BLOCK_TOLERANCE
+
+
+@pytest.mark.parametrize("decoder_name", ALL_DECODERS)
+def test_rows_match_the_full_run_sliced(fitted, decoder_name):
+    """Validation and test scoring call predict(rows=...); the transformer and Wiener build
+    only the requested rows, so this is a separate code path from the full run."""
+    decoder, raw_spikes = fitted[(decoder_name, "smoothed")]
+    features = make_features(raw_spikes, "smoothed")
+    full_run = decoder.predict(features)
+    rows = np.zeros(PREDICT_BINS, bool)
+    rows[PERTURB_BIN:PERTURB_BIN + 1500] = True
+    rows_only = decoder.predict(features, rows=rows)
+    rows_difference = float(np.abs(rows_only - full_run[rows]).max())
+    print(f"\n{decoder_name}: max |rows only - full run sliced| = {rows_difference:.2e}")
+    assert rows_only.shape == (int(rows.sum()), 2)
+    assert rows_difference < BLOCK_TOLERANCE
+
+
+@pytest.mark.parametrize("input_kind", INPUT_KINDS)
+@pytest.mark.parametrize("decoder_name", ALL_DECODERS)
+def test_future_spikes_do_not_change_past_predictions(fitted, decoder_name, input_kind):
+    decoder, raw_spikes = fitted[(decoder_name, input_kind)]
+    first_affected = PERTURB_BIN + FIRST_AFFECTED_OFFSET[decoder_name]
+
+    # Add spikes to every unit at one bin of the RAW counts, then rebuild the features,
+    # so the check covers the smoothing step as well as the decoder.
+    perturbed_spikes = raw_spikes.copy()
+    perturbed_spikes[PERTURB_BIN] += PERTURB_SPIKES
+    original = decoder.predict(make_features(raw_spikes, input_kind))
+    perturbed = decoder.predict(make_features(perturbed_spikes, input_kind))
+
+    change_before = float(np.abs(perturbed[:first_affected] - original[:first_affected]).max())
+    change_at = float(np.abs(perturbed[first_affected] - original[first_affected]).max())
+    print(f"\n{decoder_name}, {input_kind}: spike at bin {PERTURB_BIN}; max change before bin "
+          f"{first_affected} = {change_before}; at bin {first_affected} = {change_at:.4f}")
+    # Same shapes, so exact equality: any change before the first affected bin is a leak
+    # (or, for the Kalman filter, a lag shorter than KALMAN_LAG).
+    assert np.array_equal(perturbed[:first_affected], original[:first_affected])
+    # The spike must reach the decoder exactly at the first affected bin (a lag longer
+    # than intended fails here), or the check above proves nothing.
+    assert change_at > 0

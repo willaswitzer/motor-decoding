@@ -22,3 +22,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The rule is set before any same-array result exists. Anywhere-random results were already seen. The draws are generated once and shared across seeds and decoders. Averaging over seeds therefore does not shrink draw-selection noise, so the draw term is not divided by n_seeds. The 4-of-6-decoders condition is not independent evidence, because all decoders see the same units. The per-bank threshold is the main protection against noise. The 2·SE threshold is a pre-set noise screen, not a significance test; with 5 seeds the seed term is estimated from few values, and no p-values are claimed. The verdict code (`print_h2_verdict` in `experiments/channel_loss_structured.py`) reads mode and control only from the H2 constants.
 - **Reference:** None — judgment call (a threshold for this project's own hypothesis).
 - **Revisit if:** a bank has too few units in its array for distinct same-array draws.
+
+## 2026-11-07 — Reported seeds are 1–5; seed 0 is the selection seed
+- **Decision:** Seed 0 chose the GRU and transformer sizes on validation (`baselines_gru.py`, `baselines_transformer.py`). Under frozen rule 9 it is never reported. Seed 5 is trained for all four deep decoders (GRU, GRU+dropout, Transformer, Transformer+dropout). The structured-loss rerun uses seeds 1–5, dropout models included, so the rule has no exceptions. Wiener and Kalman are deterministic: their one fit has no seed, so no selection seed exists for them. The raw-bin check uses seed 1 and is labeled a single-seed sensitivity check.
+- **Alternatives:** Seeds 1–4 only, with no new training, is rejected because it reports 4 seeds instead of the frozen 5.
+- **Rationale:** The selection seed's model is the one whose validation score picked the architecture. Reporting it biases deep-decoder numbers upward. Committed results that include seed 0 (baselines, channel_loss_random) are rerun on seeds 1–5 under backlog item 8.
+- **Reference:** None — judgment call (applies the project's own frozen rule 9).
+- **Revisit if:** a hyperparameter search uses a seed other than 0.
