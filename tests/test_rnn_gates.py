@@ -10,6 +10,10 @@ Gates in this file:
     chunk; the per-chunk loss rate is drawn from U(0, max_rate).
   - Eval-mode hygiene: predicting twice gives identical output; the block size and the
     rows argument only change float rounding (BLAS blocking depends on matrix shape).
+  - Training wiring: chunk_loss known answer and the shapes fit passes it; an untrained
+    model's loss matches 2 + E|prediction|^2; chunks never reach past the last training bin; same-seed
+    fits are identical; test-period inputs and labels (set to NaN) cannot reach training,
+    normalization or early stopping.
   - Causality: changing the spikes at bin t changes no prediction before the first bin
     the decoder is meant to see it (t, or t + lag for the Kalman filter), and does change
     that bin; for all four decoders, on smoothed and on raw inputs.
@@ -26,7 +30,7 @@ import torch
 # The tests import the decoders package from the repo root.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from decoders import KalmanDecoder, WienerDecoder, causal_gaussian_smooth, rnn
-from decoders.rnn import GRUDecoder, silence_units
+from decoders.rnn import MIN_LOSS_BINS, GRUDecoder, chunk_loss, chunk_starts, silence_units
 from decoders.transformer import TransformerDecoder
 
 SEED = 0
@@ -301,3 +305,179 @@ def test_future_spikes_do_not_change_past_predictions(fitted, decoder_name, inpu
     # The spike must reach the decoder exactly at the first affected bin (a lag longer
     # than intended fails here), or the check above proves nothing.
     assert change_at > 0
+
+
+# ----------------------------------------------------------------------------- training wiring
+# Untrained loss = E|target|^2 + E|prediction|^2 - 2 E[prediction . target]. With z-scored
+# velocity the first term is 2 (variance 1 on each of 2 axes). A randomly initialized
+# readout does not output 0 (its bias alone is up to +-1/sqrt(hidden)), so the expected
+# total is 2 + E|prediction|^2, with a small cross term since the untrained output
+# carries no learned signal.
+TARGET_ONLY_EXPECTED = 2.0
+TARGET_ONLY_TOLERANCE = 0.1    # sampling noise of 2000 chunks only
+INITIAL_LOSS_TOLERANCE = 0.3   # allows the cross term
+N_LOSS_CHUNKS = 2000           # chunks averaged for the untrained-model loss
+WIRING_EPOCHS = 3              # enough epochs for early stopping to compare histories
+DROPOUT_SETTINGS = [0.0, MAX_RATE]
+
+
+def make_wiring_decoder(decoder_name, unit_dropout):
+    """Small deep decoders for the training-wiring gates."""
+    if decoder_name == "GRU":
+        return GRUDecoder(hidden=8, max_epochs=WIRING_EPOCHS, unit_dropout=unit_dropout, seed=SEED)
+    else:
+        return TransformerDecoder(d_model=16, n_layers=1, n_heads=2, max_epochs=WIRING_EPOCHS,
+                                  unit_dropout=unit_dropout, seed=SEED)
+
+
+def test_chunk_loss_known_answer_and_fit_shapes(monkeypatch):
+    # Hand-computed case: 3 chunks of 2 bins, prediction 0, so each bin's loss is the
+    # squared target summed over the 2 axes; weight 0 marks burn-in and gap bins.
+    #   chunk 0: bins (1,0) w0, (2,0) w1   -> 4
+    #   chunk 1: bins (0,1) w1, (0,3) w1   -> 1 + 9
+    #   chunk 2: bins (1,1) w1, (5,5) w0   -> 2
+    #   loss = (4 + 10 + 2) / 4 weighted bins = 4
+    target = torch.tensor([[[1.0, 0.0], [2.0, 0.0]],
+                           [[0.0, 1.0], [0.0, 3.0]],
+                           [[1.0, 1.0], [5.0, 5.0]]])
+    weight = torch.tensor([[0.0, 1.0], [1.0, 1.0], [1.0, 0.0]])
+    loss = float(chunk_loss(torch.zeros_like(target), target, weight))
+    print(f"\nchunk_loss known answer: {loss:.6f} (expected 4.000000)")
+    assert abs(loss - 4.0) < 1e-6
+
+    # Shape gate: the tensors fit actually passes in. A [B, T, 1] weight would broadcast
+    # the loss into a [B, T, T] all-pairs average without any error.
+    seen_shapes = []
+    real_chunk_loss = rnn.chunk_loss
+
+    def recording_chunk_loss(prediction, target, weight):
+        seen_shapes.append((tuple(prediction.shape), tuple(target.shape), tuple(weight.shape)))
+        return real_chunk_loss(prediction, target, weight)
+
+    monkeypatch.setattr(rnn, "chunk_loss", recording_chunk_loss)
+    raw_spikes, velocity, position, train, val = make_predict_session()
+    decoder = GRUDecoder(hidden=8, max_epochs=1, seed=SEED)
+    decoder.fit(make_features(raw_spikes, "smoothed"), velocity, train, val)
+    prediction_shape, target_shape, weight_shape = seen_shapes[0]
+    print(f"shapes fit passes: prediction {prediction_shape}, target {target_shape}, weight {weight_shape}")
+    for shapes in seen_shapes:
+        prediction_shape, target_shape, weight_shape = shapes
+        assert len(prediction_shape) == 3 and prediction_shape[2] == 2
+        assert target_shape == prediction_shape
+        assert weight_shape == prediction_shape[:2]
+
+
+def test_untrained_model_loss_matches_its_derivation():
+    """The loss of an untrained model over many chunks, using fit's normalization (training
+    bins only) and fit's chunk rule; averaging many chunks removes the noise of one batch
+    of autocorrelated velocity. Two checks: with prediction 0 the loss is 2 (normalization
+    and weighting are right), and the untrained total is 2 + E|prediction|^2 (the loss is
+    scaled correctly for what the model actually outputs)."""
+    raw_spikes, velocity, position, train, val = make_predict_session()
+    features = make_features(raw_spikes, "smoothed")
+    decoder = GRUDecoder(hidden=8, seed=SEED)
+
+    # z-score inputs and targets with training-bin statistics, as fit does.
+    features_z = (features - features[train].mean(0)) / (features[train].std(0) + 1e-6)
+    velocity_z = (velocity - velocity[train].mean(0)) / (velocity[train].std(0) + 1e-6)
+
+    torch.manual_seed(SEED)
+    net = decoder._build_net(features.shape[1])
+    net.eval()
+    rng = np.random.default_rng(SEED)
+    starts = rng.choice(chunk_starts(train, decoder.chunk, decoder.burn_in), size=N_LOSS_CHUNKS)
+    bin_index = starts[:, None] + np.arange(decoder.chunk)                # [chunks, T]
+    inputs = torch.from_numpy(features_z[bin_index].astype(np.float32))
+    targets = torch.from_numpy(velocity_z[bin_index].astype(np.float32))
+    weights = torch.from_numpy(train[bin_index].astype(np.float32))
+    weights[:, :decoder.burn_in] = 0
+    with torch.no_grad():
+        prediction, _ = net(inputs)
+        target_only = float(chunk_loss(torch.zeros_like(targets), targets, weights))
+        prediction_energy = float(chunk_loss(prediction, torch.zeros_like(prediction), weights))
+        total = float(chunk_loss(prediction, targets, weights))
+    expected_total = TARGET_ONLY_EXPECTED + prediction_energy
+    print(f"\ntarget-only loss (prediction 0): {target_only:.4f} (expected {TARGET_ONLY_EXPECTED})")
+    print(f"untrained output energy E|prediction|^2: {prediction_energy:.4f}")
+    print(f"untrained total: {total:.4f} (expected 2 + E|prediction|^2 = {expected_total:.4f})")
+    assert abs(target_only - TARGET_ONLY_EXPECTED) < TARGET_ONLY_TOLERANCE
+    assert abs(total - expected_total) < INITIAL_LOSS_TOLERANCE
+
+
+def test_chunks_stay_inside_training_bins():
+    # A training mask with gaps (inter-trial bins), followed by validation and test.
+    n_bins = 3000
+    train = np.zeros(n_bins, bool)
+    for trial_start in range(0, 2000, 250):
+        train[trial_start:trial_start + 200] = True
+    chunk = 100
+    burn_in = 10
+    starts = chunk_starts(train, chunk, burn_in)
+    last_train_bin = np.flatnonzero(train)[-1]
+
+    last_chunk_bin = starts + chunk - 1
+    loss_bins = []
+    for start in starts:
+        loss_bins.append(int(train[start + burn_in:start + chunk].sum()))
+    print(f"\nstarts: {len(starts)}; latest chunk end {int(last_chunk_bin.max())} "
+          f"(last training bin {last_train_bin}); fewest loss bins {min(loss_bins)}")
+    assert len(starts) > 0
+    assert int(last_chunk_bin.max()) <= last_train_bin
+    assert min(loss_bins) >= MIN_LOSS_BINS
+
+
+@pytest.mark.parametrize("unit_dropout", DROPOUT_SETTINGS)
+@pytest.mark.parametrize("decoder_name", DEEP_DECODERS)
+def test_same_seed_fits_are_identical(decoder_name, unit_dropout):
+    raw_spikes, velocity, position, train, val = make_predict_session()
+    features = make_features(raw_spikes, "smoothed")
+    first = make_wiring_decoder(decoder_name, unit_dropout).fit(features, velocity, train, val)
+    second = make_wiring_decoder(decoder_name, unit_dropout).fit(features, velocity, train, val)
+    n_equal = 0
+    first_state = first.net.state_dict()
+    second_state = second.net.state_dict()
+    for key in first_state:
+        if torch.equal(first_state[key], second_state[key]):
+            n_equal += 1
+    print(f"\n{decoder_name}, dropout {unit_dropout}: {n_equal}/{len(first_state)} tensors identical; "
+          f"val R² histories {first.history} vs {second.history}")
+    assert n_equal == len(first_state)
+    assert first.history == second.history
+
+
+@pytest.mark.parametrize("unit_dropout", DROPOUT_SETTINGS)
+@pytest.mark.parametrize("decoder_name", DEEP_DECODERS)
+def test_test_period_data_cannot_reach_training(decoder_name, unit_dropout):
+    """Set inputs and velocity on test bins to NaN. Training only uses training bins, and
+    validation prediction is causal and ends before the test period, so the weights and
+    the val R² history must be bit-identical to a normal fit. Any test-period value
+    reaching the loss, normalization or early stopping would change them or make NaN."""
+    raw_spikes, velocity, position, train, val = make_predict_session()
+    features = make_features(raw_spikes, "smoothed")
+    test = ~(train | val)
+    assert np.flatnonzero(test)[0] > np.flatnonzero(val)[-1]
+
+    features_masked = features.copy()
+    features_masked[test] = np.nan
+    velocity_masked = velocity.copy()
+    velocity_masked[test] = np.nan
+
+    normal = make_wiring_decoder(decoder_name, unit_dropout).fit(features, velocity, train, val)
+    masked = make_wiring_decoder(decoder_name, unit_dropout).fit(features_masked, velocity_masked,
+                                                                 train, val)
+    n_equal = 0
+    normal_state = normal.net.state_dict()
+    masked_state = masked.net.state_dict()
+    for key in normal_state:
+        if torch.equal(normal_state[key], masked_state[key]):
+            n_equal += 1
+    print(f"\n{decoder_name}, dropout {unit_dropout}: {n_equal}/{len(normal_state)} tensors identical "
+          f"with test bins set to NaN; val R² histories equal: {normal.history == masked.history}")
+    assert n_equal == len(normal_state)
+    assert normal.history == masked.history
+
+    # Normalization statistics come from training bins only.
+    assert np.array_equal(masked.x_mu, features[train].mean(0))
+    assert np.array_equal(masked.x_sd, features[train].std(0) + 1e-6)
+    assert np.array_equal(masked.y_mu, velocity[train].mean(0))
+    assert np.array_equal(masked.y_sd, velocity[train].std(0) + 1e-6)

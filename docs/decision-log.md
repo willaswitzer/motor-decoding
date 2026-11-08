@@ -31,8 +31,15 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Revisit if:** a hyperparameter search uses a seed other than 0.
 
 ## 2026-11-07 — Finding: the chunk_starts / chunk_loss refactor leaves deep-decoder training bit-identical
-- **Decision:** Commit after 2736894 moves the training-chunk start rule and the training loss out of `GRUDecoder.fit` into `chunk_starts` and `chunk_loss`. Short same-seed fits give bit-identical weights to the original code from before both refactors. GRU with unit dropout 0.5 matches on 6/6 tensors. GRU without dropout matches on 6/6. Transformer with unit dropout 0.5 matches on 19/19.
+- **Decision:** Commit 9b07da5 moves the training-chunk start rule and the training loss out of `GRUDecoder.fit` into `chunk_starts` and `chunk_loss`. Short same-seed fits give bit-identical weights to the original code from before both refactors. GRU with unit dropout 0.5 matches on 6/6 tensors. GRU without dropout matches on 6/6. Transformer with unit dropout 0.5 matches on 19/19.
 - **Alternatives:** Not applicable (result).
 - **Rationale:** The check uses the same synthetic setup as the silence_units check (3000 bins × 20 units, 3 epochs, seed 0, `torch.equal` on every `state_dict` tensor). The baseline weights come from the code before commit bcf3492. The only other change is naming the bare 10 as `MIN_LOSS_BINS`. So the cached models and committed results still match the current code.
 - **Reference:** This commit's message. The check script stays untracked in `scratch/refactor_check/`.
 - **Revisit if:** `chunk_starts`, `chunk_loss` or the batch loop in `GRUDecoder.fit` changes again.
+
+## 2026-11-08 — Finding: the untrained-loss gate expects 2 + E|pred|², not 2
+- **Decision:** The loss-scale gate now checks two values. The target-only loss (prediction 0) is within 0.1 of 2. The untrained total is within 0.3 of 2 + E|pred|².
+- **Alternatives:** Zero-initializing the readout is rejected, because it changes the model.
+- **Rationale:** The original assertion assumed an untrained model outputs about 0. A randomly initialized readout gives E|pred|² ≈ 0.32 (observed 0.3245; mean output −0.37 on the y axis). So the expected total is 2 + E|pred|². The expectation is corrected by derivation, not by fitting the tolerance to the observed value. The 0.3 band is the original band. The 0.1 band on the target-only term is new and was set after the observed 1.996 was seen. The derivation says that term is 2 up to sampling noise. The decomposition shows the loss wiring is correct: target-only 1.996, output energy 0.325, cross term 0.077, which sum to the total 2.397.
+- **Reference:** `tests/test_rnn_gates.py::test_untrained_model_loss_matches_its_derivation`.
+- **Revisit if:** the readout initialization or the target normalization changes.
