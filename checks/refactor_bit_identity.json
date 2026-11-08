@@ -1,0 +1,472 @@
+{
+  "commits": {
+    "pre_refactor": "cb8f2ea",
+    "after_silence_units": "bcf3492",
+    "before_chunk_refactor": "c02dbe5",
+    "after_chunk_refactor": "9b07da5"
+  },
+  "runtime": {
+    "cb8f2ea": {
+      "torch": "2.15.0",
+      "threads": 4,
+      "device": "cpu"
+    },
+    "bcf3492": {
+      "torch": "2.15.0",
+      "threads": 4,
+      "device": "cpu"
+    },
+    "c02dbe5": {
+      "torch": "2.15.0",
+      "threads": 4,
+      "device": "cpu"
+    },
+    "9b07da5": {
+      "torch": "2.15.0",
+      "threads": 4,
+      "device": "cpu"
+    }
+  },
+  "seed": 0,
+  "data": "synthetic Poisson, no data.py",
+  "process": "fresh plain Python process per commit (not pytest)",
+  "count_meaning": "tensors exactly equal (torch.equal) / tensors in the trained network's state_dict",
+  "pairs": {
+    "silence_units refactor": {
+      "from": "cb8f2ea",
+      "to": "bcf3492",
+      "configs": {
+        "gru_dropout": {
+          "count": "6/6",
+          "tensors": {
+            "gru.weight_ih_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.weight_hh_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.bias_ih_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.bias_hh_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            }
+          }
+        },
+        "gru_plain": {
+          "count": "6/6",
+          "tensors": {
+            "gru.weight_ih_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.weight_hh_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.bias_ih_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.bias_hh_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            }
+          }
+        },
+        "transformer_dropout": {
+          "count": "19/19",
+          "tensors": {
+            "pos": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "inp.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "inp.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.self_attn.in_proj_weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.self_attn.in_proj_bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.self_attn.out_proj.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.self_attn.out_proj.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.linear1.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.linear1.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.linear2.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.linear2.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.norm1.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.norm1.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.norm2.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.norm2.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "norm.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "norm.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            }
+          }
+        }
+      }
+    },
+    "chunk_starts/chunk_loss refactor": {
+      "from": "c02dbe5",
+      "to": "9b07da5",
+      "configs": {
+        "gru_dropout": {
+          "count": "6/6",
+          "tensors": {
+            "gru.weight_ih_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.weight_hh_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.bias_ih_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.bias_hh_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            }
+          }
+        },
+        "gru_plain": {
+          "count": "6/6",
+          "tensors": {
+            "gru.weight_ih_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.weight_hh_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.bias_ih_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.bias_hh_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            }
+          }
+        },
+        "transformer_dropout": {
+          "count": "19/19",
+          "tensors": {
+            "pos": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "inp.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "inp.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.self_attn.in_proj_weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.self_attn.in_proj_bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.self_attn.out_proj.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.self_attn.out_proj.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.linear1.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.linear1.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.linear2.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.linear2.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.norm1.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.norm1.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.norm2.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.norm2.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "norm.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "norm.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            }
+          }
+        }
+      }
+    },
+    "both refactors": {
+      "from": "cb8f2ea",
+      "to": "9b07da5",
+      "configs": {
+        "gru_dropout": {
+          "count": "6/6",
+          "tensors": {
+            "gru.weight_ih_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.weight_hh_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.bias_ih_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.bias_hh_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            }
+          }
+        },
+        "gru_plain": {
+          "count": "6/6",
+          "tensors": {
+            "gru.weight_ih_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.weight_hh_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.bias_ih_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "gru.bias_hh_l0": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            }
+          }
+        },
+        "transformer_dropout": {
+          "count": "19/19",
+          "tensors": {
+            "pos": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "inp.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "inp.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.self_attn.in_proj_weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.self_attn.in_proj_bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.self_attn.out_proj.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.self_attn.out_proj.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.linear1.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.linear1.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.linear2.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.linear2.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.norm1.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.norm1.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.norm2.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "enc.layers.0.norm2.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "norm.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "norm.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.weight": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            },
+            "out.bias": {
+              "equal": true,
+              "max_abs_diff": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "all_bit_identical": true
+}
