@@ -435,3 +435,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The lowest-of-generators rule makes an added generator conservative in direction: it can only lower the reported coverage. G3 matches the spread (0.606) and offset share (0.098) but under-reaches the lag-1 autocorrelation (0.921 vs 0.975). Commit 4d0f46a's message wrongly says G3 was added (a failed edit left it out); a387ca7 added G3 and the rerun followed.
 - **Reference:** None — judgment call (validation of the project's own interval method). Evidence: `checks/gate_heterogeneity.json`, `checks/gate_g3_calibration.json`, `checks/bootstrap_coverage.json`.
 - **Revisit if:** another phase's test set differs in size or heterogeneity.
+
+## 2026-11-08 — Claims wording v6: test-trial CIs, H2 bounds, qualifiers where an interval includes 0
+- **Decision:** Phase 1 claims now follow `docs/specs/phase1-claims-wording-v6.md` (sha256 5e754337f582), which replaces v5 (sha256 5d07dfc6959f, unchanged) and adds the trial-bootstrap CIs, the H2 bounds ("PMd bank loss costs at most 0.048 R²; for M1 banks, effects up to ~0.18 can't be ruled out") and "seed SD understates uncertainty; test-trial CIs are 2–9× wider". Margins whose interval includes 0 are qualified: Wiener over the fair template, and the clean cost of dropout training for both deep decoders.
+- **Alternatives:** Keeping v5's point margins is rejected because three of the four now-bootstrapped margins include 0; dropping the margins is rejected because the intervals are informative (Kalman's deficit and the GRU − Wiener gap are resolved).
+- **Rationale:** With 28 test trials, test-trial sampling dominates seed noise, so claims must carry the intervals that measure it.
+- **Reference:** None — judgment call (claims wording for the project's own results). Willa's request, 2026-11-08; evidence `results/bootstrap_cis.csv`, `results/paired_margins.csv`.
+- **Revisit if:** blocked CV (item 9) changes the ranking or the whole-session estimates.
