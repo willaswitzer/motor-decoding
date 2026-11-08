@@ -43,7 +43,9 @@ N_DRAWS = 10
 MODES = ["zeroed", "imputed"]
 WARMUP_BINS = 500
 TRAIN_DROPOUT = 0.5
-SEEDS = [0, 1, 2, 3, 4]
+# Seed 0 chose the deep decoders' sizes on validation, so it is never reported (frozen rule
+# 9; decision log 2026-11-07). Wiener and Kalman are deterministic and get one fit.
+REPORTED_SEEDS = [1, 2, 3, 4, 5]
 DRAW_SEED = 1234
 
 # selected in Experiment A on validation (see results.csv, experiment A)
@@ -55,6 +57,22 @@ CONFIG = {
 }
 DECODERS = ["Wiener", "Kalman", "GRU", "GRU+dropout", "Transformer", "Transformer+dropout"]
 DRAWS_CSV = ROOT / "results" / "channel_loss_random_draws.csv"
+
+# H1 decision rule (decision log, 2026-11-08). Accuracy part: both plain deep decoders'
+# clean test R² exceeds Kalman's by more than SE_MULTIPLIER standard errors (over seeds).
+# At H1_LOSS_FRAC random loss in H1_MODE, compare each deep decoder's kept fraction
+# (lossy R² / clean R², per seed) with Kalman's, paired per draw. Plain part: both plain
+# deep decoders below Kalman by more than SE_MULTIPLIER standard errors. Dropout part:
+# both dropout decoders above Kalman minus SE_MULTIPLIER standard errors (not clearly
+# worse). H1 is supported only if all three parts hold. Kalman is the PVA Kalman selected
+# in Experiment A (CONFIG).
+H1_MODE = "zeroed"
+H1_LOSS_FRAC = 0.5
+H1_REFERENCE = "Kalman"
+H1_PLAIN = ["GRU", "Transformer"]
+H1_DROPOUT = ["GRU+dropout", "Transformer+dropout"]
+SE_MULTIPLIER = 2.0
+H1_CSV = ROOT / "results" / "channel_loss_random_h1.csv"
 MODELS = ROOT / "models"
 
 
@@ -90,7 +108,7 @@ def run(session, quick=False):
     N = X.shape[1]
     print(f"{session['session']}: {N} units | test bins {test.sum()}")
 
-    seeds = SEEDS[:1] if quick else SEEDS
+    seeds = REPORTED_SEEDS[:1] if quick else REPORTED_SEEDS
     n_draws = 2 if quick else N_DRAWS
     rng = np.random.default_rng(DRAW_SEED)
     draws = {p: [rng.choice(N, size=int(round(p * N)), replace=False) for _ in range(n_draws)]
@@ -156,6 +174,191 @@ def summarize(rows):
         z = T[(dec, "zeroed", 0.5)].mean()
         i = T[(dec, "imputed", 0.5)].mean()
         print(f"  {dec:20s} {c:6.3f} | {z:10.3f} {z / c:5.0%} | {i:11.3f} {i / c:5.0%}")
+
+    # H1: paired comparisons with Kalman. Kept fraction in both modes, and the absolute
+    # R² drop as a secondary view; only kept fraction in H1_MODE gets a verdict.
+    all_comparisons = compare_clean_accuracy(rows)
+    print("\n  clean test R² minus Kalman's (SE over seeds only)")
+    for comparison in all_comparisons:
+        print(f"  {comparison['decoder']:20s} {comparison['difference']:+7.3f} "
+              f"(2 SE {comparison['threshold']:.3f}; {comparison['n_seeds']} seeds)")
+    for mode in MODES:
+        for measure in ["kept", "drop"]:
+            comparisons = compare_with_reference(rows, mode, measure)
+            print_comparisons(comparisons, mode, measure)
+            all_comparisons += comparisons
+    print_h1_verdict(rows)
+    save_comparisons(all_comparisons, H1_CSV)
+
+
+def measure_per_draw(rows, decoder, mode, measure):
+    """
+    {seed: array over draws} of one decoder's measure at H1_LOSS_FRAC.
+    measure "kept": R² with the units lost / that seed's clean R².
+    measure "drop": clean R² - R² with the units lost (absolute R² drop).
+    rows: per-draw rows as in results/channel_loss_random_draws.csv (values may be strings).
+    """
+    clean_r2 = {}
+    lossy_r2 = {}
+    for row in rows:
+        if row["decoder"] != decoder or row["mode"] != mode:
+            continue
+        seed = int(row["seed"])
+        loss_frac = float(row["loss_frac"])
+        if loss_frac == 0.0:
+            clean_r2[seed] = float(row["r2"])
+        elif abs(loss_frac - H1_LOSS_FRAC) < 1e-9:
+            lossy_r2.setdefault(seed, []).append((int(row["draw"]), float(row["r2"])))
+
+    per_seed = {}
+    for seed in sorted(lossy_r2):
+        # Order by draw index, so draw k of every decoder is the same unit subset.
+        draws = sorted(lossy_r2[seed])
+        values = []
+        for draw_index, r2 in draws:
+            if measure == "kept":
+                values.append(r2 / clean_r2[seed])
+            else:
+                values.append(clean_r2[seed] - r2)
+        per_seed[seed] = np.array(values)
+    return per_seed
+
+
+def compare_with_reference(rows, mode, measure):
+    """
+    Each deep decoder's measure minus Kalman's, paired per draw, with its standard error.
+    Returns one dict per deep decoder: mode, measure, decoder, n_seeds, n_draws,
+    difference, se, threshold (SE_MULTIPLIER x se).
+
+    For seed s and draw k: diff(s, k) = measure(decoder, s, k) - measure(Kalman, k); the
+    same 10 unit subsets are used for every decoder, so pairing by draw cancels the
+    difficulty of a draw that is shared by both. d_s = mean over draws of diff(s, k).
+    difference = mean of d_s over seeds.
+    SE = sqrt(var_draws / n_draws + var_seeds(d_s) / n_seeds), where var_draws is the
+    sample variance of diff(s, k) over draws, averaged over seeds. Draws are shared across
+    seeds, so averaging over seeds does not shrink the draw term.
+    """
+    reference_per_seed = measure_per_draw(rows, H1_REFERENCE, mode, measure)
+    # Kalman is deterministic: one fit, whatever its seed label.
+    reference = list(reference_per_seed.values())[0]
+
+    comparisons = []
+    for decoder in H1_PLAIN + H1_DROPOUT:
+        per_seed = measure_per_draw(rows, decoder, mode, measure)
+        if len(per_seed) == 0:
+            continue
+        seed_differences = []
+        draw_variances = []
+        for seed in sorted(per_seed):
+            paired = per_seed[seed] - reference
+            seed_differences.append(paired.mean())
+            draw_variances.append(paired.var(ddof=1))
+        n_seeds = len(seed_differences)
+        n_draws = len(reference)
+        var_draws = float(np.mean(draw_variances))
+        if n_seeds > 1:
+            var_seeds = float(np.var(seed_differences, ddof=1))
+        else:
+            var_seeds = 0.0
+        difference = float(np.mean(seed_differences))
+        se = float(np.sqrt(var_draws / n_draws + var_seeds / n_seeds))
+        comparisons.append({"mode": mode, "measure": measure, "decoder": decoder,
+                            "n_seeds": n_seeds, "n_draws": n_draws,
+                            "difference": round(difference, 4), "se": round(se, 4),
+                            "threshold": round(SE_MULTIPLIER * se, 4)})
+    return comparisons
+
+
+def print_comparisons(comparisons, mode, measure):
+    """One line per deep decoder: difference from Kalman and its 2 SE threshold."""
+    if measure == "kept":
+        meaning = "kept fraction minus Kalman's; negative = keeps less (more fragile)"
+    else:
+        meaning = "absolute R² drop minus Kalman's; positive = drops more"
+    print(f"\n  {mode}, {int(H1_LOSS_FRAC * 100)}% loss, {meaning}")
+    for comparison in comparisons:
+        print(f"  {comparison['decoder']:20s} {comparison['difference']:+7.3f} "
+              f"(2 SE {comparison['threshold']:.3f}; {comparison['n_seeds']} seeds x "
+              f"{comparison['n_draws']} draws)")
+
+
+def compare_clean_accuracy(rows):
+    """
+    Each plain deep decoder's clean test R² minus Kalman's.
+    Returns one dict per H1_PLAIN decoder: decoder, n_seeds, difference, se, threshold.
+    d_s = clean R²(decoder, seed s) - clean R²(Kalman); Kalman is deterministic (one fit).
+    SE = sqrt(var_seeds(d_s) / n_seeds): seeds only, not test-trial sampling (the
+    trial-level bootstrap, backlog item 11, is the fuller check).
+    """
+    clean_r2 = {}
+    for row in rows:
+        if row["mode"] == "zeroed" and float(row["loss_frac"]) == 0.0:
+            clean_r2.setdefault(row["decoder"], {})[int(row["seed"])] = float(row["r2"])
+    reference = list(clean_r2[H1_REFERENCE].values())[0]
+
+    comparisons = []
+    for decoder in H1_PLAIN:
+        seed_differences = []
+        for seed in sorted(clean_r2[decoder]):
+            seed_differences.append(clean_r2[decoder][seed] - reference)
+        n_seeds = len(seed_differences)
+        if n_seeds > 1:
+            se = float(np.sqrt(np.var(seed_differences, ddof=1) / n_seeds))
+        else:
+            se = 0.0
+        comparisons.append({"mode": "clean", "measure": "r2", "decoder": decoder,
+                            "n_seeds": n_seeds, "n_draws": 1,
+                            "difference": round(float(np.mean(seed_differences)), 4),
+                            "se": round(se, 4), "threshold": round(SE_MULTIPLIER * se, 4)})
+    return comparisons
+
+
+def print_h1_verdict(rows):
+    """
+    The H1 verdict (decision log, 2026-11-08). Accuracy part: every H1_PLAIN decoder's
+    clean R² minus Kalman's > 2 SE. Plain part (H1_MODE, kept fraction): every H1_PLAIN
+    decoder's difference < -2 SE. Dropout part: every H1_DROPOUT decoder's difference
+    > -2 SE. Supported only if all three parts hold.
+    """
+    accuracy_holds = True
+    for comparison in compare_clean_accuracy(rows):
+        if not comparison["difference"] > comparison["threshold"]:
+            accuracy_holds = False
+
+    comparisons = compare_with_reference(rows, H1_MODE, "kept")
+    by_decoder = {}
+    for comparison in comparisons:
+        by_decoder[comparison["decoder"]] = comparison
+    for decoder in H1_PLAIN + H1_DROPOUT:
+        if decoder not in by_decoder:
+            raise ValueError(f"no {decoder} rows in {H1_MODE} mode: cannot compute the H1 verdict")
+
+    plain_holds = True
+    for decoder in H1_PLAIN:
+        if not by_decoder[decoder]["difference"] < -by_decoder[decoder]["threshold"]:
+            plain_holds = False
+    dropout_holds = True
+    for decoder in H1_DROPOUT:
+        if not by_decoder[decoder]["difference"] > -by_decoder[decoder]["threshold"]:
+            dropout_holds = False
+
+    if accuracy_holds and plain_holds and dropout_holds:
+        verdict = "supported"
+    else:
+        verdict = "not supported"
+    print(f"  H1 verdict (vs {H1_REFERENCE}; {H1_MODE}, {int(H1_LOSS_FRAC * 100)}% loss, kept fraction): "
+          f"{verdict} (plain decoders clearly more accurate when clean: {accuracy_holds}; "
+          f"plain decoders clearly more fragile: {plain_holds}; "
+          f"dropout decoders not clearly more fragile: {dropout_holds})")
+
+
+def save_comparisons(comparisons, path):
+    """Write compare_with_reference output (one row per mode x measure x decoder) to a CSV."""
+    with open(path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=list(comparisons[0]))
+        writer.writeheader()
+        writer.writerows(comparisons)
+    print(f"  H1 comparisons saved to {path}")
 
 
 def plot_figure(rows, session_name):
