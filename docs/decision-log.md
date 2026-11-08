@@ -414,3 +414,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** H6 predicts the reverse of H3 during the delay, so it reuses item 13's equal-size, rate-matched sets; the kinematic control guards against decoding small delay-period hand movements.
 - **Reference:** None — judgment call (evaluation design for the project's own hypothesis). Willa's choices, phase-1 review, 2026-11-08.
 - **Revisit if:** item 9's fold definition changes, or many trials have delay-period speed above 5 cm/s.
+
+## 2026-11-08 — Trial-level CIs and blocked CV (items 9, 11, 34) frozen before any result
+- **Decision:** Items 9, 11 and 34 follow `docs/specs/uncertainty-and-blocked-cv-v1.md` (sha256 f2a5d00e2e05): 2,000-resample trial bootstrap CIs (seed-mean primary, trials-and-seeds joint secondary), a coverage gate at our size (coverage printed next to every CI if below 90%), and blocked 5-fold CV with a 1.2 s purge and training chunks barred from excluded bins. Deep > linear holds if both deep decoders beat both linear decoders in every fold.
+- **Alternatives:** A 1 s purge is rejected because it omits the 200 ms smoothing kernel; including the dropout variants in CV is rejected (item 9 asks about the ranking); switching CI method after seeing coverage is rejected.
+- **Rationale:** The seed SD covers training noise only, and 28 test trials leave test-trial sampling unmeasured; time-contiguous folds separate nonstationarity from decoder differences, and the purge and chunk rule keep test-period spikes out of every training input.
+- **Reference:** None — judgment call (evaluation design for the project's own results). Willa's confirmations, 2026-11-08.
+- **Revisit if:** the coverage gate fails badly, or a fit is found that pairs bins across a gap.

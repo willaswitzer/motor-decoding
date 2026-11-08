@@ -1,6 +1,6 @@
 # Trial-level uncertainty and blocked CV (backlog items 9, 11, 34) — v1
 
-DRAFT, not yet cited: frozen only once a decision-log entry cites it with its SHA-256 (after Willa confirms the items marked †). Fixed before any bootstrap or fold result. These intervals are reported next to the frozen H1 and H2 verdicts and never re-decide them.
+Frozen once cited (decision log 2026-11-08, after Willa confirmed the purge, the coverage threshold and the chunk fix). Fixed before any bootstrap or fold result. These intervals are reported next to the frozen H1 and H2 verdicts and never re-decide them.
 
 **Data:** day 0, bin-end labels, 182 rewarded trials, 20 ms bins (about 283 bins per trial).
 
@@ -18,7 +18,7 @@ DRAFT, not yet cited: frozen only once a decision-log entry cites it with its SH
 3. GRU − fair template on test bins after the go cue with true speed > 10 cm/s (post hoc, 515 bins; 0.874 vs 0.883).
 4. H2 effect-size bound: for each decoder and bank, the same-array effect from `channel_loss_structured`, with the upper end of its CI reported, so a "not supported" bank reads as "effect below X".
 
-**Bootstrap coverage gate (run and reported before any real CI):** simulated test sets at our size: 28 trials, 283 bins per trial, 8 targets (3–4 trials each), true velocity from a smooth per-target profile plus trial-level variation, and decoder error with within-trial autocorrelation and a per-trial offset, scaled so the population R² is about 0.78. The true value is the R² on 2,000 simulated trials from the same generator. 1,000 simulated test sets, each with the 2,000-resample percentile CI; coverage = fraction containing the true value, with its binomial SE. † If coverage is below 90%, the measured coverage is printed next to every CI in this spec; the method is not changed after seeing it.
+**Bootstrap coverage gate (run and reported before any real CI):** simulated test sets at our size: 28 trials, 283 bins per trial, 8 targets (3–4 trials each), true velocity from a smooth per-target profile plus trial-level variation, and decoder error with within-trial autocorrelation and a per-trial offset, scaled so the population R² is about 0.78. The true value is the R² on 2,000 simulated trials from the same generator. 1,000 simulated test sets, each with the 2,000-resample percentile CI; coverage = fraction containing the true value, with its binomial SE. If coverage is below 90%, the measured coverage is printed next to every CI in this spec; the method is not changed after seeing it.
 
 ## Part B — blocked 5-fold CV (item 9; also H6's folds)
 
@@ -26,9 +26,9 @@ DRAFT, not yet cited: frozen only once a decision-log entry cites it with its SH
 
 **Per test fold k:** validation (early stopping only) is the 27 trials (15% of 182) immediately before fold k; for fold 1, the 27 trials immediately after it. Training is every remaining trial.
 
-**Purge:** † training and validation bins less than 1.2 s (60 bins) after the end of any block that is not their own are dropped. 1.2 s = the longest input history (Transformer window 50 bins = 1.0 s) plus the causal smoothing kernel (4 SD = 10 bins = 200 ms); Wiener's history is 40 bins + 10 = 1.0 s. Test bins are never dropped (their history reaching back into training data is ordinary online decoding).
+**Purge:** training and validation bins less than 1.2 s (60 bins) after the end of any block that is not their own are dropped. 1.2 s = the longest input history (Transformer window 50 bins = 1.0 s) plus the causal smoothing kernel (4 SD = 10 bins = 200 ms); Wiener's history is 40 bins + 10 = 1.0 s. Test bins are never dropped (their history reaching back into training data is ordinary online decoding).
 
-**Training chunks:** a GRU or Transformer training chunk may contain only training bins and inter-trial gap bins outside the purge; it may not contain any validation, test or purged bin. This needs the `chunk_starts` change listed under "Code preconditions".
+**Training chunks:** a GRU or Transformer training chunk may contain only training bins and inter-trial gap bins outside the purge; it may not contain any validation, test or purged bin. This needs the `chunk_starts` change listed under "Code preconditions". Likewise, Kalman's state-transition fit uses only (t, t+1) pairs where both bins are training bins and adjacent in time, and no Wiener or Kalman training row's lag window reaches an excluded bin.
 
 **Refit per fold on that fold's training bins only:** the 0.5 Hz unit filter, the z-scoring of inputs and targets (already inside every decoder's `fit`, from the training mask), and Wiener's and Kalman's fits.
 
@@ -40,7 +40,7 @@ DRAFT, not yet cited: frozen only once a decision-log entry cites it with its SH
 
 ## Code preconditions (each a checkpointed piece)
 
-1. `decoders/rnn.py::chunk_starts` takes the set of excluded bins (validation, test, purge). With the Experiment A masks it must return exactly the current starts (bit-identity check on cached models; existing cache entries kept through `docs/source-overrides.json`, as in batch A).
+1. `decoders/rnn.py::chunk_starts` takes the set of excluded bins (validation, test, purge). A unit test on a synthetic mask with a gap requires that no chunk contains an excluded bin and fails on the current function. With the Experiment A masks it must return exactly the current starts (bit-identity check on cached models; existing cache entries kept through `docs/source-overrides.json`, as in batch A). The same piece audits every fit that pairs consecutive bins or stacks lags (Kalman's transition pairs; Wiener and Kalman lag stacking): a synthetic gapped mask, a test that fails on a mutant, and bit-identity on the Experiment A masks.
 2. Fold construction test: folds disjoint, contiguous, covering every trial; train, validation and test never overlap; no training or validation bin within 60 bins after another block; no training chunk containing an excluded bin.
 3. Bootstrap known-answer test (the coverage gate above) and a paired-bootstrap test (identical sides give a zero-width CI at 0).
 
