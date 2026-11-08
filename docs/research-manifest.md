@@ -6,6 +6,14 @@
 - `docs/plan.md` — the plan (exported 2026-11-07): source of truth for experiment letters A–J and hypotheses H1–H11. No separate architecture file.
 - `README.md` — the pre-registration record: H1–H5 as written 2026-11-07, data version, fixed analysis choices. Before any phase that tests H6–H11 runs, that hypothesis is added to the README, dated. README's experiment table and scope still show the old A–E plan (speech and human data are now in scope); update when H6 is added.
 
+## Plan sync
+- `docs/plan.md` is exported from a claude.ai plan doc that also holds the application strategy, which stays out of this repo. Any change to the plan is made in `docs/plan.md` and reported to Willa, who syncs the doc.
+
+## Constraints (recorded 2026-11-07)
+- **Disk.** Do not download speech data (11.6 GB) or NSD until Willa has an external SSD. All 22 subject-M CO sessions (the cross-day drift data) are already in `data/sub-M`, 2.7 GB. FALCON M2 data (`~/falcon-challenge/data`, 6.2 GB) can be re-downloaded and may be deleted to free space.
+- **NSD access.** The data access form was submitted 2026-11-07. Experiment I uses subject 1 only: prepared betas, visual ROIs, expdesign and stimuli.
+- **Compute.** The laptop CPU covers everything so far. LFADS, foundation models, speech and NSD go to Kaggle (about 30 free GPU h/week) and Colab.
+
 ## Phase → slug mapping
 Plan renumbered 2026-11-07. Letters live only here and in the decision log/notebook; every committed file name and the `experiment` column of `results.csv` use the slug (research-standards §7).
 
