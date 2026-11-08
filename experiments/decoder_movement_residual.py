@@ -6,10 +6,12 @@ decoders, as defined in the decision log on 2026-11-08 before any result.
     nothing is retrained). Day 0, bin-end labels, the decoders' test bins.
   - Movement-only R²: each decoder scored on test bins whose TRUE speed exceeds 10 cm/s
     (primary) and 5 cm/s (sensitivity), the same subsets as the template rows.
-  - Within-target residual R²: T is the committed oracle template prediction (per-target
-    mean training velocity aligned to each trial's movement onset; template_baseline.py).
-    Residual truth = v - T, residual prediction = yhat - T, scored on all test bins and on
-    the true-speed movement subsets. Replaying the template (yhat = T) scores <= 0 by
+  - Within-target residual R²: T is the oracle template prediction (per-target mean
+    training velocity aligned to each trial's movement onset; template_baseline.py),
+    zeroed before the go bin (amendment 2026-11-08: the oracle's pre-go predictions are
+    the template's own error, which any decoder predicting ~0 there would "explain").
+    Residual truth = v - T, residual prediction = yhat - T. Primary: post-go-cue test bins
+    and the true-speed movement subsets; secondary: all test bins. Replaying the template (yhat = T) scores <= 0 by
     construction; a decoder's residual R² is trial-specific velocity decoded beyond target
     and onset timing. The oracle uses test-trial onset only to define T; the decoders
     never see it.
@@ -32,21 +34,35 @@ MOVING_SPEEDS = template.MOVING_SPEEDS     # [10.0, 5.0] cm/s, as for the templa
 ORACLE_NAME = template.VARIANTS["oracle"]
 
 
-def subsets(velocity, test):
-    """{subset name: boolean mask}: all test bins, and test bins with TRUE speed above each
-    MOVING_SPEEDS threshold."""
+PRIMARY_RESIDUAL_SUBSETS = ["post_go", "moving_above_10cms", "moving_above_5cms"]
+
+
+def post_go_mask(table, test_ids, n_bins):
+    """Test bins from their trial's go bin on (the go bin included)."""
+    mask = np.zeros(n_bins, bool)
+    for trial_id in test_ids:
+        trial = table[trial_id]
+        mask[trial["bins"][trial["bins"] >= trial["go_bin"]]] = True
+    return mask
+
+
+def subsets(velocity, test, post_go=None):
+    """{subset name: boolean mask}: all test bins, test bins from the go bin on (if
+    post_go is given), and test bins with TRUE speed above each MOVING_SPEEDS threshold."""
     speed = np.linalg.norm(velocity, axis=1)
     masks = {"all": test}
+    if post_go is not None:
+        masks["post_go"] = test & post_go
     for threshold in MOVING_SPEEDS:
         masks[f"moving_above_{int(threshold)}cms"] = test & (speed > threshold)
     return masks
 
 
 def movement_scores(velocity, prediction, masks):
-    """Item 26: metrics of the prediction on each movement subset (not on "all")."""
+    """Item 26: metrics of the prediction on each movement subset (not "all" or "post_go")."""
     scores = {}
     for name, mask in masks.items():
-        if name != "all":
+        if name.startswith("moving"):
             scores[name] = dict(metrics(velocity[mask], prediction[mask]), n_bins=int(mask.sum()))
     return scores
 
@@ -64,14 +80,14 @@ def residual_scores(velocity, prediction, reference, masks):
     return scores
 
 
-def oracle_reference(session, velocity, train, test):
-    """The committed oracle template prediction T [T_bins, 2] on the test trials."""
-    table = template.trial_table(session)
-    train_ids = template.trial_ids_in(session, train)
-    test_ids = template.trial_ids_in(session, test)
+def oracle_reference(table, velocity, train_ids, test_ids):
+    """
+    The reference T [T_bins, 2]: the oracle template (onset-aligned, training trials only)
+    on the test trials, zero before each trial's go bin. Returns (T, onset fallbacks).
+    """
     aligned, n_fallbacks = template.alignment_bins(table, velocity, "oracle")
     templates = template.build_templates(velocity, table, aligned, train_ids)
-    reference = template.predict(templates, table, aligned, test_ids, len(velocity))
+    reference = template.predict(templates, table, aligned, test_ids, len(velocity), zero_before_go=True)
     return reference, n_fallbacks
 
 
@@ -91,12 +107,15 @@ def decoder_predictions(session, features, velocity, train, val, keep):
 
 
 def log_scores(session, experiment, decoder, seed, scores, extra):
+    """One row per subset; residual rows record whether the subset is primary."""
     for condition, values in scores.items():
         rounded = {}
         for key, value in values.items():
             if key != "n_bins":
                 rounded[key] = round(value, 4)
         params = dict(extra, n_bins=values["n_bins"])
+        if experiment == "within_target_residual":
+            params["primary"] = condition in PRIMARY_RESIDUAL_SUBSETS
         log_result({"experiment": experiment, "session": session["session"], "decoder": decoder,
                     "condition": condition, "seed": seed, "split": "test", "params": json.dumps(params),
                     **rounded})
@@ -107,8 +126,14 @@ def run(session):
     train, val, test = split_trials(session["trial_ids"])
     keep = active_units(session["spikes"], train, session["bin_size"], channel_loss.MIN_RATE_HZ)
     features = causal_gaussian_smooth(session["spikes"][:, keep], channel_loss.SMOOTH_SD_BINS)
-    masks = subsets(velocity, test)
-    reference, n_fallbacks = oracle_reference(session, velocity, train, test)
+    table = template.trial_table(session)
+    train_ids = template.trial_ids_in(session, train)
+    test_ids = template.trial_ids_in(session, test)
+    post_go = post_go_mask(table, test_ids, len(velocity))
+    masks = subsets(velocity, test, post_go)
+    reference, n_fallbacks = oracle_reference(table, velocity, train_ids, test_ids)
+    # The reference must be exactly zero on every pre-go test bin.
+    assert np.all(reference[test & ~post_go] == 0.0)
     bin_counts = []
     for name, mask in masks.items():
         bin_counts.append(f"{name} {int(mask.sum())}")
@@ -116,15 +141,16 @@ def run(session):
           f"{', '.join(bin_counts)} | oracle onset fallbacks {n_fallbacks}")
 
     # Template replay: residual prediction is 0, the reference point for item 33.
+    reference_note = "oracle template, zero before the go bin"
     log_scores(session, "within_target_residual", ORACLE_NAME, 0,
-               residual_scores(velocity, reference, reference, masks), {"reference": "oracle template"})
+               residual_scores(velocity, reference, reference, masks), {"reference": reference_note})
 
     collected = {}
     for (decoder, seed), prediction in decoder_predictions(session, features, velocity, train, val, keep).items():
         movement = movement_scores(velocity, prediction, masks)
         residual = residual_scores(velocity, prediction, reference, masks)
         log_scores(session, "movement_only_r2", decoder, seed, movement, {})
-        log_scores(session, "within_target_residual", decoder, seed, residual, {"reference": "oracle template"})
+        log_scores(session, "within_target_residual", decoder, seed, residual, {"reference": reference_note})
         for condition, values in movement.items():
             collected.setdefault(("movement", decoder, condition), []).append(values["r2"])
         for condition, values in residual.items():
