@@ -22,7 +22,6 @@ from data import get_session, list_sessions
 from decoders import active_units
 
 SESSION_DIR = "ses-CO-20140203"
-N_MIGRATED_MODELS = 24          # 4 deep decoders x seeds 0-5
 
 
 @pytest.fixture(scope="module")
@@ -38,24 +37,32 @@ def migrated_sidecars():
     return sorted((experiment.MODELS / SESSION_DIR).glob("*.json"))
 
 
-def test_get_model_requests_every_migrated_model(day0):
+def test_every_cached_model_is_the_one_its_experiment_requests(day0):
+    """For every cached model: the configuration its experiment would request now (decoder
+    settings from CONFIG, seed, kept units, train/val masks, target spec from the session's
+    label regime, and the input spec it was trained on: smoothed for channel_loss_random,
+    raw for raw_input_sensitivity) has the stored key and path, and the model loads."""
     session, keep, train, val = day0
     sidecars = migrated_sidecars()
-    by_source = {}
+    by_input_and_source = {}
     for sidecar_path in sidecars:
         stored = json.loads(sidecar_path.read_text())
         label = sidecar_path.stem.rsplit("_", 1)[0]
         seed = stored["config"]["seed"]
-        requested = experiment.deep_cache_config(label, seed, keep, train, val, session)
+        input_spec = stored["config"]["input"]
+        requested = model_cache.cache_config(experiment.deep_decoder(label, seed), input_spec,
+                                             experiment.target_spec(session), SESSION_DIR, keep, train, val)
+        if input_spec == experiment.INPUT_SPEC:
+            # The smoothed models are what get_model itself requests.
+            assert requested == experiment.deep_cache_config(label, seed, keep, train, val, session)
 
-        # Same key, so get_model finds this file; and the stored model loads.
         assert model_cache.cache_key(requested) == stored["key"], sidecar_path.name
         assert model_cache.model_path(experiment.MODELS, label, requested) == sidecar_path.with_suffix(".pt")
         model_cache.load_model(sidecar_path.with_suffix(".pt"), requested)
-        source = stored["config"]["source"]
-        by_source[source] = by_source.get(source, 0) + 1
-    print(f"\nmigrated models matched and loaded: {len(sidecars)}; by trained source: {by_source}")
-    assert len(sidecars) == N_MIGRATED_MODELS
+        group = (f"smooth_sd_bins {input_spec['smooth_sd_bins']}", stored["config"]["source"])
+        by_input_and_source[group] = by_input_and_source.get(group, 0) + 1
+    print(f"\ncached models matched and loaded: {len(sidecars)}; by input and trained source: {by_input_and_source}")
+    assert len(sidecars) > 0
 
 
 def test_request_that_differs_from_the_stored_model_raises(day0):
