@@ -106,3 +106,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The rule-3 amendment gave deep decoders smoothed inputs; this checks that H1 does not depend on it. It uses one seed, so the SE covers draws only. In imputed mode on raw bins the plain GRU is no longer below Kalman (+0.022, 2·SE 0.024).
 - **Reference:** `results/raw_input_sensitivity.csv`; `results.csv` experiment `raw_input_sensitivity`, commit 3e6b748 (rows in 9dc1b62); smoothed values checked 9/9 against committed channel_loss_random rows.
 - **Revisit if:** a multi-seed raw-bin run disagrees.
+
+## 2026-11-08 — Finding: bin-end labels change linear decoders by < 0.005 R²; the deep-decoder effect is not resolved by one seed
+- **Decision:** Test R², bin-center vs bin-end labels, day 0, Experiment A settings (seed 1 for deep decoders): Wiener 0.5820 → 0.5779 (−0.0041); Kalman 0.4313 → 0.4285 (−0.0028); GRU 0.7657 → 0.7870 (+0.0213); Transformer 0.6930 → 0.7038 (+0.0108). Val R²: Wiener −0.0039, Kalman −0.0027, GRU −0.0035, Transformer +0.0001. The test ranking is unchanged (GRU > Transformer > Wiener > Kalman).
+- **Alternatives:** Not applicable (result).
+- **Rationale:** For Wiener and Kalman the label change is the only change, and the cost of removing future spikes is below 0.005 R². For the deep decoders the bin-end model is a new training run, so its test difference mixes the label effect with seed-to-seed training variance (seed SD about 0.01 for GRU). The test increase is in the direction future-spike removal cannot cause, while val R² falls slightly. One seed therefore does not resolve the deep-decoder effect. The criterion "both effects < 0.005 with identical rankings" is met for the linear decoders and not shown for the deep ones.
+- **Reference:** `checks/bin_timing.py` (supersedes `checks/bin_timing_wiener.py`).
+- **Revisit if:** a multi-seed bin-end run of the deep decoders, or the fix-now rerun, gives different numbers.
