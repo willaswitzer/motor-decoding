@@ -4,11 +4,12 @@ Decoders for 2D hand velocity from monkey motor cortex, and a measurement of how
 
 **Status (2026-11-08):** Phase 1 (Experiment A baselines, Experiment D channel loss) done on day 0, with strictly causal labels (kinematics at bin ends). Next: bootstrap CIs and blocked CV (items 9/11/34), then phase B.
 
-**Phase 1 results (day 0 only; wording fixed in `docs/specs/phase1-claims-wording-v2.md` until trial-level CIs exist; every absolute test R² is on the final 15% of the session):**
+**Phase 1 results (offline; day 0 only; wording fixed in `docs/specs/phase1-claims-wording-v3.md` until trial-level CIs exist; every absolute test R² is on the final 15% of the session):**
+- **Scope:** All results are offline: decoders replay recorded spikes and predict recorded hand velocity. Causality and streaming latency show the decoders could run online, not how well they would perform online. "Robustness" means offline robustness to simulated silencing of sorted units, not closed-loop robustness to real electrode failure.
 - **H1:** On one session (28 test trials), plain deep decoders lost more of their accuracy than a Kalman filter when half the units silently read zero (GRU kept 24% of its clean R², Kalman 47%); channel-dropout training kept 68%. The decision rule was written after seeing seeds 0–4, and the uncertainty shown covers training seeds and draws, not test-trial sampling.
 - **Ranking:** both deep decoders beat both linear decoders on this session.
 - **H2:** No detectable effect of bank loss beyond random loss within the same array on one session; underpowered to rule out a modest effect.
-- **Kalman baseline:** The Kalman filter uses the standard PVA state, was tuned on validation, and its implementation is verified on simulated data; it still scores below a no-neural task-structure template on this session, consistent with the limits of a linear-Gaussian model on this task. H1's fragility result holds against both Kalman and Wiener.
+- **Kalman baseline:** The Kalman filter uses the standard PVA state, was tuned on validation, and its implementation is verified on simulated data; it still scores below a no-neural task-structure template on this session, consistent with the limits of a linear-Gaussian model on this task. H1's fragility result holds against both Kalman and Wiener. Its last place is an offline result: velocity Kalman decoders are standard in closed-loop BCIs, and the ranking may differ in closed loop (Experiment J). Imputed-mode results assume the dead units are known, an upper bound for a detector-based system.
 - Day 0 only: no claim about other days or monkeys yet. The test set is the last 15% of the session by time, so within-session nonstationarity is confounded with decoder differences until blocked CV (item 9) reports.
 
 ## Question

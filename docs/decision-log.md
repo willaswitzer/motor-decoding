@@ -368,3 +368,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** More movement and less hold raise full-trial R², whose denominator is the velocity variance, without any reach being easier to decode; recording drift would lower moving-bin R² on the later block, which is not seen. Target 2 has a single test trial.
 - **Reference:** `checks/split_difficulty.py`, output `checks/split_difficulty.json`.
 - **Revisit if:** blocked CV (item 9) shows block-to-block variation larger than this.
+
+## 2026-11-08 — Phase 1 claims wording v3: offline-only scope, Kalman ranking and imputed-mode caveats
+- **Decision:** Phase 1 claims now follow `docs/specs/phase1-claims-wording-v3.md` (sha256 59ba15b6824d), which replaces `docs/specs/phase1-claims-wording-v2.md` (sha256 09653af4337c). It adds that all results are offline, that the Kalman filter's last place is an offline result, and that imputed-mode results are an upper bound for a detector-based system.
+- **Alternatives:** Implying closed-loop performance from causality, latency or offline robustness is rejected; Experiment J and items 16 and 17 are where those claims would be earned.
+- **Rationale:** Closed-loop work treats the velocity Kalman filter as the standard and finds it beats the static linear decoder (Gilja 2012 and Sussillo 2012, read from author manuscripts), the reverse of our offline order. The Cunningham 2011 clause stays marked unverified until the paper can be read.
+- **Reference:** L6, L7 and L9 in `docs/library.md`; phase-1 review, question 4 (Willa's wording).
+- **Revisit if:** Cunningham 2011 is read, or Experiment J reports.
