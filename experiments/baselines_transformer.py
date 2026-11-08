@@ -15,7 +15,7 @@ import time
 
 import numpy as np
 
-from common import FIGURES, RESULTS, log_result, metrics, split_trials, start_run
+from common import FIGURES, QUICK_DIR, RESULTS, log_result, metrics, split_trials, start_run
 from decoders import active_units, causal_gaussian_smooth
 from decoders.transformer import TransformerDecoder
 
@@ -142,5 +142,8 @@ if __name__ == "__main__":
     ap.add_argument("--session", type=int, default=0)
     ap.add_argument("--quick", action="store_true", help="1 seed, 2 sizes: check it runs")
     args = ap.parse_args()
-    start_run([FIGURES / "baselines_all.png"], allow_dirty=args.allow_dirty)
+    # A smoke test writes nothing into results.csv, results/ or figures/.
+    if args.quick:
+        FIGURES = QUICK_DIR
+    start_run([FIGURES / "baselines_all.png"], allow_dirty=args.allow_dirty, quick=args.quick)
     run(get_session(list_sessions().path[args.session]), quick=args.quick)

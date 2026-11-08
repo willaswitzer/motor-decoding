@@ -16,6 +16,9 @@ sys.path.insert(0, str(ROOT))   # so experiments can `import data` and `from dec
 
 RESULTS = ROOT / "results.csv"
 FIGURES = ROOT / "figures"
+# --quick smoke tests write every output here (rows, draws, verdict CSVs, figures), so a
+# smoke test can never enter results.csv, results/ or figures/. scratch/ is gitignored.
+QUICK_DIR = ROOT / "scratch" / "quick"
 
 
 def split_trials(trial_ids, frac=(0.70, 0.15, 0.15)):
@@ -58,7 +61,24 @@ def _dirty_paths(allowed):
     return dirty
 
 
-def start_run(outputs, allow_dirty=False):
+# True once start_run(quick=True) has been called; verdict lines are then prefixed.
+_quick_run = [False]
+
+
+def verdict_prefix():
+    """'QUICK RUN: NOT A RESULT ' in a --quick run, else ''; printed before every verdict."""
+    if _quick_run[0]:
+        return "QUICK RUN: NOT A RESULT "
+    else:
+        return ""
+
+
+def quick_path(path):
+    """Where a --quick run writes the output that a full run writes to `path`."""
+    return QUICK_DIR / Path(path).name
+
+
+def start_run(outputs, allow_dirty=False, quick=False):
     """
     Call once at the start of every run that logs results (full or --quick).
     outputs: paths (absolute or repo-relative) the run itself writes; results.csv is
@@ -66,7 +86,15 @@ def start_run(outputs, allow_dirty=False):
     allow_dirty: the explicit override for quick checks. Without it, a run refuses to
         start unless the working tree is fully clean, results.csv included, so a run can
         never start on top of uncommitted code or leftover uncommitted rows.
+    quick: route log_result rows to scratch/quick/quick_results.csv instead of
+        results.csv (the script routes its other outputs with quick_path).
     """
+    global RESULTS
+    _quick_run[0] = quick
+    if quick:
+        QUICK_DIR.mkdir(parents=True, exist_ok=True)
+        RESULTS = QUICK_DIR / "quick_results.csv"
+        print(f"  quick run: every output goes to {QUICK_DIR}")
     dirty = _dirty_paths(set())
     if len(dirty) > 0:
         if allow_dirty:

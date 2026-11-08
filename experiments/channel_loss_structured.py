@@ -31,7 +31,7 @@ import time
 
 import numpy as np
 
-from common import FIGURES, ROOT, log_result, metrics, split_trials, start_run
+from common import FIGURES, QUICK_DIR, ROOT, log_result, metrics, quick_path, split_trials, start_run, verdict_prefix
 from decoders import active_units, causal_gaussian_smooth
 from channel_loss_random import (DECODERS, MIN_RATE_HZ, MODES, SMOOTH_SD_BINS,
                                 TRAIN_DROPOUT, WARMUP_BINS, get_model)
@@ -320,7 +320,7 @@ def print_h2_verdict(draw_rows):
         verdict = "supported"
     else:
         verdict = "not supported"
-    print(f"  H2 verdict ({H2_MODE}, control {H2_CONTROL}): {verdict} ({n_supporting}/{n_decoders} "
+    print(f"  {verdict_prefix()}H2 verdict ({H2_MODE}, control {H2_CONTROL}): {verdict} ({n_supporting}/{n_decoders} "
           f"decoders with at least {MIN_POSITIVE_BANKS} positive banks; needs {MIN_SUPPORTING_DECODERS})")
 
 
@@ -409,5 +409,10 @@ if __name__ == "__main__":
         plot_figure(rows, get_session(list_sessions().path[args.session])["session"])
     else:
         from data import get_session, list_sessions
-        start_run([DRAWS_CSV, H2_CSV, FIGURES / "channel_loss_structured.png"], allow_dirty=args.allow_dirty)
+        # A smoke test writes nothing into results.csv, results/ or figures/.
+        if args.quick:
+            DRAWS_CSV = quick_path(DRAWS_CSV)
+            H2_CSV = quick_path(H2_CSV)
+            FIGURES = QUICK_DIR
+        start_run([DRAWS_CSV, H2_CSV, FIGURES / "channel_loss_structured.png"], allow_dirty=args.allow_dirty, quick=args.quick)
         run(get_session(list_sessions().path[args.session]), quick=args.quick)
