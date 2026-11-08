@@ -280,3 +280,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Frozen rule 10 requires one extension at a grid edge with a < 0.01 val R² stopping test; both selections were at an edge without it (review mistake 4). r_shrink 1.0 makes the observation-noise matrix fully diagonal, the top of its valid range [0, 1]; if 1.0 wins it is a true boundary, not a gap.
 - **Reference:** None — judgment call (applies the project's own frozen rule 10).
 - **Revisit if:** the check is rerun on another session.
+
+## 2026-11-08 — Finding: grid-edge check passes; Wiener n_lags 40 and Kalman r_shrink 0.5 stand (frozen rule 10)
+- **Decision:** Validation only, bin-end labels, 9,831 validation bins, test untouched; rule fixed before running (7b94268). Wiener best@50 lags (α re-selected, 1e5) minus best@40 (α 1e5): 0.4971 − 0.4977 = −0.001. Kalman (pva; lag and q re-selected) best@r_shrink 0.75 minus best@0.5: −0.004; best@1.0 minus best@0.5: −0.023. No difference reaches +0.010, so neither grid is extended; frozen rule 10 is satisfied for both selections.
+- **Alternatives:** Not applicable (result).
+- **Rationale:** The best Kalman at r_shrink 0.5 on bin-end labels is lag 0 (val 0.3863) rather than the kept lag 2 (0.3844); the 0.002 gap is below the threshold, so the kept setting stands (decision "Experiment A settings kept"). This closes the known gaps logged in the Wiener and Kalman backfill entries.
+- **Reference:** `checks/grid_edge_check.py`; output `checks/grid_edge_check.json`.
+- **Revisit if:** the bootstrap or CV (items 34, 9) shows the linear baselines' ranking is fragile.
