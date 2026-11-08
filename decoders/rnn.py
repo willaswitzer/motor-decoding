@@ -10,9 +10,13 @@ chunk starts from a zero hidden state; the first `burn_in` bins only warm the st
 are left out of the loss. Loss is MSE on z-scored velocity, counted only on training bins.
 The epoch with the best validation R² is kept (early stopping).
 
-`unit_dropout` (default 0, used later for hypothesis 1): in each training chunk a random
-fraction of units is silenced (set to the training mean, i.e. 0 after z-scoring). There
-is no 1/(1-p) rescaling, so training sees exactly what a dead channel looks like at test.
+`unit_dropout` (default 0; Experiment B uses 0.5): channel-dropout training. For each
+training chunk a loss rate r is drawn uniformly from [0, unit_dropout], and each unit is
+silenced with probability r for the whole chunk. A silenced unit reads exactly what a dead
+channel reads (zero spikes, i.e. -mean/sd after z-scoring), with no 1/(1-r) rescaling, so
+training sees what a dead channel looks like at test. Drawing r per chunk exposes the
+model to a range of loss levels instead of a single one. Early stopping still uses clean
+validation data.
 
 Torch is imported here and not in decoders/__init__.py, so the linear code still runs
 without it.
@@ -82,6 +86,7 @@ class GRUDecoder:
         opt = torch.optim.AdamW(self.net.parameters(), lr=self.lr,
                                 weight_decay=self.weight_decay)
         offs = torch.arange(self.chunk)
+        zero_z = torch.from_numpy((-self.x_mu / self.x_sd).astype(np.float32))  # a dead unit
         best, best_state, bad, self.history = -np.inf, None, 0, []
         for epoch in range(self.max_epochs):
             self.net.train()
@@ -91,8 +96,9 @@ class GRUDecoder:
                 xb, yb, wb = Xz[idx], yz[idx], w[idx].clone()
                 wb[:, :self.burn_in] = 0
                 if self.unit_dropout > 0:
-                    keep = torch.rand(len(idx), 1, N) >= self.unit_dropout
-                    xb = xb * keep
+                    rate = torch.rand(len(idx), 1, 1) * self.unit_dropout
+                    dead = torch.rand(len(idx), 1, N) < rate
+                    xb = torch.where(dead, zero_z, xb)
                 pred, _ = self.net(xb)
                 loss = (((pred - yb) ** 2).sum(-1) * wb).sum() / wb.sum().clamp(min=1)
                 opt.zero_grad()
