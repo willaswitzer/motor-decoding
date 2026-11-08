@@ -35,7 +35,7 @@ The cache now holds 20 models and their 20 sidecars. `data.py` is read-only.
 
 - Zeroed mode, same-array control: positive banks per decoder are Wiener 2/6, Kalman 1/6, GRU 1/6, GRU+dropout 1/6, Transformer 0/6, Transformer+dropout 0/6.
 - The largest effect is Wiener M1-B, +0.111 (2·SE 0.046).
-- Every deep-decoder effect is at most +0.055 (GRU M1-B, below its 0.091 threshold). Only one clears 2·SE: GRU+dropout M1-B, +0.049 (0.044).
+- Every deep-decoder effect is at most +0.055 (GRU M1-B, below its 0.091 threshold). ~~Only one clears 2·SE: GRU+dropout M1-B, +0.049 (0.044).~~ **[corrected 2026-11-08, audit finding 5: Two deep-decoder banks clear their 2·SE threshold: GRU PMd-C (+0.021, 2·SE 0.013) and GRU+dropout M1-B (+0.049, 0.044).]**
 
 ## 3. Per-seed comparison, old vs new
 
@@ -99,7 +99,7 @@ The per-seed values are in `scratch/compare_label_regimes.out`, or regenerate th
 > - **Revisit if:** the bootstrap CIs (item 11) or electrode-level loss (item 16) disagree.
 
 > ## 2026-11-08 — Finding: H2 not supported on bin-end labels
-> - **Decision:** 0 of 6 decoders have at least 5 of 6 banks above 2 SE against the same-array control in zeroed mode. The largest effect is Wiener M1-B, +0.111. Every deep-decoder effect is at most +0.055; only GRU+dropout M1-B (+0.049, 2·SE 0.044) clears its threshold.
+> - **Decision:** 0 of 6 decoders have at least 5 of 6 banks above 2 SE against the same-array control in zeroed mode. The largest effect is Wiener M1-B, +0.111. Every deep-decoder effect is at most +0.055; ~~only GRU+dropout M1-B (+0.049, 2·SE 0.044) clears its threshold~~ **[corrected: Two deep-decoder banks clear their 2·SE threshold: GRU PMd-C (+0.021, 2·SE 0.013) and GRU+dropout M1-B (+0.049, 0.044).]**
 > - **Alternatives:** Not applicable (result).
 > - **Rationale:** Same pre-set rule (entry "H2 decision rule"); the result and the connector-bank caveat match the bin-center Finding.
 > - **Reference:** `results/channel_loss_structured_h2.csv`; `results.csv` experiment `channel_loss_structured`, commit 4eff1a2.

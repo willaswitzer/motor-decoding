@@ -147,7 +147,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Revisit if:** the bootstrap CIs (item 11) or electrode-level loss (item 16) disagree.
 
 ## 2026-11-08 — Finding: H2 not supported on bin-end labels
-- **Decision:** 0 of 6 decoders have at least 5 of 6 banks above 2 SE against the same-array control in zeroed mode. The largest effect is Wiener M1-B, +0.111. Every deep-decoder effect is at most +0.055; only GRU+dropout M1-B (+0.049, 2·SE 0.044) clears its threshold.
+- **Decision:** 0 of 6 decoders have at least 5 of 6 banks above 2 SE against the same-array control in zeroed mode. The largest effect is Wiener M1-B, +0.111. Every deep-decoder effect is at most +0.055; ~~only GRU+dropout M1-B (+0.049, 2·SE 0.044) clears its threshold~~ **[corrected 2026-11-08, audit finding 5: Two deep-decoder banks clear their 2·SE threshold: GRU PMd-C (+0.021, 2·SE 0.013) and GRU+dropout M1-B (+0.049, 0.044).]**
 - **Alternatives:** Not applicable (result).
 - **Rationale:** Same pre-set rule (entry "H2 decision rule"); the result and the connector-bank caveat match the bin-center Finding.
 - **Reference:** `results/channel_loss_structured_h2.csv`; `results.csv` experiment `channel_loss_structured`, commit 4eff1a2.
@@ -227,7 +227,7 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Recorded at the time (`decoders/linear.py` docstring): PVA is "the standard choice in the BCI literature (e.g. Wu et al. 2006; Glaser et al. 2020)"; without position in the state the filter "has nothing to stop it inventing motion during holds"; the lag matches neurons firing ~100 ms before movement; q_scale trades trust in neurons against the smooth-kinematics prior, r_shrink blends R toward its diagonal. The two citations in the docstring are not shelved or verified.
 - **Reference:** Pending.
 - **Revisit if:** extending r_shrink (e.g. 0.75, 1.0) gains ≥ 0.01 val R², or item 25 (Kalman on unsmoothed bins) changes the ranking.
-- **Reference note (2026-11-08):** see `docs/library.md`: L1c Glaser 2020 (Kalman state with position, velocity and acceleration): supports the PVA state; L5 Wu 2006 and L6 Gilja 2012: inaccessible. The docstring's "Wu et al. 2006" citation is unverified.
+- **Reference note (2026-11-08):** see `docs/library.md`: L1c Glaser 2020 (Kalman state with position, velocity and acceleration): supports the PVA state; L5 Wu 2006 (six-dimensional state of position, velocity and acceleration; neural measurements at an earlier time predict the current state): supports the PVA state and the direction of the lag in the code; L6 Gilja 2012: inaccessible.
 
 ## 2026-11-08 — Backfilled after results: GRU architecture and training settings
 - **Decision:** One-layer GRU, hidden size 256 selected on validation (seed 0) from {128, 256, 512} (`baselines_gru.py:26`; interior; grid set once in 2cf8e99, never changed). Everything else is a default, not searched: n_layers 1, output dropout 0.2, AdamW lr 2e-3, weight decay 1e-4, batch 32, chunk 100 bins (2 s), burn-in 10 bins, max_epochs 60, patience 8, gradient clip 1.0 (`decoders/rnn.py:109–110`).
