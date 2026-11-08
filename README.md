@@ -2,7 +2,13 @@
 
 Decoders for 2D hand velocity from monkey motor cortex, and a measurement of how they fail when recording channels drop out within a day and when the recording drifts across days. The project tests which cheap fixes recover the loss without a full recalibration, and submits one method to the FALCON benchmark.
 
-**Status:** Week 0 (setup). Data downloaded, loader working. No experiments run yet.
+**Status (2026-11-08):** Phase 1 (Experiment A baselines, Experiment D channel loss) done on day 0, with strictly causal labels (kinematics at bin ends). Next: bootstrap CIs and blocked CV (items 9/11/34), then phase B.
+
+**Phase 1 results (day 0 only; wording fixed in `docs/specs/phase1-claims-wording-v1.md` until trial-level CIs exist):**
+- **H1:** On one session (28 test trials), plain deep decoders lost more of their accuracy than a Kalman filter when half the units silently read zero (GRU kept 24% of its clean R², Kalman 47%); channel-dropout training kept 68%. The decision rule was written after seeing seeds 0–4, and the uncertainty shown covers training seeds and draws, not test-trial sampling.
+- **Ranking:** both deep decoders beat both linear decoders on this session.
+- **H2:** No detectable effect of bank loss beyond random loss within the same array on one session; underpowered to rule out a modest effect.
+- Day 0 only: no claim about other days or monkeys yet. The test set is the last 15% of the session by time, so within-session nonstationarity is confounded with decoder differences until blocked CV (item 9) reports.
 
 ## Question
 

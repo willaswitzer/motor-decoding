@@ -332,3 +332,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** A 2·SE screen alone tests detectability, not importance, and one-fit decoders (Wiener, Kalman) have draw-only SEs that can be tiny.
 - **Reference:** None — judgment call (evaluation design for this project's own rule).
 - **Revisit if:** a new hypothesis uses a screen of this kind.
+
+## 2026-11-08 — Phase 1 claims wording until the trial-level CIs exist
+- **Decision:** Phase 1 results are stated only in the wording of `docs/specs/phase1-claims-wording-v1.md` (sha256 270e4366eb3a): H1 with its numbers and caveats, the ranking only as "both deep decoders beat both linear decoders on this session", H2 as an underpowered null, everything day 0 only. This holds until items 9/11/34 (bootstrap CIs, blocked CV) report.
+- **Alternatives:** Claiming GRU > Transformer is rejected: the 0.05 gap is within plausible trial-sampling noise on 28 test trials. "Bank loss doesn't matter" is rejected: a null on one session cannot rule out a modest effect.
+- **Rationale:** Every SE so far covers training seeds and draws, not test-trial sampling, and the test set is the last 15% of the session by time, so within-session nonstationarity is confounded with decoder differences; blocked CV with time-contiguous folds addresses both.
+- **Reference:** None — judgment call (scope of claims). Phase-1 review, question 1 (Willa's wording).
+- **Revisit if:** items 9/11/34 report, or Experiment E or item 15 extends the data beyond day 0.
