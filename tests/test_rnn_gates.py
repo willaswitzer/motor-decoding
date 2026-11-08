@@ -14,6 +14,8 @@ Gates in this file:
     model's loss matches 2 + E|prediction|^2; chunks never reach past the last training bin; same-seed
     fits are identical; test-period inputs and labels (set to NaN) cannot reach training,
     normalization or early stopping.
+  - Overfit one batch: on a fixed batch of raw-bin chunks, the training loss of a small
+    GRU and transformer falls to near 0, so gradients flow through the raw-count path.
   - Causality: changing the spikes at bin t changes no prediction before the first bin
     the decoder is meant to see it (t, or t + lag for the Kalman filter), and does change
     that bin; for all four decoders, on smoothed and on raw inputs.
@@ -481,3 +483,54 @@ def test_test_period_data_cannot_reach_training(decoder_name, unit_dropout):
     assert np.array_equal(masked.x_sd, features[train].std(0) + 1e-6)
     assert np.array_equal(masked.y_mu, velocity[train].mean(0))
     assert np.array_equal(masked.y_sd, velocity[train].std(0) + 1e-6)
+
+
+# ----------------------------------------------------------------------------- overfit one batch
+OVERFIT_CHUNKS = 8
+OVERFIT_STEPS = 1500
+OVERFIT_LR = 1e-2
+OVERFIT_FINAL_LOSS = 0.05      # vs about 2.3 untrained
+
+
+def make_overfit_decoder(decoder_name):
+    """Decoders with dropout and weight decay off, so nothing stops memorization."""
+    if decoder_name == "GRU":
+        return GRUDecoder(hidden=64, dropout=0.0, seed=SEED)
+    else:
+        return TransformerDecoder(d_model=32, n_layers=1, n_heads=2, dropout=0.0, seed=SEED)
+
+
+@pytest.mark.parametrize("decoder_name", DEEP_DECODERS)
+def test_overfit_one_raw_bin_batch(decoder_name):
+    raw_spikes, velocity, position, train, val = make_predict_session()
+    features = make_features(raw_spikes, "raw")
+    decoder = make_overfit_decoder(decoder_name)
+
+    # One fixed batch, built the way fit builds batches: training-bin z-scoring, chunks
+    # from chunk_starts, burn-in bins weighted 0.
+    features_z = (features - features[train].mean(0)) / (features[train].std(0) + 1e-6)
+    velocity_z = (velocity - velocity[train].mean(0)) / (velocity[train].std(0) + 1e-6)
+    rng = np.random.default_rng(SEED)
+    starts = rng.choice(chunk_starts(train, decoder.chunk, decoder.burn_in), size=OVERFIT_CHUNKS,
+                        replace=False)
+    bin_index = starts[:, None] + np.arange(decoder.chunk)
+    inputs = torch.from_numpy(features_z[bin_index].astype(np.float32))
+    targets = torch.from_numpy(velocity_z[bin_index].astype(np.float32))
+    weights = torch.from_numpy(train[bin_index].astype(np.float32))
+    weights[:, :decoder.burn_in] = 0
+
+    torch.manual_seed(SEED)
+    net = decoder._build_net(features.shape[1])
+    optimizer = torch.optim.AdamW(net.parameters(), lr=OVERFIT_LR, weight_decay=0.0)
+    net.train()
+    losses = []
+    for step in range(OVERFIT_STEPS):
+        prediction, _ = net(inputs)
+        loss = chunk_loss(prediction, targets, weights)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        losses.append(loss.item())
+    print(f"\n{decoder_name}, raw bins, {OVERFIT_CHUNKS} chunks: loss {losses[0]:.3f} at step 0, "
+          f"{losses[OVERFIT_STEPS // 2]:.4f} at step {OVERFIT_STEPS // 2}, {losses[-1]:.4f} at step {OVERFIT_STEPS}")
+    assert losses[-1] < OVERFIT_FINAL_LOSS
