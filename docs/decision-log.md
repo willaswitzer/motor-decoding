@@ -317,3 +317,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The audit found the pre-registered control can redraw the bank's own units (2.0–10.8 per draw), pulling the effect toward 0; the rule text did not exclude them, so the primary control stands. Removing the overlap enlarges some effects (Wiener M1-B +0.163 vs +0.111) but M1-A and M1-C stay negative for every decoder. Same protocol: 10 draws per bank (draw seed 4322) shared across decoders and seeds, same scoring, SE and 2·SE screen; structured R² reproduced the committed draws exactly.
 - **Reference:** `checks/h2_disjoint_control_post_hoc.py`; output `results/h2_disjoint_control_post_hoc.csv`.
 - **Revisit if:** electrode-level loss (item 16) changes the bank picture.
+
+## 2026-11-08 — Decision-log format: field length enforced; long definitions go in frozen spec files
+- **Decision:** From this entry on, every field has at most three sentences, and long definitions go in versioned spec files under `docs/specs/`, cited with their SHA-256 and frozen once cited. `checks/decision_log_format.py` enforces both, plus the heading and the five fields, for every entry after this one.
+- **Alternatives:** Rewriting the 27 earlier entries over the limit is rejected: the log is append-only. Accepting long entries as practice is rejected: a reviewer cannot scan them.
+- **Rationale:** The earlier long entries mostly carry definitions that had to be fixed in writing before results (the H1, H2, template and item 26/33 rules), so they are recorded here as a known deviation: the lint reports them (39 fields in 27 entries) but does not fail on them.
+- **Reference:** research-standards §4 and §2; `docs/specs/README.md`; `checks/decision_log_format.py`.
+- **Revisit if:** the lint's sentence count misjudges an entry often enough to need a better splitter.
