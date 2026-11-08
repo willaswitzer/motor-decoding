@@ -33,10 +33,13 @@ import numpy as np
 
 from common import FIGURES, ROOT, log_result, metrics, split_trials
 from decoders import active_units, causal_gaussian_smooth
-from channel_loss_random import (DECODERS, MIN_RATE_HZ, MODES, SEEDS, SMOOTH_SD_BINS,
+from channel_loss_random import (DECODERS, MIN_RATE_HZ, MODES, SMOOTH_SD_BINS,
                                 TRAIN_DROPOUT, WARMUP_BINS, get_model)
 
 N_DRAWS = 10
+# Seed 0 chose the deep decoders' sizes on validation, so it is never reported (frozen rule
+# 9; decision log 2026-11-07). Wiener and Kalman are deterministic and get one fit.
+REPORTED_SEEDS = [1, 2, 3, 4, 5]
 DRAW_SEED = 4321
 DRAWS_CSV = ROOT / "results" / "channel_loss_structured_draws.csv"
 
@@ -73,7 +76,7 @@ def run(session, quick=False):
     print(f"{session['session']}: {N} units | conditions: "
           + ", ".join(f"{k} ({len(v)})" for k, v in conds.items()))
 
-    seeds = SEEDS[:1] if quick else SEEDS
+    seeds = REPORTED_SEEDS[:1] if quick else REPORTED_SEEDS
     n_draws = 2 if quick else N_DRAWS
     rng = np.random.default_rng(DRAW_SEED)
     arr_of = np.asarray(session["unit_array"])[keep]
