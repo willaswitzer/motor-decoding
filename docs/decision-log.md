@@ -393,3 +393,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The post hoc timing/shape split is what would earn "mostly"; item 13's per-area decoding, with a protocol frozen before any result, is H3's direct test.
 - **Reference:** None — judgment call (scope of claims). Phase-1 review, questions 6 and 7 (Willa's wording).
 - **Revisit if:** the timing/shape split or item 13 reports.
+
+## 2026-11-08 — Ordering: bootstrap CIs and blocked CV before phase B; electrode loss and corruptions in phase 2
+- **Decision:** Items 9/11/34 (trial-level bootstrap CIs, blocked CV with time-contiguous folds) run before phase B. Items 16 (electrode-level loss) and 17 (out-of-distribution corruptions) move to phase 2, next to retrain-on-survivors.
+- **Alternatives:** Starting phase B first is rejected: B builds on the same splits and protocol, so their uncertainty should be known first.
+- **Rationale:** Willa's decision at the end of the phase-1 review (2026-11-08); the claims wording stays frozen at v5 until 9/11/34 report.
+- **Reference:** None — judgment call (scheduling).
+- **Revisit if:** items 9/11/34 show the splits need changing before B.
