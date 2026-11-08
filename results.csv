@@ -1,3 +1,8 @@
 timestamp,commit,experiment,session,decoder,condition,seed,split,r2,r2_x,r2_y,corr_x,corr_y,mae_cm_s,latency_us,params
 2026-11-07T19:51:15,8bd5032,A,sub-M_ses-CO-20140203_behavior+ecephys,Wiener,clean,0,test,0.582,0.5611,0.6028,0.7516,0.7837,1.8283,9.31,"{""n_lags"": 40, ""alpha"": 100000.0}"
 2026-11-07T19:51:23,8bd5032,A,sub-M_ses-CO-20140203_behavior+ecephys,Kalman,clean,0,test,0.4313,0.411,0.4517,0.6544,0.7016,1.9506,1.93,"{""state"": ""pva"", ""lag"": 2, ""q_scale"": 0.1, ""r_shrink"": 0.5}"
+2026-11-07T20:32:34,143fc43,A,sub-M_ses-CO-20140203_behavior+ecephys,GRU,clean,0,test,0.7961,0.8032,0.789,0.8965,0.8883,1.0914,41.16,"{""hidden"": 256, ""n_layers"": 1, ""dropout"": 0.2, ""lr"": 0.002, ""weight_decay"": 0.0001, ""unit_dropout"": 0.0}"
+2026-11-07T20:33:08,143fc43,A,sub-M_ses-CO-20140203_behavior+ecephys,GRU,clean,1,test,0.7657,0.7684,0.763,0.8793,0.8752,1.1442,32.13,"{""hidden"": 256, ""n_layers"": 1, ""dropout"": 0.2, ""lr"": 0.002, ""weight_decay"": 0.0001, ""unit_dropout"": 0.0}"
+2026-11-07T20:33:51,143fc43,A,sub-M_ses-CO-20140203_behavior+ecephys,GRU,clean,2,test,0.7856,0.7933,0.7778,0.8915,0.8819,1.0792,30.19,"{""hidden"": 256, ""n_layers"": 1, ""dropout"": 0.2, ""lr"": 0.002, ""weight_decay"": 0.0001, ""unit_dropout"": 0.0}"
+2026-11-07T20:34:34,143fc43,A,sub-M_ses-CO-20140203_behavior+ecephys,GRU,clean,3,test,0.777,0.7703,0.7837,0.879,0.8857,1.1196,29.31,"{""hidden"": 256, ""n_layers"": 1, ""dropout"": 0.2, ""lr"": 0.002, ""weight_decay"": 0.0001, ""unit_dropout"": 0.0}"
+2026-11-07T20:35:00,143fc43,A,sub-M_ses-CO-20140203_behavior+ecephys,GRU,clean,4,test,0.7617,0.7579,0.7655,0.8751,0.8755,1.196,27.81,"{""hidden"": 256, ""n_layers"": 1, ""dropout"": 0.2, ""lr"": 0.002, ""weight_decay"": 0.0001, ""unit_dropout"": 0.0}"
