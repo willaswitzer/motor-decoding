@@ -36,7 +36,17 @@ class _TNet(nn.Module):
                              persistent=False)
 
     def forward(self, x, h=None):
+        """
+        x [B, L, N]: B windows of L <= window bins, N z-scored units. Returns (velocity
+        [B, L, 2] in z-scored units, None). The causal mask lets position i attend only to
+        positions <= i, so every output is causal within the window (fit puts the loss on
+        every position after burn-in; predict reads the last one).
+        """
         L = x.shape[1]
+        # Position embeddings are anchored at the END of the window: the last input bin
+        # (the bin being decoded) always gets the last embedding. In practice L == window,
+        # because fit uses chunks of `window` bins and predict zero-pads windows at the
+        # session start.
         z = self.inp(x) + self.pos[:, -L:]
         z = self.enc(z, mask=self.mask[:L, :L], is_causal=True)
         return self.out(self.norm(z)), None

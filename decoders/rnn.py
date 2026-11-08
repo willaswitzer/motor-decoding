@@ -99,6 +99,11 @@ class _Net(nn.Module):
         self.out = nn.Linear(hidden, 2)
 
     def forward(self, x, h=None):
+        """
+        x [B, L, N]: B sequences of L bins, N z-scored units; h: initial hidden state
+        [n_layers, B, hidden] or None (zeros). Returns (velocity [B, L, 2] in z-scored
+        units, final hidden state), one output per input bin, causal by construction.
+        """
         z, h = self.gru(x, h)
         return self.out(self.drop(z)), h
 
@@ -125,6 +130,16 @@ class GRUDecoder:
 
     # ------------------------------------------------------------------ fitting
     def fit(self, X, y, train, val):
+        """
+        Train on random chunks of the training bins, with early stopping on validation R².
+        X [T, N]: features (smoothed or raw spike counts) for the whole session; y [T, 2]:
+        velocity; train, val [T]: boolean bin masks. Inputs and targets are z-scored with
+        training-bin statistics. Each "epoch" draws per_epoch chunk starts, enough chunks
+        for their loss windows to cover about as many bins as the training set. After each
+        epoch the whole session is predicted and validation R² recorded; the best epoch's
+        weights are kept, and training stops after `patience` epochs without improvement
+        (or at max_epochs). Returns self.
+        """
         torch.manual_seed(self.seed)
         rng = np.random.default_rng(self.seed)
         self.x_mu, self.x_sd = X[train].mean(0), X[train].std(0) + 1e-6
@@ -134,6 +149,8 @@ class GRUDecoder:
         w = torch.from_numpy(train.astype(np.float32))
 
         starts = chunk_starts(train, self.chunk, self.burn_in)
+        # Chunks per epoch: training bins / loss bins per chunk, so one epoch covers about
+        # as many loss bins as there are training bins (chunks are drawn at random).
         per_epoch = max(1, int(train.sum() // (self.chunk - self.burn_in)))
 
         N = X.shape[1]
@@ -147,6 +164,7 @@ class GRUDecoder:
             self.net.train()
             order = rng.choice(starts, size=per_epoch, replace=False if per_epoch <= len(starts) else True)
             for b in range(0, per_epoch, self.batch):
+                # Bin indices of this batch's chunks: [B, chunk] = start (column) + offset (row).
                 idx = torch.from_numpy(order[b:b + self.batch]).long()[:, None] + offs
                 xb, yb, wb = Xz[idx], yz[idx], w[idx].clone()
                 wb[:, :self.burn_in] = 0

@@ -1,0 +1,19 @@
+{
+  "ast": {
+    "__init__.py": true,
+    "linear.py": true,
+    "rnn.py": true,
+    "transformer.py": true
+  },
+  "refit": {
+    "gru_dropout": "6/6",
+    "gru_plain": "6/6",
+    "transformer_dropout": "19/19"
+  },
+  "runtime": {
+    "torch": "2.15.0",
+    "threads": 4,
+    "device": "cpu"
+  },
+  "all_identical": true
+}

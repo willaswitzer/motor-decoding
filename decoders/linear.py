@@ -128,8 +128,13 @@ VEL_COLS = {"vel": [0, 1], "pva": [2, 3]}
 class KalmanDecoder:
     """Steady-state Kalman filter decoder.
 
-    State       x_t = A x_{t-1} + w,   w ~ N(0, Q)
-    Observation z_t = H x_{t-lag} + q, q ~ N(0, R)       (z = standardized smoothed rates)
+    State       x_t = A x_{t-1} + w,          w ~ N(0, Q)
+    Observation r_{t-lag} = H x_t + q,       q ~ N(0, R)   (r = standardized smoothed rates)
+
+    Neurons LEAD movement: the rates recorded `lag` bins earlier are the observation of the
+    current kinematic state, so decoding at bin t uses only spikes up to bin t - lag
+    (implemented by delaying the neural data: _shift(X)[t] = X[t - lag]). This is the
+    direction of Wu et al. (2006, section 2.3: earlier measurements z_{k-i} estimate x_k).
 
     state='vel' tracks velocity only. state='pva' tracks position, velocity and acceleration,
     the standard choice in the BCI literature (e.g. Wu et al. 2006; Glaser et al. 2020).
@@ -138,9 +143,10 @@ class KalmanDecoder:
     the state, false velocity would move the position estimate away from what the
     neurons report, and the filter corrects itself.
 
-    `lag`: neurons fire ~100 ms before movement, so z at bin t is matched to x at t-lag
-    after delaying the neural data. A, H, Q, R are fit by least squares on training bins
-    and the gain is iterated to steady state: online decoding is one update per bin.
+    `lag` (bins): how far the neural data lead the kinematics; selected on validation from
+    {0, 2, 4, 6} bins (0-120 ms; the kept setting is 2 bins = 40 ms). A, H, Q, R are fit by
+    least squares on training bins and the gain is iterated to steady state: online
+    decoding is one update per bin.
 
     Regularizers tuned on validation: q_scale multiplies Q (trust neurons more vs. the
     smooth-kinematics prior); r_shrink blends R toward its diagonal.

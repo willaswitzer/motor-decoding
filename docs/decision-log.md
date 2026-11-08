@@ -303,3 +303,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Keeps the plan honest about what phase 1 delivered, and orders each item after what it depends on.
 - **Reference:** None — judgment call (scope and scheduling).
 - **Revisit if:** phase 2 overruns its cut line, or the foundation-model work in phase 3 makes 6-output decoding cheaper earlier.
+
+## 2026-11-08 — Readability batch A: documentation-only edits to decoders/, with a logged source override
+- **Decision:** Docstrings and comments only, in `decoders/` (audit findings 7 and 8, decoder part): the Kalman docstring's reversed lag notation is corrected (the rates recorded `lag` bins earlier observe the current state; neurons lead, as the code and Wu 2006 §2.3 have it), and the docstring states the selected lag (2 bins = 40 ms) instead of "~100 ms"; docstrings added for `GRUDecoder.fit` and both `forward` methods (shapes); comments added for `per_epoch`, the [B, chunk] index and the end-anchored position embeddings. The source fingerprint changes from b1e64b7bb117 to ba664696b736; one override in `docs/source-overrides.json` lets the models cached under b1e64b7bb117 load.
+- **Alternatives:** Retraining every cached model under the new fingerprint is rejected: the edit cannot change behavior, and both proofs show it does not. Mixing code rewrites into this batch is rejected; they go in batch B with a behavioral proof.
+- **Rationale:** Proofs (`checks/doc_only_identity.py`, output `checks/doc_only_identity.json`): the AST with docstrings removed (comments never reach it) is identical in all 4 `decoders/` files; a same-seed refit in fresh plain processes is bit-identical before and after (6/6, 6/6, 19/19 state_dict tensors).
+- **Reference:** `checks/doc_only_identity.json`; `docs/source-overrides.json`; L5 in `docs/library.md` (Wu 2006, lag direction).
+- **Revisit if:** batch B (code rewrites) changes any refit or reproduced row.

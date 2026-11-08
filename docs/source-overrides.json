@@ -11,5 +11,17 @@
       "decision log 2026-11-08: 581bf36's code reproduces the cached seed-1 models (2c6b216)"
     ],
     "applies_to": "the 20 deep models of seeds 0-4 in models/ses-CO-20140203, migrated 2026-11-08"
+  },
+  {
+    "from_source": "b1e64b7bb117",
+    "to_source": "ba664696b736",
+    "from_code": "decoders/ at 56be0dc (before readability batch A)",
+    "to_code": "decoders/ after readability batch A (docstrings and comments only)",
+    "reason": "Documentation-only edit: Kalman docstring lag direction corrected; docstrings for GRUDecoder.fit and both forward methods; comments on per_epoch, the [B, chunk] index and the end-anchored position embeddings.",
+    "evidence": [
+      "checks/doc_only_identity.py + checks/doc_only_identity.json: AST without docstrings identical in all 4 decoders/ files; same-seed refit in fresh plain processes bit-identical (6/6, 6/6, 19/19)",
+      "decision log 2026-11-08: readability batch A (documentation only)"
+    ],
+    "applies_to": "every model cached under b1e64b7bb117 (the bin-end models of seeds 1-5 and the 2 raw-input models)"
   }
 ]
