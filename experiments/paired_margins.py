@@ -8,6 +8,8 @@ decoders. Every side is first reproduced against its committed number.
 Margins (all test bins):
   Wiener - fair template; Kalman - fair template   (full-session predictions, as in
       results.csv "baselines" and "template_baseline");
+  GRU - fair template; Transformer - fair template   (full-session, seeds 1-5; the
+      headline margin), on all test bins AND on bins with true speed > 10 cm/s;
   GRU - GRU+dropout; Transformer - Transformer+dropout, clean   (both sides through the
       channel-loss loss-0 path, as Willa's same-path rule requires).
 An interval that includes 0 means the claims spec's wording for that margin needs a
@@ -49,7 +51,20 @@ def run(session, quick=False):
     fitted = ub.models(session, features, velocity, train, val, keep)
     warm = ub.warm_start_predictor(features, test)
 
+    moving_bins = trials.bins(np.linalg.norm(velocity, axis=1) > 10.0)
     sides = {}
+    moving = {}
+    for label in ["GRU", "Transformer"]:
+        sides[f"{label} (full session)"], moving[label] = [], []
+        for seed in SEEDS:
+            prediction = fitted[(label, seed)].predict(features)
+            for subset_bins, experiment, condition, store in [
+                    (bins, "baselines", "clean", sides[f"{label} (full session)"]),
+                    (moving_bins, "movement_only_r2", "moving_above_10cms", moving[label])]:
+                ub.check(f"{label} seed {seed} {condition}", ub.pooled_r2(velocity, prediction, subset_bins),
+                         ub.committed_r2(ROOT / "results.csv", experiment=experiment, decoder=label,
+                                         condition=condition, seed=seed), ub.REPRODUCE_TOL)
+                store.append(ub.stats(velocity, prediction, subset_bins))
     for label in ["Wiener", "Kalman"]:
         prediction = fitted[(label, 0)].predict(features)
         ub.check(f"{label} clean", ub.pooled_r2(velocity, prediction, bins),
@@ -64,6 +79,10 @@ def run(session, quick=False):
              ub.committed_r2(ROOT / "results.csv", experiment="template_baseline",
                              decoder=template.VARIANTS["fair"], condition="clean"), ub.REPRODUCE_TOL)
     sides["fair template"] = [ub.stats(velocity, fair, bins)]
+    ub.check("fair template > 10 cm/s", ub.pooled_r2(velocity, fair, moving_bins),
+             ub.committed_r2(ROOT / "results.csv", experiment="template_baseline",
+                             decoder=template.VARIANTS["fair"], condition="moving_above_10cms"), ub.REPRODUCE_TOL)
+    moving["fair template"] = [ub.stats(velocity, fair, moving_bins)]
     for label in ["GRU", "GRU+dropout", "Transformer", "Transformer+dropout"]:
         sides[label] = []
         for seed in SEEDS:
@@ -82,6 +101,13 @@ def run(session, quick=False):
         rows.append({"margin": f"{a} - {b}", "subset": "all", "scoring": path,
                      "n_trials": len(trials.ids), "point": point, "ci_low": low, "ci_high": high,
                      "includes_zero": low <= 0 <= high, "coverage": coverage})
+    for label in ["GRU", "Transformer"]:
+        for subset, a_stats, b_stats in [("all", sides[f"{label} (full session)"], sides["fair template"]),
+                                         ("moving_above_10cms", moving[label], moving["fair template"])]:
+            point, (low, high) = bootstrap.paired_difference(a_stats, b_stats, counts)
+            rows.append({"margin": f"{label} - fair template", "subset": subset, "scoring": "full session",
+                         "n_trials": len(trials.ids), "point": point, "ci_low": low, "ci_high": high,
+                         "includes_zero": low <= 0 <= high, "coverage": coverage})
     out = quick_path(OUT_CSV) if quick else OUT_CSV
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="") as f:
@@ -90,7 +116,7 @@ def run(session, quick=False):
         writer.writerows(rows)
     print(f"all reproduction checks passed; gate coverage {coverage:.3f}")
     for row in rows:
-        print(f"  {row['margin']:36s} {row['point']:+.3f} [{row['ci_low']:+.3f}, {row['ci_high']:+.3f}]"
+        print(f"  {row['margin']:36s} {row['subset']:20s} {row['point']:+.3f} [{row['ci_low']:+.3f}, {row['ci_high']:+.3f}]"
               f"  includes 0: {row['includes_zero']}")
     print(f"saved {out}")
 
