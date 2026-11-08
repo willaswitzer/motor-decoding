@@ -20,10 +20,10 @@ from decoders import KalmanDecoder, WienerDecoder, active_units, causal_gaussian
 SMOOTH_SD_BINS = 2.5                       # 50 ms at 20 ms bins
 MIN_RATE_HZ = 0.5                          # drop near-silent units (training-trial rate)
 WIENER_ALPHAS = [1e2, 1e3, 1e4, 1e5, 1e6, 1e7]
-WIENER_LAGS = [15, 20, 25, 30]             # 300-600 ms of history
+WIENER_LAGS = [25, 30, 40]                 # 500-800 ms of history
 KALMAN_GRID = [{"state": st, "lag": L, "q_scale": q, "r_shrink": r}
                for st in ["vel", "pva"] for L in [0, 2, 4, 6]
-               for q in [0.1, 1, 10] for r in [0.0, 0.5]]
+               for q in [0.01, 0.03, 0.1, 1] for r in [0.0, 0.5]]
 
 
 def select_wiener(X, y, train, val, session):
