@@ -310,3 +310,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Proofs (`checks/doc_only_identity.py`, output `checks/doc_only_identity.json`): the AST with docstrings removed (comments never reach it) is identical in all 4 `decoders/` files; a same-seed refit in fresh plain processes is bit-identical before and after (6/6, 6/6, 19/19 state_dict tensors).
 - **Reference:** `checks/doc_only_identity.json`; `docs/source-overrides.json`; L5 in `docs/library.md` (Wu 2006, lag direction).
 - **Revisit if:** batch B (code rewrites) changes any refit or reproduced row.
+
+## 2026-11-08 — Finding (POST HOC): H2 verdict unchanged with a disjoint same-array control
+- **Decision:** With the control drawn from the bank's array minus the bank (post hoc sensitivity check; the pre-registered control stays primary), 0 of 6 decoders have at least 5 of 6 banks above 2 SE in zeroed mode (positive banks: Wiener 2, Kalman 2, GRU 1, GRU+dropout 3, Transformer 1, Transformer+dropout 1). The H2 verdict, not supported, is unchanged. Disjoint pools: M1-A 20, M1-B 22, M1-C 26 of 34 M1 units; PMd-A 41, PMd-B 39, PMd-C 52 of 66 PMd units.
+- **Alternatives:** Not applicable (result).
+- **Rationale:** The audit found the pre-registered control can redraw the bank's own units (2.0–10.8 per draw), pulling the effect toward 0; the rule text did not exclude them, so the primary control stands. Removing the overlap enlarges some effects (Wiener M1-B +0.163 vs +0.111) but M1-A and M1-C stay negative for every decoder. Same protocol: 10 draws per bank (draw seed 4322) shared across decoders and seeds, same scoring, SE and 2·SE screen; structured R² reproduced the committed draws exactly.
+- **Reference:** `checks/h2_disjoint_control_post_hoc.py`; output `results/h2_disjoint_control_post_hoc.csv`.
+- **Revisit if:** electrode-level loss (item 16) changes the bank picture.
