@@ -1,0 +1,37 @@
+{
+  "seed": 0,
+  "n_trials": 28,
+  "bins_per_trial": 283,
+  "n_targets": 8,
+  "n_sets": 1000,
+  "n_resamples": 2000,
+  "threshold": 0.9,
+  "generators": {
+    "G1": {
+      "speed_share": 0.0,
+      "error_sd_cm_s": 2.0957073751108584,
+      "true_r2": 0.7750701293017179,
+      "mean_point_r2": 0.7793256552166856,
+      "sd_point_r2": 0.0225392665469598,
+      "mean_ci_width": 0.0919936111934377,
+      "coverage": 0.951,
+      "coverage_se": 0.006826346021115546,
+      "true_below_ci": 12,
+      "true_above_ci": 37
+    },
+    "G2": {
+      "speed_share": 0.5,
+      "error_sd_cm_s": 2.103819943853892,
+      "true_r2": 0.7771594046977545,
+      "mean_point_r2": 0.7772236512133481,
+      "sd_point_r2": 0.01906733297382774,
+      "mean_ci_width": 0.08162791706275548,
+      "coverage": 0.946,
+      "coverage_se": 0.0071473071852271785,
+      "true_below_ci": 7,
+      "true_above_ci": 47
+    }
+  },
+  "coverage_reported": 0.946,
+  "below_threshold": false
+}
