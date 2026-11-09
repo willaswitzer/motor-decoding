@@ -540,3 +540,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The amended rule separates "the GRU tracks the latents" from "any recurrent net driven by these spikes would", and scores only on unseen trials; the factor-quality note (factors beat the best held-out baseline by ~0.011 per bin) is stated in advance.
 - **Reference:** None — judgment call (evaluation design for the project's own hypothesis). Willa, 2026-11-09.
 - **Revisit if:** the untrained control's states are saturated or collapsed (reported), or better factors become available.
+
+## 2026-11-09 — Finding: H8 not supported under the frozen rule
+- **Decision:** H8 is recorded as not supported: on the 28 Experiment A test trials (unseen by both models), the trained GRU's hidden state reaches a mean top-6 held-out canonical correlation of 0.747 with the B3 LFADS factors (seeds 0.741–0.754), below the 0.8 bar, although it exceeds the untrained-GRU control (0.656) by 0.091 (2·SE 0.004). Without duplicates (rule 13): 0.761 vs 0.668, same outcome.
+- **Alternatives:** Reading the blocked-fold value (0.789) as the result is rejected: it is the secondary analysis on trials both models trained on, and it is also below 0.8; dropping the untrained control is rejected because a random GRU driven by the same spikes reaches 0.656.
+- **Rationale:** The trained GRU tracks the factors better than a random recurrent net, but not to the pre-registered level; and it matches PCA of centred-smoothed rates (0.803) more closely than the factors (0.747), so the weak factors (decision log 2026-11-09) add nothing over smoothed rates here. The rotational clause, descriptive: the GRU's condition-averaged states rotate (jPCA share 0.75–0.77, above 94–98% of TME surrogates in every seed).
+- **Reference:** None — verdict on the project's own pre-registered hypothesis under its frozen rule (`docs/specs/h8-gru-latents-v1.md`). Evidence `results/h8_gru_latents.csv`.
+- **Revisit if:** better latent factors (more data, a stronger model) become available; the factor-quality note limits this test.
