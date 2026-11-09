@@ -1,0 +1,33 @@
+{
+  "a_nested_kinematics_plus_neural_vs_kinematics_all_trials": {
+    "n_trials": 364,
+    "arm_a": 0.9720934460503591,
+    "arm_b": 0.8043208193194558,
+    "difference": 0.16777262673090332,
+    "ci": [
+      0.12490455413144241,
+      0.21188982819743662
+    ]
+  },
+  "b_post_vs_pre_onset_neural_all_trials": {
+    "n_trials": 364,
+    "arm_a": 0.9610641456837257,
+    "arm_b": 0.8556191861345939,
+    "difference": 0.1054449595491318,
+    "ci": [
+      0.06650077265703114,
+      0.1495640547828986
+    ]
+  },
+  "b_post_vs_pre_onset_neural_matched": {
+    "n_trials": 78,
+    "arm_a": 0.9487179487179487,
+    "arm_b": 0.7307692307692307,
+    "difference": 0.21794871794871795,
+    "ci": [
+      0.11538461538461542,
+      0.3205128205128205
+    ]
+  },
+  "n_matched_pairs": 39
+}

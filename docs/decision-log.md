@@ -575,3 +575,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The rule decides the verdict and the pre-fixed wordings carry the caveats; descriptively, the bump-trained decoder (0.421) does far better on bumps than the reach-trained one (−0.555), so difficulty alone does not account for the whole transfer gap.
 - **Reference:** None — verdict on the project's own pre-registered hypothesis under its frozen rule (`docs/specs/h7-area2-v1.md`). Evidence `results/experiment_c_area2.csv`.
 - **Revisit if:** a tighter kinematic match (window means and peaks) or another session changes Part 1; the spec's "revisit if" on the matched kinematic control is triggered.
+
+## 2026-11-09 — H7's Part 2 interpretation rule was too coarse; claims wording v13
+- **Decision:** The fixed Part 2 interpretation equated "bump-trained reference more than 0.10 below reach-on-reach" with "bumps are hard to decode", but a bump-trained decoder reaching 0.42 on bumps shows bumps are decodable; the rule's wording stands for the verdict, and the descriptive facts are always stated with it. Claims follow `docs/specs/phase1-claims-wording-v13.md` (sha256 67cc81b6c864), replacing v12 (sha256 7ee53abdaf66, unchanged), with H7's two pre-fixed qualifiers, the facts (bump-trained 0.42 vs reach-trained −0.56 on bumps; reach-decoder gains 0.52 and 0.15) and the post hoc paired comparisons.
+- **Alternatives:** Rewording the verdict after seeing the result is rejected (the rule was fixed in advance); reporting only the pre-fixed wording is rejected because it understates the transfer failure.
+- **Rationale:** The rule compared the bump decoder with the wrong reference: "hard to decode" should have compared the bump-trained decoder with chance or with the reach-trained decoder on bumps, not with reach-on-reach. Future transfer specs should fix that comparison explicitly.
+- **Reference:** None — judgment call (claims wording and a rule's adequacy for the project's own hypothesis). Willa, 2026-11-09; evidence `results/experiment_c_area2.csv`, `checks/h7_paired_comparisons.json`.
+- **Revisit if:** H7 is replicated on another session.

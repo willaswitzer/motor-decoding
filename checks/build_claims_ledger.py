@@ -51,6 +51,7 @@ STATUS = {
     "Experiment B, latent model (descriptive)": ("descriptive (check corrected for an invalid baseline)", "experiment-b-dynamics", None),
     "Experiment B, target decoding over time (descriptive)": ("descriptive", "experiment-b-dynamics", None),
     "H8": ("pre-registered (README 2026-11-09); rule amended before any CCA", "h8-gru-latents", "H8"),
+    "H7 (Experiment C)": ("pre-registered (README 2026-11-09) with qualifiers fixed before any neural analysis; descriptive facts and post hoc paired comparisons stated with it", "h7-area2", "H7"),
 }
 
 
@@ -143,7 +144,7 @@ def build():
         "changed after it was first fixed (before or after results, as stated); pre-specified = an analysis rule fixed before its result; "
         "descriptive / post hoc = no verdict; scope = a caveat on what the results mean.",
         "",
-        "All results: one session (day 0, monkey M, DANDI 000688 version 0.250122.1735), offline, sorted units.",
+        "All results: offline, sorted units, one session each: day 0 of monkey M (DANDI 000688 version 0.250122.1735; cursor kinematics) for everything except H7, which uses monkey Han (DANDI 000127 version 0.220113.0359; hand kinematics).",
         "",
         "| # | Claim (short; exact wording in the claims spec) | Status | First stated | Commit | Protocol spec (sha) | Latest finding | Evidence |",
         "|---|---|---|---|---|---|---|---|",
