@@ -3,8 +3,10 @@
 Keeping these in one place means every experiment uses the same split rule and the same
 R² definition, which is what makes numbers comparable across figures.
 """
+import atexit
 import csv
 import json
+import os
 import subprocess
 import sys
 from datetime import datetime
@@ -79,6 +81,45 @@ def quick_path(path):
     return QUICK_DIR / Path(path).name
 
 
+# Frozen rule 12, made mechanical (2026-11-08): models a run adds to the real cache
+# (models/), recorded by model_cache.save_model; at exit, a non-quick run that added any
+# runs the full test suite and fails loudly if it does not pass.
+CACHE_DIR = ROOT / "models"
+SUITE_COMMAND = [sys.executable, "-m", "pytest", str(ROOT / "tests"), "-q"]
+SUITE_FAILED_MARKER = ROOT / "scratch" / "rule12_suite_failed.txt"
+_cache_additions = []
+_hook_registered = [False]
+
+
+def record_cache_addition(path):
+    """Called by model_cache.save_model; counts only files under the real cache."""
+    path = Path(path).resolve()
+    if path.is_relative_to(CACHE_DIR.resolve()):
+        _cache_additions.append(path)
+
+
+def _run_suite():
+    return subprocess.run(SUITE_COMMAND, cwd=ROOT).returncode
+
+
+def suite_after_cache_growth():
+    """Exit hook (registered by start_run): run the full suite if this non-quick run added
+    models to the cache; on failure print a banner, write SUITE_FAILED_MARKER and exit 1."""
+    if _quick_run[0] or len(_cache_additions) == 0:
+        return
+    print(f"\nRULE 12: this run added {len(_cache_additions)} models to {CACHE_DIR}; running the full suite")
+    code = _run_suite()
+    if code != 0:
+        banner = (f"RULE 12 FAILED: the full suite did not pass after this run added "
+                  f"{len(_cache_additions)} models (pytest exit {code}). Do not use this run's results "
+                  f"until the suite passes.")
+        print("\n" + "!" * 88 + "\n" + banner + "\n" + "!" * 88)
+        SUITE_FAILED_MARKER.parent.mkdir(parents=True, exist_ok=True)
+        SUITE_FAILED_MARKER.write_text(banner + "\n" + "\n".join(map(str, _cache_additions)) + "\n")
+        os._exit(1)
+    print("RULE 12: full suite passed")
+
+
 def start_run(outputs, allow_dirty=False, quick=False):
     """
     Call once at the start of every run that logs results (full or --quick).
@@ -103,6 +144,9 @@ def start_run(outputs, allow_dirty=False, quick=False):
         else:
             raise SystemExit("refusing to start: the working tree is not clean "
                              f"(commit first, or pass --allow-dirty for a quick check): {dirty}")
+    if not _hook_registered[0]:
+        atexit.register(suite_after_cache_growth)
+        _hook_registered[0] = True
     _run_outputs.clear()
     _run_outputs.add("results.csv")
     for path in outputs:

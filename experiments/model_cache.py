@@ -26,6 +26,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+import common
 from common import ROOT
 
 DECODER_SOURCE_DIR = ROOT / "decoders"
@@ -110,6 +111,7 @@ def save_model(model, config, path):
     sidecar = {"key": cache_key(config), "config": config, "torch": torch.__version__,
                "numpy": np.__version__, "saved_at": datetime.now().isoformat(timespec="seconds")}
     path.with_suffix(".json").write_text(json.dumps(sidecar, indent=2, sort_keys=True))
+    common.record_cache_addition(path)          # frozen rule 12: the suite runs at exit
 
 
 def accepted_overrides(overrides_json=OVERRIDES_JSON):
