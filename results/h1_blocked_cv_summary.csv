@@ -1,0 +1,11 @@
+scope,part_accuracy,part_plain_more_fragile,part_dropout_not_more_fragile,part_all,kept_diff_GRU,kept_diff_GRU+dropout,kept_diff_Transformer,kept_diff_Transformer+dropout,kept_2se_GRU,kept_2se_GRU+dropout,kept_2se_Transformer,kept_2se_Transformer+dropout,clean_diff_GRU,clean_diff_Transformer,ci_decoder,trial_ci_low,trial_ci_high,per_fold_min,per_fold_max
+fold 1,True,True,True,True,-0.1585,0.2697,-0.2109,0.2235,0.0682,0.0745,0.0718,0.0829,0.3392,0.2882,,,,,
+fold 2,True,True,True,True,-0.2341,0.2103,-0.265,0.1204,0.0764,0.0958,0.0762,0.115,0.3238,0.2739,,,,,
+fold 3,True,True,True,True,-0.2548,0.237,-0.2641,0.1876,0.0578,0.0925,0.0601,0.1041,0.3541,0.298,,,,,
+fold 4,True,True,True,True,-0.196,0.2211,-0.2253,0.1763,0.0638,0.0798,0.0709,0.0778,0.3493,0.2992,,,,,
+fold 5,True,True,True,True,-0.2716,0.1946,-0.2769,0.1466,0.0516,0.0865,0.0683,0.0982,0.3106,0.2829,,,,,
+pooled,True,True,True,True,-0.2225,0.2253,-0.2496,0.1697,0.0318,0.051,0.0339,0.0556,0.3354,0.2882,,,,,
+pooled trial CI,,,,,,,,,,,,,,,GRU,-0.2395144556935761,-0.20483265071609583,-0.2716,-0.1585
+pooled trial CI,,,,,,,,,,,,,,,GRU+dropout,0.20106465887269998,0.2518972163193795,0.1946,0.2697
+pooled trial CI,,,,,,,,,,,,,,,Transformer,-0.26609072905658127,-0.2318763146702363,-0.2769,-0.2109
+pooled trial CI,,,,,,,,,,,,,,,Transformer+dropout,0.14713690936923088,0.1940106015814738,0.1204,0.2235
