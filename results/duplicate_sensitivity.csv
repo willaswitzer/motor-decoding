@@ -1,0 +1,11 @@
+analysis,quantity,name,value,note
+pool,dropped_units,37 40 44 45 67 72 91 92,58,PMd units kept
+H3,unmatched_effect_M1_minus_PMd_deduplicated,Wiener moving_above_10cms,0.3967717170715332,"2·SE 0.027; trial CI [+0.355, +0.466]; M1 0.647, PMd 0.251"
+H3,unmatched_effect_M1_minus_PMd_deduplicated,Kalman moving_above_10cms,0.40671933591365816,"2·SE 0.031; trial CI [+0.372, +0.483]; M1 0.479, PMd 0.072"
+H3,unmatched_effect_M1_minus_PMd_deduplicated,GRU moving_above_10cms,0.37480237245559694,"2·SE 0.047; trial CI [+0.314, +0.474]; M1 0.843, PMd 0.468"
+H3,unmatched_effect_M1_minus_PMd_deduplicated,Transformer moving_above_10cms,0.37051867961883544,"2·SE 0.045; trial CI [+0.311, +0.458]; M1 0.774, PMd 0.403"
+H3,unmatched_effect_M1_minus_PMd_deduplicated,Wiener all,0.3331967145204544,"2·SE 0.020; trial CI [+0.278, +0.392]; M1 0.529, PMd 0.196"
+H3,unmatched_effect_M1_minus_PMd_deduplicated,Kalman all,0.32468460202217103,"2·SE 0.018; trial CI [+0.270, +0.377]; M1 0.381, PMd 0.056"
+H3,unmatched_effect_M1_minus_PMd_deduplicated,GRU all,0.41245445728302005,"2·SE 0.044; trial CI [+0.356, +0.481]; M1 0.753, PMd 0.341"
+H3,unmatched_effect_M1_minus_PMd_deduplicated,Transformer all,0.4015288871526718,"2·SE 0.045; trial CI [+0.348, +0.466]; M1 0.675, PMd 0.273"
+H6,unmatched_effect_PMd_minus_M1_deduplicated,logistic (pooled CV accuracy),-0.00439560439560438,"2·SE 0.031; M1 0.604, PMd mean 0.600"
