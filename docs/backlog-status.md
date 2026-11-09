@@ -88,11 +88,11 @@ Built 2026-11-09 from the request record (the session transcript: Willa's messag
 | 106 | H1-CV spec frozen before running (draw scheme a; pooled whole-session; CIs) | done | 686625f | `docs/specs/h1-blocked-cv-v1.md:11` |
 | 107 | Interpretation rule recorded before item 13 results, dated | done | 686625f, 9570414 | `docs/specs/h3-interpretation-rule-v1.md:3` |
 | 109 | Item 13 Finding + claims v10 with the rate-residual sentence | done | 05a8cf4 | `docs/specs/phase1-claims-wording-v10.md:20` |
-| 109 | Post hoc window-matched thinning (H3 linear, H6 logistic) | logged-not-started | 05a8cf4 | `docs/lab-notebook.md:97` |
+| 109 | Post hoc window-matched thinning (H3 linear, H6 logistic) | done | 05a8cf4 (logged), 544cd04 | `results/window_matched_thinning.csv:12` |
 | 109 | The rest of Experiment B | logged-not-started | - | `docs/plan.md:33` |
-| mid | Provenance: DANDI version ID, NWB SHA-256, lockfile, fresh-clone test | logged-not-started | 05a8cf4 | `docs/lab-notebook.md:98` |
-| mid | Unit quality: sorting fields; zero-lag synchrony duplicates by area; H3 sensitivity | logged-not-started | 05a8cf4 | `docs/lab-notebook.md:99` |
-| mid | Claims ledger docs/claims-ledger.md | logged-not-started | 05a8cf4 | `docs/lab-notebook.md:100` |
-| mid | Labels: is cursor_pos hand or cursor; recorded display latency? | logged-not-started | 05a8cf4 | `docs/lab-notebook.md:101` |
+| mid | Provenance: DANDI version ID, NWB SHA-256, lockfile, fresh-clone test | done | 05a8cf4 (logged); data_provenance, 9270dbb (lockfile), fresh_clone_test | `checks/fresh_clone_test.json:12` |
+| mid | Unit quality: sorting fields; zero-lag synchrony duplicates by area; H3 sensitivity | done | c21e841, ac330e8 | `checks/unit_synchrony.json:8` |
+| mid | Claims ledger docs/claims-ledger.md | done | this commit | `docs/claims-ledger.md:11` |
+| mid | Labels: is cursor_pos hand or cursor; recorded display latency? | done (wording change waits for Willa: frozen specs) | cursor_label_check | `checks/cursor_label_check.json:72` |
 | mid | Schedule a fresh-context /ml-engineer audit at the phase 2→3 boundary | logged (scheduled) | 05a8cf4 | `docs/lab-notebook.md:102` |
 | mid | docs/backlog-status.md (this file) | done | this commit | this file |
