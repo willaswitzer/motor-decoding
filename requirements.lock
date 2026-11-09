@@ -27,7 +27,7 @@ donfig==0.8.1.post1
 edit-distance==1.0.9
 email-validator==2.3.0
 etelemetry==0.3.1
--e git+https://github.com/snel-repo/falcon-challenge.git@770c9b9597b8f58bf67b5a9ec6401ef705a2cb0f#egg=falcon_challenge
+falcon_challenge @ git+https://github.com/snel-repo/falcon-challenge.git@770c9b9597b8f58bf67b5a9ec6401ef705a2cb0f
 fasteners==0.20
 filelock==4.2.9
 fonttools==4.68.0
