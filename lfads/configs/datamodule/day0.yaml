@@ -1,0 +1,5 @@
+_target_: lfads_torch.datamodules.BasicDataModule
+datafile_pattern: /Users/willaswitzer/motor-decoding/scratch/lfads_data/day0.h5
+batch_keys: []
+attr_keys: []
+batch_size: 32
