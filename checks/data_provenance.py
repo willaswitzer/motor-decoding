@@ -39,7 +39,11 @@ def sha256(path):
 
 
 def get(url):
-    with urllib.request.urlopen(url, timeout=30) as response:
+    # Certificate verification stays on; certifi supplies the CA bundle this Python lacks.
+    import ssl
+    import certifi
+    context = ssl.create_default_context(cafile=certifi.where())
+    with urllib.request.urlopen(url, timeout=30, context=context) as response:
         return json.loads(response.read())
 
 
