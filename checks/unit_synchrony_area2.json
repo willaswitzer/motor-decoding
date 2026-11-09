@@ -1,0 +1,17 @@
+{
+  "units_table_columns": [
+    "heldout",
+    "spike_times",
+    "obs_intervals",
+    "electrodes"
+  ],
+  "sorting_quality_fields": [],
+  "n_units": 65,
+  "n_pairs": 2080,
+  "counts_by_electrode_flag": {
+    "same electrode False | none": 2052,
+    "same electrode True | none": 28
+  },
+  "flagged_pairs": [],
+  "max_index_cross_electrode": 0.05852372583479789
+}
