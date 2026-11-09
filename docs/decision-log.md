@@ -449,3 +449,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Item 9 exists to give a whole-session estimate and to separate nonstationarity from decoder differences; both comparative claims survive every fold, and the absolute numbers fall by about 0.03.
 - **Reference:** None — judgment call (claims wording for the project's own results). Willa's request, 2026-11-08; evidence `results/blocked_cv_summary.csv`, `results/blocked_cv_bootstrap.csv`.
 - **Revisit if:** another session or day (Experiment E, item 15) is added.
+
+## 2026-11-08 — Claims wording v8: pooled CIs stated as conditional on the fold models, with per-fold ranges
+- **Decision:** Phase 1 claims now follow `docs/specs/phase1-claims-wording-v8.md` (sha256 d5ceede38723), which replaces v7 (sha256 de337dc9e214, unchanged; approved by Willa with these two additions). Every pooled whole-session CI is stated as conditional on the 5 trained fold models, with the per-fold range next to it. Wiener's margin keeps "not resolved from 0, although positive in every fold", now scoped to all bins, since above 10 cm/s its fold range spans 0 (−0.025 to +0.057).
+- **Alternatives:** Adding fold-model variability by retraining folds is rejected as unneeded for the wording; a fold-count significance argument for Wiener is rejected (Willa).
+- **Rationale:** The trial bootstrap resamples trials but not the fold models' training, so the CIs understate uncertainty from training; the per-fold range shows it directly.
+- **Reference:** None — judgment call (claims wording for the project's own results). Willa's review of v7, 2026-11-08.
+- **Revisit if:** fold models are retrained with more seeds or folds.
