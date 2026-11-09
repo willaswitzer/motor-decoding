@@ -48,6 +48,8 @@ Each hypothesis is reported as supported, not supported or inconclusive, with th
 
 6. **The reach target can be decoded from delay-period activity before the hand moves, and PMd carries more target information per unit than M1 during the delay**, the reverse of hypothesis 3. Decision rule fixed in advance in `docs/specs/h6-delay-target-v1.md`: delay-period target accuracy above chance and above a kinematic control by its 95% CI, and PMd above M1 per unit by more than 2·SE (logistic regression) using item 13's equal-size, rate-matched protocol. H3 is scoped to movement-period velocity (`docs/specs/h3-per-area-protocol-v1.md`).
 
+*Amendment 2026-11-08 (H6 and H3 per-area protocols, v2, set before any per-area or phase B result).* M1 units fire much faster than PMd units on day 0, so rate matching alone cannot equalize them. The per-area comparison (H6 Part 2 and H3's item 13) now thins the faster unit of each rate-matched M1–PMd pair to its partner's rate: the verdict answers "per unit at equal firing rate", and the unmatched equal-N comparison ("per unit as the units are") is always reported next to it. H6 Part 1's bar is max(12.5% chance, the 14.8% majority-class rate, the kinematic control). Full definitions: `docs/specs/h6-delay-target-v2.md`, `docs/specs/h3-per-area-protocol-v2.md`; the v1 files above are kept unchanged.
+
 ## Fixed analysis choices
 
 - 20 ms bins. Linear decoders get spikes smoothed with a 50 ms Gaussian; deep decoders get raw bins.
