@@ -1,0 +1,27 @@
+{
+  "session": "sub-M_ses-CO-20140203_behavior+ecephys",
+  "label_time": "bin_end",
+  "step_s": 0.01,
+  "label_agreement_r2_backward_vs_central": {
+    "test_all": 0.9991879463195801,
+    "test_moving_above_10cms": 0.9995389580726624
+  },
+  "test_r2": {
+    "Wiener, central (current label)": {
+      "all": 0.5778846740722656,
+      "moving_above_10cms (true speed of this target)": 0.7088298797607422
+    },
+    "Kalman, central (current label)": {
+      "all": 0.4285031259059906,
+      "moving_above_10cms (true speed of this target)": 0.5285972356796265
+    },
+    "Wiener, backward": {
+      "all": 0.5796968340873718,
+      "moving_above_10cms (true speed of this target)": 0.711035430431366
+    },
+    "Kalman, backward": {
+      "all": 0.440087229013443,
+      "moving_above_10cms (true speed of this target)": 0.5388092994689941
+    }
+  }
+}
