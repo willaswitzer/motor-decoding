@@ -1,0 +1,31 @@
+analysis,unit_set,n_units,quantity,value,detail
+B1,all,100,PCs for 50/80/90% variance,4/18/32,"cumulative 0.237 0.377 0.458 0.523 0.574 0.608 0.636 0.662 0.685 0.705; trials per target [13, 17, 13, 19, 17, 15, 15, 18]"
+B2,all,100,TME moment-match error (T/N/C),pass,0.0000 / 0.0000 / 0.0000
+B2,all,100,rotational_share,0.8585,"TME surrogates (n=100): median 0.5706, 95th pct 0.7075; real exceeds 100.0% of surrogates"
+B2,all,100,r2_full,0.4818,"TME surrogates (n=100): median 0.2452, 95th pct 0.3176; real exceeds 100.0% of surrogates"
+B2,all,100,r2_skew,0.4136,"TME surrogates (n=100): median 0.1384, 95th pct 0.2067; real exceeds 100.0% of surrogates"
+B2,all,100,frequency_hz,1.285,"top jPC plane; trials per target [13, 17, 13, 19, 17, 15, 15, 18]"
+B1,M1,34,PCs for 50/80/90% variance,2/9/16,"cumulative 0.340 0.536 0.622 0.673 0.719 0.747 0.774 0.796 0.816 0.833; trials per target [13, 17, 13, 19, 17, 15, 15, 18]"
+B2,M1,34,TME moment-match error (T/N/C),pass,0.0000 / 0.0000 / 0.0000
+B2,M1,34,rotational_share,0.8383,"TME surrogates (n=100): median 0.5775, 95th pct 0.7473; real exceeds 100.0% of surrogates"
+B2,M1,34,r2_full,0.4813,"TME surrogates (n=100): median 0.2520, 95th pct 0.3219; real exceeds 100.0% of surrogates"
+B2,M1,34,r2_skew,0.4035,"TME surrogates (n=100): median 0.1418, 95th pct 0.2242; real exceeds 100.0% of surrogates"
+B2,M1,34,frequency_hz,1.569,"top jPC plane; trials per target [13, 17, 13, 19, 17, 15, 15, 18]"
+B1,PMd,66,PCs for 50/80/90% variance,5/17/27,"cumulative 0.216 0.313 0.393 0.465 0.532 0.572 0.608 0.639 0.668 0.692; trials per target [13, 17, 13, 19, 17, 15, 15, 18]"
+B2,PMd,66,TME moment-match error (T/N/C),pass,0.0000 / 0.0000 / 0.0000
+B2,PMd,66,rotational_share,0.5350,"TME surrogates (n=100): median 0.4815, 95th pct 0.6242; real exceeds 70.0% of surrogates"
+B2,PMd,66,r2_full,0.2482,"TME surrogates (n=100): median 0.2255, 95th pct 0.2997; real exceeds 71.0% of surrogates"
+B2,PMd,66,r2_skew,0.1328,"TME surrogates (n=100): median 0.1020, 95th pct 0.1612; real exceeds 79.0% of surrogates"
+B2,PMd,66,frequency_hz,0.899,"top jPC plane; trials per target [13, 17, 13, 19, 17, 15, 15, 18]"
+B1,all without duplicates,92,PCs for 50/80/90% variance,4/18/32,"cumulative 0.235 0.379 0.459 0.525 0.578 0.613 0.640 0.663 0.685 0.706; trials per target [13, 17, 13, 19, 17, 15, 15, 18]"
+B2,all without duplicates,92,TME moment-match error (T/N/C),pass,0.0000 / 0.0000 / 0.0000
+B2,all without duplicates,92,rotational_share,0.8640,"TME surrogates (n=100): median 0.5939, 95th pct 0.7820; real exceeds 100.0% of surrogates"
+B2,all without duplicates,92,r2_full,0.5050,"TME surrogates (n=100): median 0.2488, 95th pct 0.3425; real exceeds 100.0% of surrogates"
+B2,all without duplicates,92,r2_skew,0.4363,"TME surrogates (n=100): median 0.1478, 95th pct 0.2357; real exceeds 100.0% of surrogates"
+B2,all without duplicates,92,frequency_hz,1.333,"top jPC plane; trials per target [13, 17, 13, 19, 17, 15, 15, 18]"
+B1,PMd without duplicates,58,PCs for 50/80/90% variance,5/18/28,"cumulative 0.188 0.293 0.375 0.452 0.525 0.563 0.596 0.626 0.653 0.678; trials per target [13, 17, 13, 19, 17, 15, 15, 18]"
+B2,PMd without duplicates,58,TME moment-match error (T/N/C),pass,0.0000 / 0.0000 / 0.0000
+B2,PMd without duplicates,58,rotational_share,0.6276,"TME surrogates (n=100): median 0.4796, 95th pct 0.6231; real exceeds 95.0% of surrogates"
+B2,PMd without duplicates,58,r2_full,0.2626,"TME surrogates (n=100): median 0.2495, 95th pct 0.3243; real exceeds 66.0% of surrogates"
+B2,PMd without duplicates,58,r2_skew,0.1648,"TME surrogates (n=100): median 0.1181, 95th pct 0.1799; real exceeds 91.0% of surrogates"
+B2,PMd without duplicates,58,frequency_hz,0.989,"top jPC plane; trials per target [13, 17, 13, 19, 17, 15, 15, 18]"
