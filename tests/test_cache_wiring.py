@@ -15,6 +15,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 REPO = Path(__file__).resolve().parent.parent
@@ -56,6 +57,19 @@ def per_area_request(label, seed, stored, session, train, val):
                    "pairs_hash": model_cache.index_hash(pairs.ravel())}
     elif spec["area"] == "M1":
         units, rebuilt = sets["M1"], {"kind": "unthinned", "area": "M1"}
+    elif spec.get("deduplicated"):
+        # experiments/duplicate_sensitivity.py: unmatched draws from the PMd pool without the
+        # lower-rate member of each duplicate pair (checks/unit_synchrony.json).
+        import json as json_module
+        pairs = [q["units"] for q in json_module.loads((REPO / "checks" / "unit_synchrony.json").read_text())["flagged_pairs"]
+                 if q["flag"] == "duplicate"]
+        rates = sets["rates"]
+        drop = np.array(sorted({min(q, key=lambda u: rates[u]) for q in pairs}))
+        _, pmd, _ = unit_sets_module.experiment_a_units(session)
+        j = spec["draw"]
+        units = unit_sets_module.unmatched_draws(np.setdiff1d(pmd, drop))[j]
+        rebuilt = {"kind": "unthinned", "area": "PMd", "draw": j, "deduplicated": True,
+                   "dropped_hash": model_cache.index_hash(drop)}
     else:
         j = spec["draw"]
         units, rebuilt = sets["pmd_unmatched"][j], {"kind": "unthinned", "area": "PMd", "draw": j}
