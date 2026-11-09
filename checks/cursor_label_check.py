@@ -44,7 +44,16 @@ def describe(path):
         meta["trials_columns"] = {c: nwb.trials[c].description for c in nwb.trials.colnames} if nwb.trials is not None else {}
     text = json.dumps({"series": series, "meta": meta}).lower()
     hits = {t: text.count(t) for t in TERMS}
-    return {"series": series, "meta": meta, "term_counts": hits}
+    # Where each term occurs (40 characters either side), so a hit can be read, not just counted.
+    contexts = {t: [text[max(0, m - 40):m + len(t) + 40] for m in _find_all(text, t)] for t in TERMS if hits[t]}
+    return {"series": series, "meta": meta, "term_counts": hits, "term_contexts": contexts}
+
+
+def _find_all(text, term):
+    start = 0
+    while (i := text.find(term, start)) >= 0:
+        yield i
+        start = i + 1
 
 
 def main():
@@ -58,12 +67,18 @@ def main():
     result["answer"] = {
         "cursor_pos_is": d["series"].get("behavior/Position/cursor_pos", {}).get("description"),
         "hand_series_present": any("hand" in k.lower() or "hand" in v["description"].lower() for k, v in d["series"].items()),
-        "display_latency_recorded": d["term_counts"]["latency"] > 0 or d["term_counts"]["delay"] > 0 or d["term_counts"]["lag"] > 0,
+        # "delay" alone is not evidence: the task itself is a "delayed reaching task" (its delay
+        # period). A display latency would be named with latency / lag / display, or a delay
+        # outside the task description.
+        "display_latency_recorded": (d["term_counts"]["latency"] > 0 or d["term_counts"]["lag"] > 0
+                                     or d["term_counts"]["display"] > 0
+                                     or any("delayed reaching" not in c for c in d["term_contexts"].get("delay", []))),
         "reading": ("The file labels the kinematics as the displayed cursor ('Cursor position (x, y) on the screen'); it "
                     "contains no hand series, no hand-to-cursor mapping or gain, and no display latency or display device."),
     }
     OUT_JSON.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result["answer"], indent=2))
+    print(f"term contexts: {d['term_contexts']}")
     print(f"term counts (day 0 metadata): {d['term_counts']}; {len(others)} other CO files same series descriptions: "
           f"{result['other_co_files_same_descriptions']}; saved {OUT_JSON}")
 
