@@ -6,7 +6,12 @@ smoothed-rate baseline"); the other rows remove that self-inclusion.
   - LFADS rates (each seed);
   - centred Gaussian smoothing, SD 2.5 bins, including the bin's own count (as used);
   - the same with the scored bin's own count left out (renormalized kernel);
-  - per-unit, per-time-bin, per-target mean of the TRAINING trials (a PSTH: fully held out);
+  - per-unit, per-time-bin, per-target mean of the TRAINING trials (a PSTH: fully held out),
+    unsmoothed (as first run) and SMOOTHED in time with the same centred Gaussian (SD 2.5
+    bins) as the smoothing baselines: the standard PSTH estimate. The unsmoothed PSTH is
+    mostly noise at 13-19 trials per target (53% of its cells are exactly zero; 19% of
+    validation spikes fall in them), which is why it scored below a constant rate (debugged
+    2026-11-09: alignment checked, segments start within one bin of target onset - 200 ms);
   - per-unit mean rate of the training trials (constant).
 
 Usage:  python lfads/likelihood_baselines.py     # writes checks/lfads_likelihood_baselines.json
@@ -56,7 +61,8 @@ def main():
         rows = {
             "centred smoothing incl. own bin (the check as run)": ll(va, convolve1d(va, kernel(), axis=1, mode="nearest")),
             "centred smoothing, own bin left out": ll(va, convolve1d(va, kernel(drop_centre=True), axis=1, mode="nearest")),
-            "training PSTH per target (held out)": ll(va, psth[np.array(targets["valid"])]),
+            "training PSTH per target, unsmoothed (as first run)": ll(va, psth[np.array(targets["valid"])]),
+            "training PSTH per target, smoothed SD 2.5 bins (held out)": ll(va, convolve1d(psth, kernel(), axis=1, mode="nearest")[np.array(targets["valid"])]),
             "training mean rate per unit (constant)": ll(va, np.broadcast_to(tr.mean((0, 1)), va.shape)),
         }
         for seed in range(6):
