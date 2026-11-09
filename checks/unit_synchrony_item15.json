@@ -1,0 +1,335 @@
+{
+  "sub-C": {
+    "file": "sub-C/sub-C_ses-CO-20131003_behavior+ecephys.nwb",
+    "n_units": 68,
+    "counts": {
+      "none": 2261,
+      "duplicate": 14,
+      "elevated": 3
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          50,
+          53
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9394682032768675,
+        "z": 75.16784524451833,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          50,
+          52
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8839636913767019,
+        "z": 73.07281303731183,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          52,
+          53
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8731089258698941,
+        "z": 96.16553486989241,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          53,
+          54
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8653452685421995,
+        "z": 83.7581571579839,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          50,
+          54
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8622122762148338,
+        "z": 63.894809674156654,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          43,
+          45
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7597481722177092,
+        "z": 174.50490761172645,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          52,
+          54
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6706521739130435,
+        "z": 137.36630155680146,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          26,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6131163708086785,
+        "z": 77.64229610935114,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          58,
+          59
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5668634496919918,
+        "z": 91.82387160436684,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.441181856599521,
+        "z": 100.02780671148425,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          45
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.40779853777416736,
+        "z": 60.41066272382473,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          24,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.25388787153120157,
+        "z": 54.50410525453699,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          58,
+          60
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.23934804928131417,
+        "z": 30.070765378290762,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          24,
+          45
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.20507717303005685,
+        "z": 23.203968940998443,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          26,
+          52
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.1052268244575937,
+        "z": 14.575540668490667,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          43,
+          44
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07210170446541767,
+        "z": 19.91535851634234,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          53,
+          57
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06020558002936858,
+        "z": 10.458495923712041,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "sub-J": {
+    "note": "no session chosen"
+  },
+  "sub-T": {
+    "file": "sub-T/sub-T_ses-CO-20130821_behavior+ecephys.nwb",
+    "n_units": 57,
+    "counts": {
+      "none": 1591,
+      "elevated": 1,
+      "duplicate": 4
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          40,
+          42
+        ],
+        "areas": [
+          "PMd",
+          "PMd"
+        ],
+        "same_electrode": false,
+        "index": 0.8546947368421053,
+        "z": 92.3596225344043,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          46,
+          48
+        ],
+        "areas": [
+          "PMd",
+          "PMd"
+        ],
+        "same_electrode": false,
+        "index": 0.6326623725174451,
+        "z": 100.43778858144667,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          47,
+          48
+        ],
+        "areas": [
+          "PMd",
+          "PMd"
+        ],
+        "same_electrode": false,
+        "index": 0.27334943639291465,
+        "z": 54.817473882904174,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          25
+        ],
+        "areas": [
+          "PMd",
+          "PMd"
+        ],
+        "same_electrode": false,
+        "index": 0.22337375964718853,
+        "z": 45.931031711012174,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          24
+        ],
+        "areas": [
+          "PMd",
+          "PMd"
+        ],
+        "same_electrode": false,
+        "index": 0.0840045377197958,
+        "z": 24.650919224361743,
+        "flag": "elevated"
+      }
+    ]
+  }
+}
