@@ -1,0 +1,63 @@
+{
+  "session": "sub-M_ses-CO-20140203_behavior+ecephys",
+  "label_time": "bin_end",
+  "n_bins": 20,
+  "bins": [
+    57816,
+    58070,
+    58536,
+    59112,
+    59692,
+    60860,
+    61087,
+    61448,
+    61790,
+    62229,
+    62515,
+    63567,
+    64093,
+    64457,
+    64714,
+    65028,
+    65831,
+    66047,
+    66503,
+    66744
+  ],
+  "finite_difference_step_s": 0.009999999999990905,
+  "comparisons_max_abs_diff": {
+    "velocity label vs raw NWB cursor_vel interpolated at bin end (same source, cm/s)": 8.425587125771017e-07,
+    "velocity label vs raw NWB cursor_vel interpolated at bin centre (same source, cm/s)": 1.292355491731553,
+    "velocity label vs central finite difference of raw cursor_pos at bin end (different estimator, cm/s)": 8.425586912608196e-07,
+    "velocity label vs central finite difference of raw cursor_pos at bin centre (different estimator, cm/s)": 1.2923554917315725,
+    "position label vs raw NWB cursor_pos interpolated at bin end (same source, cm)": 1.858282008271317e-07,
+    "position label vs raw NWB cursor_pos interpolated at bin centre (same source, cm)": 0.1766573133528846
+  },
+  "earlier_figures": {
+    "2.4e-7 (end) / 0.16 (centre)": "position label vs raw cursor_pos, review pre-check, 20 moving test bins (review report 2026-11-08 21:18; commit da8871b gives 2.4e-7)",
+    "4.2e-7 (end) / 1.61 (centre)": "velocity label vs raw cursor_vel, same pre-check (review report; da8871b gives 4.2e-7)",
+    "0.046 (end) / 1.69 (centre)": "velocity label vs finite difference of raw cursor_pos, same pre-check (da8871b message)",
+    "4.8e-7 / 1.4e-6 (end); 0.365 / 2.71 (centre)": "the label gate (tests/test_data_causality.py), position / velocity label vs raw series (da8871b message)",
+    "note": "the pre-check's bin choice and finite-difference step were not recorded; this run's bins and step are, so its numbers can differ slightly"
+  },
+  "mean_speed_of_checked_bins_cm_s": 13.743125103397404,
+  "finite_difference_step_sweep": {
+    "5 ms": {
+      "velocity label vs finite difference at bin end (cm/s)": 0.058118109442055976,
+      "raw NWB cursor_vel vs finite difference at bin end (cm/s)": 0.05811811348042151
+    },
+    "10 ms": {
+      "velocity label vs finite difference at bin end (cm/s)": 8.425746109708143e-07,
+      "raw NWB cursor_vel vs finite difference at bin end (cm/s)": 1.5866952196574857e-10
+    },
+    "20 ms": {
+      "velocity label vs finite difference at bin end (cm/s)": 0.1252695466108662,
+      "raw NWB cursor_vel vs finite difference at bin end (cm/s)": 0.12526980057371517
+    },
+    "40 ms": {
+      "velocity label vs finite difference at bin end (cm/s)": 0.579251572098487,
+      "raw NWB cursor_vel vs finite difference at bin end (cm/s)": 0.579251826061336
+    }
+  },
+  "reading": "At the native raw spacing the finite difference of cursor_pos equals the NWB cursor_vel series to float precision, so cursor_vel is a central difference of cursor_pos and that comparison is not independent of the series; the labels match both. Other steps differ by the amounts in the sweep, which is what a different estimator measures."
+}

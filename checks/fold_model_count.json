@@ -1,0 +1,23 @@
+{
+  "plain_fold_models": 50,
+  "expected": "2 decoders x 5 seeds x 5 folds = 50",
+  "plain_by_class": {
+    "GRUDecoder": 25,
+    "TransformerDecoder": 25
+  },
+  "plain_each_class_seed_fold_once": true,
+  "plain_without_a_fold": 0,
+  "distinct_keys": 50,
+  "keys_shared_with_experiment_a": 0,
+  "train_masks_shared_with_experiment_a": 0,
+  "distinct_excluded_masks": 5,
+  "saved_at": [
+    "2026-11-08T18:55:02",
+    "2026-11-08T19:24:27"
+  ],
+  "decoder_sources": [
+    "e8778fa8e002"
+  ],
+  "experiment_a_models": 22,
+  "dropout_fold_models (h1_blocked_cv)": 50
+}
