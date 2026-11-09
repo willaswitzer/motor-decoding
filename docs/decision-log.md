@@ -533,3 +533,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Duplicate pairs add near-identical, non-rotational variance to PMd's condition averages, which can dilute the rotational structure; the M1 and all-unit results are unchanged by the rule (above 100% of surrogates either way).
 - **Reference:** None — descriptive finding on the project's own data (Experiment B, B2). Evidence `results/experiment_b_dynamics.csv`.
 - **Revisit if:** a second session's PMd shows the same dependence on the duplicates.
+
+## 2026-11-09 — H8 frozen before any CCA
+- **Decision:** H8 is tested per `docs/specs/h8-gru-latents-v1.md` (sha256 ad400dd3bc41): held-out CCA (PCA to 20 dims per side) between the trained GRU's hidden state and the B3 LFADS factors, primary scoring on the 28 Experiment A test trials that neither model saw; supported only if the mean of the top 6 held-out canonical correlations exceeds 0.8 AND exceeds an untrained-GRU control by more than 2·SE over seeds. A PCA reference (centred-smoothed rates) and the rotational clause (jPCA with TME on GRU states) are descriptive.
+- **Alternatives:** In-sample CCA is rejected (dimensionality inflation); blocked folds as primary are rejected because folds 1–4 contain trials both models trained on; a causal-rate PCA reference is rejected as near-circular.
+- **Rationale:** The amended rule separates "the GRU tracks the latents" from "any recurrent net driven by these spikes would", and scores only on unseen trials; the factor-quality note (factors beat the best held-out baseline by ~0.011 per bin) is stated in advance.
+- **Reference:** None — judgment call (evaluation design for the project's own hypothesis). Willa, 2026-11-09.
+- **Revisit if:** the untrained control's states are saturated or collapsed (reported), or better factors become available.

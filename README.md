@@ -58,7 +58,7 @@ Each hypothesis is reported as supported, not supported or inconclusive, with th
 
 8. **The trained GRU's hidden state recovers the population's latent dynamics:** its leading canonical correlations with the Experiment B latent factors exceed 0.8, and its dynamics show the rotational structure jPCA finds.
 
-*Amendment 2026-11-09 (H8, set before any CCA is computed).* "> 0.8" cannot stand alone: in-sample CCA between a 256-dimensional GRU state and 20 factors is inflated by dimensionality, and a randomly initialized GRU driven by the same spikes also tracks population activity. H8 is supported only if cross-validated (held-out trials, blocked folds) leading canonical correlations exceed 0.8 AND exceed an untrained-GRU control by more than 2·SE over seeds; a PCA-of-smoothed-rates reference is reported alongside. Full definition: `docs/specs/h8-gru-latents-v1.md`.
+*Amendment 2026-11-09 (H8, set before any CCA is computed).* "> 0.8" cannot stand alone: in-sample CCA between a 256-dimensional GRU state and 20 factors is inflated by dimensionality, and a randomly initialized GRU driven by the same spikes also tracks population activity. H8 is supported only if cross-validated (held-out trials, blocked folds) leading canonical correlations exceed 0.8 AND exceed an untrained-GRU control by more than 2·SE over seeds; a PCA-of-smoothed-rates reference is reported alongside. Full definition: `docs/specs/h8-gru-latents-v1.md`. Primary scoring is on the 28 Experiment A test trials, which neither the trained GRUs nor the LFADS factors saw (both were fit on Experiment A training trials); the blocked-fold version is secondary. The rotational clause is reported descriptively, without a verdict.
 
 ## Fixed analysis choices
 
