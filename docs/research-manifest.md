@@ -44,6 +44,7 @@ Plan renumbered 2026-11-07. Letters live only here and in the decision log/noteb
 10. **Grid rule (standing rule, 2026-11-07):** if the best value is at a grid edge, extend the grid once; stop when the next step gains < 0.01 val R².
 11. **Loader freeze (2026-11-08):** `data.py` is read-only. A change requires a dated decision-log entry, the full test suite passing on the changed pipeline, the causality gate (spikes perturbed at bin t change no earlier prediction) passing on the changed pipeline, and a rerun of every result built on it. Unfrozen once on 2026-11-08 for bin-end labels.
 12. **Suite after cache growth (2026-11-08):** the full test suite is rerun after any run that adds models to the cache.
+13. **Duplicate-unit sensitivity (standing rule, 2026-11-09):** every new headline result is reported with a without-duplicates sensitivity line next to it: the same analysis with one unit dropped from each duplicate pair flagged by `checks/unit_synchrony.py` (the lower-rate member). Phase 1 keeps all units (no reruns), for consistency with the cached models.
 
 ## Results
 - Every reported number: a row in `results.csv` (via `experiments/common.py::log_result`), with the commit hash.

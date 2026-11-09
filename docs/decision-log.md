@@ -491,3 +491,24 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The interpretation was fixed before the results, and the residual leans toward the hypothesized area in both per-area tests, so the equal-rate margins are upper bounds in the predicted direction.
 - **Reference:** None — judgment call (verdict on the project's own pre-registered hypothesis). Evidence: `results/per_area_effects.csv`, `results/per_area_rate_ks.csv`, code aff5e7d.
 - **Revisit if:** the post hoc window-matched thinning reverses the sign of either equal-rate result.
+
+## 2026-11-09 — Erratum: "hand" in frozen texts refers to the recorded cursor
+- **Decision:** "hand velocity" and "before the hand moves" in `docs/specs/h6-delay-target-v2.md` lines 5 and 13 (sha256 4f56c8bd588a, unchanged) and "hand velocity" in `docs/specs/phase1-claims-wording-v10.md` lines 13 and 19 refer to the recorded cursor; the analyses are unchanged. The NWB files describe the kinematics as "Cursor position (x, y) on the screen" and record no hand series, hand-to-cursor gain or display latency (`checks/cursor_label_check.json`, all 22 CO files). The frozen files are not edited; README carries dated amendment lines under the originals.
+- **Alternatives:** Editing the frozen specs is rejected (frozen once cited); leaving "hand" uncorrected is rejected because the files support only "cursor".
+- **Rationale:** Every analysis used the cursor series, so only the words were wrong; an erratum keeps the frozen record intact and the claims accurate.
+- **Reference:** None — judgment call (wording of the project's own claims). Willa, 2026-11-09.
+- **Revisit if:** a hand series or the hand-to-cursor mapping is found for this dataset.
+
+## 2026-11-09 — Claims wording v11: cursor velocity, the target's centring, and the duplicate-unit limit
+- **Decision:** Phase 1 claims now follow `docs/specs/phase1-claims-wording-v11.md` (sha256 b37d384ccb53), which replaces v10 (sha256 3ef83b4b0ea3, unchanged). It names the decoded variable as the on-screen cursor's velocity, states that inputs are strictly causal while the target is the dataset's central difference over ±10 ms (a backward-difference target changes Wiener and Kalman test R² by +0.002 and +0.012), and adds the duplicate-unit limit.
+- **Alternatives:** Switching the target to a backward difference is rejected: the effect is small and every cached model was trained on the dataset's own velocity.
+- **Rationale:** The claims must match what the files record and say what is causal: the inputs, not the target's estimate.
+- **Reference:** None — judgment call (claims wording for the project's own results). Evidence `checks/cursor_label_check.json`, `checks/backward_difference_labels.json`.
+- **Revisit if:** a hand series is found, or a decoder is trained on a different target.
+
+## 2026-11-09 — Known limit: duplicate PMd units are kept; new headline results carry a without-duplicates line
+- **Decision:** All units stay in every Phase 1 analysis, with no reruns, for consistency with the cached models. Dropping one unit per duplicate pair changed the per-area as-recorded comparisons by at most 0.02 (`results/duplicate_sensitivity.csv`). From here on, every new headline result is reported with a without-duplicates sensitivity line (manifest rule 13).
+- **Alternatives:** Rerunning Phase 1 without the duplicates is rejected (Willa): the measured effect is small and the reruns would replace cached, verified models.
+- **Rationale:** 8 cross-electrode PMd pairs share 77–95% of their spikes at zero lag (`checks/unit_synchrony.json`); keeping them is consistent and bounded, and the standing rule keeps future results honest about them.
+- **Reference:** None — judgment call (data handling for the project's own analyses). Willa, 2026-11-09.
+- **Revisit if:** a new analysis's without-duplicates line differs from its main result by more than its own 2·SE.

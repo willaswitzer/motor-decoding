@@ -1,11 +1,13 @@
 # How motor decoders fail and what brings them back
 
 Decoders for 2D hand velocity from monkey motor cortex, and a measurement of how they fail when recording channels drop out within a day and when the recording drifts across days. The project tests which cheap fixes recover the loss without a full recalibration, and submits one method to the FALCON benchmark.
+*Amendment 2026-11-09:* "hand velocity" above means the recorded velocity of the on-screen cursor; the NWB files record no hand series, hand-to-cursor gain or display latency (`checks/cursor_label_check.json`). The analyses are unchanged.
 
 **Status (2026-11-08):** Phase 1 (Experiment A baselines, Experiment D channel loss) done on day 0, with strictly causal labels (kinematics at bin ends). Next: bootstrap CIs and blocked CV (items 9/11/34), then phase B.
 
 **Phase 1 results (offline; day 0 only; wording fixed in `docs/specs/phase1-claims-wording-v5.md` until trial-level CIs exist; every absolute test R² is on the final 15% of the session):**
 - **Scope:** All results are offline: decoders replay recorded spikes and predict recorded hand velocity. Causality and streaming latency show the decoders could run online, not how well they would perform online. "Robustness" means offline robustness to simulated silencing of sorted units, not closed-loop robustness to real electrode failure.
+  *Amendment 2026-11-09:* "recorded hand velocity" here is the recorded cursor velocity (the on-screen cursor); see the decision-log erratum of 2026-11-09.
 - **H1:** On one session (28 test trials), plain deep decoders lost more of their accuracy than a Kalman filter when half the units silently read zero (GRU kept 24% of its clean R², Kalman 47%); channel-dropout training kept 68%. Channel dropout is one untuned scheme (per-chunk rate ~U(0, 0.5), dead units zeroed) tested on the corruption it was trained on; clean R² changed by −0.007 (GRU, paired 2·SE 0.009) and −0.012 (transformer, 2·SE 0.038). The decision rule was written after seeing seeds 0–4, and the uncertainty shown covers training seeds and draws, not test-trial sampling.
 - **Ranking:** both deep decoders beat both linear decoders on this session.
 - **H2:** No detectable effect of bank loss beyond random loss within the same array on one session; underpowered to rule out a modest effect.
@@ -47,6 +49,8 @@ Each hypothesis is reported as supported, not supported or inconclusive, with th
 *Added 2026-11-08, before any phase B run (from `docs/plan.md`):*
 
 6. **The reach target can be decoded from delay-period activity before the hand moves, and PMd carries more target information per unit than M1 during the delay**, the reverse of hypothesis 3. Decision rule fixed in advance in `docs/specs/h6-delay-target-v1.md`: delay-period target accuracy above chance and above a kinematic control by its 95% CI, and PMd above M1 per unit by more than 2·SE (logistic regression) using item 13's equal-size, rate-matched protocol. H3 is scoped to movement-period velocity (`docs/specs/h3-per-area-protocol-v1.md`).
+
+   *Amendment 2026-11-09:* "before the hand moves" refers to the recorded cursor (the files record no hand series); the hypothesis and its decision rule are unchanged.
 
 *Amendment 2026-11-08 (H6 and H3 per-area protocols, v2, set before any per-area or phase B result).* M1 units fire much faster than PMd units on day 0, so rate matching alone cannot equalize them. The per-area comparison (H6 Part 2 and H3's item 13) now thins the faster unit of each rate-matched M1–PMd pair to its partner's rate: the verdict answers "per unit at equal firing rate", and the unmatched equal-N comparison ("per unit as the units are") is always reported next to it. H6 Part 1's bar is max(12.5% chance, the 14.8% majority-class rate, the kinematic control). Full definitions: `docs/specs/h6-delay-target-v2.md`, `docs/specs/h3-per-area-protocol-v2.md`; the v1 files above are kept unchanged.
 
