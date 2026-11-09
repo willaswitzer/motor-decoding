@@ -101,9 +101,11 @@ def main():
             with h5py.File(out, "r") as f:
                 factors = {s: f[f"{s}_factors"][()] for s in ["train", "valid", "test"]}
                 rates_valid = f["valid_output_params"][()]
-            # lfads-torch's Poisson output_params are LOG rates (recons.Poisson.compute_means
-            # applies exp; the loss uses log_input), stored with a trailing parameter axis.
-            ll_lfads = poisson_ll(spikes["valid"], np.exp(rates_valid[..., 0]).reshape(spikes["valid"].shape))
+            # Posterior sampling saves output_params as per-bin RATES [trials, bins, units]
+            # (the predict path applies the reconstruction's compute_means; checked on the
+            # files: all positive, mean equal to the data's), not the log-rates the training
+            # loss works with.
+            ll_lfads = poisson_ll(spikes["valid"], rates_valid)
             ll_smooth = poisson_ll(spikes["valid"], smooth["valid"])
             passes = ll_lfads > ll_smooth
             log = list(csv.DictReader(open(run / "csv_logs" / "metrics.csv")))
