@@ -34,4 +34,4 @@ DRAFT, not yet cited: frozen only once a decision-log entry cites it with its SH
 
 **Runtime estimate:** B1, B2 seconds (TME null: minutes); B4 minutes (logistic per window); B3: 5 seeds × a small model on ~127 training trials, about 10–30 min on CPU (option b).
 
-**Known limits, stated in advance:** one session; offline; sorted units (with 8 duplicate PMd pairs); trial-averaged analyses use few trials per condition (~16 training trials per target); B3's latents are inferred non-causally.
+**Known limits, stated in advance:** one session; offline; sorted units (with 8 duplicate PMd pairs); trial-averaged analyses use few trials per condition (13–19 training trials per target); B3's latents are inferred non-causally.
