@@ -1,0 +1,266 @@
+{
+  "dandiset": "000688",
+  "version": "0.250122.1735",
+  "api": "https://api.dandiarchive.org/api/dandisets/000688/versions/0.250122.1735",
+  "api_error": null,
+  "n_local_files": 28,
+  "n_published_sub_m_assets": 28,
+  "n_match": 28,
+  "used": [
+    "sub-M_ses-CO-20140203_behavior+ecephys.nwb"
+  ],
+  "files": [
+    {
+      "file": "sub-M_ses-CO-20140203_behavior+ecephys.nwb",
+      "used_by_analyses": true,
+      "size": 65394068,
+      "sha256": "c19b8d59be8cf5fe5478ab4384058b31213762b7dd9d137a22a202e8ff5276c8",
+      "published_size": 65394068,
+      "published_sha256": "c19b8d59be8cf5fe5478ab4384058b31213762b7dd9d137a22a202e8ff5276c8",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20140217_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 85730748,
+      "sha256": "75af55f80c484759600c4d5304512dbd1dac30b785d3c03c9c42b9baa124a965",
+      "published_size": 85730748,
+      "published_sha256": "75af55f80c484759600c4d5304512dbd1dac30b785d3c03c9c42b9baa124a965",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20140218_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 93470576,
+      "sha256": "a4a60bf0e986d89fa145ccd21b5ef4660baf432df9e2050fcd63796cc30e5496",
+      "published_size": 93470576,
+      "published_sha256": "a4a60bf0e986d89fa145ccd21b5ef4660baf432df9e2050fcd63796cc30e5496",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20140303_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 73095968,
+      "sha256": "2794aca5c1855bd63cc84a651f5b865c003b529fd822162142736f6605752dfc",
+      "published_size": 73095968,
+      "published_sha256": "2794aca5c1855bd63cc84a651f5b865c003b529fd822162142736f6605752dfc",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20140304_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 109669436,
+      "sha256": "eae050c2035808e826ed32978b186cdaef723e8ac33069152862f59faf060661",
+      "published_size": 109669436,
+      "published_sha256": "eae050c2035808e826ed32978b186cdaef723e8ac33069152862f59faf060661",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20140306_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 101093472,
+      "sha256": "0f093d31937a8a3fb1201c16d5eeb17878367e271cd6d5076077846169e606da",
+      "published_size": 101093472,
+      "published_sha256": "0f093d31937a8a3fb1201c16d5eeb17878367e271cd6d5076077846169e606da",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20140307_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 74037256,
+      "sha256": "2f109d6daed0ad2c3dba12742d62b7be1f385117c1b0b018205093a873c29927",
+      "published_size": 74037256,
+      "published_sha256": "2f109d6daed0ad2c3dba12742d62b7be1f385117c1b0b018205093a873c29927",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20140626_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 165550228,
+      "sha256": "a18525c3b34b457b50f310a407c362d734977deed3d4ad28e3d7dfc7b893e24c",
+      "published_size": 165550228,
+      "published_sha256": "a18525c3b34b457b50f310a407c362d734977deed3d4ad28e3d7dfc7b893e24c",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20140627_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 171769384,
+      "sha256": "fea931a18b76837ee01d6f9fddacabdc3dd5617a87e48595d159aff7280612e7",
+      "published_size": 171769384,
+      "published_sha256": "fea931a18b76837ee01d6f9fddacabdc3dd5617a87e48595d159aff7280612e7",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20140929_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 298961440,
+      "sha256": "74c7f6a86f82d101f60025665f71fb66fec3c1fa2566023619b507ec96172f93",
+      "published_size": 298961440,
+      "published_sha256": "74c7f6a86f82d101f60025665f71fb66fec3c1fa2566023619b507ec96172f93",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20141203_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 85072360,
+      "sha256": "57c278828255c0b21252f18b12da4e69ccf66e8cba41c629290aebb3f341c673",
+      "published_size": 85072360,
+      "published_sha256": "57c278828255c0b21252f18b12da4e69ccf66e8cba41c629290aebb3f341c673",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20150511_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 225980460,
+      "sha256": "c77618af5f611a214b945a9fc8d3ff8af1a466d00c43bab03a052e877721fcf1",
+      "published_size": 225980460,
+      "published_sha256": "c77618af5f611a214b945a9fc8d3ff8af1a466d00c43bab03a052e877721fcf1",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20150512_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 361586408,
+      "sha256": "c34531cb7ae44ede76ba896bb6aec15432d928f14edf765a628f8c11d5260639",
+      "published_size": 361586408,
+      "published_sha256": "c34531cb7ae44ede76ba896bb6aec15432d928f14edf765a628f8c11d5260639",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20150610_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 38387200,
+      "sha256": "596f8dd782f158f46b9cba3d3962617ff302b9c2c96cb613fe9127bb58774c88",
+      "published_size": 38387200,
+      "published_sha256": "596f8dd782f158f46b9cba3d3962617ff302b9c2c96cb613fe9127bb58774c88",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20150611_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 44541220,
+      "sha256": "23df89f58e66f12a20ea92f00522826bb3d63e99f166b6c1549ca8fe5c780f88",
+      "published_size": 44541220,
+      "published_sha256": "23df89f58e66f12a20ea92f00522826bb3d63e99f166b6c1549ca8fe5c780f88",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20150612_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 36421880,
+      "sha256": "0afe4c229c840918d652de1c082285cabb5ccf94dbdbfcf2a370f204a98c2bb9",
+      "published_size": 36421880,
+      "published_sha256": "0afe4c229c840918d652de1c082285cabb5ccf94dbdbfcf2a370f204a98c2bb9",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20150615_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 40806584,
+      "sha256": "6d67283a3157f9af5a638f5ff7b5fa61f445528415d5bde099443e811bd3e9f7",
+      "published_size": 40806584,
+      "published_sha256": "6d67283a3157f9af5a638f5ff7b5fa61f445528415d5bde099443e811bd3e9f7",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20150616_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 46198744,
+      "sha256": "09ac802f1f5ab281dd834fee241f93feeca7d4e186922b5c15fb7f7c70f87c92",
+      "published_size": 46198744,
+      "published_sha256": "09ac802f1f5ab281dd834fee241f93feeca7d4e186922b5c15fb7f7c70f87c92",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20150617_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 47598160,
+      "sha256": "c30da9ac91a76ee52e63cc2e710ef41b30ac0db783e4f6245d383fcbe8278225",
+      "published_size": 47598160,
+      "published_sha256": "c30da9ac91a76ee52e63cc2e710ef41b30ac0db783e4f6245d383fcbe8278225",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20150623_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 42407740,
+      "sha256": "1df2b39fda0a7aa8cbd25787e3e2dc1a79bc01e7203878ec7059c5c5e710f7aa",
+      "published_size": 42407740,
+      "published_sha256": "1df2b39fda0a7aa8cbd25787e3e2dc1a79bc01e7203878ec7059c5c5e710f7aa",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20150625_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 56823220,
+      "sha256": "6bf4435427aa8443d9c5821b404b49fd945bb8e2f1482aab0d12acf38ad2b8fc",
+      "published_size": 56823220,
+      "published_sha256": "6bf4435427aa8443d9c5821b404b49fd945bb8e2f1482aab0d12acf38ad2b8fc",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-CO-20150626_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 47764096,
+      "sha256": "122542a1b56e75c786c71055b5a0a924d72a97890d38609090c28bb11bbbb6d9",
+      "published_size": 47764096,
+      "published_sha256": "122542a1b56e75c786c71055b5a0a924d72a97890d38609090c28bb11bbbb6d9",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-RT-20140114_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 125206184,
+      "sha256": "0c09045624ccb55b3c51ae91a1c7b9595146c684aca53f9e26bb6eb273fee61f",
+      "published_size": 125206184,
+      "published_sha256": "0c09045624ccb55b3c51ae91a1c7b9595146c684aca53f9e26bb6eb273fee61f",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-RT-20140115_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 165437024,
+      "sha256": "8485f24db2c96842e19ebbc65da68797e6c5ff18fa346fcebe34c31acdcea733",
+      "published_size": 165437024,
+      "published_sha256": "8485f24db2c96842e19ebbc65da68797e6c5ff18fa346fcebe34c31acdcea733",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-RT-20140116_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 122320364,
+      "sha256": "b3ebaea596cc8be0a1a1815813b3dd108019014ae25512c0ecc23fbf5947a1b8",
+      "published_size": 122320364,
+      "published_sha256": "b3ebaea596cc8be0a1a1815813b3dd108019014ae25512c0ecc23fbf5947a1b8",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-RT-20140214_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 67770000,
+      "sha256": "d02ecb816c6407f7cbd9c92aa50229b739d18976ac3c768206c19b3c963c6a92",
+      "published_size": 67770000,
+      "published_sha256": "d02ecb816c6407f7cbd9c92aa50229b739d18976ac3c768206c19b3c963c6a92",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-RT-20140221_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 63764128,
+      "sha256": "d15ecc122cebc38cee992d45d76139434e33d155b3a9f1144e9395aa9c1c5f81",
+      "published_size": 63764128,
+      "published_sha256": "d15ecc122cebc38cee992d45d76139434e33d155b3a9f1144e9395aa9c1c5f81",
+      "match": true
+    },
+    {
+      "file": "sub-M_ses-RT-20140224_behavior+ecephys.nwb",
+      "used_by_analyses": false,
+      "size": 58393832,
+      "sha256": "f81dd4f0674a2fc7c82ac840183bf1f0a013b89ed5c7c348233ffc295e8c93a1",
+      "published_size": 58393832,
+      "published_sha256": "f81dd4f0674a2fc7c82ac840183bf1f0a013b89ed5c7c348233ffc295e8c93a1",
+      "match": true
+    }
+  ]
+}
