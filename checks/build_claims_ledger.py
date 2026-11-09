@@ -1,0 +1,158 @@
+"""Generate docs/claims-ledger.md (do not edit the ledger by hand).
+
+Sources: the LATEST frozen claims spec (docs/specs/phase1-claims-wording-vN.md, highest N),
+every earlier claims version, the protocol specs in docs/specs/, the decision log, and git.
+For each claim bullet ("- **Heading:** …") of the latest claims spec:
+  - claim: the bullet's first quoted passage (else its opening), shortened;
+  - first stated: the earliest claims version containing the same heading, the decision-log
+    entry that cites that version (its date and line) and the commit that added that file;
+  - protocol spec: the latest version of the spec family named in STATUS (with its SHA-256);
+  - latest finding: the last decision-log "Finding" heading naming the claim's key (H1, H2…),
+    excluding post hoc sensitivity findings (so it points at the verdict);
+  - evidence: every backticked results/ or checks/ path in the bullet that exists.
+STATUS is the only judgment input: each heading's status class (pre-registered, amended,
+pre-specified, descriptive, post hoc, scope) and spec family. A heading missing from STATUS
+stops the build, so a new claim cannot enter the ledger unclassified.
+
+Usage:  python checks/build_claims_ledger.py     # writes docs/claims-ledger.md
+"""
+import hashlib
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+SPECS = REPO / "docs" / "specs"
+LOG = REPO / "docs" / "decision-log.md"
+OUT = REPO / "docs" / "claims-ledger.md"
+
+# heading -> (status, protocol spec family or None, finding key or None)
+STATUS = {
+    "H1": ("pre-registered hypothesis; decision rule fixed after seeds 0–4 were seen", None, "H1"),
+    "Ranking": ("pre-specified (blocked-CV rule frozen before item 9)", "uncertainty-and-blocked-cv", None),
+    "H2": ("pre-registered; rule amended before any same-array result", None, "H2"),
+    "Uncertainty": ("pre-specified (coverage gate; G3 added after G1/G2 were seen)", "uncertainty-and-blocked-cv", None),
+    "Everything": ("scope", None, None),
+    "Known confound (addressed)": ("scope (addressed by blocked CV)", "uncertainty-and-blocked-cv", None),
+    "Kalman baseline": ("pre-specified (item 25 adoption rule fixed before running); interpretation hedged", None, None),
+    "Absolute R² (primary, whole session, blocked CV; pooled CI, then per-fold range)": ("pre-specified", "uncertainty-and-blocked-cv", None),
+    "Offline only": ("scope", None, None),
+    "Kalman's last place is an offline result": ("scope", None, None),
+    "Imputed mode": ("scope", None, None),
+    "Channel-dropout training": ("part of H1 (dropout part of the rule); clean-cost CIs post hoc", None, None),
+    "Value over the template floor": ("template rule pre-specified (amended before results); margin CIs post hoc; 'mostly' is post hoc interpretation", None, None),
+    "H3 (item 13)": ("pre-registered; protocol amended v1→v2 before results; interpretation rule recorded before results", "h3-per-area-protocol", "H3"),
+    "H6 (Experiment B)": ("pre-registered (README 2026-11-08); amended v1→v2 before results", "h6-delay-target", "H6"),
+    "Rate residuals in both per-area tests": ("scope", None, None),
+    "Causality and the target": ("scope", None, None),
+    "Duplicate units (known limit)": ("scope / known limit", None, None),
+    "Experiment B, population dynamics (descriptive; no verdicts)": ("descriptive", "experiment-b-dynamics", None),
+    "Experiment B, latent model (descriptive)": ("descriptive (check corrected for an invalid baseline)", "experiment-b-dynamics", None),
+    "Experiment B, target decoding over time (descriptive)": ("descriptive", "experiment-b-dynamics", None),
+    "H8": ("pre-registered (README 2026-11-09); rule amended before any CCA", "h8-gru-latents", "H8"),
+}
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
+
+
+def claims_versions():
+    files = {int(m.group(1)): p for p in SPECS.glob("phase1-claims-wording-v*.md")
+             if (m := re.search(r"-v(\d+)\.md$", p.name))}
+    return dict(sorted(files.items()))
+
+
+def bullets(path):
+    out = {}
+    for line in path.read_text().splitlines():
+        m = re.match(r"- \*\*(.+?):\*\*\s*(.*)", line)
+        if m:
+            out[m.group(1)] = m.group(2)
+    return out
+
+
+def latest_spec(family):
+    files = sorted(SPECS.glob(f"{family}-v*.md"), key=lambda p: int(re.search(r"-v(\d+)\.md$", p.name).group(1)))
+    return files[-1] if files else None
+
+
+def log_entries():
+    lines = LOG.read_text().splitlines()
+    return [(n + 1, line) for n, line in enumerate(lines) if line.startswith("## ")], lines
+
+
+def citing_entry(spec_name, headings, lines):
+    """First decision-log entry whose body names spec_name."""
+    for k, (n, heading) in enumerate(headings):
+        end = headings[k + 1][0] - 1 if k + 1 < len(headings) else len(lines)
+        if any(spec_name in line for line in lines[n:end]):
+            return n, heading
+    return None, None
+
+
+def added_commit(path):
+    out = subprocess.run(["git", "log", "--diff-filter=A", "--format=%h", "--", str(path.relative_to(REPO))],
+                         cwd=REPO, capture_output=True, text=True).stdout.split()
+    return out[-1] if out else "uncommitted"
+
+
+def short_claim(text):
+    quoted = re.search(r"\"(.+?)\"", text)
+    claim = quoted.group(1) if quoted else text
+    claim = claim.replace("|", "/")
+    return claim if len(claim) <= 260 else claim[:257].rsplit(" ", 1)[0] + " …"
+
+
+def build():
+    versions = claims_versions()
+    latest_n, latest = max(versions), versions[max(versions)]
+    current = bullets(latest)
+    missing = [h for h in current if h not in STATUS]
+    if missing:
+        raise SystemExit(f"unclassified claims in {latest.name}: {missing}; add them to STATUS")
+    headings, lines = log_entries()
+    rows = []
+    for i, (heading, text) in enumerate(current.items(), start=1):
+        status, family, key = STATUS[heading]
+        first_n = min(n for n, p in versions.items() if heading in bullets(p))
+        first_file = versions[first_n]
+        line_no, entry = citing_entry(first_file.name, headings, lines)
+        date = re.match(r"## (\d{4}-\d{2}-\d{2})", entry).group(1) if entry else "?"
+        spec = latest_spec(family) if family else None
+        finding = ""
+        if key:
+            hits = [(n, h) for n, h in headings if "Finding" in h and re.search(rf"\b{key}\b", h)
+                    and "POST HOC" not in h.upper()]                     # the verdict, not a sensitivity check
+            if hits:
+                finding = f"DL:{hits[-1][0]}"
+        evidence = sorted({p for p in re.findall(r"`([^`]+)`", text)
+                           if p.startswith(("results/", "checks/")) and (REPO / p).exists()})
+        rows.append(f"| {i} | **{heading}**: {short_claim(text)} | {status} | {date} (v{first_n}, DL:{line_no}) | "
+                    f"{added_commit(first_file)} | {f'`{spec.name}` ({sha(spec)})' if spec else '—'} | {finding or '—'} | "
+                    f"{', '.join(f'`{p}`' for p in evidence) or '—'} |")
+    header = [
+        "# Claims ledger",
+        "",
+        f"GENERATED by `checks/build_claims_ledger.py` from `docs/specs/{latest.name}` (sha256 {sha(latest)}) — do not edit by hand; "
+        "rerun the script after any new claims version. `tests/test_claims_ledger.py` fails if this file is older than the latest claims spec.",
+        "",
+        "An index, not a spec: the wording to use is in the claims spec. \"DL:n\" is a line in `docs/decision-log.md` (entries are only ever "
+        "appended, so earlier line numbers are stable). Status: pre-registered = hypothesis and rule fixed before results; amended = rule "
+        "changed after it was first fixed (before or after results, as stated); pre-specified = an analysis rule fixed before its result; "
+        "descriptive / post hoc = no verdict; scope = a caveat on what the results mean.",
+        "",
+        "All results: one session (day 0, monkey M, DANDI 000688 version 0.250122.1735), offline, sorted units.",
+        "",
+        "| # | Claim (short; exact wording in the claims spec) | Status | First stated | Commit | Protocol spec (sha) | Latest finding | Evidence |",
+        "|---|---|---|---|---|---|---|---|",
+    ]
+    footer = ["", "**Not claimed:** GRU > transformer; anything about other days or monkeys; closed-loop performance; "
+                  "\"bank loss doesn't matter\"; \"~0 clean cost\"; that the trained GRU's rotations are learned."]
+    return "\n".join(header + rows + footer) + "\n"
+
+
+if __name__ == "__main__":
+    OUT.write_text(build())
+    print(f"wrote {OUT}")
