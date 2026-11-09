@@ -512,3 +512,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** 8 cross-electrode PMd pairs share 77–95% of their spikes at zero lag (`checks/unit_synchrony.json`); keeping them is consistent and bounded, and the standing rule keeps future results honest about them.
 - **Reference:** None — judgment call (data handling for the project's own analyses). Willa, 2026-11-09.
 - **Revisit if:** a new analysis's without-duplicates line differs from its main result by more than its own 2·SE.
+
+## 2026-11-09 — Experiment B (rest) frozen before any B1–B4 result
+- **Decision:** The rest of Experiment B follows `docs/specs/experiment-b-dynamics-v1.md` (sha256 32e36b545cb5): PCA variance (B1) and jPCA against tensor-maximum-entropy surrogates (B2) on Experiment A training trials; LFADS via lfads-torch in its own environment, with a Lorenz known-answer test (recovery R² ≥ 0.8) before real data and GPFA as the time-boxed fallback (B3); and target-decoding accuracy over time, aligned to target onset and to the go cue (B4). All descriptive, no verdicts; rule 13 lines on each headline number.
+- **Alternatives:** A homemade sequential VAE is rejected (Willa) in favour of the reference implementation or the plan's GPFA cut line; a condition-shuffle null is rejected because it preserves less structure than TME.
+- **Rationale:** None of these items has a pre-registered hypothesis, so their definitions, windows, null and pass criteria are fixed before running to keep them descriptive and honest; the library pass corrected three attributions (soft-normalization constant, window offset, TME on jPCA) that are now labelled as our choices.
+- **Reference:** docs/library.md L10–L13 (L14 inaccessible, cited for nothing).
+- **Revisit if:** lfads-torch fails its time box (GPFA is then used and logged), or the Lorenz test fails.
