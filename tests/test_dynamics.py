@@ -108,3 +108,14 @@ def test_tme_handles_rank_deficient_modes():
     errors = [np.linalg.norm(s / n - t) / np.linalg.norm(t) for s, t in zip(sums, targets)]
     print(f"\nrank-deficient TME relative moment errors (T, N, C): {np.round(errors, 4)}")
     assert max(errors) < 0.05
+
+
+def test_tme_expected_moments_are_exact_on_rank_deficient_data():
+    """The fitted model's exact expected moments equal the data's (to 1e-6), including a
+    centred condition mode and more units than samples."""
+    rng = np.random.default_rng(6)
+    D = rng.standard_normal((10, 100, 8)) * np.linspace(0.2, 3, 100)[None, :, None]
+    D = D - D.mean(axis=2, keepdims=True)
+    errors = dynamics.tme_moment_errors(D, dynamics.tme_fit(D))
+    print(f"\nexact expected-moment errors: {errors}")
+    assert max(errors) < 1e-6

@@ -27,7 +27,6 @@ directions, as the data do. (An earlier version floored those eigenvalues instea
 diverged or mismatched the moments on the real tensors, 2026-11-09.)
 """
 import numpy as np
-from scipy.optimize import minimize
 
 K_JPCA = 6
 SOFT_NORM_HZ = 5.0
@@ -98,37 +97,81 @@ def mode_moments(D):
     return (np.einsum("tnc,snc->ts", D, D), np.einsum("tnc,tmc->nm", D, D), np.einsum("tnc,tnd->cd", D, D))
 
 
-def tme_fit(D):
-    """Fit the TME distribution to D [T, N, C]. Returns (Q_T, Q_N, Q_C, scale [T, N, C]):
-    a surrogate is (Q_T, Q_N, Q_C) applied to standard normal noise times scale."""
+def tme_fit(D, max_iter=500, tol=1e-9):
+    """Fit the TME distribution to D [T, N, C]. Returns (Q_T, Q_N, Q_C, scale [t, n, c]):
+    a surrogate is (Q_T, Q_N, Q_C) applied to standard normal noise times scale, on each
+    mode's nonzero-eigenvalue subspace.
+
+    The multipliers solve the convex dual F(L) = Σ_k σ_k·L_k - Σ log(L_T ⊕ L_N ⊕ L_C) by
+    damped Newton steps directly in L: individual multipliers may be negative, only every
+    sum L_T[t] + L_N[n] + L_C[c] must stay positive (backtracking keeps it so). The Hessian
+    is singular along the Kronecker sum's degeneracy (a constant moved between modes changes
+    no sum), so the step uses a pseudo-inverse. (A first version optimized log L, which
+    forced every multiplier positive and could not reach the optimum; 2026-11-09.)
+    Stops when every mode's relative moment mismatch (Frobenius, = the eigenvalue mismatch
+    in that mode's eigenbasis) is below tol; if max_iter is reached first, the model is
+    returned as is and callers check it with tme_moment_errors (Experiment B's gate)."""
+    energy = float((D ** 2).sum())
+    D = D / np.sqrt(energy)                       # solve at unit total energy
     eig = []
     for Sigma in mode_moments(D):
         values, vectors = np.linalg.eigh(Sigma)
         kept = values > ZERO_TOL * values.max()
         eig.append((values[kept], vectors[:, kept]))
     (sT, QT), (sN, QN), (sC, QC) = eig
-    sizes = [len(sT), len(sN), len(sC)]
-    targets = [sT, sN, sC]
+    nT, nN, nC = len(sT), len(sN), len(sC)
+    sigma = np.concatenate([sT, sN, sC])
+    n_cells = nT * nN * nC
+    L = np.concatenate([np.full(nT, n_cells / 3.0), np.full(nN, n_cells / 3.0), np.full(nC, n_cells / 3.0)])
 
-    def unpack(log_l):
-        a, b = sizes[0], sizes[0] + sizes[1]
-        return np.exp(log_l[:a]), np.exp(log_l[a:b]), np.exp(log_l[b:])
+    def split(v):
+        return v[:nT], v[nT:nT + nN], v[nT + nN:]
 
-    def dual(log_l):
-        lT, lN, lC = unpack(log_l)
-        s = lT[:, None, None] + lN[None, :, None] + lC[None, None, :]
-        value = sum(float(t @ l) for t, l in zip(targets, (lT, lN, lC))) - np.log(s).sum()
-        inv = 1.0 / s
-        grads = [targets[0] - inv.sum((1, 2)), targets[1] - inv.sum((0, 2)), targets[2] - inv.sum((0, 1))]
-        return value, np.concatenate([g * l for g, l in zip(grads, (lT, lN, lC))])     # chain rule for log
+    def sums(v):
+        a, b, c = split(v)
+        return a[:, None, None] + b[None, :, None] + c[None, None, :]
 
-    # Start: each mode's multiplier spreads its eigenvalue evenly (a rough scale guess).
-    total = sT.sum()
-    start = np.concatenate([np.log(np.full(n, np.prod(sizes) / (3 * total))) for n in sizes])
-    fit = minimize(dual, start, jac=True, method="L-BFGS-B", options={"maxiter": 5000, "gtol": 1e-10})
-    lT, lN, lC = unpack(fit.x)
-    scale = 1.0 / np.sqrt(lT[:, None, None] + lN[None, :, None] + lC[None, None, :])
+    def objective(v):
+        s = sums(v)
+        return np.inf if np.any(s <= 0) else float(sigma @ v - np.log(s).sum())
+
+    for _ in range(max_iter):
+        s = sums(L)
+        inv, inv2 = 1.0 / s, 1.0 / s ** 2
+        grad = sigma - np.concatenate([inv.sum((1, 2)), inv.sum((0, 2)), inv.sum((0, 1))])
+        gT, gN, gC = split(grad)
+        if max(np.linalg.norm(g) / np.linalg.norm(t) for g, t in zip((gT, gN, gC), (sT, sN, sC))) < tol:
+            break
+        H = np.zeros((len(L), len(L)))
+        iT, iN, iC = slice(0, nT), slice(nT, nT + nN), slice(nT + nN, None)
+        H[iT, iT] = np.diag(inv2.sum((1, 2)))
+        H[iN, iN] = np.diag(inv2.sum((0, 2)))
+        H[iC, iC] = np.diag(inv2.sum((0, 1)))
+        H[iT, iN] = inv2.sum(2)
+        H[iT, iC] = inv2.sum(1)
+        H[iN, iC] = inv2.sum(0)
+        H[iN, iT], H[iC, iT], H[iC, iN] = H[iT, iN].T, H[iT, iC].T, H[iN, iC].T
+        step = -np.linalg.pinv(H, rcond=1e-12) @ grad
+        f0, t = objective(L), 1.0
+        while objective(L + t * step) > f0 + 1e-4 * t * (grad @ step) and t > 1e-12:
+            t *= 0.5
+        L = L + t * step
+    lT, lN, lC = split(L)
+    scale = np.sqrt(energy) / np.sqrt(lT[:, None, None] + lN[None, :, None] + lC[None, None, :])
     return QT, QN, QC, scale
+
+
+def tme_expected_moments(model):
+    """Exact expected mode second moments of the TME surrogates (no sampling):
+    E[Σ_T] = Q_T diag(Σ_{n,c} scale²) Q_T^T, and likewise for N and C."""
+    QT, QN, QC, scale = model
+    v = scale ** 2
+    return (QT @ np.diag(v.sum((1, 2))) @ QT.T, QN @ np.diag(v.sum((0, 2))) @ QN.T, QC @ np.diag(v.sum((0, 1))) @ QC.T)
+
+
+def tme_moment_errors(D, model):
+    """Relative Frobenius error of the expected surrogate mode moments vs the data's."""
+    return [float(np.linalg.norm(e - t) / np.linalg.norm(t)) for e, t in zip(tme_expected_moments(model), mode_moments(D))]
 
 
 def tme_sample(model, rng):
