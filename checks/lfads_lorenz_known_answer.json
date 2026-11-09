@@ -1,0 +1,18 @@
+{
+  "seed": 0,
+  "pass_threshold": 0.8,
+  "recovery_r2_heldout": 0.9882969861684247,
+  "recovery_r2_per_state": [
+    0.9913344116147428,
+    0.989824657921062,
+    0.983731888969469
+  ],
+  "passed": true,
+  "reference_r2_smoothed_spikes": 0.8001746169281402,
+  "epochs_run": 401,
+  "kept_epoch": 304,
+  "valid_recon_at_kept": 0.41316595673561096,
+  "train_recon_at_kept": 0.41356736421585083,
+  "n_train_trials": 1040,
+  "n_valid_trials": 260
+}
