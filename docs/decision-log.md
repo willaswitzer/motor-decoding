@@ -442,3 +442,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** With 28 test trials, test-trial sampling dominates seed noise, so claims must carry the intervals that measure it.
 - **Reference:** None — judgment call (claims wording for the project's own results). Willa's request, 2026-11-08; evidence `results/bootstrap_cis.csv`, `results/paired_margins.csv`.
 - **Revisit if:** blocked CV (item 9) changes the ranking or the whole-session estimates.
+
+## 2026-11-08 — Claims wording v7: whole-session (blocked-CV) numbers become the primary absolute claims
+- **Decision:** Phase 1 claims now follow `docs/specs/phase1-claims-wording-v7.md` (sha256 de337dc9e214), which replaces v6 (sha256 5e754337f582, unchanged). Pooled blocked-CV R² over all 182 trials, with trial-bootstrap CIs, replaces "on the final 15% of the session" as the primary absolute claims; the single-block numbers stay as Experiment A's test results. The per-fold deep > linear outcome (holds in all 5 folds) and the whole-session template margins are added, with Wiener's margin qualified (+0.025 [−0.008, +0.059], positive in every fold but not resolved).
+- **Alternatives:** Keeping the final-15% numbers primary is rejected because that block was easier than the session for every decoder; averaging per-fold R² instead of pooling is rejected, since pooling scores every trial once with the model that held it out.
+- **Rationale:** Item 9 exists to give a whole-session estimate and to separate nonstationarity from decoder differences; both comparative claims survive every fold, and the absolute numbers fall by about 0.03.
+- **Reference:** None — judgment call (claims wording for the project's own results). Willa's request, 2026-11-08; evidence `results/blocked_cv_summary.csv`, `results/blocked_cv_bootstrap.csv`.
+- **Revisit if:** another session or day (Experiment E, item 15) is added.
