@@ -1,0 +1,268 @@
+{
+  "session": "sub-M_ses-CO-20140203_behavior+ecephys",
+  "units_table_columns": [
+    "spike_times",
+    "electrodes",
+    "waveforms"
+  ],
+  "sorting_quality_fields": [],
+  "n_units_filtered": 100,
+  "n_pairs": 4950,
+  "thresholds": {
+    "window_s": 0.001,
+    "shifts_s": [
+      -0.01,
+      0.01,
+      -0.02,
+      0.02,
+      -0.03,
+      0.03,
+      -0.04,
+      0.04,
+      -0.05,
+      0.05,
+      -0.06,
+      0.06,
+      -0.07,
+      0.07,
+      -0.08,
+      0.08,
+      -0.09,
+      0.09,
+      -0.1,
+      0.1
+    ],
+    "duplicate_index": 0.2,
+    "elevated_index": 0.05,
+    "min_z": 10.0
+  },
+  "counts_by_area_electrode_flag": {
+    "M1-M1 | same electrode False | elevated": 1,
+    "M1-M1 | same electrode False | none": 552,
+    "M1-M1 | same electrode True | none": 8,
+    "M1-PMd | same electrode False | none": 2244,
+    "PMd-PMd | same electrode False | duplicate": 8,
+    "PMd-PMd | same electrode False | elevated": 3,
+    "PMd-PMd | same electrode False | none": 2114,
+    "PMd-PMd | same electrode True | none": 20
+  },
+  "flagged_pairs": [
+    {
+      "units": [
+        43,
+        45
+      ],
+      "labels": [
+        "elecPMdbankApin11",
+        "elecPMdbankApin13"
+      ],
+      "areas": "PMd-PMd",
+      "same_electrode": false,
+      "observed": 1684,
+      "baseline_mean": 30.05,
+      "excess": 1653.95,
+      "index": 0.9543854587420658,
+      "z": 203.6724589323627,
+      "flag": "duplicate"
+    },
+    {
+      "units": [
+        37,
+        39
+      ],
+      "labels": [
+        "elecPMdbankApin4",
+        "elecPMdbankApin7"
+      ],
+      "areas": "PMd-PMd",
+      "same_electrode": false,
+      "observed": 3418,
+      "baseline_mean": 119.7,
+      "excess": 3298.3,
+      "index": 0.9540931443448077,
+      "z": 114.42690592739348,
+      "flag": "duplicate"
+    },
+    {
+      "units": [
+        38,
+        40
+      ],
+      "labels": [
+        "elecPMdbankApin4",
+        "elecPMdbankApin7"
+      ],
+      "areas": "PMd-PMd",
+      "same_electrode": false,
+      "observed": 1620,
+      "baseline_mean": 29.4,
+      "excess": 1590.6,
+      "index": 0.9411834319526626,
+      "z": 139.48226215909307,
+      "flag": "duplicate"
+    },
+    {
+      "units": [
+        89,
+        91
+      ],
+      "labels": [
+        "elecPMdbankBpin27",
+        "elecPMdbankBpin28"
+      ],
+      "areas": "PMd-PMd",
+      "same_electrode": false,
+      "observed": 8481,
+      "baseline_mean": 240.2,
+      "excess": 8240.8,
+      "index": 0.9122993468393666,
+      "z": 163.34529168514206,
+      "flag": "duplicate"
+    },
+    {
+      "units": [
+        90,
+        92
+      ],
+      "labels": [
+        "elecPMdbankBpin27",
+        "elecPMdbankBpin28"
+      ],
+      "areas": "PMd-PMd",
+      "same_electrode": false,
+      "observed": 4853,
+      "baseline_mean": 147.25,
+      "excess": 4705.75,
+      "index": 0.8538831428052985,
+      "z": 299.1409611818093,
+      "flag": "duplicate"
+    },
+    {
+      "units": [
+        44,
+        46
+      ],
+      "labels": [
+        "elecPMdbankApin11",
+        "elecPMdbankApin13"
+      ],
+      "areas": "PMd-PMd",
+      "same_electrode": false,
+      "observed": 2755,
+      "baseline_mean": 38.4,
+      "excess": 2716.6,
+      "index": 0.8413131000309693,
+      "z": 245.9069770237795,
+      "flag": "duplicate"
+    },
+    {
+      "units": [
+        72,
+        76
+      ],
+      "labels": [
+        "elecPMdbankBpin15",
+        "elecPMdbankBpin17"
+      ],
+      "areas": "PMd-PMd",
+      "same_electrode": false,
+      "observed": 884,
+      "baseline_mean": 6.65,
+      "excess": 877.35,
+      "index": 0.7777925531914894,
+      "z": 360.4764780483211,
+      "flag": "duplicate"
+    },
+    {
+      "units": [
+        65,
+        67
+      ],
+      "labels": [
+        "elecPMdbankBpin5",
+        "elecPMdbankBpin7"
+      ],
+      "areas": "PMd-PMd",
+      "same_electrode": false,
+      "observed": 1485,
+      "baseline_mean": 11.95,
+      "excess": 1473.05,
+      "index": 0.7688152400835073,
+      "z": 380.373242079475,
+      "flag": "duplicate"
+    },
+    {
+      "units": [
+        0,
+        1
+      ],
+      "labels": [
+        "elecM1bankApin8",
+        "elecM1bankApin11"
+      ],
+      "areas": "M1-M1",
+      "same_electrode": false,
+      "observed": 272,
+      "baseline_mean": 110.45,
+      "excess": 161.55,
+      "index": 0.07363263445761167,
+      "z": 13.964161158126007,
+      "flag": "elevated"
+    },
+    {
+      "units": [
+        43,
+        47
+      ],
+      "labels": [
+        "elecPMdbankApin11",
+        "elecPMdbankApin17"
+      ],
+      "areas": "PMd-PMd",
+      "same_electrode": false,
+      "observed": 76,
+      "baseline_mean": 5.8,
+      "excess": 70.2,
+      "index": 0.06782608695652174,
+      "z": 29.017601951601424,
+      "flag": "elevated"
+    },
+    {
+      "units": [
+        45,
+        47
+      ],
+      "labels": [
+        "elecPMdbankApin13",
+        "elecPMdbankApin17"
+      ],
+      "areas": "PMd-PMd",
+      "same_electrode": false,
+      "observed": 60,
+      "baseline_mean": 4.8,
+      "excess": 55.2,
+      "index": 0.05333333333333334,
+      "z": 22.417626993060615,
+      "flag": "elevated"
+    },
+    {
+      "units": [
+        38,
+        39
+      ],
+      "labels": [
+        "elecPMdbankApin4",
+        "elecPMdbankApin7"
+      ],
+      "areas": "PMd-PMd",
+      "same_electrode": false,
+      "observed": 97,
+      "baseline_mean": 6.95,
+      "excess": 90.05,
+      "index": 0.05208212839791787,
+      "z": 43.62667264164603,
+      "flag": "elevated"
+    }
+  ],
+  "max_index_cross_electrode": 0.9543854587420658
+}
