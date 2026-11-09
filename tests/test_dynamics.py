@@ -85,3 +85,26 @@ def test_tme_surrogates_match_the_marginal_second_moments():
     errors = [np.linalg.norm(s / n - t) / np.linalg.norm(t) for s, t in zip(sums, targets)]
     print(f"\nTME relative moment errors (T, N, C): {np.round(errors, 4)}")
     assert max(errors) < 0.05
+
+
+def test_tme_handles_rank_deficient_modes():
+    """As in Experiment B: more units than time x condition samples, and the cross-condition
+    mean removed (condition mode rank C - 1). Surrogates must still match all three mode
+    second moments (< 5%) and keep the cross-condition mean at zero."""
+    rng = np.random.default_rng(5)
+    T, N, C = 10, 100, 8
+    D = rng.standard_normal((T, N, C)) @ np.diag(np.linspace(2, 0.5, C))
+    D = np.einsum("ti,nj,ijc->tnc", rng.standard_normal((T, T)), rng.standard_normal((N, 20)) @ rng.standard_normal((20, N)) / 5, D)
+    D = D - D.mean(axis=2, keepdims=True)
+    model = dynamics.tme_fit(D)
+    targets = dynamics.mode_moments(D)
+    sums = [np.zeros_like(t) for t in targets]
+    n = 1000
+    for _ in range(n):
+        S = dynamics.tme_sample(model, rng)
+        assert np.allclose(S.mean(axis=2), 0, atol=1e-8)
+        for k, m in enumerate(dynamics.mode_moments(S)):
+            sums[k] += m
+    errors = [np.linalg.norm(s / n - t) / np.linalg.norm(t) for s, t in zip(sums, targets)]
+    print(f"\nrank-deficient TME relative moment errors (T, N, C): {np.round(errors, 4)}")
+    assert max(errors) < 0.05

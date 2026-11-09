@@ -15,6 +15,10 @@ the trial are dropped and counted. Condition averages over the 8 targets give D 
       top 6 PCs; jPCA (R² of M and M_skew, rotational share, frequency of the top plane);
       100 TME surrogates of the preprocessed tensor, each through the identical pipeline;
       real values reported as upper-tail percentiles of the surrogate distribution.
+      Validity gate (added 2026-11-09 after the first run, whose TME fit diverged or
+      mismatched on rank-deficient tensors and was discarded): for each unit set, the mean
+      mode second moments of N_CHECK further surrogates must match the data's within
+      MAX_MOMENT_ERROR; a set that fails gets no null comparison (reported as failed).
 Unit sets: all, M1, PMd; rule 13 (manifest): each also without the duplicate PMd units
 (lower-rate member of each pair in checks/unit_synchrony.json).
 
@@ -44,6 +48,8 @@ FIGURE = FIGURES / "experiment_b_jpca.png"
 B1_OFFSETS = np.arange(-25, 25)
 B2_OFFSETS = np.arange(-2, 8)
 N_SURROGATES = 100
+N_CHECK = 500
+MAX_MOMENT_ERROR = 0.05
 SURROGATE_SEED = 0
 SMOOTH_SD_BINS = 2.5
 MIN_RATE_HZ = 0.5
@@ -101,12 +107,23 @@ def run(session):
         Z = dynamics.soft_normalize(D2)
         real = dynamics.jpca(dynamics.top_pcs(Z), bin_size)
         model = dynamics.tme_fit(Z)
+        targets = dynamics.mode_moments(Z)
+        sums = [np.zeros_like(t) for t in targets]
+        for _ in range(N_CHECK):
+            for k, m in enumerate(dynamics.mode_moments(dynamics.tme_sample(model, rng))):
+                sums[k] += m
+        errors = [float(np.linalg.norm(a / N_CHECK - t) / np.linalg.norm(t)) for a, t in zip(sums, targets)]
+        valid = max(errors) < MAX_MOMENT_ERROR
+        rows.append({"analysis": "B2", "unit_set": name, "n_units": len(units), "quantity": "TME moment-match error (T/N/C)",
+                     "value": "pass" if valid else "FAIL", "detail": " / ".join(f"{e:.4f}" for e in errors)})
         surrogate = [dynamics.jpca(dynamics.top_pcs(dynamics.tme_sample(model, rng)), bin_size) for _ in range(N_SURROGATES)]
         for key in ["rotational_share", "r2_full", "r2_skew"]:
             values = np.array([s[key] for s in surrogate])
+            detail = (f"TME surrogates (n={N_SURROGATES}): median {np.median(values):.4f}, 95th pct "
+                      f"{np.percentile(values, 95):.4f}; real exceeds {np.mean(values < real[key]) * 100:.1f}% of surrogates"
+                      if valid else "no null: the TME fit failed its moment-match check")
             rows.append({"analysis": "B2", "unit_set": name, "n_units": len(units), "quantity": key, "value": f"{real[key]:.4f}",
-                         "detail": f"TME surrogates (n={N_SURROGATES}): median {np.median(values):.4f}, 95th pct "
-                                   f"{np.percentile(values, 95):.4f}; real exceeds {np.mean(values < real[key]) * 100:.1f}% of surrogates"})
+                         "detail": detail})
         rows.append({"analysis": "B2", "unit_set": name, "n_units": len(units), "quantity": "frequency_hz",
                      "value": f"{real['frequency_hz']:.3f}", "detail": f"top jPC plane; trials per target {counts2.tolist()}"})
         if name == "all":

@@ -18,16 +18,20 @@ are otherwise maximum entropy. The solution has precision Ψ^-1 = (Q_T ⊗ Q_N �
 diag(L_T ⊕ L_N ⊕ L_C) (Q_T ⊗ Q_N ⊗ Q_C)^T, where Q_k are the eigenvectors of Σ_k and the
 diagonal Lagrange multipliers L_k solve, for every mode k and eigen-index i,
 Σ_{other indices} 1 / (L_T[t] + L_N[n] + L_C[c]) = σ_k[i] (the eigenvalue of Σ_k). They
-are found by minimizing the convex dual Σ_k σ_k·L_k - Σ log(L_T ⊕ L_N ⊕ L_C). Eigenvalues
-below EIG_FLOOR x their mode's mean are floored (a rank-deficient mode, e.g. more units than
-time x condition samples, has zero eigenvalues that no finite multiplier can match).
+are found by minimizing the convex dual Σ_k σ_k·L_k - Σ log(L_T ⊕ L_N ⊕ L_C).
+Rank-deficient modes (zero variance along some directions, e.g. the condition mode after
+the cross-condition mean is subtracted, or more units than time x condition samples): the
+problem is solved on each mode's NONZERO-eigenvalue subspace (eigenvalues above
+ZERO_TOL x the largest), and the surrogates have zero variance along the dropped
+directions, as the data do. (An earlier version floored those eigenvalues instead; it
+diverged or mismatched the moments on the real tensors, 2026-11-09.)
 """
 import numpy as np
 from scipy.optimize import minimize
 
 K_JPCA = 6
 SOFT_NORM_HZ = 5.0
-EIG_FLOOR = 1e-3
+ZERO_TOL = 1e-9
 
 
 def soft_normalize(D, constant=SOFT_NORM_HZ):
@@ -100,8 +104,8 @@ def tme_fit(D):
     eig = []
     for Sigma in mode_moments(D):
         values, vectors = np.linalg.eigh(Sigma)
-        values = np.maximum(values, EIG_FLOOR * values.mean())
-        eig.append((values, vectors))
+        kept = values > ZERO_TOL * values.max()
+        eig.append((values[kept], vectors[:, kept]))
     (sT, QT), (sN, QN), (sC, QC) = eig
     sizes = [len(sT), len(sN), len(sC)]
     targets = [sT, sN, sC]
