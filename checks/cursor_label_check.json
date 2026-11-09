@@ -1,0 +1,77 @@
+{
+  "day0_file": "sub-M_ses-CO-20140203_behavior+ecephys.nwb",
+  "day0": {
+    "series": {
+      "behavior/Acceleration/cursor_acc": {
+        "description": "Cursor acceleration (ax, ay).",
+        "unit": "cm/s^2",
+        "comments": "no comments",
+        "reference_frame": null
+      },
+      "behavior/Position/cursor_pos": {
+        "description": "Cursor position (x, y) on the screen.",
+        "unit": "cm",
+        "comments": "no comments",
+        "reference_frame": "(0, 0) is the center of the screen"
+      },
+      "behavior/Velocity/cursor_vel": {
+        "description": "Cursor velocity (vx, vy).",
+        "unit": "cm/s",
+        "comments": "no comments",
+        "reference_frame": null
+      }
+    },
+    "meta": {
+      "session_description": "Monkey M performing center-out reaching task.",
+      "experiment_description": "Center-out delayed reaching task",
+      "devices": {
+        "electrode_array_M1": "96-electrode Utah array in M1",
+        "electrode_array_PMd": "96-electrode Utah array in PMd"
+      },
+      "lab_meta_data": [],
+      "acquisition": [],
+      "trials_columns": {
+        "start_time": "Start time of epoch, in seconds",
+        "stop_time": "Stop time of epoch, in seconds",
+        "target_on_time": "time when the target is shown",
+        "go_cue_time": "time when the go cue is given",
+        "target_id": "target id",
+        "target_corners": "target corners",
+        "target_dir": "target direction",
+        "result": "trial outcome, R: reward, A: abort, F: fail, I: incomplete"
+      }
+    },
+    "term_counts": {
+      "hand": 0,
+      "latency": 0,
+      "delay": 1,
+      "lag": 0,
+      "display": 0,
+      "monitor": 0,
+      "gain": 0,
+      "manipulandum": 0,
+      "cursor": 6
+    },
+    "term_contexts": {
+      "delay": [
+        ", \"experiment_description\": \"center-out delayed reaching task\", \"devices\": {\"electrod"
+      ],
+      "cursor": [
+        "{\"series\": {\"behavior/acceleration/cursor_acc\": {\"description\": \"cursor accelerat",
+        "eleration/cursor_acc\": {\"description\": \"cursor acceleration (ax, ay).\", \"unit\": \"cm/s^",
+        "rence_frame\": null}, \"behavior/position/cursor_pos\": {\"description\": \"cursor position ",
+        "/position/cursor_pos\": {\"description\": \"cursor position (x, y) on the screen.\", \"unit\"",
+        "ter of the screen\"}, \"behavior/velocity/cursor_vel\": {\"description\": \"cursor velocity ",
+        "/velocity/cursor_vel\": {\"description\": \"cursor velocity (vx, vy).\", \"unit\": \"cm/s\", \"c"
+      ]
+    }
+  },
+  "other_co_files_same_descriptions": true,
+  "n_other_co_files": 21,
+  "answer": {
+    "cursor_pos_is": "Cursor position (x, y) on the screen.",
+    "hand_series_present": false,
+    "display_latency_recorded": false,
+    "reading": "The file labels the kinematics as the displayed cursor ('Cursor position (x, y) on the screen'); it contains no hand series, no hand-to-cursor mapping or gain, and no display latency or display device."
+  }
+}
