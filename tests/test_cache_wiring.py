@@ -2,7 +2,9 @@
 models, and a request that differs from a stored model is refused. Blocked-CV fold
 models (experiments/blocked_cv.py; their sidecars carry an excluded-mask hash) are
 matched to their fold's request instead: that fold's unit filter, train, validation and
-excluded masks.
+excluded masks. Per-area models (experiments/per_area.py; their input spec names a
+"unit_set") are matched to a request rebuilt here from experiments/unit_sets.py: the
+set's units and spec (area, draw, thinning seed, pairs hash) on the Experiment A masks.
 
 Uses the real model cache (models/ses-CO-20140203) and day 0 prepared exactly as
 channel_loss_random.run prepares it. Read-only: nothing is written to models/.
@@ -40,6 +42,28 @@ def migrated_sidecars():
     return sorted((experiment.MODELS / SESSION_DIR).glob("*.json"))
 
 
+def per_area_request(label, seed, stored, session, train, val):
+    """The per_area request for a unit-set model, rebuilt independently of per_area.py."""
+    import unit_sets as unit_sets_module
+    sets = unit_sets_module.unit_sets(session)
+    spec = stored["config"]["input"]["unit_set"]
+    if spec["kind"] == "thinned":
+        j = spec["draw"]
+        pairs = sets["pairs"][j]
+        units = pairs[:, 0] if spec["area"] == "M1" else pairs[:, 1]
+        rebuilt = {"kind": "thinned", "area": spec["area"], "draw": j,
+                   "thinning_seed": unit_sets_module.thinning_seed(j),
+                   "pairs_hash": model_cache.index_hash(pairs.ravel())}
+    elif spec["area"] == "M1":
+        units, rebuilt = sets["M1"], {"kind": "unthinned", "area": "M1"}
+    else:
+        j = spec["draw"]
+        units, rebuilt = sets["pmd_unmatched"][j], {"kind": "unthinned", "area": "PMd", "draw": j}
+    input_spec = {**experiment.INPUT_SPEC, "unit_set": rebuilt}
+    return model_cache.cache_config(experiment.deep_decoder(label, seed), input_spec,
+                                    experiment.target_spec(session), SESSION_DIR, units, train, val)
+
+
 def fold_request(label, seed, stored, session):
     """The blocked_cv request for a fold model: the fold whose train mask the sidecar names."""
     import folds as folds_module
@@ -68,10 +92,12 @@ def test_every_cached_model_is_the_one_its_experiment_requests(day0):
         input_spec = stored["config"]["input"]
         if "excluded_bins_hash" in stored["config"]:
             requested = fold_request(label, seed, stored, session)
+        elif "unit_set" in input_spec:
+            requested = per_area_request(label, seed, stored, session, train, val)
         else:
             requested = model_cache.cache_config(experiment.deep_decoder(label, seed), input_spec,
                                                  experiment.target_spec(session), SESSION_DIR, keep, train, val)
-        if input_spec == experiment.INPUT_SPEC and "excluded_bins_hash" not in stored["config"]:
+        if input_spec == experiment.INPUT_SPEC and "excluded_bins_hash" not in stored["config"]:   # Experiment A
             # The smoothed models are what get_model itself requests.
             assert requested == experiment.deep_cache_config(label, seed, keep, train, val, session)
 
@@ -79,7 +105,8 @@ def test_every_cached_model_is_the_one_its_experiment_requests(day0):
         assert model_cache.model_path(experiment.MODELS, label, requested) == sidecar_path.with_suffix(".pt")
         model_cache.load_model(sidecar_path.with_suffix(".pt"), requested)
         group = (f"smooth_sd_bins {input_spec['smooth_sd_bins']}", stored["config"]["source"],
-                 "blocked CV fold" if "excluded_bins_hash" in stored["config"] else "Experiment A split")
+                 "blocked CV fold" if "excluded_bins_hash" in stored["config"]
+                 else ("per-area unit set" if "unit_set" in input_spec else "Experiment A split"))
         by_input_and_source[group] = by_input_and_source.get(group, 0) + 1
     # An empty cache (e.g. right after an archive) is a valid state: the round-trip test
     # below checks the wiring regardless, and frozen rule 12 reruns this suite after every
