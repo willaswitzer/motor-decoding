@@ -519,3 +519,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** None of these items has a pre-registered hypothesis, so their definitions, windows, null and pass criteria are fixed before running to keep them descriptive and honest; the library pass corrected three attributions (soft-normalization constant, window offset, TME on jPCA) that are now labelled as our choices.
 - **Reference:** docs/library.md L10–L13 (L14 inaccessible, cited for nothing).
 - **Revisit if:** lfads-torch fails its time box (GPFA is then used and logged), or the Lorenz test fails.
+
+## 2026-11-09 — Finding and bug fix: B3's held-out likelihood check used an invalid baseline
+- **Decision:** As run, all 11 day-0 LFADS fits failed the B3 check (validation log-likelihood −0.232 per bin vs −0.163), and that failure is recorded. The baseline was mis-implemented: centred smoothing that includes the scored bin sees part of its own target, so it was never a valid held-out comparison; this is a bug fix, not a rule change. The check is re-run against the strongest valid held-out baseline, chosen by its own likelihood among constant rate, own-bin-left-out smoothing and the training PSTH (time-smoothed after a debug: the unsmoothed PSTH was mostly noise, 53% zero cells).
+- **Alternatives:** Keeping the invalid baseline is rejected because it cannot test held-out prediction; choosing a baseline by how LFADS compares to it is rejected (Willa).
+- **Rationale:** The smoothed PSTH (−0.243 per bin) is the strongest valid baseline, and every LFADS fit beats it (−0.232; without duplicates −0.235 vs −0.246), so the factor readout runs labelled "after a baseline correction". The margin is small (about 0.011 per bin), which bounds how informative the factors can be.
+- **Reference:** None — judgment call (correctness of the project's own check). Evidence `checks/lfads_likelihood_baselines.json`; Willa, 2026-11-09.
+- **Revisit if:** a stronger held-out baseline (e.g. held-out neurons, co-bps) is added.
