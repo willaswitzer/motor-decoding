@@ -470,3 +470,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The frozen rule decides the verdict, and the known limit says which way the residual rate mismatch leans (toward PMd, the hypothesized direction), so the claim carries its caveat.
 - **Reference:** None — judgment call (verdict on the project's own pre-registered hypothesis). Evidence: `results/h6_delay_target.csv`, `results/h6_predictions.csv`, code 040328c.
 - **Revisit if:** a delay-window rate-matched analysis, or another session, changes the Part 2 sign.
+
+## 2026-11-08 — Known weakness: frozen rule 10's 0.01 threshold cannot resolve small validation sets for classifiers
+- **Decision:** Rule 10 stays unchanged for every analysis already frozen. Future classification specs set the grid-extension threshold at no less than one validation trial's worth of accuracy (1 / n_val), fixed before any result.
+- **Alternatives:** Changing rule 10 now is rejected because H6's selections were made under it; keeping 0.01 for future classifiers is rejected, since on ~27 validation trials one trial is 0.037 accuracy and any non-zero gain passes.
+- **Rationale:** A threshold below one trial's worth lets a single validation trial decide a selection, so the rule screens nothing for small classification sets; it was written for R² on thousands of bins.
+- **Reference:** None — judgment call (selection rule for the project's own analyses). Willa, 2026-11-08, after the H6 rule-10 rerun.
+- **Revisit if:** a classification analysis has a validation set large enough that 0.01 exceeds one trial's worth.
