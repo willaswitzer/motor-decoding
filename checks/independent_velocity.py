@@ -35,6 +35,7 @@ from data import get_session, list_sessions
 from test_data_causality import raw_series, sample_at
 
 N_BINS = 20
+STEP_SWEEP_S = [0.005, 0.010, 0.020, 0.040]
 MOVING = 10.0
 OUT_JSON = REPO / "checks" / "independent_velocity.json"
 
@@ -83,9 +84,26 @@ def main():
         },
         "mean_speed_of_checked_bins_cm_s": float(np.linalg.norm(labels_v, axis=1).mean()),
     }
+    # Step sweep: a finite difference depends on its step. At the native raw spacing it
+    # reproduces the NWB cursor_vel series exactly if that series is itself a central
+    # difference of cursor_pos; other steps show the estimator's own spread.
+    sweep = {}
+    for step in STEP_SWEEP_S:
+        fd_step = lambda times: (sample_at(times + step, t_pos, pos) - sample_at(times - step, t_pos, pos)) / (2 * step)
+        sweep[f"{step * 1000:g} ms"] = {
+            "velocity label vs finite difference at bin end (cm/s)": diff(labels_v, fd_step(ends)),
+            "raw NWB cursor_vel vs finite difference at bin end (cm/s)": diff(sample_at(ends, t_vel, vel), fd_step(ends)),
+        }
+    result["finite_difference_step_sweep"] = sweep
+    result["reading"] = ("At the native raw spacing the finite difference of cursor_pos equals the NWB cursor_vel "
+                         "series to float precision, so cursor_vel is a central difference of cursor_pos and that "
+                         "comparison is not independent of the series; the labels match both. Other steps differ "
+                         "by the amounts in the sweep, which is what a different estimator measures.")
     OUT_JSON.write_text(json.dumps(result, indent=2) + "\n")
     for k, v in result["comparisons_max_abs_diff"].items():
         print(f"  {v:.3g}  {k}")
+    for step, values in sweep.items():
+        print(f"  step {step}: " + "; ".join(f"{k} {v:.3g}" for k, v in values.items()))
     print(f"{len(bins)} moving test bins; step h {h * 1000:.2f} ms; saved {OUT_JSON}")
 
 
