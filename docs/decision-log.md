@@ -463,3 +463,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Thinning equalizes rate by construction at N = 34, so the verdict answers "per unit at equal firing rate", while the unmatched result answers "per unit as the units are"; reporting both keeps the rate question visible.
 - **Reference:** None — judgment call (evaluation design for the project's own hypotheses). Willa's choices, 2026-11-08; evidence: unit rates from `experiments/unit_sets.py` (training bins).
 - **Revisit if:** thinning leaves the post-thinning KS statistic large, or a decoder's thinned-set accuracy is at chance for both areas.
+
+## 2026-11-08 — Finding: H6 supported under the frozen v2 rule; claims wording v9
+- **Decision:** H6 is recorded as supported: Part 1 target accuracy 81% [76, 87] (logistic) is above a 36% bar set by a hand-velocity control, and Part 2 at equal firing rate gives PMd > M1 by +0.13 (2·SE 0.03) in all 10 draws, while the unmatched comparison shows no difference (−0.02, 2·SE 0.05). Claims follow `docs/specs/phase1-claims-wording-v9.md` (sha256 c275696649c0), which replaces v8 (sha256 d5ceede38723, unchanged) and requires both Part 2 numbers to be reported together. The verdict stands after frozen rule 10 was applied (neural GRU hidden 64 → 128 in folds 3 and 5; every verdict unchanged).
+- **Alternatives:** Reporting the thinned margin alone is rejected, because it arises from thinning removing more of M1's spikes and delay-window rates still favor PMd after thinning (KS 0.12–0.18); calling Part 2 a rate-free result is rejected for the same reason.
+- **Rationale:** The frozen rule decides the verdict, and the known limit says which way the residual rate mismatch leans (toward PMd, the hypothesized direction), so the claim carries its caveat.
+- **Reference:** None — judgment call (verdict on the project's own pre-registered hypothesis). Evidence: `results/h6_delay_target.csv`, `results/h6_predictions.csv`, code 040328c.
+- **Revisit if:** a delay-window rate-matched analysis, or another session, changes the Part 2 sign.
