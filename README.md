@@ -54,6 +54,10 @@ Each hypothesis is reported as supported, not supported or inconclusive, with th
 
 *Amendment 2026-11-08 (H6 and H3 per-area protocols, v2, set before any per-area or phase B result).* M1 units fire much faster than PMd units on day 0, so rate matching alone cannot equalize them. The per-area comparison (H6 Part 2 and H3's item 13) now thins the faster unit of each rate-matched M1–PMd pair to its partner's rate: the verdict answers "per unit at equal firing rate", and the unmatched equal-N comparison ("per unit as the units are") is always reported next to it. H6 Part 1's bar is max(12.5% chance, the 14.8% majority-class rate, the kinematic control). Full definitions: `docs/specs/h6-delay-target-v2.md`, `docs/specs/h3-per-area-protocol-v2.md`; the v1 files above are kept unchanged.
 
+*Added 2026-11-09, before any Experiment C analysis (from `docs/plan.md`):*
+
+7. **Somatosensory area 2 separates sensed from self-generated movement:** bump versus reach is classifiable from the first 100 ms after movement onset, and a velocity decoder trained on reaches loses accuracy on bumps. Data: DANDI 000127 (Area2_Bump) version 0.220113.0359, checksums recorded before any analysis. Decision rule (classification and transfer parts, chance and trivial baselines, a kinematic control, trial-bootstrap CIs, and a minimum loss on bumps) fixed in `docs/specs/h7-area2-v1.md` before any Experiment C neural data are analysed.
+
 *Added 2026-11-09, before any H8 analysis (from `docs/plan.md`):*
 
 8. **The trained GRU's hidden state recovers the population's latent dynamics:** its leading canonical correlations with the Experiment B latent factors exceed 0.8, and its dynamics show the rotational structure jPCA finds.
