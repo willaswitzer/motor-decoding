@@ -1,0 +1,129 @@
+{
+  "sub-C": {
+    "skipped": [],
+    "chosen": {
+      "file": "sub-C/sub-C_ses-CO-20131003_behavior+ecephys.nwb",
+      "sha256": "0e7f3b786a56e96d9e0a7382d54346ea7cb9bd17a26fb04103994d3bddf07189",
+      "published_sha256": "0e7f3b786a56e96d9e0a7382d54346ea7cb9bd17a26fb04103994d3bddf07189",
+      "checksum_match": true,
+      "rewarded_trials": 159,
+      "units_total": 71,
+      "units_after_filter": 68,
+      "units_by_array_after_filter": {
+        "electrode_group_M1": 68
+      },
+      "units_by_array_bank_after_filter": {
+        "electrode_group_M1 A": 24,
+        "electrode_group_M1 B": 20,
+        "electrode_group_M1 C": 24
+      },
+      "behaviour_series": {
+        "behavior/Acceleration/cursor_acc": "Cursor acceleration (ax, ay).",
+        "behavior/Position/cursor_pos": "Cursor position (x, y) on the screen.",
+        "behavior/Velocity/cursor_vel": "Cursor velocity (vx, vy)."
+      },
+      "trial_columns": [
+        "start_time",
+        "stop_time",
+        "target_on_time",
+        "go_cue_time",
+        "target_id",
+        "target_corners",
+        "target_dir",
+        "result"
+      ],
+      "has_delay_and_go_cue": true,
+      "spike_time_grid_s": 3.333333324917476e-05,
+      "data_py_loads_unchanged": true,
+      "data_py_shapes": {
+        "spikes": [
+          32775,
+          71
+        ],
+        "rewarded_trials_binned": 159
+      }
+    }
+  },
+  "sub-J": {
+    "skipped": [
+      {
+        "file": "sub-J/sub-J_ses-CO-20160405_behavior+ecephys.nwb",
+        "checksum_match": true,
+        "reason": "33 units after the filter < 50",
+        "rewarded_trials": 203,
+        "units_after_filter": 33
+      },
+      {
+        "file": "sub-J/sub-J_ses-CO-20160406_behavior+ecephys.nwb",
+        "checksum_match": true,
+        "reason": "17 units after the filter < 50",
+        "rewarded_trials": 195,
+        "units_after_filter": 17
+      },
+      {
+        "file": "sub-J/sub-J_ses-CO-20160407_behavior+ecephys.nwb",
+        "checksum_match": true,
+        "reason": "19 units after the filter < 50",
+        "rewarded_trials": 199,
+        "units_after_filter": 19
+      }
+    ],
+    "chosen": null
+  },
+  "sub-T": {
+    "skipped": [
+      {
+        "file": "sub-T/sub-T_ses-CO-20130819_behavior+ecephys.nwb",
+        "checksum_match": true,
+        "reason": "144 rewarded trials < 150",
+        "rewarded_trials": 144,
+        "units_after_filter": 52
+      }
+    ],
+    "chosen": {
+      "file": "sub-T/sub-T_ses-CO-20130821_behavior+ecephys.nwb",
+      "sha256": "f15250e138aa81348ad405e8ec9609defc65bac6948364196efa67d20f4efa16",
+      "published_sha256": "f15250e138aa81348ad405e8ec9609defc65bac6948364196efa67d20f4efa16",
+      "checksum_match": true,
+      "rewarded_trials": 164,
+      "units_total": 59,
+      "units_after_filter": 57,
+      "units_by_array_after_filter": {
+        "electrode_group_M1": 4,
+        "electrode_group_PMd": 53
+      },
+      "units_by_array_bank_after_filter": {
+        "electrode_group_M1 A": 3,
+        "electrode_group_M1 C": 1,
+        "electrode_group_PMd A": 15,
+        "electrode_group_PMd B": 12,
+        "electrode_group_PMd C": 26
+      },
+      "behaviour_series": {
+        "behavior/Acceleration/cursor_acc": "Cursor acceleration (ax, ay).",
+        "behavior/Position/cursor_pos": "Cursor position (x, y) on the screen.",
+        "behavior/Velocity/cursor_vel": "Cursor velocity (vx, vy)."
+      },
+      "trial_columns": [
+        "start_time",
+        "stop_time",
+        "target_on_time",
+        "go_cue_time",
+        "target_id",
+        "target_corners",
+        "target_dir",
+        "result"
+      ],
+      "has_delay_and_go_cue": true,
+      "spike_time_grid_s": 3.333333324917476e-05,
+      "data_py_loads_unchanged": true,
+      "data_py_shapes": {
+        "spikes": [
+          44759,
+          59
+        ],
+        "rewarded_trials_binned": 164
+      }
+    }
+  }
+}
