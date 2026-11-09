@@ -1,0 +1,22 @@
+quantity,name,n_trials,point,ci_low,ci_high,note
+descriptive,majority-class rate,182,0.14835164835164835,,,chance 0.125
+descriptive,trials with speed > 5.0 cm/s in the primary window,182,2,,,
+descriptive,trials excluded (empty primary window),182,0,,,
+part1_accuracy,logistic all units,182,0.8131868131868132,0.7582417582417582,0.8681318681318682,"bar 0.357 = max(chance 0.125, majority 0.148, control 0.357); passes: True"
+part1_control,logistic kinematic control,182,0.35714285714285715,0.2857142857142857,0.42857142857142855,
+part1_accuracy,GRU all units,182,0.6637362637362637,0.6087912087912088,0.7142857142857142,"bar 0.302 = max(chance 0.125, majority 0.148, control 0.302); passes: True"
+part1_control,GRU kinematic control,182,0.3021978021978022,0.24505494505494502,0.3582417582417582,
+secondary,"logistic all units, full window",182,0.7142857142857143,0.6483516483516484,0.7802197802197802,
+part2_effect,"logistic PMd - M1 (thinned, equal firing rate)",182,0.1318681318681319,,,SE 0.0162; 2·SE 0.0323; passes: True
+part2_detail,logistic thinned draw 0 (seed 2000),182,0.10439560439560447,,,"M1 0.511, PMd 0.615; overall-rate KS before 0.353, after 0.059; delay-window KS after 0.147 (median delay rate M1 2.53 Hz, PMd 2.66 Hz)"
+part2_detail,logistic thinned draw 1 (seed 2001),182,0.13736263736263743,,,"M1 0.505, PMd 0.643; overall-rate KS before 0.353, after 0.059; delay-window KS after 0.176 (median delay rate M1 2.07 Hz, PMd 2.72 Hz)"
+part2_detail,logistic thinned draw 2 (seed 2002),182,0.03296703296703296,,,"M1 0.538, PMd 0.571; overall-rate KS before 0.382, after 0.059; delay-window KS after 0.176 (median delay rate M1 2.22 Hz, PMd 2.72 Hz)"
+part2_detail,logistic thinned draw 3 (seed 2003),182,0.07692307692307698,,,"M1 0.505, PMd 0.582; overall-rate KS before 0.353, after 0.059; delay-window KS after 0.176 (median delay rate M1 2.60 Hz, PMd 2.80 Hz)"
+part2_detail,logistic thinned draw 4 (seed 2004),182,0.18131868131868134,,,"M1 0.500, PMd 0.681; overall-rate KS before 0.353, after 0.029; delay-window KS after 0.147 (median delay rate M1 2.67 Hz, PMd 2.79 Hz)"
+part2_detail,logistic thinned draw 5 (seed 2005),182,0.1703296703296704,,,"M1 0.445, PMd 0.615; overall-rate KS before 0.353, after 0.029; delay-window KS after 0.176 (median delay rate M1 2.31 Hz, PMd 2.71 Hz)"
+part2_detail,logistic thinned draw 6 (seed 2006),182,0.17032967032967028,,,"M1 0.467, PMd 0.637; overall-rate KS before 0.353, after 0.059; delay-window KS after 0.147 (median delay rate M1 2.32 Hz, PMd 2.80 Hz)"
+part2_detail,logistic thinned draw 7 (seed 2007),182,0.09890109890109894,,,"M1 0.484, PMd 0.582; overall-rate KS before 0.353, after 0.059; delay-window KS after 0.147 (median delay rate M1 2.39 Hz, PMd 2.72 Hz)"
+part2_detail,logistic thinned draw 8 (seed 2008),182,0.1758241758241758,,,"M1 0.478, PMd 0.654; overall-rate KS before 0.353, after 0.059; delay-window KS after 0.118 (median delay rate M1 2.49 Hz, PMd 2.72 Hz)"
+part2_detail,logistic thinned draw 9 (seed 2009),182,0.1703296703296704,,,"M1 0.505, PMd 0.676; overall-rate KS before 0.353, after 0.059; delay-window KS after 0.176 (median delay rate M1 2.60 Hz, PMd 2.72 Hz)"
+part2_effect_reported,GRU PMd - M1 (thinned),182,0.15439560439560437,,,"SE 0.0171; 2·SE 0.0342; reported, not required"
+part2_unmatched,"logistic PMd - M1 (unmatched, as the units are)",182,-0.018131868131868067,,,SE 0.0251; 2·SE 0.0501; M1 0.604; reported next to the verdict
