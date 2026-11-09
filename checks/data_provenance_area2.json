@@ -1,0 +1,24 @@
+{
+  "dandiset": "000127",
+  "version": "0.220113.0359",
+  "api": "https://api.dandiarchive.org/api/dandisets/000127/versions/0.220113.0359",
+  "files": [
+    {
+      "file": "sub-Han/sub-Han_desc-test_ecephys.nwb",
+      "size": 492576,
+      "sha256": "adde1de7bb83d36d93d0a524ccf4ac77cdf370ec826c3acc1d2fc16a21237617",
+      "published_sha256": "adde1de7bb83d36d93d0a524ccf4ac77cdf370ec826c3acc1d2fc16a21237617",
+      "match": true,
+      "used": false
+    },
+    {
+      "file": "sub-Han/sub-Han_desc-train_behavior+ecephys.nwb",
+      "size": 1822876234,
+      "sha256": "639b1a03ab813f96fec76681110a1634942476badc0fd4c93d406c24701f5db2",
+      "published_sha256": "639b1a03ab813f96fec76681110a1634942476badc0fd4c93d406c24701f5db2",
+      "match": true,
+      "used": true
+    }
+  ],
+  "note": "the desc-test file is the Neural Latents Benchmark held-out split (no behavior); only the train file is used"
+}
