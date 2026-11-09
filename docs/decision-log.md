@@ -561,3 +561,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The area2_data.py loader counts in integer milliseconds because 5% of its spikes sit on edges; the same question for 000688 needed a number, and the number is zero.
 - **Reference:** None — check of the project's own loader. Evidence `checks/edge_spike_recount.json`.
 - **Revisit if:** another 000688 session is loaded (the check is per session).
+
+## 2026-11-09 — H7 frozen before any Experiment C neural analysis
+- **Decision:** H7 is tested per `docs/specs/h7-area2-v1.md` (sha256 ca50cf532b27): Part 1 needs bump-vs-reach balanced accuracy from [onset, onset + 100 ms] above chance and the majority rate on all trials and above 0.5 on a set matched on window velocity and acceleration (caliper 0.5 pooled SD, at least 30 pairs); Part 2 needs a reach-trained Wiener filter to lose more than 0.10 R² on bumps with a bootstrap CI excluding 0. Required context control: if pre-onset activity also classifies above chance, Part 1 is worded "confounded by task context"; a bump-trained reference decides whether a drop is worded as hard-to-decode bumps.
+- **Alternatives:** Requiring neural accuracy to beat the unmatched kinematic control is rejected (bumps are kinematically distinct, so it would fail for reasons unrelated to area 2); matching on peak speed is rejected for matching on window velocity and acceleration (Willa).
+- **Rationale:** The matched set and the two fixed interpretations separate an area 2 code from kinematics, task context and decodability, each worded in advance.
+- **Reference:** None — judgment call (evaluation design for the project's own hypothesis). Willa, 2026-11-09.
+- **Revisit if:** fewer than 30 matched pairs are found, or the kinematic classifier stays well above chance on the matched set.
