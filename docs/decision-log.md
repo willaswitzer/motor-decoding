@@ -554,3 +554,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Each Experiment B claim is descriptive and carries its method caveats (our normalization constant and window, TME on jPCA as our adaptation, non-causal latents, a weak factor model), and H8 is worded so its failure is read as limited by factor quality.
 - **Reference:** None — judgment call (claims wording for the project's own results). Willa, 2026-11-09; evidence as cited in v12.
 - **Revisit if:** another session is added, or better latent factors are fit.
+
+## 2026-11-09 — Known limit checked: edge spikes in the frozen data.py (no effect on day 0)
+- **Decision:** data.py is not changed (rule 11). Its floating-point bin assignment of spikes that fall exactly on a bin edge was checked against an integer-nanosecond recount of day 0: 887 spikes sit exactly on an edge, every one is already counted in the later bin, no bin count changes, and the Experiment A Wiener filter's clean test R² is identical (0.5778846740722656). Logged as a checked limit with no effect.
+- **Alternatives:** Changing data.py to integer counting is rejected (frozen loader; no measured effect); leaving the question unmeasured is rejected (Willa).
+- **Rationale:** The area2_data.py loader counts in integer milliseconds because 5% of its spikes sit on edges; the same question for 000688 needed a number, and the number is zero.
+- **Reference:** None — check of the project's own loader. Evidence `checks/edge_spike_recount.json`.
+- **Revisit if:** another 000688 session is loaded (the check is per session).

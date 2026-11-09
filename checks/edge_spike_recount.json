@@ -1,0 +1,9 @@
+{
+  "spikes_exactly_on_an_edge_ns": 887,
+  "bin_counts_changed": 0,
+  "bins_with_any_change": 0,
+  "n_bins": 67631,
+  "wiener_clean_test_r2_committed_counts": 0.5778846740722656,
+  "wiener_clean_test_r2_integer_ns_counts": 0.5778846740722656,
+  "wiener_r2_change": 0.0
+}
