@@ -1,5 +1,8 @@
 """Gates for the cache wiring: the experiments' get_model requests exactly the migrated
-models, and a request that differs from a stored model is refused.
+models, and a request that differs from a stored model is refused. Blocked-CV fold
+models (experiments/blocked_cv.py; their sidecars carry an excluded-mask hash) are
+matched to their fold's request instead: that fold's unit filter, train, validation and
+excluded masks.
 
 Uses the real model cache (models/ses-CO-20140203) and day 0 prepared exactly as
 channel_loss_random.run prepares it. Read-only: nothing is written to models/.
@@ -37,6 +40,19 @@ def migrated_sidecars():
     return sorted((experiment.MODELS / SESSION_DIR).glob("*.json"))
 
 
+def fold_request(label, seed, stored, session):
+    """The blocked_cv request for a fold model: the fold whose train mask the sidecar names."""
+    import folds as folds_module
+    for fold in folds_module.make_folds(session["trial_ids"]):
+        if model_cache.index_hash(fold.train) != stored["config"]["train_bins_hash"]:
+            continue
+        keep = active_units(session["spikes"], fold.train, session["bin_size"], experiment.MIN_RATE_HZ)
+        return model_cache.cache_config(experiment.deep_decoder(label, seed), experiment.INPUT_SPEC,
+                                        experiment.target_spec(session), SESSION_DIR, keep,
+                                        fold.train, fold.val, excluded=fold.excluded)
+    raise AssertionError(f"no blocked-CV fold has the train mask of {label} seed {seed}")
+
+
 def test_every_cached_model_is_the_one_its_experiment_requests(day0):
     """For every cached model: the configuration its experiment would request now (decoder
     settings from CONFIG, seed, kept units, train/val masks, target spec from the session's
@@ -50,16 +66,20 @@ def test_every_cached_model_is_the_one_its_experiment_requests(day0):
         label = sidecar_path.stem.rsplit("_", 1)[0]
         seed = stored["config"]["seed"]
         input_spec = stored["config"]["input"]
-        requested = model_cache.cache_config(experiment.deep_decoder(label, seed), input_spec,
-                                             experiment.target_spec(session), SESSION_DIR, keep, train, val)
-        if input_spec == experiment.INPUT_SPEC:
+        if "excluded_bins_hash" in stored["config"]:
+            requested = fold_request(label, seed, stored, session)
+        else:
+            requested = model_cache.cache_config(experiment.deep_decoder(label, seed), input_spec,
+                                                 experiment.target_spec(session), SESSION_DIR, keep, train, val)
+        if input_spec == experiment.INPUT_SPEC and "excluded_bins_hash" not in stored["config"]:
             # The smoothed models are what get_model itself requests.
             assert requested == experiment.deep_cache_config(label, seed, keep, train, val, session)
 
         assert model_cache.cache_key(requested) == stored["key"], sidecar_path.name
         assert model_cache.model_path(experiment.MODELS, label, requested) == sidecar_path.with_suffix(".pt")
         model_cache.load_model(sidecar_path.with_suffix(".pt"), requested)
-        group = (f"smooth_sd_bins {input_spec['smooth_sd_bins']}", stored["config"]["source"])
+        group = (f"smooth_sd_bins {input_spec['smooth_sd_bins']}", stored["config"]["source"],
+                 "blocked CV fold" if "excluded_bins_hash" in stored["config"] else "Experiment A split")
         by_input_and_source[group] = by_input_and_source.get(group, 0) + 1
     # An empty cache (e.g. right after an archive) is a valid state: the round-trip test
     # below checks the wiring regardless, and frozen rule 12 reruns this suite after every
