@@ -526,3 +526,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The smoothed PSTH (−0.243 per bin) is the strongest valid baseline, and every LFADS fit beats it (−0.232; without duplicates −0.235 vs −0.246), so the factor readout runs labelled "after a baseline correction". The margin is small (about 0.011 per bin), which bounds how informative the factors can be.
 - **Reference:** None — judgment call (correctness of the project's own check). Evidence `checks/lfads_likelihood_baselines.json`; Willa, 2026-11-09.
 - **Revisit if:** a stronger held-out baseline (e.g. held-out neurons, co-bps) is added.
+
+## 2026-11-09 — Finding: rule 13 changed a result for the first time (PMd jPCA rotational share)
+- **Decision:** PMd's jPCA rotational share is reported with and without the duplicate units, side by side: 0.54 with all 66 units (above 70% of 100 TME surrogates) and 0.63 without the 8 duplicates (above 95%). This is the first result where the without-duplicates line (manifest rule 13) changes how a result reads: from inside the surrogate distribution to its upper tail.
+- **Alternatives:** Reporting only the all-units number is rejected (rule 13); reporting only the deduplicated number is rejected because every other analysis keeps all units for consistency.
+- **Rationale:** Duplicate pairs add near-identical, non-rotational variance to PMd's condition averages, which can dilute the rotational structure; the M1 and all-unit results are unchanged by the rule (above 100% of surrogates either way).
+- **Reference:** None — descriptive finding on the project's own data (Experiment B, B2). Evidence `results/experiment_b_dynamics.csv`.
+- **Revisit if:** a second session's PMd shows the same dependence on the duplicates.
