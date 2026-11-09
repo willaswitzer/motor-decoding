@@ -1,0 +1,21 @@
+quantity,name,subset,n_trials,n_bins,point,ci_low,ci_high,n_seeds,seed_sd,width_over_seed_sd,joint_low,joint_high,source,coverage
+r2,GRU,all,182,51538,0.7475563616827933,0.7292879769310817,0.7629485232938459,5,0.0040136956027644,8.386422313535869,0.7288412488341431,0.7631392409642209,results.csv blocked_cv pooled (all 5 test folds),0.946
+r2,GRU,moving_above_10cms,182,5375,0.8473954295569737,0.8337119875597871,0.8581637471416559,5,0.005191680841378303,4.7097963701823415,0.8325414135835513,0.8589311810886286,results.csv blocked_cv pooled (all 5 test folds),0.946
+r2,Transformer,all,182,51538,0.7003610337132896,0.684807279622284,0.7141211706745964,5,0.0033230119889188442,8.821482182449092,0.6842993298510684,0.7145190152115768,results.csv blocked_cv pooled (all 5 test folds),0.946
+r2,Transformer,moving_above_10cms,182,5375,0.8032785380756222,0.7882707973449012,0.816187626926539,5,0.004418864940577391,6.317647168910761,0.7878004467423116,0.8173854387943302,results.csv blocked_cv pooled (all 5 test folds),0.946
+r2,Wiener,all,182,51538,0.545149844692337,0.5222658989067426,0.5659700006494317,1,,,,,results.csv blocked_cv pooled (all 5 test folds),0.946
+r2,Wiener,moving_above_10cms,182,5375,0.6675839364853637,0.6510250469733425,0.6816981803537611,1,,,,,results.csv blocked_cv pooled (all 5 test folds),0.946
+r2,Kalman,all,182,51538,0.4121911048650839,0.39178881583432495,0.430519097149856,1,,,,,results.csv blocked_cv pooled (all 5 test folds),0.946
+r2,Kalman,moving_above_10cms,182,5375,0.501590899051457,0.480411146187919,0.5178965721171478,1,,,,,results.csv blocked_cv pooled (all 5 test folds),0.946
+r2,"Template (fair, go cue)",all,182,51538,0.5200922774489906,0.49754882826348934,0.5406519882735401,1,,,,,results.csv blocked_cv pooled (all 5 test folds),0.946
+r2,"Template (fair, go cue)",moving_above_10cms,182,5375,0.6559338591489201,0.6319278656169715,0.6768570197650815,1,,,,,results.csv blocked_cv pooled (all 5 test folds),0.946
+difference,"GRU - Template (fair, go cue)",all,182,51538,0.2274640842338027,0.19995736387695304,0.2564073932387181,,,,,,results.csv blocked_cv pooled,0.946
+difference,"GRU - Template (fair, go cue)",moving_above_10cms,182,5375,0.19146157040805356,0.1686493812258301,0.21478651481794345,,,,,,results.csv blocked_cv pooled,0.946
+difference,"Transformer - Template (fair, go cue)",all,182,51538,0.18026875626429906,0.15489272681283514,0.2076745958905527,,,,,,results.csv blocked_cv pooled,0.946
+difference,"Transformer - Template (fair, go cue)",moving_above_10cms,182,5375,0.1473446789267021,0.12357282553872442,0.17084198874327017,,,,,,results.csv blocked_cv pooled,0.946
+difference,"Wiener - Template (fair, go cue)",all,182,51538,0.0250575672433464,-0.00819721624865321,0.05852866637967405,,,,,,results.csv blocked_cv pooled,0.946
+difference,"Wiener - Template (fair, go cue)",moving_above_10cms,182,5375,0.011650077336443632,-0.013784555359957115,0.03688966649801729,,,,,,results.csv blocked_cv pooled,0.946
+difference,"Kalman - Template (fair, go cue)",all,182,51538,-0.10790117258390663,-0.13844796246447127,-0.07626370227817637,,,,,,results.csv blocked_cv pooled,0.946
+difference,"Kalman - Template (fair, go cue)",moving_above_10cms,182,5375,-0.15434296009746307,-0.18181018004605898,-0.1269337949258063,,,,,,results.csv blocked_cv pooled,0.946
+difference,GRU - Wiener,all,182,51538,0.2024065169904563,0.1857405143488074,0.21969385708618783,,,,,,results.csv blocked_cv pooled,0.946
+difference,GRU - Wiener,moving_above_10cms,182,5375,0.17981149307160993,0.16515499426111205,0.19498799885610194,,,,,,results.csv blocked_cv pooled,0.946
