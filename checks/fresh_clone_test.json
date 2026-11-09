@@ -1,0 +1,13 @@
+{
+  "clone_of_commit": "5cac24c",
+  "python": "3.12.1",
+  "torch": "2.15.0",
+  "numpy": "2.5.4",
+  "environment": "uv venv + uv pip install -r requirements.lock (nothing else)",
+  "wiener_clean_test_r2": 0.5778846740722656,
+  "committed": [
+    0.5779
+  ],
+  "label_time": "bin_end",
+  "match_4dp": true
+}
