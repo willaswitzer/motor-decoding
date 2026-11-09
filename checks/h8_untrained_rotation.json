@@ -1,0 +1,87 @@
+{
+  "untrained": [
+    {
+      "seed": 1,
+      "rotational_share": 0.8660841494463591,
+      "frequency_hz": 1.0297294064480842,
+      "tme_max_moment_error": 3.4706426521603726e-11,
+      "gate_passed": true,
+      "percentile_vs_surrogates": 100.0,
+      "surrogate_median": 0.6117447056806333
+    },
+    {
+      "seed": 2,
+      "rotational_share": 0.8240166222681773,
+      "frequency_hz": 1.0229832468255988,
+      "tme_max_moment_error": 6.216624220229935e-11,
+      "gate_passed": true,
+      "percentile_vs_surrogates": 100.0,
+      "surrogate_median": 0.5874101213158286
+    },
+    {
+      "seed": 3,
+      "rotational_share": 0.8592181869636065,
+      "frequency_hz": 1.0318182399339968,
+      "tme_max_moment_error": 8.16480254298214e-12,
+      "gate_passed": true,
+      "percentile_vs_surrogates": 100.0,
+      "surrogate_median": 0.5746285030256676
+    },
+    {
+      "seed": 4,
+      "rotational_share": 0.8908502321406065,
+      "frequency_hz": 1.1202446709835217,
+      "tme_max_moment_error": 2.647686576511196e-10,
+      "gate_passed": true,
+      "percentile_vs_surrogates": 100.0,
+      "surrogate_median": 0.593711204339453
+    },
+    {
+      "seed": 5,
+      "rotational_share": 0.8717522716243358,
+      "frequency_hz": 1.041727925256436,
+      "tme_max_moment_error": 2.1617437090998368e-11,
+      "gate_passed": true,
+      "percentile_vs_surrogates": 100.0,
+      "surrogate_median": 0.5855347362540999
+    }
+  ],
+  "trained": [
+    {
+      "seed": 1,
+      "rotational_share": 0.7516429094247978,
+      "percentile_vs_surrogates": 94.0
+    },
+    {
+      "seed": 2,
+      "rotational_share": 0.7685019795215522,
+      "percentile_vs_surrogates": 98.0
+    },
+    {
+      "seed": 3,
+      "rotational_share": 0.7512443054157196,
+      "percentile_vs_surrogates": 96.0
+    },
+    {
+      "seed": 4,
+      "rotational_share": 0.7499940824483408,
+      "percentile_vs_surrogates": 97.0
+    },
+    {
+      "seed": 5,
+      "rotational_share": 0.7504798253434914,
+      "percentile_vs_surrogates": 97.0
+    }
+  ],
+  "trained_minus_untrained_share": {
+    "mean": -0.10801167205783668,
+    "se": 0.014233563683942792,
+    "per_seed": [
+      -0.11444124002156131,
+      -0.0555146427466251,
+      -0.1079738815478869,
+      -0.1408561496922658,
+      -0.12127244628084433
+    ]
+  }
+}
