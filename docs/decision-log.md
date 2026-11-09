@@ -456,3 +456,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The trial bootstrap resamples trials but not the fold models' training, so the CIs understate uncertainty from training; the per-fold range shows it directly.
 - **Reference:** None — judgment call (claims wording for the project's own results). Willa's review of v7, 2026-11-08.
 - **Revisit if:** fold models are retrained with more seeds or folds.
+
+## 2026-11-08 — Item 13 and H6 v2: symmetric spike thinning for the per-area comparison; H6 Part 1 bar raised
+- **Decision:** Item 13 follows `docs/specs/h3-per-area-protocol-v2.md` (sha256 e96a2e078c84) and H6 follows `docs/specs/h6-delay-target-v2.md` (sha256 4f56c8bd588a); both v1 files stay frozen and unchanged, and no per-area or phase B result exists. The primary per-area comparison thins the faster unit of each rate-matched pair to its partner's rate (fresh recorded seed per draw, applied before training), with a paired per-draw effect, and the unmatched equal-N comparison is always reported next to it. H6 Part 1's bar becomes max(12.5% chance, 14.8% majority class, kinematic control).
+- **Alternatives:** Keeping v1's matching is rejected because M1 fires much faster (median 4.7 vs 1.4 Hz; 12 M1 units above the fastest PMd unit), leaving KS ≈ 0.35 and a bias toward M1; restricting both areas to the overlapping rate range is rejected because N drops to about 22 (Willa).
+- **Rationale:** Thinning equalizes rate by construction at N = 34, so the verdict answers "per unit at equal firing rate", while the unmatched result answers "per unit as the units are"; reporting both keeps the rate question visible.
+- **Reference:** None — judgment call (evaluation design for the project's own hypotheses). Willa's choices, 2026-11-08; evidence: unit rates from `experiments/unit_sets.py` (training bins).
+- **Revisit if:** thinning leaves the post-thinning KS statistic large, or a decoder's thinned-set accuracy is at chance for both areas.
