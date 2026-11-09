@@ -1,0 +1,93 @@
+monkey,arrays,variant,quantity,value,note
+sub-C,68 M1,all units,units,68,
+sub-C,68 M1,all units,selection Wiener,0.5015730261802673,"{""n_lags"": 30.0, ""alpha"": 10000.0}"
+sub-C,68 M1,all units,selection Kalman,0.4106411039829254,"{""lag"": 0.0, ""q_scale"": 0.1, ""r_shrink"": 0.5}"
+sub-C,68 M1,all units,selection GRU,512,"val R² {""128"": 0.6893, ""256"": 0.7311, ""512"": 0.7543, ""1024"": 0.756}"
+sub-C,68 M1,all units,selection Transformer,128,"val R² {""32"": 0.6807, ""64"": 0.6446, ""128"": 0.707, ""256"": 0.6234}"
+sub-C,68 M1,all units,clean test R² Wiener,0.49360708043326285,"[0.376, 0.590] (Experiment A block, 24 trials)"
+sub-C,68 M1,all units,clean test R² Kalman,0.37135881144213706,"[0.267, 0.466] (Experiment A block, 24 trials)"
+sub-C,68 M1,all units,clean test R² GRU,0.6679604440253086,"[0.547, 0.777] (Experiment A block, 24 trials)"
+sub-C,68 M1,all units,clean test R² Transformer,0.6036255301201426,"[0.496, 0.705] (Experiment A block, 24 trials)"
+sub-C,68 M1,all units,clean test R² GRU+dropout,0.6469762811982768,"[0.508, 0.768] (Experiment A block, 24 trials)"
+sub-C,68 M1,all units,clean test R² Transformer+dropout,0.580254501653787,"[0.457, 0.700] (Experiment A block, 24 trials)"
+sub-C,68 M1,all units,testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+sub-C,68 M1,all units,H1 clean R² GRU - Kalman,0.2966,2·SE 0.0199
+sub-C,68 M1,all units,H1 clean R² Transformer - Kalman,0.2323,2·SE 0.0130
+sub-C,68 M1,all units,H1 kept fraction GRU - Kalman,-0.1754,2·SE 0.1663
+sub-C,68 M1,all units,H1 kept fraction Transformer - Kalman,-0.1903,2·SE 0.1511
+sub-C,68 M1,all units,H1 kept fraction GRU+dropout - Kalman,0.3004,2·SE 0.1615
+sub-C,68 M1,all units,H1 kept fraction Transformer+dropout - Kalman,0.2537,2·SE 0.1526
+sub-C,68 M1,all units,H1 (frozen rule),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+sub-C,68 M1,all units,blocked CV fold 1 R²,,"{""Wiener"": 0.3601, ""Kalman"": 0.4177, ""GRU"": 0.6554, ""Transformer"": 0.575}"
+sub-C,68 M1,all units,blocked CV fold 2 R²,,"{""Wiener"": 0.5474, ""Kalman"": 0.4786, ""GRU"": 0.7793, ""Transformer"": 0.7176}"
+sub-C,68 M1,all units,blocked CV fold 3 R²,,"{""Wiener"": 0.2599, ""Kalman"": 0.3666, ""GRU"": 0.6626, ""Transformer"": 0.647}"
+sub-C,68 M1,all units,blocked CV fold 4 R²,,"{""Wiener"": 0.2818, ""Kalman"": 0.2463, ""GRU"": 0.4959, ""Transformer"": 0.4604}"
+sub-C,68 M1,all units,blocked CV fold 5 R²,,"{""Wiener"": 0.4786, ""Kalman"": 0.395, ""GRU"": 0.6561, ""Transformer"": 0.6149}"
+sub-C,68 M1,all units,ranking: deep > linear in every fold,True,5 folds
+sub-C,59 M1,without duplicates (rule 13),units,59,"dropped for rule 13: [24, 26, 43, 45, 52, 53, 54, 58, 59]"
+sub-C,59 M1,without duplicates (rule 13),clean test R² Wiener,0.49368368012243785,"[0.390, 0.584] (Experiment A block, 24 trials)"
+sub-C,59 M1,without duplicates (rule 13),clean test R² Kalman,0.35405787356251517,"[0.246, 0.455] (Experiment A block, 24 trials)"
+sub-C,59 M1,without duplicates (rule 13),clean test R² GRU,0.6910332085872624,"[0.602, 0.774] (Experiment A block, 24 trials)"
+sub-C,59 M1,without duplicates (rule 13),clean test R² Transformer,0.5877882931122291,"[0.471, 0.699] (Experiment A block, 24 trials)"
+sub-C,59 M1,without duplicates (rule 13),clean test R² GRU+dropout,0.6624518058985924,"[0.541, 0.772] (Experiment A block, 24 trials)"
+sub-C,59 M1,without duplicates (rule 13),clean test R² Transformer+dropout,0.5800726517399719,"[0.461, 0.687] (Experiment A block, 24 trials)"
+sub-C,59 M1,without duplicates (rule 13),testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+sub-C,59 M1,without duplicates (rule 13),H1 clean R² GRU - Kalman,0.337,2·SE 0.0124
+sub-C,59 M1,without duplicates (rule 13),H1 clean R² Transformer - Kalman,0.2337,2·SE 0.0177
+sub-C,59 M1,without duplicates (rule 13),H1 kept fraction GRU - Kalman,-0.1655,2·SE 0.0888
+sub-C,59 M1,without duplicates (rule 13),H1 kept fraction Transformer - Kalman,-0.2339,2·SE 0.1073
+sub-C,59 M1,without duplicates (rule 13),H1 kept fraction GRU+dropout - Kalman,0.2018,2·SE 0.0694
+sub-C,59 M1,without duplicates (rule 13),H1 kept fraction Transformer+dropout - Kalman,0.102,2·SE 0.1113
+sub-C,59 M1,without duplicates (rule 13),H1 (frozen rule),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+sub-C,59 M1,without duplicates (rule 13),blocked CV fold 1 R²,,"{""Wiener"": 0.3567, ""Kalman"": 0.3997, ""GRU"": 0.6524, ""Transformer"": 0.5745}"
+sub-C,59 M1,without duplicates (rule 13),blocked CV fold 2 R²,,"{""Wiener"": 0.5455, ""Kalman"": 0.4694, ""GRU"": 0.7874, ""Transformer"": 0.7201}"
+sub-C,59 M1,without duplicates (rule 13),blocked CV fold 3 R²,,"{""Wiener"": 0.2471, ""Kalman"": 0.3514, ""GRU"": 0.6576, ""Transformer"": 0.6429}"
+sub-C,59 M1,without duplicates (rule 13),blocked CV fold 4 R²,,"{""Wiener"": 0.2733, ""Kalman"": 0.2463, ""GRU"": 0.4921, ""Transformer"": 0.4454}"
+sub-C,59 M1,without duplicates (rule 13),blocked CV fold 5 R²,,"{""Wiener"": 0.4789, ""Kalman"": 0.3819, ""GRU"": 0.6559, ""Transformer"": 0.6}"
+sub-C,59 M1,without duplicates (rule 13),ranking: deep > linear in every fold,True,5 folds
+sub-T,"4 M1, 53 PMd",all units,units,57,
+sub-T,"4 M1, 53 PMd",all units,selection Wiener,0.4986985921859741,"{""n_lags"": 50.0, ""alpha"": 10000.0}"
+sub-T,"4 M1, 53 PMd",all units,selection Kalman,0.3433316648006439,"{""lag"": 0.0, ""q_scale"": 0.1, ""r_shrink"": 0.0}"
+sub-T,"4 M1, 53 PMd",all units,selection GRU,256,"val R² {""128"": 0.7434, ""256"": 0.784, ""512"": 0.7751}"
+sub-T,"4 M1, 53 PMd",all units,selection Transformer,128,"val R² {""32"": 0.6826, ""64"": 0.7059, ""128"": 0.7543, ""256"": 0.7359}"
+sub-T,"4 M1, 53 PMd",all units,clean test R² Wiener,0.4633934782893422,"[0.350, 0.530] (Experiment A block, 24 trials)"
+sub-T,"4 M1, 53 PMd",all units,clean test R² Kalman,0.3048103084741244,"[0.251, 0.338] (Experiment A block, 24 trials)"
+sub-T,"4 M1, 53 PMd",all units,clean test R² GRU,0.718231979426538,"[0.652, 0.767] (Experiment A block, 24 trials)"
+sub-T,"4 M1, 53 PMd",all units,clean test R² Transformer,0.699241339551454,"[0.647, 0.740] (Experiment A block, 24 trials)"
+sub-T,"4 M1, 53 PMd",all units,clean test R² GRU+dropout,0.7757949122676462,"[0.727, 0.813] (Experiment A block, 24 trials)"
+sub-T,"4 M1, 53 PMd",all units,clean test R² Transformer+dropout,0.6993141903029587,"[0.648, 0.739] (Experiment A block, 24 trials)"
+sub-T,"4 M1, 53 PMd",all units,testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+sub-T,"4 M1, 53 PMd",all units,H1 clean R² GRU - Kalman,0.4134,2·SE 0.0094
+sub-T,"4 M1, 53 PMd",all units,H1 clean R² Transformer - Kalman,0.3944,2·SE 0.0103
+sub-T,"4 M1, 53 PMd",all units,H1 kept fraction GRU - Kalman,-0.3496,2·SE 0.1208
+sub-T,"4 M1, 53 PMd",all units,H1 kept fraction Transformer - Kalman,-0.3856,2·SE 0.1234
+sub-T,"4 M1, 53 PMd",all units,H1 kept fraction GRU+dropout - Kalman,0.2182,2·SE 0.1148
+sub-T,"4 M1, 53 PMd",all units,H1 kept fraction Transformer+dropout - Kalman,0.1064,2·SE 0.1200
+sub-T,"4 M1, 53 PMd",all units,H1 (frozen rule),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+sub-T,"4 M1, 53 PMd",all units,blocked CV fold 1 R²,,"{""Wiener"": 0.429, ""Kalman"": 0.2695, ""GRU"": 0.7044, ""Transformer"": 0.6312}"
+sub-T,"4 M1, 53 PMd",all units,blocked CV fold 2 R²,,"{""Wiener"": 0.5042, ""Kalman"": 0.2944, ""GRU"": 0.7395, ""Transformer"": 0.682}"
+sub-T,"4 M1, 53 PMd",all units,blocked CV fold 3 R²,,"{""Wiener"": 0.5063, ""Kalman"": 0.3225, ""GRU"": 0.756, ""Transformer"": 0.672}"
+sub-T,"4 M1, 53 PMd",all units,blocked CV fold 4 R²,,"{""Wiener"": 0.4971, ""Kalman"": 0.3329, ""GRU"": 0.7668, ""Transformer"": 0.6828}"
+sub-T,"4 M1, 53 PMd",all units,blocked CV fold 5 R²,,"{""Wiener"": 0.4635, ""Kalman"": 0.3154, ""GRU"": 0.7109, ""Transformer"": 0.6874}"
+sub-T,"4 M1, 53 PMd",all units,ranking: deep > linear in every fold,True,5 folds
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),units,53,"dropped for rule 13: [25, 42, 46, 48]"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),clean test R² Wiener,0.4646355898432185,"[0.359, 0.527] (Experiment A block, 24 trials)"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),clean test R² Kalman,0.30294861929173467,"[0.251, 0.336] (Experiment A block, 24 trials)"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),clean test R² GRU,0.7014558155326164,"[0.634, 0.750] (Experiment A block, 24 trials)"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),clean test R² Transformer,0.6765637160640241,"[0.618, 0.721] (Experiment A block, 24 trials)"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),clean test R² GRU+dropout,0.7666792311760929,"[0.717, 0.800] (Experiment A block, 24 trials)"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),clean test R² Transformer+dropout,0.6850201491494695,"[0.636, 0.722] (Experiment A block, 24 trials)"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),H1 clean R² GRU - Kalman,0.3985,2·SE 0.0135
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),H1 clean R² Transformer - Kalman,0.3736,2·SE 0.0102
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),H1 kept fraction GRU - Kalman,-0.2739,2·SE 0.0794
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),H1 kept fraction Transformer - Kalman,-0.2743,2·SE 0.0685
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),H1 kept fraction GRU+dropout - Kalman,0.1523,2·SE 0.1020
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),H1 kept fraction Transformer+dropout - Kalman,0.0112,2·SE 0.1169
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),H1 (frozen rule),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),blocked CV fold 1 R²,,"{""Wiener"": 0.4175, ""Kalman"": 0.2622, ""GRU"": 0.7048, ""Transformer"": 0.6323}"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),blocked CV fold 2 R²,,"{""Wiener"": 0.4979, ""Kalman"": 0.2853, ""GRU"": 0.7506, ""Transformer"": 0.6778}"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),blocked CV fold 3 R²,,"{""Wiener"": 0.5, ""Kalman"": 0.3158, ""GRU"": 0.7534, ""Transformer"": 0.6722}"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),blocked CV fold 4 R²,,"{""Wiener"": 0.492, ""Kalman"": 0.3276, ""GRU"": 0.7569, ""Transformer"": 0.7015}"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),blocked CV fold 5 R²,,"{""Wiener"": 0.4609, ""Kalman"": 0.3128, ""GRU"": 0.7157, ""Transformer"": 0.6647}"
+sub-T,"4 M1, 49 PMd",without duplicates (rule 13),ranking: deep > linear in every fold,True,5 folds

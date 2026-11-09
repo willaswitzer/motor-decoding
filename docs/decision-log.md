@@ -596,3 +596,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Each choice either follows monkey M's procedure or isolates the one thing a line is meant to measure.
 - **Reference:** None — implementation of the project's own frozen spec. Code `experiments/replication.py`, test `tests/test_replication.py` (cluster rule known answers).
 - **Revisit if:** Willa prefers re-selection for the without-duplicates line.
+
+## 2026-11-09 — Finding: item 15 replication: H1 and the ranking hold in 2 of 2 monkeys
+- **Decision:** Under `docs/specs/item15-replication-v1.md` (pre-registered on these monkeys), both monkeys clear the testability floor, and H1 (frozen rule) and "deep > linear" (blocked CV, every fold) each hold in 2 of 2 monkeys: C (68 M1) and T (4 M1, 53 PMd). The without-duplicates runs (C 59 M1; T 4 M1, 49 PMd) give the same outcomes. H1's plain-fragility part passes narrowly on C (kept fraction vs Kalman GRU −0.175, 2·SE 0.166; Transformer −0.190, 2·SE 0.151; without duplicates −0.166 and −0.234, 2·SE 0.089 and 0.107) and widely on T (−0.350, −0.386; 2·SE ≈ 0.12).
+- **Alternatives:** Stating H1 as replicated without its margins is rejected (C's plain part clears 2·SE by 0.009 and 0.039); reading T as a test of PMd-only decoding is rejected (4 M1 units are included).
+- **Rationale:** Both rules were fixed before any C or T result, so these are pre-registered outcomes; reporting the narrow margin and each monkey's arrays shows how much weight each carries.
+- **Reference:** None — verdict on the project's own pre-registered replication under its frozen rules. Evidence `results/replication.csv`; cache gate `tests/test_replication_cache.py` (295 models, passed before any number was read).
+- **Revisit if:** another session of C or T is run (one session per monkey), or Experiment E uses monkey C's later sessions.
