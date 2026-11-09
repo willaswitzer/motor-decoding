@@ -1,0 +1,14 @@
+dataset,readout,test_r2_all,test_r2_moving,trial_ci_all,seed,alpha,valid_ll_lfads,valid_ll_smooth,passes_ll_check,train_recon,valid_recon,kept_epoch
+day0,"smoothed rates (centred, reference)",0.4200261918429755,0.6142025866458544,"[0.288, 0.477]",,100.0,,-0.16252554953098297,,,,
+day0,LFADS factors: FAILED the held-out likelihood check (not used),,,,0,,-0.23234514892101288,-0.16252554953098297,False,0.22568397223949432,0.2322099655866623,360
+day0,LFADS factors: FAILED the held-out likelihood check (not used),,,,1,,-0.2320495992898941,-0.16252554953098297,False,0.22562511265277863,0.23183715343475342,312
+day0,LFADS factors: FAILED the held-out likelihood check (not used),,,,2,,-0.2322492152452469,-0.16252554953098297,False,0.22474463284015656,0.23202326893806458,330
+day0,LFADS factors: FAILED the held-out likelihood check (not used),,,,3,,-0.2326485812664032,-0.16252554953098297,False,0.22271056473255157,0.23239253461360931,381
+day0,LFADS factors: FAILED the held-out likelihood check (not used),,,,4,,-0.2323288768529892,-0.16252554953098297,False,0.22507978975772858,0.23212215304374695,361
+day0,LFADS factors: FAILED the held-out likelihood check (not used),,,,5,,-0.23254595696926117,-0.16252554953098297,False,0.22260212898254395,0.23228390514850616,376
+day0dedup,"smoothed rates (centred, reference)",0.4192189585451235,0.6104515119337702,"[0.289, 0.477]",,100.0,,-0.16604551672935486,,,,
+day0dedup,LFADS factors: FAILED the held-out likelihood check (not used),,,,1,,-0.23527753353118896,-0.16604551672935486,False,0.2265014499425888,0.23509463667869568,379
+day0dedup,LFADS factors: FAILED the held-out likelihood check (not used),,,,2,,-0.23570452630519867,-0.16604551672935486,False,0.22821901738643646,0.23546771705150604,368
+day0dedup,LFADS factors: FAILED the held-out likelihood check (not used),,,,3,,-0.2352805733680725,-0.16604551672935486,False,0.22677768766880035,0.2350241094827652,386
+day0dedup,LFADS factors: FAILED the held-out likelihood check (not used),,,,4,,-0.2355145514011383,-0.16604551672935486,False,0.22716347873210907,0.23527787625789642,344
+day0dedup,LFADS factors: FAILED the held-out likelihood check (not used),,,,5,,-0.23593193292617798,-0.16604551672935486,False,0.22766447067260742,0.23569804430007935,282

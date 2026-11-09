@@ -1,0 +1,25 @@
+{
+  "day0": {
+    "centred smoothing incl. own bin (the check as run)": -0.16252554953098297,
+    "centred smoothing, own bin left out": -0.3347291648387909,
+    "training PSTH per target (held out)": -0.3922612965106964,
+    "training mean rate per unit (constant)": -0.24540281295776367,
+    "LFADS seed 0": -0.23234514892101288,
+    "LFADS seed 1": -0.2320495992898941,
+    "LFADS seed 2": -0.2322492152452469,
+    "LFADS seed 3": -0.2326485812664032,
+    "LFADS seed 4": -0.2323288768529892,
+    "LFADS seed 5": -0.23254595696926117
+  },
+  "day0dedup": {
+    "centred smoothing incl. own bin (the check as run)": -0.16604551672935486,
+    "centred smoothing, own bin left out": -0.34063246846199036,
+    "training PSTH per target (held out)": -0.39565253257751465,
+    "training mean rate per unit (constant)": -0.24896927177906036,
+    "LFADS seed 1": -0.23527753353118896,
+    "LFADS seed 2": -0.23570452630519867,
+    "LFADS seed 3": -0.2352805733680725,
+    "LFADS seed 4": -0.2355145514011383,
+    "LFADS seed 5": -0.23593193292617798
+  }
+}
