@@ -41,6 +41,13 @@ reported next to the verdict): 10 random 34-unit PMd draws vs all 34 M1 units, u
 logistic regression.
 H6 is supported only if both parts hold.
 Secondary (no verdict): the full window (logistic regression), the unmatched comparison.
+Frozen rule 10 (grid edges; added 2026-11-08 after the first v2 run, which had not applied
+it): if a selected C or GRU hidden size is at a grid edge, the grid is extended once
+(C x10 or /10; hidden size x2 or /2) and the new value is adopted only if it gains at
+least RULE10_MIN_GAIN validation accuracy.
+Post hoc, descriptive (Willa, 2026-11-08; does not re-decide the verdict): the kinematic
+control on hand POSITION (mean px, py; GRU: the position sequence) and on position +
+velocity, in the same window, reported next to Part 1.
 
 Outputs: results/h6_delay_target.csv (one row per reported quantity),
 results/h6_predictions.csv (pooled per-trial predictions), and the verdict lines.
@@ -84,6 +91,7 @@ C_GRID = [10.0 ** k for k in range(-3, 4)]
 GRU_SIZES = [16, 32, 64]
 GRU_SETTINGS = {"lr": 1e-3, "weight_decay": 1e-2, "batch": 16, "max_epochs": 300, "patience": 30}
 SELECTION_SEED = 0
+RULE10_MIN_GAIN = 0.01
 SEEDS = [1, 2, 3, 4, 5]
 
 
@@ -112,14 +120,20 @@ def sequences(signal, window_bins, trial_ids):
 
 # ------------------------------------------------------------------------- decoders
 def fit_logistic(X_train, y_train, X_val, y_val, X_test):
-    """Predicted classes for X_test and the chosen C (validation accuracy; ties -> smaller C)."""
+    """Predicted classes for X_test and the chosen C (validation accuracy; ties -> smaller C;
+    frozen rule 10 at the grid edges: one extension, adopted if it gains RULE10_MIN_GAIN)."""
     mu, sd = X_train.mean(0), X_train.std(0) + 1e-6
     z = lambda X: (X - mu) / sd
+    score = lambda c: (make_logistic(c).fit(z(X_train), y_train).predict(z(X_val)) == y_val).mean()
     best_c, best_acc = None, -1.0
     for c in C_GRID:
-        acc = (make_logistic(c).fit(z(X_train), y_train).predict(z(X_val)) == y_val).mean()
+        acc = score(c)
         if acc > best_acc:
             best_c, best_acc = c, acc
+    if best_c in (C_GRID[0], C_GRID[-1]):
+        extended = best_c / 10 if best_c == C_GRID[0] else best_c * 10
+        if score(extended) >= best_acc + RULE10_MIN_GAIN:
+            best_c = extended
     return make_logistic(best_c).fit(z(X_train), y_train).predict(z(X_test)), best_c
 
 
@@ -194,9 +208,17 @@ def predict_gru(fitted, seqs):
 
 
 def choose_gru_size(train_seqs, y_train, val_seqs, y_val):
-    """Hidden size with the best validation accuracy at SELECTION_SEED (ties -> smaller)."""
+    """Hidden size with the best validation accuracy at SELECTION_SEED (ties -> smaller);
+    frozen rule 10 at the grid edges: one extension (x2 or /2), adopted if it gains
+    RULE10_MIN_GAIN. Returns (size, {size: validation accuracy})."""
     scores = {h: fit_gru(train_seqs, y_train, val_seqs, y_val, h, SELECTION_SEED)[3] for h in GRU_SIZES}
-    return max(GRU_SIZES, key=lambda h: (scores[h], -h)), scores
+    best = max(GRU_SIZES, key=lambda h: (scores[h], -h))
+    if best in (GRU_SIZES[0], GRU_SIZES[-1]):
+        extended = best // 2 if best == GRU_SIZES[0] else best * 2
+        scores[extended] = fit_gru(train_seqs, y_train, val_seqs, y_val, extended, SELECTION_SEED)[3]
+        if scores[extended] >= scores[best] + RULE10_MIN_GAIN:
+            best = extended
+    return best, scores
 
 
 # ------------------------------------------------------------------------- statistics
@@ -298,6 +320,12 @@ def run(session, quick=False):
 
         c_all = logistic("logistic all units", primary, keep)
         c_kin = logistic("logistic kinematic control", primary, kinematic=True)
+        position, velocity_now = session["position"], velocity
+        post_hoc_signals = {"position": position, "position + velocity": np.concatenate([position, velocity_now], 1)}
+        for label, signal in post_hoc_signals.items():
+            X = {k: np.array([signal[primary[t]].mean(0) for t in ids]) for k, ids in split.items()}
+            pred, _ = fit_logistic(X["train"], y["train"], X["val"], y["val"], X["test"])
+            predictions.setdefault(f"logistic post hoc control: {label}", {}).update(dict(zip(split["test"], pred)))
         logistic("logistic all units (full window, secondary)", secondary, keep)
         logistic("logistic M1 (unthinned, for unmatched)", primary, sets["M1"])
         for j in range(len(pairs)):
@@ -313,11 +341,18 @@ def run(session, quick=False):
         neural = {k: sequences(spikes[:, keep], primary, ids) for k, ids in split.items()}
         kinematic = {k: sequences(velocity, primary, ids) for k, ids in split.items()}
         size, size_scores = choose_gru_size(neural["train"], y["train"], neural["val"], y["val"])
-        size_kin, _ = choose_gru_size(kinematic["train"], y["train"], kinematic["val"], y["val"])
+        size_kin, size_kin_scores = choose_gru_size(kinematic["train"], y["train"], kinematic["val"], y["val"])
+        post_hoc_seqs = {label: {k: sequences(signal, primary, ids) for k, ids in split.items()}
+                         for label, signal in post_hoc_signals.items()}
+        post_hoc_sizes = {label: choose_gru_size(seqs["train"], y["train"], seqs["val"], y["val"])[0]
+                          for label, seqs in post_hoc_seqs.items()}
         chosen.append({"fold": fold.k, "C_all": c_all, "C_kinematic": c_kin, "gru_hidden": size,
-                       "gru_hidden_kinematic": size_kin, "gru_size_val_acc": size_scores})
+                       "gru_hidden_kinematic": size_kin, "gru_size_val_acc": size_scores,
+                       "gru_size_val_acc_kinematic": size_kin_scores, "gru_hidden_post_hoc": post_hoc_sizes})
         for seed in seeds:
-            for name, seqs, hidden in [("GRU all units", neural, size), ("GRU kinematic control", kinematic, size_kin)]:
+            for name, seqs, hidden in ([("GRU all units", neural, size), ("GRU kinematic control", kinematic, size_kin)]
+                                       + [(f"GRU post hoc control: {label}", post_hoc_seqs[label], post_hoc_sizes[label])
+                                          for label in post_hoc_signals]):
                 fitted = fit_gru(seqs["train"], y["train"], seqs["val"], y["val"], hidden, seed)
                 predictions.setdefault(f"{name} seed {seed}", {}).update(
                     dict(zip(split["test"], predict_gru(fitted, seqs["test"]))))
@@ -358,6 +393,12 @@ def run(session, quick=False):
         add("part1_accuracy", f"{decoder} all units", point, low, high,
             f"bar {bar:.3f} = max(chance {CHANCE:.3f}, majority {majority:.3f}, control {control_point:.3f}); passes: {passes}")
         add("part1_control", f"{decoder} kinematic control", control_point, control_low, control_high)
+    for label in ["position", "position + velocity"]:
+        for decoder, names in [("logistic", [f"logistic post hoc control: {label}"]),
+                               ("GRU", [f"GRU post hoc control: {label} seed {s}" for s in seeds])]:
+            point, (low, high) = accuracy_ci([correct[n] for n in names], counts)
+            add("post_hoc_control", f"{decoder} control: {label}", point, low, high,
+                "post hoc, descriptive; does not re-decide Part 1")
     point, (low, high) = accuracy_ci([correct["logistic all units (full window, secondary)"]], counts)
     add("secondary", "logistic all units, full window", point, low, high)
 

@@ -186,3 +186,34 @@ def test_symmetric_thinning_on_real_pairs(session):
           f"{np.mean(sets['ks_matched']):.3f}, after {np.mean(ks_after):.3f} (mean over draws)")
     assert pmd_faster > 0                                                         # symmetric case occurs
     assert np.mean(ks_after) < np.mean(sets["ks_matched"])
+
+
+def test_rule10_extends_logistic_c_at_an_edge(monkeypatch):
+    """Weak signal with many features: the strongest regularization (smallest C) wins on
+    validation, so C sits at the lower edge and one extension (C / 10) is tried; it is
+    adopted only with a gain of RULE10_MIN_GAIN. Spy on the C values scored."""
+    tried = []
+    real = h6.make_logistic
+    monkeypatch.setattr(h6, "make_logistic", lambda c: tried.append(c) or real(c))
+    monkeypatch.setattr(h6, "C_GRID", [1.0, 10.0])
+    rng = np.random.default_rng(3)
+    X = rng.normal(size=(120, 50))
+    y = rng.integers(0, 8, size=120)
+    _, c = h6.fit_logistic(X[:80], y[:80], X[80:], y[80:], X[80:])
+    assert (0.1 in tried) or (100.0 in tried)                 # an extension was scored
+    assert c in [0.1, 1.0, 10.0, 100.0]
+
+
+def test_rule10_gru_extension_only_at_edges(monkeypatch):
+    """choose_gru_size scores 2x the top size only when the top size wins, and adopts it
+    only with a gain of RULE10_MIN_GAIN."""
+    fake = {16: 0.5, 32: 0.6, 64: 0.7, 128: 0.705, 8: 0.1}
+    monkeypatch.setattr(h6, "fit_gru", lambda a, b, c, d, h, seed: (None, None, None, fake[h]))
+    size, scores = h6.choose_gru_size([], [], [], [])
+    assert 128 in scores and size == 64                       # gain 0.005 < 0.01: not adopted
+    fake[128] = 0.72
+    size, _ = h6.choose_gru_size([], [], [], [])
+    assert size == 128
+    fake.update({16: 0.5, 32: 0.8, 64: 0.7})
+    size, scores = h6.choose_gru_size([], [], [], [])
+    assert size == 32 and 128 not in scores and 8 not in scores   # interior: no extension
