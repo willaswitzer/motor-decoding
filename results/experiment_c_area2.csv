@@ -1,0 +1,19 @@
+part,quantity,value,ci_low,ci_high,note
+1,trials used / dropped (window not fully valid),364,,,"dropped 0; passive 171, active 193; majority rate 0.530"
+1,matched pairs (caliper 0.5 pooled SD),39,,,median distance 0.303
+1,"all trials: neural [onset, +100 ms) balanced accuracy",0.9610641456837257,0.9393388479835166,0.979873799351574,
+1,"all trials: context control: neural [onset - 100 ms, onset) balanced accuracy",0.8556191861345939,0.8180165439505499,0.8912977608096233,
+1,"all trials: kinematic control [onset, +100 ms) balanced accuracy",0.8043208193194558,0.76078614065388,0.8426722570675392,
+1,"kinematics-matched: neural [onset, +100 ms) balanced accuracy",0.9487179487179487,0.8974358974358975,0.9871794871794872,
+1,"kinematics-matched: context control: neural [onset - 100 ms, onset) balanced accuracy",0.7307692307692307,0.6282051282051282,0.8205128205128205,
+1,"kinematics-matched: kinematic control [onset, +100 ms) balanced accuracy",0.7307692307692308,0.6282051282051282,0.8333333333333333,
+1,Part 1 rule,True,,,confounded by task context (pre-onset CI clears chance)
+2,Wiener (trained on reaches) R² on held-out reaches,0.7327819551285621,0.7091795130742433,0.7523924284943576,"gain vx 1.08, vy 1.17; corr vx 0.93, vy 0.79"
+2,Wiener (trained on reaches) R² on bumps,-0.554836668971088,-0.7222719996820202,-0.4176846749252041,"gain vx 0.52, vy 0.15; corr vx 0.28, vy 0.17"
+2,loss = R²(reaches) - R²(bumps),1.28761862409965,1.1446505194890755,1.4571494894252854,Part 2 rule: True (> 0.1 and CI excludes 0)
+2,speed-matched (shared speed 0.0-53.7 cm/s) Wiener R² on held-out reaches,0.7278249852835511,,,descriptive
+2,speed-matched (shared speed 0.0-53.7 cm/s) Wiener R² on bumps,-0.554836668971088,,,descriptive
+2,"GRU (secondary, seeds 1-5) R² on held-out reaches",0.8136075426102778,,,per seed 0.812 0.812 0.813 0.816 0.816
+2,"GRU (secondary, seeds 1-5) R² on bumps",-0.49056173294958283,,,per seed -0.558 -0.485 -0.430 -0.369 -0.611
+2,bump-trained reference: Wiener R² on held-out bumps,0.4213988259278108,,,bumps are hard to decode (reference > 0.10 below reach-on-reach): a reach->bump drop is worded as hard-to-decode bumps
+H7,verdict,True,,,"Part 1 True (confounded by task context); Part 2 True (worded as hard-to-decode bumps); rule 13: no duplicates, lines equal"

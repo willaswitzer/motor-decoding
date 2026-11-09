@@ -568,3 +568,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The matched set and the two fixed interpretations separate an area 2 code from kinematics, task context and decodability, each worded in advance.
 - **Reference:** None — judgment call (evaluation design for the project's own hypothesis). Willa, 2026-11-09.
 - **Revisit if:** fewer than 30 matched pairs are found, or the kinematic classifier stays well above chance on the matched set.
+
+## 2026-11-09 — Finding: H7 supported under the frozen rule, with both fixed qualifiers
+- **Decision:** H7 is recorded as supported, worded with both interpretations fixed in advance. Part 1: bump vs reach from [onset, +100 ms] at balanced accuracy 0.961 [0.939, 0.980] (all 364 trials) and 0.949 [0.897, 0.987] on 39 kinematics-matched pairs, but the pre-onset context control also classifies (0.856 [0.818, 0.891]; matched 0.731 [0.628, 0.821]), so Part 1 is "confounded by task context". Part 2: a reach-trained Wiener filter falls from R² 0.733 on held-out reaches to −0.555 on bumps (loss 1.288 [1.145, 1.457]), and a bump-trained reference reaches only 0.421 on bumps, so the drop is worded as reflecting hard-to-decode bumps.
+- **Alternatives:** Reading Part 1 as an area 2 code for sensed vs self-generated movement is rejected (task context classifies before onset); dropping the matched-set caveat is rejected, because the kinematic control still reaches 0.731 [0.628, 0.833] on the matched set (matching on window means left peak kinematics distinct).
+- **Rationale:** The rule decides the verdict and the pre-fixed wordings carry the caveats; descriptively, the bump-trained decoder (0.421) does far better on bumps than the reach-trained one (−0.555), so difficulty alone does not account for the whole transfer gap.
+- **Reference:** None — verdict on the project's own pre-registered hypothesis under its frozen rule (`docs/specs/h7-area2-v1.md`). Evidence `results/experiment_c_area2.csv`.
+- **Revisit if:** a tighter kinematic match (window means and peaks) or another session changes Part 1; the spec's "revisit if" on the matched kinematic control is triggered.
