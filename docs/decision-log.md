@@ -582,3 +582,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The rule compared the bump decoder with the wrong reference: "hard to decode" should have compared the bump-trained decoder with chance or with the reach-trained decoder on bumps, not with reach-on-reach. Future transfer specs should fix that comparison explicitly.
 - **Reference:** None — judgment call (claims wording and a rule's adequacy for the project's own hypothesis). Willa, 2026-11-09; evidence `results/experiment_c_area2.csv`, `checks/h7_paired_comparisons.json`.
 - **Revisit if:** H7 is replicated on another session.
+
+## 2026-11-09 — Item 15 replication frozen before any replication result
+- **Decision:** Monkeys C (2013-10-03, M1 only) and T (2013-08-21, 4 M1 and 53 PMd) are run per `docs/specs/item15-replication-v1.md` (sha256 7f2343e842a7): settings re-selected by Experiment A's procedure, the ranking under item 9's blocked-CV rule, and H1 under its frozen rule, which is a pre-registered test on these monkeys. A testability floor applies (linear clean R² ≥ 0.20, deep ≥ 0.30), and rule 13 keeps the highest-rate unit of each duplicate cluster. Monkey J is excluded by the session rule.
+- **Alternatives:** Reporting kept-fraction verdicts below the floor is rejected (ratios are unstable near zero); dropping blocked CV is rejected (the same rule as monkey M).
+- **Rationale:** The rules are fixed before any replication result, so each monkey's outcome is a test; results are reported as "holds in k of n monkeys" with each monkey's arrays beside it, because the areas differ.
+- **Reference:** None — judgment call (replication design for the project's own hypotheses). Willa, 2026-11-09.
+- **Revisit if:** a monkey falls below the testability floor (then another session by the same rule may be considered).
