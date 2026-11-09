@@ -547,3 +547,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The trained GRU tracks the factors better than a random recurrent net, but not to the pre-registered level; and it matches PCA of centred-smoothed rates (0.803) more closely than the factors (0.747), so the weak factors (decision log 2026-11-09) add nothing over smoothed rates here. The rotational clause, descriptive: the GRU's condition-averaged states rotate (jPCA share 0.75–0.77, above 94–98% of TME surrogates in every seed).
 - **Reference:** None — verdict on the project's own pre-registered hypothesis under its frozen rule (`docs/specs/h8-gru-latents-v1.md`). Evidence `results/h8_gru_latents.csv`.
 - **Revisit if:** better latent factors (more data, a stronger model) become available; the factor-quality note limits this test.
+
+## 2026-11-09 — Claims wording v12: Experiment B (B1–B4) and H8
+- **Decision:** Phase 1 claims now follow `docs/specs/phase1-claims-wording-v12.md` (sha256 7ee53abdaf66), which replaces v11 (sha256 b37d384ccb53, unchanged) and adds Experiment B's descriptive results and H8 in Willa's wording. It adds the untrained-GRU rotation control: the trained GRU's rotations are not learned, since an untrained GRU driven by the same spikes rotates more.
+- **Alternatives:** Reporting the GRU's rotation without the untrained control is rejected (Willa); reporting PMd's jPCA without its duplicate-free line is rejected (rule 13).
+- **Rationale:** Each Experiment B claim is descriptive and carries its method caveats (our normalization constant and window, TME on jPCA as our adaptation, non-causal latents, a weak factor model), and H8 is worded so its failure is read as limited by factor quality.
+- **Reference:** None — judgment call (claims wording for the project's own results). Willa, 2026-11-09; evidence as cited in v12.
+- **Revisit if:** another session is added, or better latent factors are fit.
