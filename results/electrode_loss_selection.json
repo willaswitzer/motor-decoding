@@ -1,0 +1,36 @@
+{
+  "electrode | Wiener | 0.5": {
+    "setting": {
+      "n_lags": 40,
+      "alpha": 100000.0
+    },
+    "mean_val_r2": 0.396993288397789,
+    "n_settings_scored": 19
+  },
+  "electrode | Kalman | 0.5": {
+    "setting": {
+      "lag": 0,
+      "q_scale": 0.1,
+      "r_shrink": 0.0
+    },
+    "mean_val_r2": 0.2716286242008209,
+    "n_settings_scored": 32
+  },
+  "matched unit | Wiener | 0.5": {
+    "setting": {
+      "n_lags": 40,
+      "alpha": 100000.0
+    },
+    "mean_val_r2": 0.3647061973810196,
+    "n_settings_scored": 19
+  },
+  "matched unit | Kalman | 0.5": {
+    "setting": {
+      "lag": 0,
+      "q_scale": 0.1,
+      "r_shrink": 0.0
+    },
+    "mean_val_r2": 0.23459668159484864,
+    "n_settings_scored": 32
+  }
+}
