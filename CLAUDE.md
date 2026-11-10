@@ -1,0 +1,23 @@
+# motor-decoding — working rules for Claude
+
+Read first, every session: `docs/handoff.md` (current state), `docs/research-manifest.md` (frozen rules 1–13), and the latest entry in `docs/lab-notebook.md`. Decisions go in `docs/decision-log.md` (append only; `checks/decision_log_format.py` lints it).
+
+## Standing rules (Willa, 2026-11-09)
+
+**Wait for Willa's OK before:**
+- freezing a spec (including a claims version), or changing a frozen spec;
+- changing a recorded verdict;
+- modifying `data.py` (also frozen rule 11) or any decoder code that cached models depend on;
+- deleting anything (files, cached models, results rows, branches).
+
+**May proceed without a checkpoint:** descriptive or post hoc work, checks, and docs. Label it as descriptive or post hoc wherever it is reported; it never re-decides a verdict.
+
+**Reports** lead with the verdicts and the limits, then the details.
+
+**Rule 13:** every headline result gets a without-duplicates line next to it (the same analysis with the duplicate units dropped; manifest rule 13).
+
+**Cache and tests:**
+- Run the cache test before reading any new model's numbers (`tests/test_model_cache.py`, `tests/test_cache_wiring.py`, and the experiment's own gate where one exists, e.g. `tests/test_replication_cache.py`).
+- Run the full suite (`.venv/bin/python -m pytest -q`) after any run that adds models to the cache (manifest rule 12).
+
+**During a run:** no repo writes. Results must come from committed code on a clean tree, so commit the script first, then run, then commit the outputs.
