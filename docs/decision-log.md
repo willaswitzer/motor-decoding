@@ -638,3 +638,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The constraint removes the v1 artifact by construction, and the held-out percentile asks a point to be as close to the trajectories as states the network actually reaches; the gate (`tests/test_fixed_points.py`) recovers all 9 fixed points of a bounded GRU-like map, reproduces the v1 defect with the unconstrained search, and fails when the constraint is removed.
 - **Reference:** Sussillo & Barak 2013 (`docs/library.md` L15): searches from trajectory states; the bound and the acceptance distance are ours.
 - **Revisit if:** a model has no accepted fixed point, or accepted points sit at the acceptance boundary.
+
+## 2026-11-09 — Claims wording v15 frozen (Experiment F; H1 trial CIs on monkey M)
+- **Decision:** Phase 1 claims now follow `docs/specs/phase1-claims-wording-v15.md` (sha256 9bb603a32d1d), which replaces v14 (sha256 59ac66f2bccb, unchanged). v15 adds monkey M's test-block trial CIs for H1 (all four kept-fraction differences resolved from 0), so H1's fragility parts are "resolved at the trial level in all three monkeys", and adds Experiment F as descriptive (F1 probes against an untrained GRU, F2 under spec v2 with near-fixed points named as such and the distance rule stated as not binding, F3 with no interpretable features at this size and sparsity).
+- **Alternatives:** Extending "resolved at the trial level" to all of H1 is rejected (Willa): the accuracy part has no trial CI; computing those CIs is logged as an optional backlog item, not done now.
+- **Rationale:** The trial CIs on M use the same method as on C and T, so the three monkeys are now stated on the same footing for the fragility parts; F is reported without verdicts, with its limits next to it.
+- **Reference:** None — claims wording for the project's own results. Willa, 2026-11-09; evidence `checks/h1_kept_fraction_trial_cis_m.json`, `results/interpretability_probes_summary.csv`, `results/interpretability_fixed_points_v2.csv`, `results/interpretability_sae.csv`.
+- **Revisit if:** accuracy-part trial CIs are computed, or F is rerun on another session or monkey.
