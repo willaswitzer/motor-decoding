@@ -21,3 +21,5 @@ Read first, every session: `docs/handoff.md` (current state), `docs/research-man
 - Run the full suite (`.venv/bin/python -m pytest -q`) after any run that adds models to the cache (manifest rule 12).
 
 **During a run:** no repo writes. Results must come from committed code on a clean tree, so commit the script first, then run, then commit the outputs.
+
+**Before every commit:** check `git status` and that HEAD matches the last commit you saw. If HEAD moved, stop and tell Willa: another session may be writing to the repo.
