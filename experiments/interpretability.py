@@ -19,6 +19,8 @@ labels, the Experiment A split (127 / 27 / 28 trials).
 Usage:
   python experiments/interpretability.py --train-only   # train the 10 rule-13 GRUs (rule 12 runs the suite)
   python experiments/interpretability.py                # F1-F3 (every model must be cached)
+  python experiments/interpretability.py --f2-v2        # F2 under spec v2
+  python experiments/interpretability.py --figure       # the figure from committed results
 """
 import argparse
 import json
@@ -590,13 +592,99 @@ def figure(summary, rows, spectra, sae):
     fig.savefig(FIGURE)
 
 
+def figure_v2():
+    """The F figure from committed results only: F1 probes (v1 run), F2 under spec v2 (largest |λ|
+    at every accepted point), F3 SAE (v1 run). Writes FIGURE."""
+    import figure_style as st
+    rows = pd.read_csv(PROBES_CSV)
+    fp2 = pd.read_csv(FP_V2_CSV)
+    sae = pd.read_csv(SAE_CSV)
+    fig, axes = st.new(3, width=11, height=3.2, gridspec_kw={"width_ratios": [1.6, 1.1, 1]})
+    ax = axes[0]
+    colors = {"trained GRU": st.color("GRU"), "GRU+dropout": st.color("GRU"), "untrained GRU": st.NEUTRAL,
+              "input (reference)": st.INK_2}
+    r = rows[rows.variant == "all units"]
+    for i, probe in enumerate(PROBES):
+        for j, model in enumerate(colors):
+            v = r[(r.probe == probe) & (r.model == model)].value
+            x = i + (j - 1.5) * 0.18
+            ax.plot([x] * len(v), v, "o", ms=3.5, color=colors[model],
+                    mfc=st.SURFACE if model == "GRU+dropout" else colors[model], mew=1.2, alpha=0.9)
+    ax.set_xticks(range(len(PROBES)))
+    ax.set_xticklabels(["Target\n(bal. acc.)", "Position\n(R²)", "Speed\n(R²)", "Trial phase\n(bal. acc.)"])
+    ax.set_ylim(0, 1.02)
+    ax.set_ylabel("Probe score on test trials")
+    ax.set_title("F1: linear probes of the GRU state")
+    handles = [ax.plot([], [], "o", color=colors[m], mfc=st.SURFACE if m == "GRU+dropout" else colors[m], mew=1.2)[0]
+               for m in colors]
+    ax.legend(handles, list(colors), loc="lower left", fontsize=7, ncol=2)
+    st.panel_label(ax, "a")
+
+    ax = axes[1]
+    a = fp2[(fp2.status == "accepted") & (fp2.variant == "all units")]
+    models = ["untrained GRU", "trained GRU", "GRU+dropout"]
+    rng = np.random.default_rng(0)
+    for i, model in enumerate(models):
+        c = colors[model]
+        for s in SEEDS:
+            g = a[(a.model == model) & (a.seed == s)]
+            x = i + (s - 3) * 0.13
+            slow = g[g.kind == "slow"]
+            ax.plot(x + rng.uniform(-0.03, 0.03, len(slow)), slow.max_abs_eig, ".", ms=2.5, color=c, alpha=0.5)
+            fixed = g[g.kind == "fixed"]
+            ax.plot([x] * len(fixed), fixed.max_abs_eig, "D", ms=5, color=c,
+                    mfc=st.SURFACE if model == "GRU+dropout" else c, mew=1.2, zorder=4)
+    ax.axhline(1, color=st.MUTED, lw=0.8, ls=":")
+    ax.set_xticks(range(len(models)))
+    ax.set_xticklabels(["Untrained", "Trained", "GRU+dropout"])
+    ax.set_ylim(0.6, 1.02)
+    ax.set_ylabel("Largest |λ| of one GRU step")
+    ax.set_title("F2 (v2): fixed and slow points")
+    ax.legend([ax.plot([], [], "D", color=st.INK_2)[0], ax.plot([], [], ".", color=st.INK_2)[0]],
+              ["fixed (q < 1e-8)", "slow (1e-8 ≤ q < 1e-4)"], loc="lower right", fontsize=7)
+    st.panel_label(ax, "b")
+
+    ax = axes[2]
+    feats = pd.read_csv(SAE_CSV.with_name("interpretability_sae_features.csv"))
+    order = [("trained transformer", s) for s in SEEDS] + [("untrained transformer (reference)", 1)]
+    for i, (model, s) in enumerate(order):
+        v = feats[(feats.model == model) & (feats.seed == s)].best_share
+        c = st.color("Transformer") if model.startswith("trained") else st.NEUTRAL
+        ax.plot(i + rng.uniform(-0.18, 0.18, len(v)), v, ".", ms=2.5, color=c, alpha=0.5)
+        n = int((v >= INTERPRETABLE).sum())
+        ax.annotate(f"{n}/{len(v)}", (i, INTERPRETABLE), xytext=(0, 4), textcoords="offset points", ha="center",
+                    fontsize=7, color=st.INK_2)
+    ax.axhline(INTERPRETABLE, color=st.MUTED, lw=0.8, ls=":")
+    ax.set_xticks(range(len(order)))
+    ax.set_xticklabels([f"T{s}" for s in SEEDS] + ["U1"], fontsize=7.5)
+    ax.set_ylim(0, 0.6)
+    ax.set_ylabel("Best single-variable share per feature")
+    ax.set_title("F3: sparse autoencoder")
+    st.panel_label(ax, "c")
+    st.footer(fig, "Monkey M, day 0; descriptive. (a) Each dot one seed (1-5); hollow: GRU+dropout; gray: untrained GRU driven by "
+                   "the same spikes; dark: probe on the GRU's input. Rule 13 (92 units): trained - untrained differences within "
+                   "0.012 of these. (b) Spec v2: search confined to the GRU's reachable box (-1, 1)^256 at the training-mean input; "
+                   "the trajectory-distance rule excluded no point (it was not binding), so only the box shaped this panel. Each "
+                   "column of marks is one seed (1-5). Trained seeds 2-3 have near-fixed points (lowest q ~5e-8, just above the "
+                   "1e-8 cutoff); GRU+dropout has slow points only. Rule 13: a trained-GRU fixed point in 5/5 seeds, |λ| 0.94-0.98. "
+                   "(c) Each dot one live feature's largest share of activation variance explained by one task variable (test "
+                   "bins); dotted: the 0.5 bar for 'interpretable'. No interpretable features at this size and sparsity (~50 of 512 "
+                   "active per bin). T = trained transformer seed, U = untrained reference.")
+    fig.savefig(FIGURE)
+
+
 # ---------------------------------------------------------------- main
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--train-only", action="store_true")
     ap.add_argument("--f2-v2", action="store_true", help="F2 under spec v2 only (constrained search)")
+    ap.add_argument("--figure", action="store_true", help="redraw the F figure from committed results (F2 from v2)")
     args = ap.parse_args()
+    if args.figure:
+        figure_v2()
+        print(f"saved {FIGURE}")
+        return
     from data import get_session, list_sessions
     if args.f2_v2:
         start_run([FP_V2_CSV])
