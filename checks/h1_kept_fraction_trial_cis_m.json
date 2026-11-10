@@ -1,0 +1,45 @@
+{
+  "n_resamples": 2000,
+  "n_test_trials": 28,
+  "n_units": 100,
+  "coverage_gate_28_trials": 0.946,
+  "note": "descriptive; the frozen H1 verdict is not re-decided",
+  "decoders": {
+    "GRU": {
+      "difference": -0.2301,
+      "two_se": 0.1142,
+      "trial_ci": [
+        -0.27755740109629984,
+        -0.18598309111896513
+      ],
+      "ci_includes_0": false
+    },
+    "Transformer": {
+      "difference": -0.2467,
+      "two_se": 0.1349,
+      "trial_ci": [
+        -0.28680915888974723,
+        -0.21106281099516744
+      ],
+      "ci_includes_0": false
+    },
+    "GRU+dropout": {
+      "difference": 0.2021,
+      "two_se": 0.0996,
+      "trial_ci": [
+        0.146670818715418,
+        0.2718525960347873
+      ],
+      "ci_includes_0": false
+    },
+    "Transformer+dropout": {
+      "difference": 0.1731,
+      "two_se": 0.0873,
+      "trial_ci": [
+        0.10250133164710648,
+        0.2514929977608323
+      ],
+      "ci_includes_0": false
+    }
+  }
+}
