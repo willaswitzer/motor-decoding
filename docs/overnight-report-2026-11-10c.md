@@ -5,10 +5,10 @@ Spec `docs/specs/channel-corruption-v1.md` (frozen, sha256 9738491b9e1a). Code 7
 ## Verdicts and limits first
 - **No verdict.** Descriptive; H1 and H2 are not re-decided.
 - **Main results:**
-  - **Mean shifts hurt most.** Stuck-high and Poisson noise at 2σ are the worst corruptions for every decoder: worse than zeroing, and for the plain decoders often worse than predicting the mean (kept fraction below 0).
+  - **The severe corruptions hurt most.** Stuck-high and Poisson noise at 2σ are the worst corruptions for every decoder: worse than zeroing, and for the plain decoders often worse than predicting the mean (kept fraction below 0).
   - **Mild corruptions hurt less than zeroing.** Noise, cross-talk and drift at 0.5–1σ, and gain changes, leave the unit carrying signal. They beat zeroing clearly for the plain decoders.
   - **Cheap detection (mean imputation) pays only for severe corruptions.** For mild ones, imputing is clearly worse than leaving the corrupted unit in.
-  - **The dropout models keep their advantage only in places.** They keep it under gain changes, stuck-high and Poisson 2σ. It is gone under cross-talk, most drift and most noise, and reversed under Gaussian noise at 0.5–1σ for the GRU.
+  - **The dropout models keep their advantage only in places.** They keep it under gain changes, stuck-high and Poisson 2σ. It is gone under cross-talk, most drift and most noise, and reversed under "Gaussian" noise at 0.5–1σ for the GRU. That noise is clipped at 0, so on these sparse units it raises the mean; the reversal may be a mean-shift effect (addendum).
 - **Limits:**
   - Offline; one session; monkey M only.
   - Corruptions are simulated on sorted-unit counts, not voltage, so effects on spike sorting are not modelled. Corruption is by unit, not electrode.
@@ -54,7 +54,7 @@ Kept fraction = R² ÷ the decoder's own all-unit clean R². References are in t
 - Both dropout models: stuck high, then Poisson 2σ (0.22).
 
 **Reading:**
-- The damage follows the mean shift more than the added variance. Poisson's mean shift is λ = (aσ)², which grows with σ², so at a = 2 it is very large on high-rate units. The median in the table understates that.
+- ~~The damage follows the mean shift more than the added variance.~~ **Corrected (post hoc check, see the addendum):** for the plain decoders, the data cannot separate mean shift from added variance; both track the damage. Only for the dropout models does damage track the mean shift. Poisson's mean shift is λ = (aσ)², which grows with σ², so at a = 2 it is very large on high-rate units; the median in the table understates that.
 - Kalman's state dynamics appear to buffer it.
 - Corrupted − zeroed is clearly negative only at the severe end: stuck high and Poisson 2σ for every decoder; cross-talk 2σ for Wiener and both dropout models; Gaussian 2σ for both dropout models; drift 2σ for GRU+dropout.
 
@@ -94,7 +94,8 @@ Clear differences are in **bold**.
 
 **Reading:**
 - The advantage survives where the corruption looks like a change in a unit's scale (gain), or where the plain model collapses (stuck, Poisson 2σ). In those collapses the dropout models also lose most of their accuracy: kept 0.22 and −0.08.
-- Under noise-like corruptions the plain models hold up well, so there is little advantage left to keep. Dropout training appears to cost some tolerance to dense added noise. One possibility, untested: zeroing-trained models may rely more on any unit that is still active.
+- Under the mild corruptions the plain models hold up well, so there is little advantage left to keep.
+- **The reversal under "Gaussian" noise should not be read as a cost under symmetric noise.** The noise is clipped at 0, so on these sparse units it raises the input mean (|shift| 0.37 z at 0.5σ, 0.73 z at 1σ; addendum). The dropout models' damage tracks the mean shift across conditions (partial Spearman −0.96 and −0.98), so the reversal may be a mean-shift effect. That is a possibility, not a tested cause.
 
 ## What detection buys: imputed − corrupted next to retrained − corrupted (R², 50%)
 Positive means the reference beats leaving the corruption undetected. † marks a joint interval that includes 0.
@@ -147,3 +148,51 @@ Positive means the reference beats leaving the corruption undetected. † marks 
 ## Next
 - Claims v16 (the robustness group: retrain, item 16 with its post hoc interval reading, item 17) is now unblocked. It waits for Willa.
 - Handoff step 2 is the dropout sweep (item 12).
+
+## Addendum (2026-11-10): mean shift vs added variance — POST HOC, DESCRIPTIVE
+Check `checks/corruption_mean_shift.py` (code a12d8fb, output 03c9d36, `checks/corruption_mean_shift.json`). The definitions were fixed before any correlation was computed. Gate: all 280 rebuilt corrupted inputs (14 conditions × 10 draws × 2 variants) reproduced the committed Wiener R² within 1e-6.
+
+**What was measured.**
+- The perturbation of the decoder's input on the corrupted units: e = corrupted − clean SMOOTHED input, over the scored window.
+- Per unit, in training-scale z units: |mean shift| = |mean e| / training SD, and added variance = var e / training variance.
+- Each is averaged over the corrupted units and the 10 draws, giving one value per condition (14 conditions at 50%).
+- Correlated with each decoder's mean kept fraction. Primary: Spearman. Secondary: partial Spearman (each measure controlling for the other) and Pearson.
+- 95% CIs from 2,000 bootstrap resamples of the 14 conditions. Resamples with undefined correlations were dropped: 0–63 per decoder, most for Transformer+dropout.
+
+**Measured after smoothing.**
+- Both measures are taken on the causally smoothed input that the decoders see.
+- Smoothing attenuates bin-to-bin random noise much more than it attenuates a constant shift.
+- So any statement that "shift matters more than noise" is about the smoothed input. It is not about the raw counts.
+
+**Result: the claim holds for the dropout models only.**
+
+| Decoder | Spearman, \|shift\| | Spearman, added variance | Partial, \|shift\| | Partial, variance |
+|---|---|---|---|---|
+| Wiener | −0.81 [−0.97, −0.40] | −0.81 [−0.95, −0.49] | −0.62 [−0.95, +0.19] | −0.61 [−0.90, −0.01] |
+| Kalman | −0.79 [−0.97, −0.31] | −0.81 [−0.95, −0.48] | −0.57 [−0.96, +0.12] | −0.62 [−0.94, −0.06] |
+| GRU | −0.89 [−0.97, −0.54] | −0.86 [−0.96, −0.60] | −0.82 [−0.95, −0.27] | −0.78 [−0.94, −0.24] |
+| Transformer | −0.89 [−0.96, −0.60] | −0.86 [−0.95, −0.60] | −0.84 [−0.95, −0.30] | −0.80 [−0.93, −0.30] |
+| GRU+dropout | **−0.98** [−1.00, −0.88] | −0.64 [−0.87, −0.14] | **−0.96** [−1.00, −0.82] | +0.10 [−0.71, +0.68] |
+| Transformer+dropout | **−0.99** [−1.00, −0.93] | −0.69 [−0.89, −0.28] | **−0.98** [−1.00, −0.85] | −0.33 [−0.79, +0.18] |
+
+Across conditions, the two measures correlate with each other at Spearman +0.67.
+
+**Plain decoders:**
+- Both measures track the damage about equally, so the data do not single out the mean shift.
+- GRU and Transformer: both partial correlations stay clearly negative.
+- Wiener and Kalman: only the variance partial excludes 0, and only narrowly.
+- Pearson favours the shift for every decoder (for example GRU −0.70 vs −0.64), but Pearson over 14 conditions is driven by stuck-high's 4.0 z shift. It is secondary.
+
+**Dropout models:**
+- Damage tracks the mean shift.
+- After controlling for the shift, added variance shows no clear relation.
+
+**Rule 13 (92 units):**
+- Same for the dropout GRU: partial |shift| −0.95 [−1.00, −0.81]; partial variance −0.20 [−0.83, +0.58].
+- The deduplicated plain GRU leans towards the shift: partial |shift| −0.73 [−0.97, −0.12]; partial variance −0.45 [−0.89, +0.08].
+- Kalman: neither partial excludes 0. Wiener: only the variance partial does, narrowly.
+
+**Limits:**
+- 14 conditions only, chosen by the spec rather than to separate shift from variance. The two measures are confounded by design (each type scales both).
+- The measures are averaged over units of very different rates.
+- This is a description across conditions, not a causal test.
