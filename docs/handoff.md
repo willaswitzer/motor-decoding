@@ -17,8 +17,9 @@
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Dropout-integration impulse-response test** (backlog hypothesis, not a claim): does GRU+dropout integrate past input longer than the plain GRU (no fixed point, |λ| ≈ 0.999, better position decoding), possibly behind its channel-loss robustness? Impulse response of the state at the mean input, seeds 1–5.
-2. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
+1. **Dropout-integration impulse-response test:** spec DRAFT `docs/specs/impulse-response-v1.md` (prediction and decision rule fixed in the draft; nothing run); waits for Willa's choices (horizon, injection points, thresholds).
+2. **Retrain replication on C and T** (queued after step 1; no overlapping runs): spec DRAFT `docs/specs/replication-retrain-v1.md` (criterion fixed: both deep decoders retrained > dropout > zeroed, joint intervals above 0; 180 new models); waits for Willa's choices (linear selection per draw vs per fraction, seed pairing, M recompute).
+3. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
 
 Later / backlog:
 - **Experiment E (plan later):** primary on monkey M, as H4/H5 are worded; monkey C's 53 CO sessions (2013-10 to 2016-10) as the replication afterwards.
