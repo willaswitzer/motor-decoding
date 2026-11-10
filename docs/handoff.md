@@ -14,7 +14,7 @@
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Dropout sweep (item 12):** spec DRAFT `docs/specs/dropout-sweep-v1.md` (not frozen, nothing run): rates 0.25/0.75 (+0.9 option) next to the cached 0.5, a mixed-corruption variant (item 17 types; cross-talk hold-out option), zeroing at 10–90% and item 17's grid; deciding intervals fixed. Waits for Willa's 5 choices (rates, mix, implementation a/b, Transformer, rule 13).
+1. **Dropout sweep (item 12):** spec FROZEN `docs/specs/dropout-sweep-v1.md` (decision log 2026-11-10); training, then the suite, cache gates, scoring and the report. Claims v16 is held to fold item 12 in (Willa), then frozen once.
 2. **Params / MACs (item 18):** parameter count and multiply-adds per 20 ms step for every decoder, next to CPU latency; record the CPU model.
 3. **Dropout-integration impulse-response test** (backlog hypothesis, not a claim): does GRU+dropout integrate past input longer than the plain GRU (no fixed point, |λ| ≈ 0.999, better position decoding), possibly behind its channel-loss robustness? Impulse response of the state at the mean input, seeds 1–5.
 4. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).

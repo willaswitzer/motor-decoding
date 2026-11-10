@@ -9,7 +9,8 @@ Experiment F's rule-13 models (unit set marked "interpretability") are matched t
 units minus the lower-rate member of each duplicate pair; the retrain-on-survivors models (unit set
 marked "channel_loss_retrain") to the survivors of channel_loss_random's draw; item 16's retrained
 models (unit set marked "electrode_loss") to the survivors of the electrode draw or its matched
-unit draw.
+unit draw; item 12's models (unit set marked "dropout_sweep") to their channel-dropout rate or
+corruption-augmented training on all units or the 92 without duplicates.
 
 Uses the real model cache (models/ses-CO-20140203) and day 0 prepared exactly as
 channel_loss_random.run prepares it. Read-only: nothing is written to models/.
@@ -128,6 +129,28 @@ def per_area_request(label, seed, stored, session, train, val):
                                     experiment.target_spec(session), SESSION_DIR, units, train, val)
 
 
+def dropout_sweep_request(label, seed, stored, session, train, val):
+    """Item 12's request, rebuilt independently of dropout_sweep.py: GRU (hidden 256) with channel
+    dropout 0.25 / 0.75 / 0.9, or corruption-augmented training (max rate 0.5), on all filtered
+    units or on those minus the lower-rate member of each duplicate pair."""
+    from corruption_training import AugmentedGRUDecoder
+    from decoders.rnn import GRUDecoder
+    rates = {"GRU+dropout0.25": 0.25, "GRU+dropout0.75": 0.75, "GRU+dropout0.9": 0.9}
+    decoder = (AugmentedGRUDecoder(max_rate=0.5, hidden=256, seed=seed) if label == "GRU+augmented"
+               else GRUDecoder(hidden=256, unit_dropout=rates[label], seed=seed))
+    units = active_units(session["spikes"], train, session["bin_size"], experiment.MIN_RATE_HZ)
+    rebuilt = {"kind": "all units", "experiment": "dropout_sweep"}
+    if stored["config"]["input"]["unit_set"].get("deduplicated"):
+        pairs = [q["units"] for q in json.loads((REPO / "checks" / "unit_synchrony.json").read_text())["flagged_pairs"]
+                 if q["flag"] == "duplicate"]
+        rates_hz = session["spikes"][train].mean(0) / session["bin_size"]
+        drop = np.array(sorted({min(q, key=lambda u: rates_hz[u]) for q in pairs}))
+        units[drop] = False
+        rebuilt.update({"deduplicated": True, "dropped_hash": model_cache.index_hash(drop)})
+    return model_cache.cache_config(decoder, {**experiment.INPUT_SPEC, "unit_set": rebuilt},
+                                    experiment.target_spec(session), SESSION_DIR, units, train, val)
+
+
 def fold_request(label, seed, stored, session):
     """The blocked_cv request for a fold model: the fold whose train mask the sidecar names."""
     import folds as folds_module
@@ -156,6 +179,8 @@ def test_every_cached_model_is_the_one_its_experiment_requests(day0):
         input_spec = stored["config"]["input"]
         if "excluded_bins_hash" in stored["config"]:
             requested = fold_request(label, seed, stored, session)
+        elif input_spec.get("unit_set", {}).get("experiment") == "dropout_sweep":
+            requested = dropout_sweep_request(label, seed, stored, session, train, val)
         elif "unit_set" in input_spec:
             requested = per_area_request(label, seed, stored, session, train, val)
         else:
