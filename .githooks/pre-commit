@@ -1,0 +1,40 @@
+#!/bin/sh
+# Pre-commit gate (Willa, 2026-11-09): blocks the commit if any fast check fails, so a pipe
+# in a commit command can never hide a failing lint again. Installed per clone with
+#   git config core.hooksPath .githooks
+# Checks, each on its own exit code:
+#   1. the decision-log format lint on the STAGED docs/decision-log.md;
+#   2. the claims-ledger and decision-log-lint tests (fast; working tree);
+#   3. every staged .py file compiles.
+# Python: $PRECOMMIT_PYTHON if set, else the repo's .venv.
+set -u
+ROOT=$(git rev-parse --show-toplevel)
+PY="${PRECOMMIT_PYTHON:-$ROOT/.venv/bin/python}"
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+
+fail() {
+    echo "pre-commit: $1 FAILED; commit blocked" >&2
+    exit 1
+}
+
+if git cat-file -e :docs/decision-log.md 2>/dev/null; then
+    git show :docs/decision-log.md > "$TMP/decision-log.md"
+    if ! "$PY" "$ROOT/checks/decision_log_format.py" "$TMP/decision-log.md" > "$TMP/lint.txt" 2>&1; then
+        grep -E "FAIL|failures" "$TMP/lint.txt" >&2
+        fail "decision-log lint"
+    fi
+fi
+
+if ! "$PY" -m pytest -q -p no:cacheprovider "$ROOT/tests/test_claims_ledger.py" "$ROOT/tests/test_decision_log_format.py" > "$TMP/tests.txt" 2>&1; then
+    tail -20 "$TMP/tests.txt" >&2
+    fail "fast tests (claims ledger, decision-log lint)"
+fi
+
+for f in $(git diff --cached --name-only --diff-filter=ACM -- '*.py'); do
+    if ! "$PY" -m py_compile "$ROOT/$f" 2> "$TMP/compile.txt"; then
+        cat "$TMP/compile.txt" >&2
+        fail "compile of $f"
+    fi
+done
+exit 0

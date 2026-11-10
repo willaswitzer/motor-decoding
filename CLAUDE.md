@@ -23,3 +23,5 @@ Read first, every session: `docs/handoff.md` (current state), `docs/research-man
 **During a run:** no repo writes. Results must come from committed code on a clean tree, so commit the script first, then run, then commit the outputs.
 
 **Before every commit:** check `git status` and that HEAD matches the last commit you saw. If HEAD moved, stop and tell Willa: another session may be writing to the repo.
+
+**Pre-commit hook:** `.githooks/pre-commit` runs the decision-log lint on the staged log, the claims-ledger and lint tests, and a compile check of staged `.py` files, and blocks the commit on any failure (install per clone: `git config core.hooksPath .githooks`). Never bypass it with `--no-verify`.
