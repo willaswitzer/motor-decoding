@@ -34,13 +34,19 @@ def replication_folds(monkey, variant="all units"):
     return {int(q.split()[3]): json.loads(n) for q, n in zip(d.quantity, d.note)}
 
 
-def fold_lines(ax, folds, title):
+def fold_lines(ax, folds, title, template=None):
     x = sorted(folds)
     ends = []
     for name in DECODERS:
         y = [folds[f][name] for f in x]
         ax.plot(x, y, "-o", color=st.color(name), ms=4, zorder=3)
         ends.append((name, x[-1], y[-1]))
+    if template is not None:
+        y = [template[f] for f in x]
+        ax.plot(x, y, "--", color=st.NEUTRAL, lw=1.6, zorder=2)
+        ends.append(("Template", x[-1], y[-1]))
+    else:
+        ax.text(0.03, 0.03, "Template: not computed", transform=ax.transAxes, fontsize=7, color=st.MUTED)
     st.end_labels(ax, ends, gap=0.045)
     ax.set_xticks(x)
     ax.set_xlim(0.7, 5.3 + 1.1)
@@ -49,7 +55,10 @@ def fold_lines(ax, folds, title):
 
 
 def figure1(out):
-    fig, axes = st.new(4, width=10, height=2.8, gridspec_kw={"width_ratios": [1.25, 1, 1, 1]})
+    st.apply()
+    fig = st.plt.figure(figsize=(10, 5.9))
+    gs = fig.add_gridspec(2, 4, width_ratios=[1.25, 1, 1, 1], height_ratios=[1, 0.95], hspace=0.5, wspace=0.42)
+    axes = [fig.add_subplot(gs[0, i]) for i in range(4)]
     b = pd.read_csv(RES / "blocked_cv_bootstrap.csv")
     b = b[b.quantity == "r2"]
     ax = axes[0]
@@ -58,31 +67,61 @@ def figure1(out):
         for i, name in enumerate(names):
             r = b[(b.name == name) & (b.subset == subset)].iloc[0]
             x = g * 6 + i
-            st.dot_ci(ax, x, r.point, r.ci_low, r.ci_high, st.color(name) if name != TEMPLATE else st.NEUTRAL)
+            c = st.color(name) if name != TEMPLATE else st.NEUTRAL
+            ax.plot([x - 0.22, x + 0.22], [r.ci_low] * 2, color=c, lw=1.2)
+            ax.plot([x - 0.22, x + 0.22], [r.ci_high] * 2, color=c, lw=1.2)
+            ax.plot([x, x], [r.ci_low, r.ci_high], color=c, lw=1.2)
+            ax.plot([x], [r.point], "o", ms=3.2, color=c, zorder=4)
+    widths = (b.ci_high - b.ci_low)
     ax.set_xticks([2, 8])
     ax.set_xticklabels(["All bins", "Speed > 10 cm/s"])
     ax.set_ylim(0.15, 0.9)
     ax.set_ylabel("Test R² (whole session)")
     ax.set_title("Monkey M: blocked CV, 182 trials")
     handles = [ax.plot([], [], "o", color=st.color(n))[0] for n in DECODERS] + [ax.plot([], [], "o", color=st.NEUTRAL)[0]]
-    ax.legend(handles, DECODERS + ["Task template"], loc="lower left", ncol=1, fontsize=7, handletextpad=0.2)
+    ax.legend(handles, DECODERS + ["Task template"], loc="lower right", ncol=1, fontsize=7, handletextpad=0.2)
     st.panel_label(ax, "a")
 
     s = pd.read_csv(RES / "blocked_cv_summary.csv")
     s = s[(s.fold != "pooled") & (s.subset == "all")]
     m_folds = {int(f): g.groupby("decoder").r2.mean().to_dict() for f, g in s.groupby("fold")}
-    for ax, folds, title, letter in [(axes[1], m_folds, "Monkey M (100 units: M1 + PMd)", "b"),
-                                     (axes[2], replication_folds("sub-C"), "Monkey C (68 M1)", "c"),
-                                     (axes[3], replication_folds("sub-T"), "Monkey T (4 M1, 53 PMd)", "d")]:
-        fold_lines(ax, folds, title)
+    m_template = {f: v[TEMPLATE] for f, v in m_folds.items()}
+    for ax, folds, title, letter, template in [(axes[1], m_folds, "Monkey M (34 M1, 66 PMd)", "b", m_template),
+                                               (axes[2], replication_folds("sub-C"), "Monkey C (68 M1)", "c", None),
+                                               (axes[3], replication_folds("sub-T"), "Monkey T (4 M1, 53 PMd)", "d", None)]:
+        fold_lines(ax, folds, title, template)
         ax.set_ylim(0.2, 0.85)
         st.panel_label(ax, letter)
     axes[1].set_ylabel("Test R² (seed mean)")
+
+    ex = pd.read_csv(RES / "example_trial.csv")
+    meta = json.loads((RES / "example_trial.json").read_text())
+    for k, comp in enumerate(["vx", "vy"]):
+        ax = fig.add_subplot(gs[1, 2 * k:2 * k + 2])
+        for name in reversed(DECODERS):
+            ax.plot(ex.time_s, ex[f"{name}_{comp}"], color=st.color(name), lw=1.4)
+        ax.plot(ex.time_s, ex[f"true_{comp}"], color=st.INK, lw=2.2, zorder=5)
+        for ev, label in [("target_on_s", "target"), ("go_cue_s", "go")]:
+            ax.axvline(meta[ev], color=st.MUTED, lw=0.8, ls=":")
+            ax.annotate(label, (meta[ev], 1), xycoords=("data", "axes fraction"), xytext=(2, -2),
+                        textcoords="offset points", va="top", fontsize=7, color=st.MUTED)
+        ax.axhline(0, color=st.GRID, lw=0.8, zorder=0)
+        ax.set_xlabel("Time in trial (s)")
+        ax.set_ylabel(f"{'x' if comp == 'vx' else 'y'} velocity (cm/s)")
+        ax.set_title(f"Example test trial {meta['chosen_trial']}: {'x' if comp == 'vx' else 'y'} velocity")
+        st.panel_label(ax, "ef"[k])
+        if k == 1:
+            r2 = meta["chosen_trial_r2"]
+            handles = [ax.plot([], [], color=st.INK, lw=2.2)[0]] + [ax.plot([], [], color=st.color(n), lw=1.4)[0] for n in DECODERS]
+            ax.legend(handles, ["True"] + [f"{n} (R² {r2[n]:.2f})" for n in DECODERS], loc="upper left", fontsize=7)
     st.footer(fig, "Offline decoding of cursor velocity, one session per monkey. (a) Points: pooled R² over every rewarded trial, "
-              "each scored by the fold model that held it out; bars: 95% trial-bootstrap CI (conditional on the fold models). "
-              "(b-d) Deep decoders: mean of seeds 1-5. Both deep decoders beat both linear decoders in every fold on all three "
-              "monkeys; without duplicate units (rule 13) the same holds in every fold (C 59 units, T 53).")
-    fig.tight_layout(w_pad=2.2)
+              "each scored by the fold model that held it out; capped bars: 95% trial-bootstrap CI (conditional on the fold "
+              f"models; widths {widths.min():.2f}-{widths.max():.2f}). (b-d) Deep decoders: mean of seeds 1-5; gray dashed: the "
+              "no-neural task template (computed for monkey M only). Both deep decoders beat both linear decoders in every fold on "
+              "all three monkeys; without duplicate units (rule 13) the same holds in every fold (C 59 units, T 53). (e, f) Monkey "
+              f"M, Experiment A test block: the trial whose seed-mean GRU R² is closest to the median of the {meta['n_test_trials']} "
+              f"test trials (rule fixed in advance; median {meta['median_gru_r2']:.2f}); deep traces are the mean of seeds 1-5; R² is "
+              "over this trial's bins.")
     fig.savefig(out / "fig1_decoders.png")
 
 
@@ -91,7 +130,11 @@ def cumulative(detail):
 
 
 def figure2(out):
-    fig, axes = st.new(3, width=10, height=2.8, gridspec_kw={"width_ratios": [1, 1.1, 1.6]})
+    st.apply()
+    fig = st.plt.figure(figsize=(10, 3.2))
+    gs = fig.add_gridspec(2, 3, width_ratios=[1, 1.1, 1.6], height_ratios=[4, 1.1], hspace=0.12, wspace=0.42)
+    axes = [fig.add_subplot(gs[:, 0]), fig.add_subplot(gs[:, 1]), fig.add_subplot(gs[0, 2])]
+    strip = fig.add_subplot(gs[1, 2], sharex=axes[2])
     d = pd.read_csv(RES / "experiment_b_dynamics.csv")
     ax = axes[0]
     ends = []
@@ -135,36 +178,42 @@ def figure2(out):
              ("M1 at equal rate (thinned in window)", "M1, equal rate", st.AREA["M1"], "-"),
              ("PMd at equal rate (thinned in window)", "PMd, equal rate", st.AREA["PMd"], "-"),
              ("cursor-velocity control", "Cursor-velocity control", st.NEUTRAL, "--")]
-    ends = []
+    handles = []
     for unit_set, label, c, ls in lines:
         g = t[t.unit_set == unit_set].sort_values("window_start_ms")
         x = g.window_start_ms + 50          # window centre (100 ms windows)
         if unit_set == "all units":
             ax.fill_between(x, g.ci_low, g.ci_high, color=c, alpha=0.15, lw=0)
-        ax.plot(x, g.accuracy, ls, color=c, lw=1.8)
-        ends.append((label, x.iloc[-1], g.accuracy.iloc[-1]))
-    st.end_labels(ax, ends, gap=0.035)
-    xmax = t.window_start_ms.max() + 50
+        handles.append(ax.plot(x, g.accuracy, ls, color=c, lw=1.8, label=label)[0])
     chance = t.chance.iloc[0]
-    ax.axhline(chance, color=st.MUTED, lw=0.8, ls=":")
-    ax.annotate("chance", (xmax + 10, chance), xytext=(5, 0), textcoords="offset points", va="center",
-                fontsize=7, color=st.MUTED)
+    handles.append(ax.axhline(chance, color=st.MUTED, lw=0.8, ls=":", label="Chance (1/8)"))
     ax.axvline(0, color=st.MUTED, lw=0.8)
-    ax.set_xlim(t.window_start_ms.min() + 30, xmax + 330)
-    ax.set_xlabel("Time from target onset (ms, window centre)")
+    xs = t.window_start_ms + 50
+    ax.set_xlim(xs.min() - 10, xs.max() + 10)
+    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=7, handlelength=1.8)
     ax.set_ylabel("Target decoding accuracy")
     ax.set_title("Target information during the delay")
+    ax.tick_params(labelbottom=False)
     st.panel_label(ax, "c")
+    g = t[t.unit_set == "all units"].sort_values("window_start_ms")
+    strip.bar(g.window_start_ms + 50, g.n_trials, width=40, color=st.NEUTRAL, alpha=0.7)
+    strip.set_ylim(0, 200)
+    strip.set_yticks([0, 100, 200])
+    strip.set_ylabel("Trials", fontsize=7.5)
+    strip.axvline(0, color=st.MUTED, lw=0.8)
+    strip.set_xlabel("Time from target onset (ms, window centre)")
+    strip.grid(axis="y", color=st.GRID, lw=0.5)
     st.footer(fig, "Monkey M, day 0, condition-averaged training trials (a, b) or every rewarded trial (c). (b) Points: real data; "
                    "gray bar: TME surrogate median to 95th percentile (100 surrogates); label: share of surrogates the real value "
                    "exceeds. Rule 13: PMd 0.54 (70%) with all units vs 0.63 (95%) without duplicates; all units 0.86 either way. "
-                   "(c) 100 ms windows, logistic decoding; band: 95% trial-bootstrap CI for all units. Descriptive, no verdicts.")
-    fig.tight_layout(w_pad=2.2)
+                   "(c) 100 ms windows, logistic decoding; band: 95% trial-bootstrap CI for all units. Lower strip: trials per window; a window "
+                   "counts only if it ends before the go cue, so trials with short delays drop out after +400 ms (182 to 89) and the "
+                   "band widens. Descriptive, no verdicts.")
     fig.savefig(out / "fig2_dynamics.png")
 
 
 def figure3(out):
-    fig, axes = st.new(2, width=7.6, height=2.8, gridspec_kw={"width_ratios": [1.3, 1]})
+    fig, axes = st.new(3, width=11, height=2.9, gridspec_kw={"width_ratios": [1.3, 1, 1.15]})
     d = pd.read_csv(RES / "experiment_c_area2.csv")
     d = d[d.part.isin(["1", "2"])].assign(value=lambda f: pd.to_numeric(f.value, errors="coerce"))
     row = lambda text: d[d.quantity == text].iloc[0]
@@ -202,17 +251,41 @@ def figure3(out):
     ax.plot([2 - 0.12], [b_bb.value], "o", ms=6, color=st.color("Wiener"))
     ax.axhline(0, color=st.MUTED, lw=0.8)
     ax.set_xticks(range(3))
-    ax.set_xticklabels(["Reach-trained\non reaches", "Reach-trained\non bumps", "Bump-trained\non bumps"])
+    ax.set_xticklabels(["Reach-trained\non reaches", "Reach-trained\non bumps", "Bump-trained\non bumps"], fontsize=7.3)
     ax.set_ylim(-0.85, 1.0)
     ax.set_xlim(-0.5, 2.5)
     ax.set_ylabel("Hand-velocity R²")
     ax.set_title("Part 2: transfer to bumps")
     ax.legend([ax.plot([], [], "o", color=st.color("Wiener"))[0], ax.plot([], [], "o", color=st.color("GRU"))[0]],
-              ["Wiener", "GRU (seeds 1-5)"], loc="lower left", fontsize=7)
+              ["Wiener", "GRU (seeds 1-5)"], loc="upper right", fontsize=7)
     st.panel_label(ax, "b")
+
+    ax = axes[2]
+    pc = json.loads((REPO / "checks" / "h7_paired_comparisons.json").read_text())
+    rows = [("a_nested_kinematics_plus_neural_vs_kinematics_all_trials", "Kinematics + neural\nminus kinematics (364)"),
+            ("b_post_vs_pre_onset_neural_all_trials", "Neural after minus\nbefore onset (364)"),
+            ("b_post_vs_pre_onset_neural_matched", "Neural after minus before\nonset, matched (78)")]
+    for i, (key, label) in enumerate(rows):
+        r = pc[key]
+        y = len(rows) - 1 - i
+        ax.plot(r["ci"], [y, y], color=st.AREA["all"], lw=1.6, solid_capstyle="round")
+        ax.plot([r["difference"]], [y], "o", ms=6, color=st.AREA["all"])
+        ax.annotate(f"+{r['difference']:.2f} [{r['ci'][0]:.2f}, {r['ci'][1]:.2f}]", (r["ci"][1], y), xytext=(5, 0),
+                    textcoords="offset points", va="center", fontsize=7, color=st.INK_2)
+    ax.axvline(0, color=st.MUTED, lw=0.8)
+    ax.set_yticks(range(len(rows)))
+    ax.set_yticklabels([r[1] for r in reversed(rows)], fontsize=7.5)
+    ax.set_ylim(-0.6, len(rows) - 0.4)
+    ax.set_xlim(-0.05, 0.55)
+    ax.grid(axis="y", visible=False)
+    ax.grid(axis="x", color=st.GRID, lw=0.6)
+    ax.set_xlabel("Difference in balanced accuracy")
+    ax.set_title("Paired comparisons (post hoc)")
+    st.panel_label(ax, "c")
     st.footer(fig, "Area 2 (DANDI 000127, monkey Han, one session; hand kinematics). Bars: 95% trial-bootstrap CIs. Activity before "
                    "movement onset already separates bumps from reaches, so Part 1 is confounded by task context. No duplicate "
-                   "units in this dataset (rule 13 lines equal).")
+                   "units in this dataset (rule 13 lines equal). (c) Post hoc, descriptive: paired on the same trials; 95% "
+                   "trial-bootstrap CIs. Part of Part 1 goes beyond both kinematics and task context.")
     fig.tight_layout(w_pad=2.5)
     fig.savefig(out / "fig3_area2.png")
 
@@ -258,6 +331,8 @@ def figure4(out):
     h = pd.read_csv(RES / "channel_loss_random_h1.csv")
     h = h[(h["mode"] == "zeroed") & (h.measure == "kept")].set_index("decoder")
     r = pd.read_csv(RES / "replication.csv")
+    ci_m = json.loads((REPO / "checks" / "h1_kept_fraction_trial_cis_m.json").read_text())["decoders"]
+    ci_ct = json.loads((REPO / "checks" / "replication_kept_fraction_cis.json").read_text())["monkeys"]
     deep = ["GRU", "Transformer", "GRU+dropout", "Transformer+dropout"]
     for k, (monkey, label) in enumerate([("M", "M"), ("sub-C", "C"), ("sub-T", "T")]):
         for i, name in enumerate(deep):
@@ -265,29 +340,35 @@ def figure4(out):
             for j, (variant, marker) in enumerate(variants):
                 if monkey == "M":
                     diff, two_se = h.loc[name, "difference"], h.loc[name, "threshold"]
+                    low, high = ci_m[name]["trial_ci"]
                 else:
                     q = r[(r.monkey == monkey) & (r.variant == variant) & (r.quantity == f"H1 kept fraction {name} - Kalman")].iloc[0]
                     diff, two_se = float(q.value), float(q.note.split()[-1])
+                    low, high = ci_ct[monkey][variant][name]["trial_ci"]
                 x = k * 5 + i + (0 if monkey == "M" else (j - 0.5) * 0.36)
                 c = st.color(name)
-                ax.plot([x, x], [diff - two_se, diff + two_se], color=c, lw=1.5, solid_capstyle="round")
+                ax.plot([x, x], [diff - two_se, diff + two_se], color=c, lw=3.6, alpha=0.35, solid_capstyle="butt")
+                ax.plot([x, x], [low, high], color=c, lw=1.1, solid_capstyle="butt")
                 ax.plot([x], [diff], marker, ms=5, color=c, mfc=st.SURFACE if st.is_dropout(name) else c, mew=1.4)
     ax.axhline(0, color=st.MUTED, lw=0.8)
     ax.set_xticks([1.5, 6.5, 11.5])
-    ax.set_xticklabels(["Monkey M\n(100 units)", "Monkey C\n(68 M1)", "Monkey T\n(4 M1, 53 PMd)"])
+    ax.set_xticklabels(["Monkey M\n(34 M1, 66 PMd)", "Monkey C\n(68 M1)", "Monkey T\n(4 M1, 53 PMd)"])
     ax.set_ylabel("Kept fraction minus Kalman's\n(50% zeroed)")
     ax.set_title("H1 on three monkeys")
     handles = [ax.plot([], [], "o", color=st.color("GRU"))[0], ax.plot([], [], "o", color=st.color("Transformer"))[0],
                ax.plot([], [], "o", color=st.color("GRU"), mfc=st.SURFACE, mew=1.4)[0],
                ax.plot([], [], "o", color=st.color("Transformer"), mfc=st.SURFACE, mew=1.4)[0],
-               ax.plot([], [], "s", color=st.INK_2)[0]]
-    ax.legend(handles, ["GRU", "Transformer", "GRU+dropout", "Transformer+dropout", "without duplicates"],
-              loc="upper left", fontsize=6.8, ncol=2, handletextpad=0.2, columnspacing=0.8)
-    ax.set_ylim(-0.6, 0.75)
+               ax.plot([], [], "s", color=st.INK_2)[0],
+               ax.plot([], [], color=st.INK_2, lw=3.6, alpha=0.35)[0], ax.plot([], [], color=st.INK_2, lw=1.1)[0]]
+    ax.legend(handles, ["GRU", "Transformer", "GRU+dropout", "Transformer+dropout", "without duplicates",
+                        "±2·SE (rule)", "trial CI"],
+              loc="upper left", fontsize=6.8, ncol=2, handletextpad=0.6, columnspacing=1.0, handlelength=1.6)
+    ax.set_ylim(-0.6, 0.95)
     st.panel_label(ax, "b")
     st.footer(fig, "Offline; sorted units set to zero without the decoder being told. (a) Seeds 1-5 (deep) and 10 random draws per "
-                   "loss level; line: mean, band: ±1 SD over seeds; dashed/hollow: channel-dropout training. (b) Bars: the frozen "
-                   "H1 rule's 2·SE (seeds and draws), not test-trial CIs; below 0 = more fragile than Kalman. Monkey M keeps all "
+                   "loss level; line: mean, band: ±1 SD over seeds; dashed/hollow: channel-dropout training. (b) Thick, faint "
+                   "bars: the frozen H1 rule's ±2·SE (seeds and draws); thin bars: 95% test-trial bootstrap CI (models and draws "
+                   "fixed; M 28 trials, C and T 24). They measure different uncertainty; below 0 = more fragile than Kalman. Monkey M keeps all "
                    "units (Phase 1); C and T also without duplicates (squares).")
     fig.tight_layout(w_pad=2.5)
     fig.savefig(out / "fig4_channel_loss.png")
