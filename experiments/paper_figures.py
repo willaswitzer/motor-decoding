@@ -96,6 +96,8 @@ def figure1(out):
 
     ex = pd.read_csv(RES / "example_trial.csv")
     meta = json.loads((RES / "example_trial.json").read_text())
+    pre = json.loads((REPO / "checks" / "pre_target_movement.json").read_text())
+    pb, pe = pre["test_block"], pre["example_trial"]
     for k, comp in enumerate(["vx", "vy"]):
         ax = fig.add_subplot(gs[1, 2 * k:2 * k + 2])
         for name in reversed(DECODERS):
@@ -121,7 +123,12 @@ def figure1(out):
               "all three monkeys; without duplicate units (rule 13) the same holds in every fold (C 59 units, T 53). (e, f) Monkey "
               f"M, Experiment A test block: the trial whose seed-mean GRU R² is closest to the median of the {meta['n_test_trials']} "
               f"test trials (rule fixed in advance; median {meta['median_gru_r2']:.2f}); deep traces are the mean of seeds 1-5; R² is "
-              "over this trial's bins.")
+              "over this trial's bins. The movement before target onset is the cursor returning to the centre from the "
+              f"previous trial's target (trial {pe['previous_rewarded_trial']} ended at the left target; trial {pe['trial']} starts "
+              f"{abs(pe['start_position_cm'][0]):.1f} cm left of centre). Such pre-target movement is scored in the all-bins R²: on "
+              f"the test block, {pb['of_which_before_go_cue']} of the {pb['bins_above_10cms']} bins above 10 cm/s "
+              f"({pb['fraction_before_go_cue']:.0%}) precede the go cue, and all {pb['of_those_also_before_target_onset']} of "
+              "them precede target onset (checks/pre_target_movement.json).")
     fig.savefig(out / "fig1_decoders.png")
 
 
