@@ -7,7 +7,9 @@ excluded masks. Per-area models (experiments/per_area.py; their input spec names
 set's units and spec (area, draw, thinning seed, pairs hash) on the Experiment A masks.
 Experiment F's rule-13 models (unit set marked "interpretability") are matched to all filtered
 units minus the lower-rate member of each duplicate pair; the retrain-on-survivors models (unit set
-marked "channel_loss_retrain") to the survivors of channel_loss_random's draw.
+marked "channel_loss_retrain") to the survivors of channel_loss_random's draw; item 16's retrained
+models (unit set marked "electrode_loss") to the survivors of the electrode draw or its matched
+unit draw.
 
 Uses the real model cache (models/ses-CO-20140203) and day 0 prepared exactly as
 channel_loss_random.run prepares it. Read-only: nothing is written to models/.
@@ -51,7 +53,24 @@ def per_area_request(label, seed, stored, session, train, val):
     import unit_sets as unit_sets_module
     sets = unit_sets_module.unit_sets(session)
     spec = stored["config"]["input"]["unit_set"]
-    if spec.get("experiment") == "channel_loss_retrain":
+    if spec.get("experiment") == "electrode_loss":
+        # experiments/electrode_loss.py: survivors of electrode draw k (all units on round(f x 192)
+        # lost electrodes, default_rng(1616)) or of its matched unit draw (default_rng(1617)).
+        from pynwb import NWBHDF5IO
+        pool = np.flatnonzero(active_units(session["spikes"], train, session["bin_size"], experiment.MIN_RATE_HZ))
+        with NWBHDF5IO(str(list_sessions().path[0]), "r", load_namespaces=True) as io:
+            labels = [str(x) for x in io.read().electrodes.to_dataframe()["label"]]
+        elec = np.array([labels.index(str(session["unit_label"][u])) for u in pool])
+        rng_e, rng_m = np.random.default_rng(1616), np.random.default_rng(1617)
+        fracs = experiment.LOSS_FRACS
+        by_electrode = {f: [np.flatnonzero(np.isin(elec, rng_e.choice(len(labels), size=int(round(f * len(labels))),
+                                                                        replace=False))) for _ in range(10)] for f in fracs}
+        matched = {f: [rng_m.choice(len(pool), size=len(x), replace=False) for x in by_electrode[f]] for f in fracs}
+        lost = (by_electrode if spec["loss"] == "electrode" else matched)[spec["loss_frac"]][spec["draw"]]
+        units = pool[np.setdiff1d(np.arange(len(pool)), lost)]
+        rebuilt = {"kind": "surviving units", "loss": spec["loss"], "loss_frac": spec["loss_frac"], "draw": spec["draw"],
+                   "experiment": "electrode_loss"}
+    elif spec.get("experiment") == "channel_loss_retrain":
         # experiments/channel_loss_retrain.py: the survivors of channel_loss_random's draw k at loss
         # fraction p, over the 100 filtered units (or the 92 without duplicates, rule 13).
         pool = np.flatnonzero(active_units(session["spikes"], train, session["bin_size"], experiment.MIN_RATE_HZ))

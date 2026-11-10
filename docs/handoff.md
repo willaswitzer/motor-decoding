@@ -11,7 +11,7 @@
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Electrode-level loss (item 16):** spec DRAFTED (`docs/specs/electrode-loss-v1.md`, open choices for Willa; nothing run). group units by electrode (`unit_label`; count multi-electrode units), add random electrode loss to channel_loss_random, relabel the unit-level results "unit loss", report units per electrode.
+1. **Electrode-level loss (item 16):** spec FROZEN (`docs/specs/electrode-loss-v1.md`, sha256 4cf748b09a3f; Willa's choices: all 192 electrodes, grid b, rule 13 silenced only, no whole-array case). Running: `experiments/electrode_loss.py --train-only` (120 models), then the cache gates and suite, then scoring; report to follow.
 2. **Corruptions (item 17):** dropout-trained and plain models on corruptions they were not trained on: noisy channels (Poisson at the unit's mean rate) and gain changes (× 0.5, × 2), at 25% and 50% of units or electrodes.
 3. **Dropout sweep (item 12):** GRU channel-dropout max rate 0.25 / 0.5 / 0.75, 5 seeds.
 4. **Params / MACs (item 18):** parameter count and multiply-adds per 20 ms step for every decoder, next to CPU latency; record the CPU model.
