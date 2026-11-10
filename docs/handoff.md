@@ -2,7 +2,7 @@
 
 ## Status
 - **Phase 1 and Experiments B, C, H8 and item 15 are done.** Verdicts: H1 supported (monkey M; replicates in 2 of 2 additional monkeys, C and T, pre-registered there); H2 not supported; H3 supported (confounded by movement-period firing rate); H6 supported (Part 2 only at equal rate); H7 supported with both qualifiers; H8 not supported. Ranking (both deep > both linear in every blocked-CV fold) holds on M, C and T.
-- **Claims:** v15 is FROZEN (`docs/specs/phase1-claims-wording-v15.md`, sha256 9bb603a32d1d; decision log 2026-11-09, "Claims wording v15 frozen"): Experiment F (descriptive) and monkey M's trial CIs; "resolved at the trial level in all three monkeys" covers H1's fragility parts only. The ledger is regenerated from v15.
+- **Claims:** v16 supersedes v15 (see the robustness entries below). v15 was FROZEN (`docs/specs/phase1-claims-wording-v15.md`, sha256 9bb603a32d1d; decision log 2026-11-09, "Claims wording v15 frozen"): Experiment F (descriptive) and monkey M's trial CIs; "resolved at the trial level in all three monkeys" covers H1's fragility parts only. The ledger is regenerated from v15.
 - **Experiment F specs:** v1 (`docs/specs/experiment-f-interpretability-v1.md`) for F1 and F3; v2 (`-v2.md`) for F2, after v1's unconstrained search was recorded as a spec defect. Descriptive; no verdicts beyond H8.
 - **Monkey M H1 trial CIs** (descriptive; `checks/h1_kept_fraction_trial_cis_m.json`, 28 test trials, all 4 differences reproduced): GRU −0.230 [−0.278, −0.186], Transformer −0.247 [−0.287, −0.211], GRU+dropout +0.202 [+0.147, +0.272], Transformer+dropout +0.173 [+0.103, +0.251].
 - **Experiment F done** (descriptive). F1 and F3 as run under spec v1 (results 169fed0); F2 under spec v2 (results a22c269), v1's F2 recorded as a spec defect and kept as run. Write-up in the lab notebook (last entry). `figures/interpretability.png` is drawn from F2 v2 (`experiments/interpretability.py --figure`).
@@ -26,5 +26,5 @@ Later / backlog:
 - **Figures 1–4** accepted (`experiments/paper_figures.py`, shared style `experiments/figure_style.py`); `figures/interpretability.png` from `experiments/interpretability.py --figure`.
 
 ## Open decisions (Willa)
-- **Claims v16 DRAFT** `docs/specs/phase1-claims-wording-v16.md` (robustness group incl. item 12) waits for Willa's review, then is frozen once. v15 stays the frozen wording until then.
+- **Claims v16 FROZEN** (`docs/specs/phase1-claims-wording-v16.md`, sha256 0ec073466b62; decision log 2026-11-10): the robustness group (retraining, items 16, 17, 12) added, all descriptive. The ledger is regenerated from v16.
 - C/T task template per fold is not computed (Figure 1c–d says so); compute it only if wanted.
