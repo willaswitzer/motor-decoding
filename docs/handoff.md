@@ -9,15 +9,15 @@
 - **Retrain on surviving units done** (descriptive; results 9f67c21; `docs/overnight-report-2026-11-10.md`): at 50% loss the retrained GRU keeps 0.86 of its clean R² (zeroed 0.24, dropout 0.67); dropout closes ~70% of the gap (falls to 0.40 at 90%); retrained, deep decoders keep more than linear. Rule 13 the same.
 - **Item 16 electrode-level loss done** (descriptive; results ad76eb8; `docs/overnight-report-2026-11-10b.md`): electrode loss ~ matched random unit loss (87/89 differences within 2·SE); retraining and dropout results carry over (GRU gap closed 0.74 electrode / 0.69 matched). Rule 13 the same (silenced only).
 - **Item 16 interval follow-up** (post hoc, descriptive; `checks/electrode_loss_joint_ci.json`, output 7eba1ae): the deciding interval was chosen after results, so all three are reported at 50%. Electrode loss hurts slightly less (21/21 differences positive), but 0 of 21 exclude 0 under the joint trial × draw bootstrap (2·SE 1/21, trial-only 18/21). Decision log 2026-11-10; report addendum.
+- **Item 17 channel corruptions done** (descriptive; results 74f07a7; `docs/overnight-report-2026-11-10c.md`): stuck-high and Poisson 2σ hurt most (mean shifts); mild corruptions beat zeroing; mean imputation helps only for severe corruptions; dropout advantage kept under gain/stuck/Poisson 2σ, gone or reversed under noise and cross-talk. Rule 13 the same.
 - **Pre-commit hook** installed (`.githooks/pre-commit`; `git config core.hooksPath .githooks` per clone).
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Corruptions (item 17):** spec FROZEN `docs/specs/channel-corruption-v1.md` (decision log 2026-11-10); run in progress, then the suite, then the report.
-2. **Dropout sweep (item 12):** GRU channel-dropout max rate 0.25 / 0.5 / 0.75, 5 seeds.
-3. **Params / MACs (item 18):** parameter count and multiply-adds per 20 ms step for every decoder, next to CPU latency; record the CPU model.
-4. **Dropout-integration impulse-response test** (backlog hypothesis, not a claim): does GRU+dropout integrate past input longer than the plain GRU (no fixed point, |λ| ≈ 0.999, better position decoding), possibly behind its channel-loss robustness? Impulse response of the state at the mean input, seeds 1–5.
-5. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
+1. **Dropout sweep (item 12):** GRU channel-dropout max rate 0.25 / 0.5 / 0.75, 5 seeds.
+2. **Params / MACs (item 18):** parameter count and multiply-adds per 20 ms step for every decoder, next to CPU latency; record the CPU model.
+3. **Dropout-integration impulse-response test** (backlog hypothesis, not a claim): does GRU+dropout integrate past input longer than the plain GRU (no fixed point, |λ| ≈ 0.999, better position decoding), possibly behind its channel-loss robustness? Impulse response of the state at the mean input, seeds 1–5.
+4. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
 
 Later / backlog:
 - **Experiment E (plan later):** primary on monkey M, as H4/H5 are worded; monkey C's 53 CO sessions (2013-10 to 2016-10) as the replication afterwards.
@@ -26,5 +26,5 @@ Later / backlog:
 - **Figures 1–4** accepted (`experiments/paper_figures.py`, shared style `experiments/figure_style.py`); `figures/interpretability.png` from `experiments/interpretability.py --figure`.
 
 ## Open decisions (Willa)
-- Claims v16 waits until items 16 and 17 are done: one v16 for the robustness group (Willa, 2026-11-10); retrain observations and the 'unit loss' relabel go in then.
+- Claims v16 is now unblocked (items 16 and 17 done; item 16's interval reading is post hoc): one v16 for the robustness group (Willa, 2026-11-10); retrain observations and the 'unit loss' relabel go in then.
 - C/T task template per fold is not computed (Figure 1c–d says so); compute it only if wanted.
