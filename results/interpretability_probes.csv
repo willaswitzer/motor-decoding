@@ -1,0 +1,129 @@
+variant,probe,model,seed,value,strength
+all units,target,trained GRU,1,0.5930127234392113,100.0
+all units,target,trained GRU,2,0.5913670799382817,100.0
+all units,target,trained GRU,3,0.6234296590279278,1000.0
+all units,target,trained GRU,4,0.5811770954227173,100.0
+all units,target,trained GRU,5,0.5904313475859466,1000.0
+all units,target,GRU+dropout,1,0.653065377464783,1000.0
+all units,target,GRU+dropout,2,0.644503539542683,100.0
+all units,target,GRU+dropout,3,0.7008329324813332,1000.0
+all units,target,GRU+dropout,4,0.6395149538614515,100.0
+all units,target,GRU+dropout,5,0.6783694679495894,1000.0
+all units,target,untrained GRU,1,0.513260268375328,100.0
+all units,target,untrained GRU,2,0.4989877784935376,100.0
+all units,target,untrained GRU,3,0.5059932735165109,100.0
+all units,target,untrained GRU,4,0.4980192805313562,100.0
+all units,target,untrained GRU,5,0.5167797119969795,100.0
+all units,target,input (reference),0,0.46504230060960805,1.0
+all units,position,trained GRU,1,0.4388012296888902,1000.0
+all units,position,trained GRU,2,0.3886890995560562,1000.0
+all units,position,trained GRU,3,0.40917034886134585,10000.0
+all units,position,trained GRU,4,0.40040304080216554,1000.0
+all units,position,trained GRU,5,0.3903070633664614,10000.0
+all units,position,GRU+dropout,1,0.4697064888774526,1000.0
+all units,position,GRU+dropout,2,0.5380207470646,1000.0
+all units,position,GRU+dropout,3,0.530948321744785,1000.0
+all units,position,GRU+dropout,4,0.5413141423360985,1000.0
+all units,position,GRU+dropout,5,0.48797253624667125,1000.0
+all units,position,untrained GRU,1,0.29050021594304953,1000.0
+all units,position,untrained GRU,2,0.2981755303854975,1000.0
+all units,position,untrained GRU,3,0.2756944713422759,10000.0
+all units,position,untrained GRU,4,0.28900115234841833,1000.0
+all units,position,untrained GRU,5,0.29381005376849184,1000.0
+all units,position,input (reference),0,0.23192187746177256,1000.0
+all units,speed,trained GRU,1,0.7707657679180608,10000.0
+all units,speed,trained GRU,2,0.7711743952353641,10000.0
+all units,speed,trained GRU,3,0.7652598109892497,10000.0
+all units,speed,trained GRU,4,0.7576897173988989,10000.0
+all units,speed,trained GRU,5,0.7366750831357336,10000.0
+all units,speed,GRU+dropout,1,0.7582523012665918,10000.0
+all units,speed,GRU+dropout,2,0.7865044424024744,10000.0
+all units,speed,GRU+dropout,3,0.7649673263609614,10000.0
+all units,speed,GRU+dropout,4,0.7554401749898705,10000.0
+all units,speed,GRU+dropout,5,0.7543971686863435,10000.0
+all units,speed,untrained GRU,1,0.5047678067836792,10000.0
+all units,speed,untrained GRU,2,0.49744676269028276,10000.0
+all units,speed,untrained GRU,3,0.49828488806525106,10000.0
+all units,speed,untrained GRU,4,0.5012436641216012,10000.0
+all units,speed,untrained GRU,5,0.5008380013776887,10000.0
+all units,speed,input (reference),0,0.4682078584203587,10000.0
+all units,phase,trained GRU,1,0.6644814497984944,100.0
+all units,phase,trained GRU,2,0.6771447944882749,0.001
+all units,phase,trained GRU,3,0.6568485706010354,100.0
+all units,phase,trained GRU,4,0.6530619388257421,10.0
+all units,phase,trained GRU,5,0.6725457029715102,100.0
+all units,phase,GRU+dropout,1,0.6888621404350392,10.0
+all units,phase,GRU+dropout,2,0.6798468741021736,100.0
+all units,phase,GRU+dropout,3,0.7045572540242246,100.0
+all units,phase,GRU+dropout,4,0.693173037069389,0.1
+all units,phase,GRU+dropout,5,0.6667532609115059,100.0
+all units,phase,untrained GRU,1,0.611707100576647,1.0
+all units,phase,untrained GRU,2,0.6067906064131723,10.0
+all units,phase,untrained GRU,3,0.6031580851953048,0.001
+all units,phase,untrained GRU,4,0.6021864284589205,0.01
+all units,phase,untrained GRU,5,0.6165620514816349,10.0
+all units,phase,input (reference),0,0.5485097981323641,100.0
+without duplicates (rule 13),target,trained GRU,1,0.6119875223382025,100.0
+without duplicates (rule 13),target,trained GRU,2,0.6037279001102601,100.0
+without duplicates (rule 13),target,trained GRU,3,0.6219786115125432,100.0
+without duplicates (rule 13),target,trained GRU,4,0.5804078196730833,100.0
+without duplicates (rule 13),target,trained GRU,5,0.6053929102877025,100.0
+without duplicates (rule 13),target,GRU+dropout,1,0.6644343204495674,100.0
+without duplicates (rule 13),target,GRU+dropout,2,0.6521073689256461,100.0
+without duplicates (rule 13),target,GRU+dropout,3,0.6373514310255338,1000.0
+without duplicates (rule 13),target,GRU+dropout,4,0.6569932914336406,1000.0
+without duplicates (rule 13),target,GRU+dropout,5,0.6599399212886401,100.0
+without duplicates (rule 13),target,untrained GRU,1,0.5097116472567544,100.0
+without duplicates (rule 13),target,untrained GRU,2,0.5062885742797179,100.0
+without duplicates (rule 13),target,untrained GRU,3,0.5106305319344638,100.0
+without duplicates (rule 13),target,untrained GRU,4,0.5222543264070116,100.0
+without duplicates (rule 13),target,untrained GRU,5,0.502951615344611,10.0
+without duplicates (rule 13),target,input (reference),0,0.4734905592867251,0.001
+without duplicates (rule 13),position,trained GRU,1,0.4034971929757446,1000.0
+without duplicates (rule 13),position,trained GRU,2,0.4191783535926285,1000.0
+without duplicates (rule 13),position,trained GRU,3,0.4286585816550873,1000.0
+without duplicates (rule 13),position,trained GRU,4,0.4162895465892025,1000.0
+without duplicates (rule 13),position,trained GRU,5,0.4392224178867096,1000.0
+without duplicates (rule 13),position,GRU+dropout,1,0.4880884364532149,1000.0
+without duplicates (rule 13),position,GRU+dropout,2,0.5856530615917767,1000.0
+without duplicates (rule 13),position,GRU+dropout,3,0.49100515458629435,1000.0
+without duplicates (rule 13),position,GRU+dropout,4,0.5752537489129053,1000.0
+without duplicates (rule 13),position,GRU+dropout,5,0.50331765621939,1000.0
+without duplicates (rule 13),position,untrained GRU,1,0.2909985675638848,1000.0
+without duplicates (rule 13),position,untrained GRU,2,0.29075208757857085,1000.0
+without duplicates (rule 13),position,untrained GRU,3,0.29596766457300133,1000.0
+without duplicates (rule 13),position,untrained GRU,4,0.29354922269738226,1000.0
+without duplicates (rule 13),position,untrained GRU,5,0.29784741954813304,1000.0
+without duplicates (rule 13),position,input (reference),0,0.23117657628811827,1000.0
+without duplicates (rule 13),speed,trained GRU,1,0.7618846704937964,10000.0
+without duplicates (rule 13),speed,trained GRU,2,0.753564699568516,1000.0
+without duplicates (rule 13),speed,trained GRU,3,0.7470740214923236,1000.0
+without duplicates (rule 13),speed,trained GRU,4,0.7290170295875484,1000.0
+without duplicates (rule 13),speed,trained GRU,5,0.7823509743974717,10000.0
+without duplicates (rule 13),speed,GRU+dropout,1,0.7420892840021278,1000.0
+without duplicates (rule 13),speed,GRU+dropout,2,0.7794988525658966,10000.0
+without duplicates (rule 13),speed,GRU+dropout,3,0.7760701070046002,10000.0
+without duplicates (rule 13),speed,GRU+dropout,4,0.7768451713057267,1000.0
+without duplicates (rule 13),speed,GRU+dropout,5,0.7686440276790207,10000.0
+without duplicates (rule 13),speed,untrained GRU,1,0.4907667166509758,10000.0
+without duplicates (rule 13),speed,untrained GRU,2,0.5068071391310351,10000.0
+without duplicates (rule 13),speed,untrained GRU,3,0.49671220698919405,10000.0
+without duplicates (rule 13),speed,untrained GRU,4,0.49167955585523426,10000.0
+without duplicates (rule 13),speed,untrained GRU,5,0.5023246270459729,10000.0
+without duplicates (rule 13),speed,input (reference),0,0.4668815124200294,10000.0
+without duplicates (rule 13),phase,trained GRU,1,0.66038401111269,10.0
+without duplicates (rule 13),phase,trained GRU,2,0.6555644894549874,100.0
+without duplicates (rule 13),phase,trained GRU,3,0.6547969877169408,100.0
+without duplicates (rule 13),phase,trained GRU,4,0.6713079834690631,10.0
+without duplicates (rule 13),phase,trained GRU,5,0.6924781157126486,100.0
+without duplicates (rule 13),phase,GRU+dropout,1,0.6919664406569755,100.0
+without duplicates (rule 13),phase,GRU+dropout,2,0.7204389237295326,10.0
+without duplicates (rule 13),phase,GRU+dropout,3,0.6593307012566934,1.0
+without duplicates (rule 13),phase,GRU+dropout,4,0.6804806352655748,100.0
+without duplicates (rule 13),phase,GRU+dropout,5,0.6855983073477527,100.0
+without duplicates (rule 13),phase,untrained GRU,1,0.602273127769184,10.0
+without duplicates (rule 13),phase,untrained GRU,2,0.5999403473599307,10.0
+without duplicates (rule 13),phase,untrained GRU,3,0.59919428142561,10.0
+without duplicates (rule 13),phase,untrained GRU,4,0.6051112790544637,0.1
+without duplicates (rule 13),phase,untrained GRU,5,0.5968693953273077,10.0
+without duplicates (rule 13),phase,input (reference),0,0.550386185014605,10.0
