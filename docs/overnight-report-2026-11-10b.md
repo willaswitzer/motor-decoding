@@ -12,6 +12,7 @@ Spec `docs/specs/electrode-loss-v1.md` (frozen, sha256 4cf748b09a3f). Code f6a62
   - Most of them exclude 0. For example, GRU zeroed is +0.024 [+0.001, +0.049] and imputed is +0.059 [+0.042, +0.080].
   - But they hold the 10 draws fixed, so they leave out draw-to-draw variation, and that variation dominates here. Per-draw GRU zeroed differences run from −0.21 to +0.33.
   - The 2·SE, which includes draws and seeds, is the right yardstick for electrode vs unit loss. It is ±0.05 to ±0.13 at 50%.
+  - **Correction (post hoc, 2026-11-10):** the spec fixed no deciding interval, so reading with 2·SE was a choice made after seeing both. See the addendum at the end: all three intervals side by side, including the joint trial × draw bootstrap.
 - **Limits:**
   - Offline, one session, monkey M only.
   - An "electrode" is a recording channel in the file's table. There is no geometry or connector map, so failures spanning neighbouring electrodes or connectors are not modelled.
@@ -100,3 +101,67 @@ Counts are summed over 10 draws. Electrode loss leaves a duplicate's partner ali
 
 ## Next
 Item 17 (corruptions) needs a spec first; not started. Claims v16 waits for item 17 (one v16 for the robustness group). The "unit loss" relabel and these results go in then.
+
+## Addendum (2026-11-10): which interval, joint bootstrap at 50% — POST HOC, DESCRIPTIVE
+Check `checks/electrode_loss_joint_ci.py` (code 772e79c, output 7eba1ae, `checks/electrode_loss_joint_ci.json`). No model trained.
+
+**The interval choice was made after the results.**
+- The frozen spec reported 2·SE and, at 50%, a trial-only CI. It did not say which one decides electrode vs unit loss.
+- The report above then read the comparison with 2·SE after seeing both.
+- So all three intervals are given here, and none of them is the pre-stated one. This is a descriptive reading, not a verdict.
+
+**Direction: electrode loss hurts slightly LESS than matched unit loss at 50%.**
+- All 21 point differences (R², electrode − matched) are positive, from +0.012 to +0.072.
+- The 21 rows share the same 10 draws, so they are not 21 independent signs.
+- Under the joint interval, none of the 21 excludes 0.
+
+**Exclusions of 0, out of 21 rows:**
+
+| Interval | What it resamples | Rows that exclude 0 |
+|---|---|---|
+| Trial only | the 28 test trials (draws and seeds fixed) | 18 |
+| 2·SE | draws and seeds (no trial resampling) | 1 (Wiener zeroed, lower end +0.001) |
+| Joint (as the H2 bounds) | test trials and the 10 paired draws together; seeds averaged | 0 |
+
+**Gates, all passed before any interval was written:**
+- 1,220 per-draw R² reproduced `results/electrode_loss_draws.csv` within 1e-6.
+- Every point and 2·SE reproduced the summary.
+- Every committed trial CI reproduced to 4 decimals.
+
+**All three intervals at 50%** (R², electrode − matched; positive means electrode loss hurts less):
+
+| Decoder | Condition | Difference | Trial only | 2·SE | Joint |
+|---|---|---|---|---|---|
+| Wiener | zeroed | +0.062 | [+0.044, +0.080] | [+0.001, +0.122] | [−0.001, +0.132] |
+| Wiener | imputed | +0.027 | [+0.019, +0.036] | [−0.026, +0.081] | [−0.023, +0.082] |
+| Wiener | retrained | +0.024 | [+0.012, +0.036] | [−0.014, +0.061] | [−0.014, +0.062] |
+| Kalman | zeroed | +0.039 | [+0.028, +0.051] | [−0.009, +0.088] | [−0.010, +0.097] |
+| Kalman | imputed | +0.029 | [+0.022, +0.036] | [−0.016, +0.074] | [−0.015, +0.075] |
+| Kalman | retrained | +0.031 | [+0.021, +0.040] | [−0.009, +0.071] | [−0.008, +0.073] |
+| GRU | zeroed | +0.024 | [+0.001, +0.049] | [−0.107, +0.155] | [−0.101, +0.152] |
+| GRU | imputed | +0.059 | [+0.042, +0.080] | [−0.042, +0.160] | [−0.038, +0.160] |
+| GRU | dropout zeroed | +0.043 | [+0.020, +0.066] | [−0.029, +0.114] | [−0.019, +0.113] |
+| GRU | retrained (seeds 1–3) | +0.022 | [+0.004, +0.040] | [−0.033, +0.078] | [−0.033, +0.077] |
+| Transformer | zeroed | +0.012 | [−0.011, +0.038] | [−0.102, +0.127] | [−0.096, +0.115] |
+| Transformer | imputed | +0.058 | [+0.039, +0.077] | [−0.044, +0.159] | [−0.039, +0.157] |
+| Transformer | dropout zeroed | +0.033 | [+0.011, +0.055] | [−0.024, +0.090] | [−0.020, +0.089] |
+| Transformer | retrained (seeds 1–3) | +0.019 | [+0.003, +0.034] | [−0.032, +0.069] | [−0.029, +0.069] |
+
+**Rule 13** (92 units; same check):
+
+| Decoder | Condition | Difference | Trial only | 2·SE | Joint |
+|---|---|---|---|---|---|
+| Wiener | zeroed | +0.016 | [−0.003, +0.036] | [−0.114, +0.146] | [−0.117, +0.134] |
+| Wiener | imputed | +0.037 | [+0.028, +0.046] | [−0.021, +0.095] | [−0.021, +0.089] |
+| Kalman | zeroed | +0.035 | [+0.021, +0.050] | [−0.035, +0.105] | [−0.034, +0.101] |
+| Kalman | imputed | +0.042 | [+0.034, +0.050] | [−0.010, +0.094] | [−0.006, +0.092] |
+| GRU | zeroed | +0.072 | [+0.046, +0.101] | [−0.063, +0.207] | [−0.056, +0.196] |
+| GRU | imputed | +0.049 | [+0.038, +0.061] | [−0.049, +0.147] | [−0.047, +0.137] |
+| GRU | dropout zeroed | +0.052 | [+0.035, +0.069] | [−0.022, +0.125] | [−0.021, +0.115] |
+
+The rule-13 line gives the same reading: every difference is positive, and none excludes 0 under the joint interval.
+
+**Limits:**
+- The joint interval averages seeds rather than resampling them, as the H2 bounds do. 2·SE includes seed variance; the joint interval does not.
+- The 28-trial coverage gate (0.946) covers trial resampling only. No coverage gate exists for resampling 10 draws, and percentile intervals over 10 draws may undercover.
+- The joint and 2·SE intervals nearly coincide. Draw-to-draw variation dominates, and trial resampling adds little on top of it.

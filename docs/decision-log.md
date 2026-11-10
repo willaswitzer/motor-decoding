@@ -659,3 +659,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Arrays fail by electrode, not by sorted unit, and the matched control separates the effect of correlated loss from the number of units lost; the script's 120 model requests equal the cache gate's independently rebuilt requests, and the units-per-electrode table is asserted against the spec before scoring.
 - **Reference:** None — implementation of the project's own backlog item 16; Willa, 2026-11-10.
 - **Revisit if:** the matched control's unit counts differ from the electrode draws' (a draw bug), or the clean R² fails to reproduce the retrain run's.
+
+## 2026-11-10 — Item 16: interval for electrode vs unit loss chosen after results; all three reported (post hoc)
+- **Decision:** The item 16 report read electrode − matched differences with 2·SE after seeing both 2·SE and the trial-only CIs; the frozen spec (`docs/specs/electrode-loss-v1.md`) fixed no deciding interval, so that choice is recorded as post hoc. The report now gives, at 50%, the trial-only CI, 2·SE and the joint trial × draw bootstrap (as the H2 bounds: test trials and the 10 paired draws resampled together, seeds averaged) side by side (`checks/electrode_loss_joint_ci.json`), labelled descriptive. Reading: electrode loss hurts slightly less (21 of 21 differences positive, +0.012 to +0.072 R²), with no difference excluding 0 under the joint interval (trial-only 18 of 21, 2·SE 1 of 21).
+- **Alternatives:** Keeping 2·SE alone as "the right yardstick" is rejected (Willa): it was picked after the results; adopting the joint interval as decisive for item 16 retroactively is rejected for the same reason.
+- **Rationale:** Showing all three keeps the reading honest about when the interval was chosen; the joint interval matches the method already used for the H2 bounds; item 17 fixes its deciding interval in its spec before running.
+- **Reference:** None — interval choice for the project's own descriptive result; Willa, 2026-11-10.
+- **Revisit if:** item 16 is cited as a claim (claims v16), where only the post hoc reading may be quoted.

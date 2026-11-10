@@ -8,11 +8,12 @@
 - **Experiment F done** (descriptive). F1 and F3 as run under spec v1 (results 169fed0); F2 under spec v2 (results a22c269), v1's F2 recorded as a spec defect and kept as run. Write-up in the lab notebook (last entry). `figures/interpretability.png` is drawn from F2 v2 (`experiments/interpretability.py --figure`).
 - **Retrain on surviving units done** (descriptive; results 9f67c21; `docs/overnight-report-2026-11-10.md`): at 50% loss the retrained GRU keeps 0.86 of its clean R² (zeroed 0.24, dropout 0.67); dropout closes ~70% of the gap (falls to 0.40 at 90%); retrained, deep decoders keep more than linear. Rule 13 the same.
 - **Item 16 electrode-level loss done** (descriptive; results ad76eb8; `docs/overnight-report-2026-11-10b.md`): electrode loss ~ matched random unit loss (87/89 differences within 2·SE); retraining and dropout results carry over (GRU gap closed 0.74 electrode / 0.69 matched). Rule 13 the same (silenced only).
+- **Item 16 interval follow-up** (post hoc, descriptive; `checks/electrode_loss_joint_ci.json`, output 7eba1ae): the deciding interval was chosen after results, so all three are reported at 50%. Electrode loss hurts slightly less (21/21 differences positive), but 0 of 21 exclude 0 under the joint trial × draw bootstrap (2·SE 1/21, trial-only 18/21). Decision log 2026-11-10; report addendum.
 - **Pre-commit hook** installed (`.githooks/pre-commit`; `git config core.hooksPath .githooks` per clone).
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Corruptions (item 17):** spec needed first (not started). dropout-trained and plain models on corruptions they were not trained on: noisy channels (Poisson at the unit's mean rate) and gain changes (× 0.5, × 2), at 25% and 50% of units or electrodes.
+1. **Corruptions (item 17):** spec DRAFT `docs/specs/channel-corruption-v1.md` (not frozen, nothing run). It waits for Willa's choices on the levels, grid (a/b/c; c recommended), clipping, and an electrode-level variant (not proposed). Scoring only, no training; ~30–45 min.
 2. **Dropout sweep (item 12):** GRU channel-dropout max rate 0.25 / 0.5 / 0.75, 5 seeds.
 3. **Params / MACs (item 18):** parameter count and multiply-adds per 20 ms step for every decoder, next to CPU latency; record the CPU model.
 4. **Dropout-integration impulse-response test** (backlog hypothesis, not a claim): does GRU+dropout integrate past input longer than the plain GRU (no fixed point, |λ| ≈ 0.999, better position decoding), possibly behind its channel-loss robustness? Impulse response of the state at the mean input, seeds 1–5.
