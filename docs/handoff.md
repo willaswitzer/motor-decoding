@@ -12,7 +12,7 @@
    - F2: fixed points (Sussillo & Barak 2013) of the trained GRU under mean input; the same on the untrained GRU; a known-answer gate first.
    - F3: sparse autoencoder on the transformer's activations, time-boxed to ~2 h; "nothing interpretable at this size" is an acceptable outcome.
    - Rule 13 line on the headline numbers.
-2. **Figures 1–4** from committed results in one shared style (A decoders, B dynamics, C area 2, D channel loss): drafts to Willa.
+2. **Figures 1–4** (drafts, awaiting Willa's review): `figures/fig1_decoders.png`, `fig2_dynamics.png`, `fig3_area2.png`, `fig4_channel_loss.png`, from `experiments/paper_figures.py` (shared style `experiments/figure_style.py`), drawn only from committed results.
 3. Run F after its spec is frozen.
 4. **Experiment E (plan later):** primary on monkey M, as H4/H5 are worded; monkey C's 53 CO sessions (2013-10 to 2016-10) as the replication afterwards.
 5. At the phase 2→3 boundary: the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
