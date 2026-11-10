@@ -21,6 +21,9 @@ Read first, every session: `docs/handoff.md` (current state), `docs/research-man
 - Run the full suite (`.venv/bin/python -m pytest -q`) after any run that adds models to the cache (manifest rule 12).
 
 **During a run:** no repo writes. Results must come from committed code on a clean tree, so commit the script first, then run, then commit the outputs.
+- "Run" includes training, scoring, checks and full-suite runs. Drafts and docs (reports, specs, claims drafts, the notebook, the handoff) are repo writes too: stage them outside the repo (the session scratchpad) until the run ends and its outputs are committed, then copy them in (Willa, 2026-11-10, after the v16 draft was edited during item 12's post-scoring suite).
+
+**Suite logs:** every full-suite run writes `scratch/suite-logs/suite-<timestamp>.log` automatically (repo-root `conftest.py` → `checks/suite_log.py`: HEAD, dirty paths, counts, and every failing test's name and report). Every notebook or report line about a suite run cites its log file and names any failing tests (Willa, 2026-11-10).
 
 **Before every commit:** check `git status` and that HEAD matches the last commit you saw. If HEAD moved, stop and tell Willa: another session may be writing to the repo.
 
