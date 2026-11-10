@@ -1,0 +1,18 @@
+{
+  "machine": {
+    "cpu": "Apple M3",
+    "cores": 8,
+    "platform": "macOS-15.0-arm64-arm-64bit",
+    "python": "3.12.1",
+    "torch": "2.15.0",
+    "numpy": "2.5.4",
+    "torch_threads_during_latency": 1,
+    "blas_thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "n_bins_counted": 200,
+  "repeats": 3,
+  "definitions": "Item 18: parameters and multiply-adds per 20 ms step, per decoder, next to CPU latency\n(descriptive; Willa, 2026-11-10). No training: every model is cached; Wiener and Kalman are refit\nat Experiment A settings (deterministic).\n\nDefinitions (fixed before running):\n  - MACs: multiply-adds inside matrix products for ONE online step (one new 20 ms bin), as the\n    decoder is implemented. FLOPs ~ 2 x MACs. Excluded and stated: elementwise work (z-scoring,\n    biases, nonlinearities, layer norms, softmax, the causal mask).\n  - Parameters: weights used at inference. Normalization constants (input/output z-scoring) are\n    reported separately.\nAnalytic formulas (N units, H GRU hidden, d transformer width, L window, F feed-forward width,\nn_lags Wiener lags, s Kalman state size):\n  GRU (1 layer):       params 3H(N+H) + 6H + 2H + 2;      MACs 3H(N+H) + 2H\n  Transformer:         params N d + d + L d + layers (4d^2 + 4d + 2dF + F + d + 4d) + 2d + 2d + 2\n                       MACs (window recomputed per step, as implemented):\n                            L N d + layers (4 L d^2 + 2 L d F + 2 L^2 d) + 2 L d\n                       (streaming with a KV cache, NOT implemented, analytic only:\n                            N d + layers (4 d^2 + 2 d F + 2 L d) + 2 d)\n  Wiener:              params 2 n_lags N + 2;             MACs 2 n_lags N\n  Kalman (steady state): params s^2 + s N + s (M, K, state mean); MACs s^2 + s N\nCounted: the same quantities from the loaded models (torch: sum of parameter sizes, and\ntorch.utils.flop_counter over the decoder's own predict on 200 bins with the MHA fast path off,\nwhose output is checked equal to the fast path; numpy: a counting array substituted for W, or K\nand M, through the decoder's own predict). Every analytic value must equal the counted one\n(stop otherwise).\nLatency: each decoder's own step_latency_us (single-threaded, batch of one), deep seeds 1-5,\nmedian of 3 repeats per model; CPU model, core count, library versions and thread settings are\nrecorded. The committed latency rows (results.csv, \"baselines\", commit aa024b3, no CPU recorded)\nare listed next to them."
+}
