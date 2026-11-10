@@ -17,8 +17,8 @@
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Dropout-integration impulse-response test:** spec DRAFT `docs/specs/impulse-response-v1.md` (prediction and decision rule fixed in the draft; nothing run); waits for Willa's choices (horizon, injection points, thresholds).
-2. **Retrain replication on C and T** (queued after step 1; no overlapping runs): spec DRAFT `docs/specs/replication-retrain-v1.md` (criterion fixed: both deep decoders retrained > dropout > zeroed, joint intervals above 0; 180 new models); waits for Willa's choices (linear selection per draw vs per fraction, seed pairing, M recompute).
+1. **Dropout-integration impulse-response test:** spec FROZEN `docs/specs/impulse-response-v1.md` (sha256 e998afe61a8a; decision log); running overnight, then the gates, suite and morning report.
+2. **Retrain replication on C and T:** spec FROZEN `docs/specs/replication-retrain-v1.md` (sha256 bd93dae1697d; decision log); runs after step 1 (no overlap).
 3. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
 
 Later / backlog:

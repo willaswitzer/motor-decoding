@@ -22,9 +22,9 @@ Plan renumbered 2026-11-07. Letters live only here and in the decision log/noteb
 | A | Decoder baselines on day 0 | `baselines` |
 | B | Population dynamics + delay-period target decoding | `dynamics` |
 | C | Area2_Bump: sensed vs self-generated | `area2_bump` |
-| D | Channel loss within day 0 | `channel_loss_random`, `channel_loss_structured`, `channel_loss_retrain`, `electrode_loss`, `channel_corruption`, `dropout_sweep` |
+| D | Channel loss within day 0 | `channel_loss_random`, `channel_loss_structured`, `channel_loss_retrain`, `electrode_loss`, `channel_corruption`, `dropout_sweep`, `replication_retrain` |
 | E | Cross-day drift | `drift` |
-| F | Decoder interpretability | `interpretability` |
+| F | Decoder interpretability | `interpretability`, `impulse_response` |
 | G | FALCON M2 + M1 | `falcon` |
 | H | Speech | `speech` |
 | I | NSD fMRI | `nsd_fmri` |

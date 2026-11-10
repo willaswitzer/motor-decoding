@@ -1,6 +1,6 @@
-# Retraining on surviving units: replication on monkeys C and T — v1 (DRAFT, not frozen, nothing run)
+# Retraining on surviving units: replication on monkeys C and T — v1
 
-Drafted 2026-11-10 for Willa's review. Queued after the impulse-response test (no overlapping runs). Frozen only after Willa's OK and a decision-log entry ("Retrain replication: spec frozen"). Slug: `replication_retrain`. Descriptive replication of the monkey M retrain run's 50% result (`docs/specs/channel-loss-retrain-v1.md`; report `docs/overnight-report-2026-11-10.md`) with a replication criterion fixed here. H1 and H2 are not re-decided.
+Fixed 2026-11-10 with Willa's choices (below), before anything was run; frozen once cited (decision log, "Retrain replication: spec frozen"). Run after the impulse-response test (no overlapping runs). Slug: `replication_retrain`. Descriptive replication of the monkey M retrain run's 50% result (`docs/specs/channel-loss-retrain-v1.md`; report `docs/overnight-report-2026-11-10.md`) with a replication criterion fixed here. H1 and H2 are not re-decided.
 
 **Limits, up front (Willa):**
 - One session per monkey, about 24 test trials each (the coverage gate at 24 trials is 0.936, `checks/bootstrap_coverage_24.json`).
@@ -25,13 +25,13 @@ Drafted 2026-11-10 for Willa's review. Queued after the impulse-response test (n
 3. **Channel dropout 0.5:** item 15's GRU+dropout and Transformer+dropout, zeroed (cached).
 4. **Retrained on survivors (new):**
    - **Deep:** GRU and Transformer at item 15's selected sizes (C: GRU 512, Transformer 128; T: GRU 256, Transformer 128), plain, Experiment A training otherwise; seeds 1–3.
-   - **Linear:** Wiener and Kalman (PVA) re-selected on validation over Experiment A's grids with frozen rule 10 (`per_area.select_with_rule10`), then refit on the survivors (choice 1 below).
+   - **Linear:** Wiener and Kalman (PVA) re-selected once per loss fraction (here, the 50% fraction), as on monkey M: over Experiment A's grids with frozen rule 10 (`per_area.select_with_rule10`), by the mean validation R² over the 10 draws' survivors. Each draw is then refit on its survivors (Willa's choice 1).
 
 **Grid and model count:**
 - Deep retrained, all units: 10 draws × seeds 1–3 × {GRU, Transformer} × 2 monkeys = **120 models**.
 - Rule 13: GRU only, 10 draws × seeds 1–3 × 2 monkeys = **60 models**.
 - **180 new deep models in total.** Base, dropout and deduplicated models are reused from item 15's cache.
-- Zeroed, imputed and dropout conditions use seeds 1–3, so every comparison is paired by seed (item 15 cached seeds 1–5; seeds 4–5 are not used here).
+- All conditions use seeds 1–3, paired by seed (Willa's choice 2; item 15 cached seeds 1–5, and seeds 4–5 are not used here).
 
 **Kept fraction:** R² ÷ the same decoder's own all-unit clean R² (seed-matched), as on monkey M. The dropout models use their own clean R².
 
@@ -48,7 +48,7 @@ Drafted 2026-11-10 for Willa's review. Queued after the impulse-response test (n
 - (dropout − zeroed) / (retrained − zeroed) in R², per monkey and deep decoder, with its joint-bootstrap interval (the ratio recomputed in each resample).
 - Reported only where the denominator's interval lies above 0.
 - Shown next to monkey M's values (GRU 0.69, Transformer 0.70; rule 13 GRU 0.75).
-- Option (choice 3 below): recompute monkey M's ratio with the same joint interval from its cached models, so the three monkeys are on one footing (post hoc for M, descriptive).
+- Monkey M's ratio is recomputed with the same joint interval from its cached retrain-run models (50%, the 10 draws, seeds 1–3 paired as here), so the three monkeys are on one footing. Labelled POST HOC for M, descriptive (Willa's choice 3).
 
 **Also reported (descriptive):**
 - Kept fractions per condition.
@@ -82,7 +82,7 @@ Drafted 2026-11-10 for Willa's review. Queued after the impulse-response test (n
 - Seeds 1–3 only.
 - No Transformer rule-13 line.
 
-**Open choices for Willa:**
-1. **Linear re-selection: per draw (as written in your message) or per fraction?** Monkey M's retrain run selected once per fraction, by the mean validation R² over that fraction's 10 draws. Per draw differs from M's design, and per fraction matches it ("same design as monkey M"). **Recommended: per fraction, for comparability with M.**
-2. **Paired seeds 1–3 for the zeroed, imputed and dropout conditions** (proposed, so every comparison is paired), or seeds 1–5 for those conditions with only the retrained arm on 1–3?
-3. **Recompute monkey M's gap-closed share with the joint interval** (post hoc for M, scoring only, about 5 min)? Recommended: yes.
+**Willa's choices (2026-11-10):**
+1. Linear re-selection per loss fraction, as for monkey M.
+2. All conditions on seeds 1–3, paired.
+3. Recompute monkey M's gap-closed share with the same joint interval, labelled post hoc for M.
