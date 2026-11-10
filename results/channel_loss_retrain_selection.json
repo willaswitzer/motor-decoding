@@ -1,0 +1,104 @@
+{
+  "all units | Wiener | 0.5": {
+    "setting": {
+      "n_lags": 40,
+      "alpha": 100000.0
+    },
+    "mean_val_r2": 0.37967440485954285,
+    "n_settings_scored": 19
+  },
+  "all units | Kalman | 0.5": {
+    "setting": {
+      "lag": 2,
+      "q_scale": 0.1,
+      "r_shrink": 0.0
+    },
+    "mean_val_r2": 0.2414308965206146,
+    "n_settings_scored": 32
+  },
+  "all units | Wiener | 0.1": {
+    "setting": {
+      "n_lags": 40,
+      "alpha": 100000.0
+    },
+    "mean_val_r2": 0.4797033468882243,
+    "n_settings_scored": 19
+  },
+  "all units | Kalman | 0.1": {
+    "setting": {
+      "lag": 2,
+      "q_scale": 0.1,
+      "r_shrink": 0.5
+    },
+    "mean_val_r2": 0.35321298241615295,
+    "n_settings_scored": 33
+  },
+  "all units | Wiener | 0.25": {
+    "setting": {
+      "n_lags": 40,
+      "alpha": 100000.0
+    },
+    "mean_val_r2": 0.46457311511039734,
+    "n_settings_scored": 19
+  },
+  "all units | Kalman | 0.25": {
+    "setting": {
+      "lag": 2,
+      "q_scale": 0.1,
+      "r_shrink": 0.5
+    },
+    "mean_val_r2": 0.34475672245025635,
+    "n_settings_scored": 33
+  },
+  "all units | Wiener | 0.75": {
+    "setting": {
+      "n_lags": 40,
+      "alpha": 100000.0
+    },
+    "mean_val_r2": 0.24563165505727133,
+    "n_settings_scored": 19
+  },
+  "all units | Kalman | 0.75": {
+    "setting": {
+      "lag": 2,
+      "q_scale": 0.1,
+      "r_shrink": 0.0
+    },
+    "mean_val_r2": 0.11790157357851665,
+    "n_settings_scored": 32
+  },
+  "all units | Wiener | 0.9": {
+    "setting": {
+      "n_lags": 40,
+      "alpha": 100000.0
+    },
+    "mean_val_r2": 0.13109726707140604,
+    "n_settings_scored": 19
+  },
+  "all units | Kalman | 0.9": {
+    "setting": {
+      "lag": 2,
+      "q_scale": 0.1,
+      "r_shrink": 0.0
+    },
+    "mean_val_r2": 0.06166247526804606,
+    "n_settings_scored": 32
+  },
+  "without duplicates (rule 13) | Wiener | 0.5": {
+    "setting": {
+      "n_lags": 40,
+      "alpha": 100000.0
+    },
+    "mean_val_r2": 0.38440807461738585,
+    "n_settings_scored": 19
+  },
+  "without duplicates (rule 13) | Kalman | 0.5": {
+    "setting": {
+      "lag": 0,
+      "q_scale": 0.1,
+      "r_shrink": 0.0
+    },
+    "mean_val_r2": 0.25224536657333374,
+    "n_settings_scored": 32
+  }
+}
