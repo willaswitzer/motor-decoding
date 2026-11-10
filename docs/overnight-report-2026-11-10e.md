@@ -33,6 +33,10 @@ Code eb896a0, results e691813 (`results/params_macs.csv`, `results/params_macs.j
 - **The Transformer has the fewest parameters of the deep decoders but the most compute:** 15× the GRU's MACs with 28% of its parameters. As implemented it recomputes its whole 50-bin window at every step.
   - Streaming with a key-value cache would need about 84,864 MACs per step (analytic only; not implemented or verified), about 50× fewer.
   - Its latency is about 9× the GRU's rather than 15×, consistent with batched window matmuls being more efficient per MAC than the GRU's single-vector step.
+- **Rates and memory, as arithmetic only** (not a hardware claim; Willa, 2026-11-10):
+  - At 50 steps per second (20 ms bins), the GRU needs 273,920 × 50 ≈ 14 million multiply-adds per second (13.7 M).
+  - Its 275,458 weights take ≈ 1.1 MB at 4 bytes each (fp32), or ≈ 275 KB at 1 byte each (int8).
+  - The int8 figure does not include quantization scales, and nothing about int8 accuracy was tested.
 - **Kalman is the cheapest:** about 640 MACs and about 2 µs.
 - **Size versus accuracy:** the GRU's accuracy and robustness advantages (claims v16) cost about 430× Kalman's per-step compute. It is still about 26 µs per step.
 - **Re-measured latencies agree with the committed ones:**
