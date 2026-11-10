@@ -1,0 +1,516 @@
+{
+  "descriptive": true,
+  "note": "kept = R\u00b2 / same decoder's Experiment A all-unit clean R\u00b2 (seed-matched), same bins and method; item 13 linear decoders re-selected by item 13's rule; retrained linear by the retrain run's per-fraction selection",
+  "gates": {
+    "item13_unmatched_means_max_abs_diff": 0.0,
+    "retrain_committed_max_abs_diff": 0.0
+  },
+  "max_abs_r2_difference_full_session_vs_warm_start": 9.34898853302002e-05,
+  "rule13": "not computed: item 13 has no without-duplicates per-area models",
+  "results": {
+    "all | full session": {
+      "GRU": {
+        "clean_r2": 0.7758575797080993,
+        "M1 alone (34)": {
+          "r2": 0.753,
+          "kept": 0.9709
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.3238,
+          "kept": 0.4177
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.6666,
+          "kept": 0.8595
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.7658,
+          "kept": 0.978
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.7614,
+          "kept": 0.9723
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.4753,
+          "kept": 0.6069
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.2528,
+          "kept": 0.3228
+        }
+      },
+      "Transformer": {
+        "clean_r2": 0.7237218856811524,
+        "M1 alone (34)": {
+          "r2": 0.675,
+          "kept": 0.9345
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.2717,
+          "kept": 0.376
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.5833,
+          "kept": 0.8074
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.6958,
+          "kept": 0.982
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.6961,
+          "kept": 0.9829
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.4052,
+          "kept": 0.5724
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.2069,
+          "kept": 0.2919
+        }
+      },
+      "Wiener": {
+        "clean_r2": 0.5778846740722656,
+        "M1 alone (34)": {
+          "r2": 0.529,
+          "kept": 0.9153
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.1915,
+          "kept": 0.3314
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.4381,
+          "kept": 0.758
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.5562,
+          "kept": 0.9625
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.543,
+          "kept": 0.9396
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.276,
+          "kept": 0.4776
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.1602,
+          "kept": 0.2772
+        }
+      },
+      "Kalman": {
+        "clean_r2": 0.4285031259059906,
+        "M1 alone (34)": {
+          "r2": 0.3807,
+          "kept": 0.8885
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.0478,
+          "kept": 0.1115
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.2728,
+          "kept": 0.6367
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.3958,
+          "kept": 0.9236
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.3868,
+          "kept": 0.9026
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.1384,
+          "kept": 0.323
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.0787,
+          "kept": 0.1836
+        }
+      }
+    },
+    "moving_above_10cms | full session": {
+      "GRU": {
+        "clean_r2": 0.8616938591003418,
+        "M1 alone (34)": {
+          "r2": 0.8429,
+          "kept": 0.9783
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.4482,
+          "kept": 0.5203
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.7613,
+          "kept": 0.8835
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.8551,
+          "kept": 0.9865
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.8499,
+          "kept": 0.9805
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.5893,
+          "kept": 0.6798
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.3601,
+          "kept": 0.4154
+        }
+      },
+      "Transformer": {
+        "clean_r2": 0.8160634636878967,
+        "M1 alone (34)": {
+          "r2": 0.774,
+          "kept": 0.9499
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.3986,
+          "kept": 0.4889
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.6972,
+          "kept": 0.8553
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.8064,
+          "kept": 1.0016
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.7951,
+          "kept": 0.9882
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.5298,
+          "kept": 0.6586
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.3003,
+          "kept": 0.3729
+        }
+      },
+      "Wiener": {
+        "clean_r2": 0.7088298797607422,
+        "M1 alone (34)": {
+          "r2": 0.6474,
+          "kept": 0.9134
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.2468,
+          "kept": 0.3482
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.5406,
+          "kept": 0.7627
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.6859,
+          "kept": 0.9677
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.6681,
+          "kept": 0.9425
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.3557,
+          "kept": 0.5018
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.1925,
+          "kept": 0.2715
+        }
+      },
+      "Kalman": {
+        "clean_r2": 0.5285972356796265,
+        "M1 alone (34)": {
+          "r2": 0.4786,
+          "kept": 0.9055
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.0553,
+          "kept": 0.1046
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.3496,
+          "kept": 0.6614
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.4918,
+          "kept": 0.9303
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.4817,
+          "kept": 0.9112
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.1896,
+          "kept": 0.3586
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.1104,
+          "kept": 0.2089
+        }
+      }
+    },
+    "all | warm start": {
+      "GRU": {
+        "clean_r2": 0.7758575797080993,
+        "M1 alone (34)": {
+          "r2": 0.753,
+          "kept": 0.9709
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.3238,
+          "kept": 0.4177
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.6666,
+          "kept": 0.8595
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.7658,
+          "kept": 0.978
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.7614,
+          "kept": 0.9723
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.4753,
+          "kept": 0.6069
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.2528,
+          "kept": 0.3228
+        }
+      },
+      "Transformer": {
+        "clean_r2": 0.7237218856811524,
+        "M1 alone (34)": {
+          "r2": 0.675,
+          "kept": 0.9345
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.2717,
+          "kept": 0.376
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.5833,
+          "kept": 0.8074
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.6958,
+          "kept": 0.982
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.6961,
+          "kept": 0.9829
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.4052,
+          "kept": 0.5724
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.2069,
+          "kept": 0.2919
+        }
+      },
+      "Wiener": {
+        "clean_r2": 0.5778846740722656,
+        "M1 alone (34)": {
+          "r2": 0.529,
+          "kept": 0.9153
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.1915,
+          "kept": 0.3314
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.4381,
+          "kept": 0.758
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.5562,
+          "kept": 0.9625
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.543,
+          "kept": 0.9396
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.276,
+          "kept": 0.4776
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.1602,
+          "kept": 0.2772
+        }
+      },
+      "Kalman": {
+        "clean_r2": 0.4285041093826294,
+        "M1 alone (34)": {
+          "r2": 0.3807,
+          "kept": 0.8885
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.0478,
+          "kept": 0.1115
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.2728,
+          "kept": 0.6367
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.3958,
+          "kept": 0.9236
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.3868,
+          "kept": 0.9026
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.1384,
+          "kept": 0.323
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.0787,
+          "kept": 0.1836
+        }
+      }
+    },
+    "moving_above_10cms | warm start": {
+      "GRU": {
+        "clean_r2": 0.8616938710212707,
+        "M1 alone (34)": {
+          "r2": 0.8429,
+          "kept": 0.9783
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.4482,
+          "kept": 0.5203
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.7613,
+          "kept": 0.8835
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.8551,
+          "kept": 0.9865
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.8499,
+          "kept": 0.9805
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.5893,
+          "kept": 0.6798
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.3601,
+          "kept": 0.4154
+        }
+      },
+      "Transformer": {
+        "clean_r2": 0.8160634636878967,
+        "M1 alone (34)": {
+          "r2": 0.774,
+          "kept": 0.9499
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.3986,
+          "kept": 0.4889
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.6972,
+          "kept": 0.8553
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.8064,
+          "kept": 1.0016
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.7951,
+          "kept": 0.9882
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.5298,
+          "kept": 0.6586
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.3003,
+          "kept": 0.3729
+        }
+      },
+      "Wiener": {
+        "clean_r2": 0.7088298797607422,
+        "M1 alone (34)": {
+          "r2": 0.6474,
+          "kept": 0.9134
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.2468,
+          "kept": 0.3482
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.5406,
+          "kept": 0.7627
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.6859,
+          "kept": 0.9677
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.6681,
+          "kept": 0.9425
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.3557,
+          "kept": 0.5018
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.1925,
+          "kept": 0.2715
+        }
+      },
+      "Kalman": {
+        "clean_r2": 0.528597891330719,
+        "M1 alone (34)": {
+          "r2": 0.4786,
+          "kept": 0.9055
+        },
+        "PMd draws (34 of 66)": {
+          "r2": 0.0553,
+          "kept": 0.1046
+        },
+        "retrained, random 50% lost (50 units left)": {
+          "r2": 0.3496,
+          "kept": 0.6614
+        },
+        "retrained, random 10% lost (90 units left)": {
+          "r2": 0.4918,
+          "kept": 0.9303
+        },
+        "retrained, random 25% lost (75 units left)": {
+          "r2": 0.4817,
+          "kept": 0.9112
+        },
+        "retrained, random 75% lost (25 units left)": {
+          "r2": 0.1896,
+          "kept": 0.3586
+        },
+        "retrained, random 90% lost (10 units left)": {
+          "r2": 0.1104,
+          "kept": 0.2088
+        }
+      }
+    }
+  }
+}
