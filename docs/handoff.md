@@ -11,13 +11,14 @@
 - **Item 16 interval follow-up** (post hoc, descriptive; `checks/electrode_loss_joint_ci.json`, output 7eba1ae): the deciding interval was chosen after results, so all three are reported at 50%. Electrode loss hurts slightly less (21/21 differences positive), but 0 of 21 exclude 0 under the joint trial × draw bootstrap (2·SE 1/21, trial-only 18/21). Decision log 2026-11-10; report addendum.
 - **Item 17 channel corruptions done** (descriptive; results 74f07a7; `docs/overnight-report-2026-11-10c.md`): stuck-high and Poisson 2σ hurt most; damage tracks the mean shift for the dropout models only (post hoc, `checks/corruption_mean_shift.json`), shift and added variance are not separable for the plain decoders; mild corruptions beat zeroing; mean imputation helps only for severe corruptions; dropout advantage kept under gain/stuck/Poisson 2σ, gone or reversed under noise and cross-talk. Rule 13 the same.
 - **Item 12 dropout sweep done** (descriptive; results b3366ca; `docs/overnight-report-2026-11-10d.md`): higher channel-dropout rates keep more under zeroing with no clear clean cost; 0.9 does not rescue 90% loss; corruption-augmented training generalizes to held-out cross-talk but loses most of the zeroing advantage. GRU only.
+- **Item 18 params/MACs done** (descriptive; results e691813; `docs/overnight-report-2026-11-10e.md`): analytic = counted for every decoder; Kalman 636, Wiener 8,000, GRU 273,920, Transformer 4,243,200 MACs per step; latency 1.9 / 7.8 / ~26 / ~238 µs on an Apple M3, single-threaded.
+- **Suite logs:** every full-suite run writes `scratch/suite-logs/suite-<timestamp>.log` (conftest.py); cite it in notebook lines. Drafts and docs are repo writes during a run (CLAUDE.md).
 - **Pre-commit hook** installed (`.githooks/pre-commit`; `git config core.hooksPath .githooks` per clone).
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Params / MACs (item 18):** parameter count and multiply-adds per 20 ms step for every decoder, next to CPU latency; record the CPU model.
-2. **Dropout-integration impulse-response test** (backlog hypothesis, not a claim): does GRU+dropout integrate past input longer than the plain GRU (no fixed point, |λ| ≈ 0.999, better position decoding), possibly behind its channel-loss robustness? Impulse response of the state at the mean input, seeds 1–5.
-3. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
+1. **Dropout-integration impulse-response test** (backlog hypothesis, not a claim): does GRU+dropout integrate past input longer than the plain GRU (no fixed point, |λ| ≈ 0.999, better position decoding), possibly behind its channel-loss robustness? Impulse response of the state at the mean input, seeds 1–5.
+2. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
 
 Later / backlog:
 - **Experiment E (plan later):** primary on monkey M, as H4/H5 are worded; monkey C's 53 CO sessions (2013-10 to 2016-10) as the replication afterwards.
