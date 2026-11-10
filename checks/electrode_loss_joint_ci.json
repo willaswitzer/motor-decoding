@@ -1,0 +1,644 @@
+{
+  "label": "POST HOC, DESCRIPTIVE. The interval used to read electrode vs matched unit loss was chosen after the results (the spec fixed none); all three are reported. No verdict.",
+  "difference": "R\u00b2(electrode loss) - R\u00b2(matched unit loss) at 50% of electrodes lost; positive = electrode loss hurts less",
+  "joint_method": "test trials and the 10 paired draws resampled together (as the H2 bounds); one draw resample per trial resample, shared across seeds, decoders, conditions and variants; seeds averaged",
+  "n_resamples": 2000,
+  "trial_resample_seed": 0,
+  "draw_resample_seed": 2,
+  "n_test_trials": 28,
+  "trial_coverage_gate": 0.946,
+  "gates": {
+    "per_draw_r2_reproduced": 1220,
+    "points_2se_trial_cis_reproduced": 21
+  },
+  "rows": [
+    {
+      "variant": "all units",
+      "decoder": "Wiener",
+      "condition": "silenced zeroed",
+      "seeds": [
+        0
+      ],
+      "point": 0.06158238649368286,
+      "trial_only_ci": [
+        0.044298885236747236,
+        0.08007659169203098
+      ],
+      "two_se_interval": [
+        0.0009178395659705796,
+        0.12224693342139514
+      ],
+      "two_se": 0.06066454692771228,
+      "joint_ci": [
+        -0.0009966652972858102,
+        0.13244600634396872
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": true,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "Wiener",
+      "condition": "silenced imputed",
+      "seeds": [
+        0
+      ],
+      "point": 0.0274541437625885,
+      "trial_only_ci": [
+        0.0188087521157815,
+        0.03623294055284795
+      ],
+      "two_se_interval": [
+        -0.026301255288662638,
+        0.08120954281383963
+      ],
+      "two_se": 0.05375539905125114,
+      "joint_ci": [
+        -0.023037864185152284,
+        0.08184400064315188
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "Wiener",
+      "condition": "retrained",
+      "seeds": [
+        0
+      ],
+      "point": 0.023809903860092164,
+      "trial_only_ci": [
+        0.012145544070506316,
+        0.03570546576206424
+      ],
+      "two_se_interval": [
+        -0.013618810067682799,
+        0.06123861778786713
+      ],
+      "two_se": 0.03742871392777496,
+      "joint_ci": [
+        -0.013630546968608735,
+        0.061587597213668493
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "Kalman",
+      "condition": "silenced zeroed",
+      "seeds": [
+        0
+      ],
+      "point": 0.039491581916809085,
+      "trial_only_ci": [
+        0.028237088157838663,
+        0.05071960981816683
+      ],
+      "two_se_interval": [
+        -0.00918407708146532,
+        0.08816724091508349
+      ],
+      "two_se": 0.048675658998274404,
+      "joint_ci": [
+        -0.00983288828844714,
+        0.09701683827991829
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "Kalman",
+      "condition": "silenced imputed",
+      "seeds": [
+        0
+      ],
+      "point": 0.029018402099609375,
+      "trial_only_ci": [
+        0.02223812105069712,
+        0.0357612428534272
+      ],
+      "two_se_interval": [
+        -0.015937137760063586,
+        0.07397394195928234
+      ],
+      "two_se": 0.04495553985967296,
+      "joint_ci": [
+        -0.014778045657174783,
+        0.07522998759666134
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "Kalman",
+      "condition": "retrained",
+      "seeds": [
+        0
+      ],
+      "point": 0.03069857358932495,
+      "trial_only_ci": [
+        0.021316263299822537,
+        0.03997791246362022
+      ],
+      "two_se_interval": [
+        -0.009148143176158925,
+        0.07054529035480883
+      ],
+      "two_se": 0.039846716765483875,
+      "joint_ci": [
+        -0.008013730436867927,
+        0.07333326453645583
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "GRU",
+      "condition": "silenced zeroed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "point": 0.023895717859268188,
+      "trial_only_ci": [
+        0.0009571257166918207,
+        0.049132124908667175
+      ],
+      "two_se_interval": [
+        -0.10671468626667327,
+        0.15450612198520966
+      ],
+      "two_se": 0.13061040412594146,
+      "joint_ci": [
+        -0.10071400015127391,
+        0.1516753071712736
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "GRU",
+      "condition": "silenced imputed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "point": 0.05883732259273529,
+      "trial_only_ci": [
+        0.04170574622514604,
+        0.07952718042194665
+      ],
+      "two_se_interval": [
+        -0.04220842045394206,
+        0.15988306563941262
+      ],
+      "two_se": 0.10104574304667735,
+      "joint_ci": [
+        -0.037571608285771774,
+        0.15995890092716997
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "GRU",
+      "condition": "dropout zeroed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "point": 0.042564641237258914,
+      "trial_only_ci": [
+        0.020329931495948073,
+        0.06572451400025038
+      ],
+      "two_se_interval": [
+        -0.029246107665266467,
+        0.11437539013978429
+      ],
+      "two_se": 0.07181074890252538,
+      "joint_ci": [
+        -0.01867792553235587,
+        0.11294920475405608
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "GRU",
+      "condition": "retrained",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "point": 0.02239133318265279,
+      "trial_only_ci": [
+        0.004106094821579869,
+        0.040046972238134596
+      ],
+      "two_se_interval": [
+        -0.0327463909608956,
+        0.07752905732620119
+      ],
+      "two_se": 0.055137724143548394,
+      "joint_ci": [
+        -0.03284127760061836,
+        0.0768019636094878
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "Transformer",
+      "condition": "silenced zeroed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "point": 0.012069212794303895,
+      "trial_only_ci": [
+        -0.011461831561052486,
+        0.03813402102373757
+      ],
+      "two_se_interval": [
+        -0.10244027075700812,
+        0.12657869634561592
+      ],
+      "two_se": 0.11450948355131202,
+      "joint_ci": [
+        -0.09615844822752234,
+        0.11485338834246017
+      ],
+      "excludes_zero": {
+        "trial_only": false,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "Transformer",
+      "condition": "silenced imputed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "point": 0.05755396008491516,
+      "trial_only_ci": [
+        0.03933896029820367,
+        0.077132678739215
+      ],
+      "two_se_interval": [
+        -0.04419862610885604,
+        0.15930654627868635
+      ],
+      "two_se": 0.1017525861937712,
+      "joint_ci": [
+        -0.03925185571661862,
+        0.1569875794109806
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "Transformer",
+      "condition": "dropout zeroed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "point": 0.03263269186019897,
+      "trial_only_ci": [
+        0.010895652295619286,
+        0.05483642678544374
+      ],
+      "two_se_interval": [
+        -0.02437728852748732,
+        0.08964267224788527
+      ],
+      "two_se": 0.057009980387686295,
+      "joint_ci": [
+        -0.019846604054830384,
+        0.08921961978942211
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "all units",
+      "decoder": "Transformer",
+      "condition": "retrained",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "point": 0.018842879931131998,
+      "trial_only_ci": [
+        0.003321691720535876,
+        0.034419745035851705
+      ],
+      "two_se_interval": [
+        -0.031661431786304324,
+        0.06934719164856831
+      ],
+      "two_se": 0.05050431171743632,
+      "joint_ci": [
+        -0.029130705667065947,
+        0.06872965552079043
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "without duplicates (rule 13)",
+      "decoder": "Wiener",
+      "condition": "silenced zeroed",
+      "seeds": [
+        0
+      ],
+      "point": 0.015934693813323974,
+      "trial_only_ci": [
+        -0.0031659239975893147,
+        0.03629773387985981
+      ],
+      "two_se_interval": [
+        -0.11426289876077099,
+        0.14613228638741893
+      ],
+      "two_se": 0.13019759257409497,
+      "joint_ci": [
+        -0.11652107894468115,
+        0.13403506348993974
+      ],
+      "excludes_zero": {
+        "trial_only": false,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "without duplicates (rule 13)",
+      "decoder": "Wiener",
+      "condition": "silenced imputed",
+      "seeds": [
+        0
+      ],
+      "point": 0.036681371927261355,
+      "trial_only_ci": [
+        0.028066090423803074,
+        0.04576280522685894
+      ],
+      "two_se_interval": [
+        -0.02139802874557778,
+        0.09476077260010049
+      ],
+      "two_se": 0.058079400672839135,
+      "joint_ci": [
+        -0.02114052991791956,
+        0.08895559102829673
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "without duplicates (rule 13)",
+      "decoder": "Kalman",
+      "condition": "silenced zeroed",
+      "seeds": [
+        0
+      ],
+      "point": 0.03502151370048523,
+      "trial_only_ci": [
+        0.02056084268895503,
+        0.04972819207669633
+      ],
+      "two_se_interval": [
+        -0.03457471779304214,
+        0.1046177451940126
+      ],
+      "two_se": 0.06959623149352737,
+      "joint_ci": [
+        -0.03378166945175383,
+        0.10138700372986445
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "without duplicates (rule 13)",
+      "decoder": "Kalman",
+      "condition": "silenced imputed",
+      "seeds": [
+        0
+      ],
+      "point": 0.04208156764507294,
+      "trial_only_ci": [
+        0.034276770807877895,
+        0.050202122643652036
+      ],
+      "two_se_interval": [
+        -0.010042962084388873,
+        0.09420609737453475
+      ],
+      "two_se": 0.05212452972946181,
+      "joint_ci": [
+        -0.0062448346120252815,
+        0.09219732407181679
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "without duplicates (rule 13)",
+      "decoder": "GRU",
+      "condition": "silenced zeroed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "point": 0.0716101187467575,
+      "trial_only_ci": [
+        0.045921568306626956,
+        0.1005090976280266
+      ],
+      "two_se_interval": [
+        -0.06335704612012764,
+        0.20657728361364264
+      ],
+      "two_se": 0.13496716486688515,
+      "joint_ci": [
+        -0.05569602386525499,
+        0.1963886032432389
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "without duplicates (rule 13)",
+      "decoder": "GRU",
+      "condition": "silenced imputed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "point": 0.048907021880149844,
+      "trial_only_ci": [
+        0.038138415642420334,
+        0.061150730300169515
+      ],
+      "two_se_interval": [
+        -0.04922081330341046,
+        0.14703485706371014
+      ],
+      "two_se": 0.0981278351835603,
+      "joint_ci": [
+        -0.04707904921635786,
+        0.13738507270212516
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    },
+    {
+      "variant": "without duplicates (rule 13)",
+      "decoder": "GRU",
+      "condition": "dropout zeroed",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "point": 0.05187472939491272,
+      "trial_only_ci": [
+        0.035184442338514074,
+        0.06878848603824216
+      ],
+      "two_se_interval": [
+        -0.021708104949420923,
+        0.12545756373924638
+      ],
+      "two_se": 0.07358283434433364,
+      "joint_ci": [
+        -0.021179744449724834,
+        0.11511783961419556
+      ],
+      "excludes_zero": {
+        "trial_only": true,
+        "two_se": false,
+        "joint": false
+      },
+      "direction": "electrode loss hurts less"
+    }
+  ]
+}
