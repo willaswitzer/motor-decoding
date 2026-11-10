@@ -10,7 +10,7 @@
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Retrain on surviving units** (plan, Experiment D fix; the channel-loss upper bound): decoders retrained on the units left after loss, vs the same decoders with those units silenced. Spec first; show Willa before running.
+1. **Retrain on surviving units** (spec `docs/specs/channel-loss-retrain-v1.md` frozen 2026-11-09; running overnight: `experiments/channel_loss_retrain.py --train-only`, then the cache gate and suite, then scoring; morning report to follow).
 2. **Electrode-level loss (item 16):** group units by electrode (`unit_label`; count multi-electrode units), add random electrode loss to channel_loss_random, relabel the unit-level results "unit loss", report units per electrode.
 3. **Corruptions (item 17):** dropout-trained and plain models on corruptions they were not trained on: noisy channels (Poisson at the unit's mean rate) and gain changes (× 0.5, × 2), at 25% and 50% of units or electrodes.
 4. **Dropout sweep (item 12):** GRU channel-dropout max rate 0.25 / 0.5 / 0.75, 5 seeds.
@@ -25,5 +25,4 @@ Later / backlog:
 - **Figures 1–4** accepted (`experiments/paper_figures.py`, shared style `experiments/figure_style.py`); `figures/interpretability.png` from `experiments/interpretability.py --figure`.
 
 ## Open decisions (Willa)
-- `scratch/rule12_suite_failed.txt` (gitignored) records the first suite failure after training; nothing reads it; delete only with Willa's OK.
 - C/T task template per fold is not computed (Figure 1c–d says so); compute it only if wanted.
