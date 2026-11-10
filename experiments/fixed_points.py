@@ -108,3 +108,76 @@ def slow_subspace(point, slow=SLOW_MODE):
     real = np.concatenate([vecs.real, vecs.imag], axis=1)
     u, s, _ = np.linalg.svd(real, full_matrices=False)
     return u[:, s > 1e-8 * s.max()]
+
+
+# ---------------------------------------------------------------- v2 (spec experiment-f-interpretability-v2)
+# A GRU state cannot leave [-1, 1]^H, so the v2 search is constrained to the open box via
+# h = tanh(z), and points are accepted only within a fixed distance of the trajectories.
+
+ACCEPT_PERCENTILE = 95       # D = 95th percentile of validation states' nearest-training-state distance (v2 spec)
+OLD_RELATIVE = 0.25          # the first v2 draft's D = 0.25 x trajectory scale, reported alongside (descriptive)
+BOX_CLIP = 1 - 1e-6
+
+
+def minimize_q_bounded(step, inits, max_iter=MAX_ITER, batch=100):
+    """L-BFGS on q(tanh z) from z0 = atanh(clip(inits)); returns (points in (-1, 1)^H, q)."""
+    points, qs = [], []
+    z_all = np.arctanh(np.clip(inits, -BOX_CLIP, BOX_CLIP))
+    for s in range(0, len(z_all), batch):
+        z = torch.tensor(z_all[s:s + batch], dtype=torch.float64, requires_grad=True)
+        opt = torch.optim.LBFGS([z], lr=1.0, max_iter=max_iter, max_eval=int(max_iter * 1.25),
+                                tolerance_grad=1e-16, tolerance_change=1e-24, history_size=50,
+                                line_search_fn="strong_wolfe")
+
+        def closure():
+            opt.zero_grad()
+            h = torch.tanh(z)
+            loss = 0.5 * ((step(h) - h) ** 2).sum()
+            loss.backward()
+            return loss
+        opt.step(closure)
+        with torch.no_grad():
+            h = torch.tanh(z)
+            q = 0.5 * ((step(h) - h) ** 2).sum(1)
+        points.append(h.numpy())
+        qs.append(q.numpy())
+    return np.concatenate(points), np.concatenate(qs)
+
+
+def nearest_distance(points, reference, chunk=1000):
+    """Euclidean distance from each point [K, H] to its nearest reference state [M, H]."""
+    ref = np.asarray(reference, dtype=np.float64)
+    ref_sq = (ref ** 2).sum(1)
+    out = []
+    for s in range(0, len(points), chunk):
+        p = np.asarray(points[s:s + chunk], dtype=np.float64)
+        d2 = (p ** 2).sum(1)[:, None] + ref_sq[None] - 2 * p @ ref.T
+        out.append(np.sqrt(np.maximum(d2.min(1), 0)))
+    return np.concatenate(out) if out else np.zeros(0)
+
+
+def acceptance_distance(trajectory, held_out, percentile=ACCEPT_PERCENTILE):
+    """D: the given percentile of held-out states' distances to their nearest trajectory state."""
+    return float(np.percentile(nearest_distance(held_out, trajectory), percentile))
+
+
+def find_bounded(step, inits, scale, trajectory=None, max_distance=None):
+    """v2 search. Returns (accepted, rejected): accepted is a list of point dicts as find()
+    returns, each with "distance" to the nearest trajectory state; rejected lists the merged
+    points farther than max_distance (dicts with h, q, kind, distance; not linearized).
+    trajectory=None or max_distance=None accepts every point (used by the known-answer gate)."""
+    points, qs = minimize_q_bounded(step, inits)
+    ok = qs < SLOW_Q
+    points, qs = points[ok], qs[ok]
+    keep = merge(points, qs, scale)
+    dist = nearest_distance(points[keep], trajectory) if trajectory is not None else np.zeros(len(keep))
+    limit = np.inf if (trajectory is None or max_distance is None) else max_distance
+    accepted, rejected = [], []
+    for i, dd in zip(keep, dist):
+        item = {"h": points[i], "q": float(qs[i]), "kind": "fixed" if qs[i] < FIXED_Q else "slow", "distance": float(dd)}
+        if dd <= limit:
+            item["eigenvalues"], item["eigenvectors"] = jacobian_eigs(step, points[i])
+            accepted.append(item)
+        else:
+            rejected.append(item)
+    return accepted, rejected

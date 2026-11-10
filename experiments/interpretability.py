@@ -318,6 +318,63 @@ def run_f2(session, d, states_by_variant):
     return pd.DataFrame(rows), spectra
 
 
+FP_V2_CSV = ROOT / "results" / "interpretability_fixed_points_v2.csv"
+
+
+def run_f2_v2(session, d, states_by_variant):
+    """F2 under spec v2: search constrained to (-1, 1)^H (h = tanh z); points accepted only within
+    D = the 95th percentile of validation states' distance to their nearest training-trial state. Same models and initial
+    states as v1 (seed-s generator, 1,000 states, noise 0.01 x state SD)."""
+    rows = []
+    for variant, states in states_by_variant.items():
+        for (model, s), (net, H, decoder) in states.items():
+            if net is None or (variant != "all units" and model == "GRU+dropout"):
+                continue
+            t0 = time.time()
+            step = fp.gru_step_fn(net.gru, np.zeros(net.gru.input_size))     # training-mean input = 0 in z-space
+            traj = H[d["train"]].astype(np.float64)
+            rng = np.random.default_rng(s)
+            inits = traj[rng.choice(len(traj), N_INITS, replace=False)]
+            inits = inits + rng.normal(0, 1, inits.shape) * INIT_NOISE * traj.std(0)
+            scale = float(np.sqrt(((traj - traj.mean(0)) ** 2).sum(1).mean()))
+            D = fp.acceptance_distance(traj, H[d["val"]].astype(np.float64))
+            accepted, rejected = fp.find_bounded(step, inits, scale, trajectory=traj, max_distance=D)
+            test_states = H[d["test"]].astype(np.float64)
+            centre = test_states.mean(0)
+            Xc = test_states - centre
+            fixed = [p for p in accepted if p["kind"] == "fixed"]
+            nearest = min(fixed, key=lambda p: np.linalg.norm(p["h"] - centre)) if fixed else None
+            share = np.nan
+            if nearest is not None:
+                U = fp.slow_subspace(nearest)
+                share = float(((Xc @ U) ** 2).sum() / (Xc ** 2).sum()) if U.shape[1] else 0.0
+            base = {"variant": variant, "model": model, "seed": s, "trajectory_scale": scale,
+                    "accept_distance": D, "first_draft_distance": fp.OLD_RELATIVE * scale}
+            for p in accepted:
+                desc = fp.describe(p)
+                vel = [np.nan, np.nan]
+                if decoder is not None and p["kind"] == "fixed":
+                    with torch.no_grad():
+                        z = net.out(torch.tensor(p["h"], dtype=torch.float32)[None]).numpy()[0]
+                    vel = list(z * decoder.y_sd + decoder.y_mu)
+                is_nearest = nearest is not None and p is nearest
+                rows.append({**base, "status": "accepted", **desc, "slow_rotation_hz": json.dumps(desc["slow_rotation_hz"]),
+                             "distance_to_trajectory": p["distance"], "max_abs_h": float(np.abs(p["h"]).max()),
+                             "distance_to_test_mean": float(np.linalg.norm(p["h"] - centre)),
+                             "decoded_vx": vel[0], "decoded_vy": vel[1], "nearest_to_test_mean": is_nearest,
+                             "slow_share_of_test_variance": share if is_nearest else np.nan})
+            for p in rejected:
+                rows.append({**base, "status": "rejected (distance)", "kind": p["kind"], "q": p["q"],
+                             "distance_to_trajectory": p["distance"], "max_abs_h": float(np.abs(p["h"]).max()),
+                             "distance_to_test_mean": float(np.linalg.norm(p["h"] - centre))})
+            n_fixed = len(fixed)
+            print(f"  F2v2 {variant[:7]} {model:14s} seed {s}: accepted {n_fixed} fixed, {len(accepted) - n_fixed} slow; "
+                  f"rejected {len(rejected)} (D {D:.3f}); nearest "
+                  f"{fp.describe(nearest) if nearest is not None else None}; slow share {share:.3f} ({time.time() - t0:.0f} s)",
+                  flush=True)
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------- F3 sparse autoencoder
 
 def transformer_activations(decoder, X, rows):
@@ -538,8 +595,17 @@ def figure(summary, rows, spectra, sae):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--train-only", action="store_true")
+    ap.add_argument("--f2-v2", action="store_true", help="F2 under spec v2 only (constrained search)")
     args = ap.parse_args()
     from data import get_session, list_sessions
+    if args.f2_v2:
+        start_run([FP_V2_CSV])
+        session = get_session(list_sessions().path[0])
+        d = setup(session)
+        states = {v: all_states(session, d, v) for v in d["keep"]}
+        run_f2_v2(session, d, states).to_csv(FP_V2_CSV, index=False)
+        print(f"saved {FP_V2_CSV}")
+        return
     if args.train_only:
         start_run([])
         session = get_session(list_sessions().path[0])

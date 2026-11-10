@@ -624,3 +624,17 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Each choice either follows an existing project rule or makes a spec phrase concrete without looking at any F number; the fixed-point finder passed its known-answer gate (`tests/test_fixed_points.py`) and fails on two mutants (swapped GRU gates, q without the −h term).
 - **Reference:** None — implementation of the project's own frozen spec.
 - **Revisit if:** the SAE floor is not met at any L1, or F2 finds no fixed point for a model.
+
+## 2026-11-09 — Spec defect: Experiment F2 v1 searched outside the GRU's reachable set
+- **Decision:** F2 as run under `docs/specs/experiment-f-interpretability-v1.md` (sha256 86b79c7b4e3e) is recorded as run (`results/interpretability_fixed_points.csv`, 169fed0) and not used for any claim: the v1 search was unconstrained, but a GRU state cannot leave [−1, 1]^n, and at large |h| the update gate saturates so F(h) ≈ h, so most as-run fixed points (every GRU+dropout point, including the "nearest" one 49–64 from the test-state mean) lie in states the network can never reach. F1 and F3 are unaffected and stand as run.
+- **Alternatives:** A post hoc filter of the as-run points to the box is rejected (Willa): it would keep a search that was free to wander and report only what happened to land inside; the partial post hoc check (`checks/f2_reachable_points.py`, never completed) is dropped.
+- **Rationale:** Like the B3 baseline, the check as specified was mis-specified for the system it was applied to; the as-run output stays on record so the defect is visible, and a v2 spec fixed before rerunning replaces F2.
+- **Reference:** None — correctness of the project's own spec; evidence `results/interpretability_fixed_points.csv` (distance_to_test_mean); Willa, 2026-11-09.
+- **Revisit if:** another experiment applies fixed-point search to a bounded network.
+
+## 2026-11-09 — Experiment F2 v2: search constrained to the reachable set
+- **Decision:** F2 follows `docs/specs/experiment-f-interpretability-v2.md` (sha256 591a6782ca02): h = tanh(z) keeps every candidate inside (−1, 1)^n; initial states from each model's training-trial trajectories (as v1); a point is accepted only within D of the nearest training-trial state, D = the 95th percentile of validation states' nearest-training-state distance; the same search for trained GRU, GRU+dropout, untrained GRU and the rule-13 models.
+- **Alternatives:** Projection to the box is rejected for the tanh parameterization (no clipping kinks in L-BFGS); the first-draft D = 0.25 × trajectory scale is rejected before freezing because a smoke run on the untrained GRU (seed 1 only) showed it rejects a fixed point at the centre of the state cloud, and is reported alongside descriptively.
+- **Rationale:** The constraint removes the v1 artifact by construction, and the held-out percentile asks a point to be as close to the trajectories as states the network actually reaches; the gate (`tests/test_fixed_points.py`) recovers all 9 fixed points of a bounded GRU-like map, reproduces the v1 defect with the unconstrained search, and fails when the constraint is removed.
+- **Reference:** Sussillo & Barak 2013 (`docs/library.md` L15): searches from trajectory states; the bound and the acceptance distance are ours.
+- **Revisit if:** a model has no accepted fixed point, or accepted points sit at the acceptance boundary.
