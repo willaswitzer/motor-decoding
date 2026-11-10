@@ -1,0 +1,28 @@
+{
+  "test_block": {
+    "n_trials": 28,
+    "start_distance_cm": {
+      "median": 7.71216082572937,
+      "min": 0.6464323997497559,
+      "max": 8.50070858001709
+    },
+    "distance_at_target_onset_cm": {
+      "median": 0.3551110774278641,
+      "max": 1.052303671836853
+    },
+    "bins_above_10cms": 828,
+    "of_which_before_go_cue": 313,
+    "fraction_before_go_cue": 0.3780193236714976,
+    "of_those_also_before_target_onset": 313
+  },
+  "example_trial": {
+    "trial": 230,
+    "start_position_cm": [
+      -7.114373207092285,
+      0.030360978096723557
+    ],
+    "previous_rewarded_trial": 229,
+    "previous_target_dir_rad": 3.141592653589793,
+    "target_dir_rad": 1.5707963267948966
+  }
+}
