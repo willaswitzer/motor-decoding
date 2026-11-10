@@ -5,6 +5,8 @@ matched to their fold's request instead: that fold's unit filter, train, validat
 excluded masks. Per-area models (experiments/per_area.py; their input spec names a
 "unit_set") are matched to a request rebuilt here from experiments/unit_sets.py: the
 set's units and spec (area, draw, thinning seed, pairs hash) on the Experiment A masks.
+Experiment F's rule-13 models (unit set marked "interpretability") are matched to all filtered
+units minus the lower-rate member of each duplicate pair.
 
 Uses the real model cache (models/ses-CO-20140203) and day 0 prepared exactly as
 channel_loss_random.run prepares it. Read-only: nothing is written to models/.
@@ -48,7 +50,18 @@ def per_area_request(label, seed, stored, session, train, val):
     import unit_sets as unit_sets_module
     sets = unit_sets_module.unit_sets(session)
     spec = stored["config"]["input"]["unit_set"]
-    if spec["kind"] == "thinned":
+    if spec.get("experiment") == "interpretability":
+        # experiments/interpretability.py (Experiment F, rule 13): every filtered unit except the
+        # lower-rate member of each duplicate pair (checks/unit_synchrony.json): 92 of 100.
+        pairs = [q["units"] for q in json.loads((REPO / "checks" / "unit_synchrony.json").read_text())["flagged_pairs"]
+                 if q["flag"] == "duplicate"]
+        rates = sets["rates"]
+        drop = np.array(sorted({min(q, key=lambda u: rates[u]) for q in pairs}))
+        units = active_units(session["spikes"], train, session["bin_size"], experiment.MIN_RATE_HZ)
+        units[drop] = False
+        rebuilt = {"kind": "all units", "deduplicated": True, "dropped_hash": model_cache.index_hash(drop),
+                   "experiment": "interpretability"}
+    elif spec["kind"] == "thinned":
         j = spec["draw"]
         pairs = sets["pairs"][j]
         units = pairs[:, 0] if spec["area"] == "M1" else pairs[:, 1]
