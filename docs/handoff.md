@@ -11,7 +11,7 @@
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Electrode-level loss (item 16):** group units by electrode (`unit_label`; count multi-electrode units), add random electrode loss to channel_loss_random, relabel the unit-level results "unit loss", report units per electrode.
+1. **Electrode-level loss (item 16):** spec DRAFTED (`docs/specs/electrode-loss-v1.md`, open choices for Willa; nothing run). group units by electrode (`unit_label`; count multi-electrode units), add random electrode loss to channel_loss_random, relabel the unit-level results "unit loss", report units per electrode.
 2. **Corruptions (item 17):** dropout-trained and plain models on corruptions they were not trained on: noisy channels (Poisson at the unit's mean rate) and gain changes (× 0.5, × 2), at 25% and 50% of units or electrodes.
 3. **Dropout sweep (item 12):** GRU channel-dropout max rate 0.25 / 0.5 / 0.75, 5 seeds.
 4. **Params / MACs (item 18):** parameter count and multiply-adds per 20 ms step for every decoder, next to CPU latency; record the CPU model.
@@ -25,5 +25,6 @@ Later / backlog:
 - **Figures 1–4** accepted (`experiments/paper_figures.py`, shared style `experiments/figure_style.py`); `figures/interpretability.png` from `experiments/interpretability.py --figure`.
 
 ## Open decisions (Willa)
-- Whether any retrain observation (gap closed by dropout falling with loss; fragility order reversing when retrained) goes into a claims v16.
+- Claims v16 waits until items 16 and 17 are done: one v16 for the robustness group (Willa, 2026-11-10); retrain observations and the 'unit loss' relabel go in then.
+- Item 16 spec choices (electrode pool, retraining grid, rule-13 retraining, fractions).
 - C/T task template per fold is not computed (Figure 1c–d says so); compute it only if wanted.

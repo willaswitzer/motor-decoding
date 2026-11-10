@@ -68,23 +68,39 @@ At 10% the share is not reported for the GRU (the denominator is within its 2·S
    - Details: `results/channel_loss_retrain_selection.json`.
 
 ## Whole-array loss: item 13's per-area models (descriptive reference, not the same quantity)
-Item 13's unthinned per-area models (`results/per_area_effects.csv`, all bins) were trained on area subsets. Kept fractions below use this run's seed-mean clean R²: GRU 0.779, Transformer 0.718, Wiener 0.578, Kalman 0.429.
+**Corrected 2026-11-10 (Willa).** The first version of this section set item 13's all-bin rows next to this run, but divided by denominators taken from this run's draw rows. `checks/retrain_vs_per_area_bins.py` (output `checks/retrain_vs_per_area_bins.json`) rescored both from cached models on matching bins. Gates: both reproductions matched exactly (item 13's committed means; this run's retrained R²). The prediction method (full session vs 500-bin warm start) changes R² by at most 0.0001.
+
+Kept fraction = R² / the same decoder's Experiment A all-unit clean R², seed-matched, on the same bins. Entries are R² (kept fraction).
+
+**All test bins** (this run's metric):
 
 | Model | Units | GRU | Transformer | Wiener | Kalman |
 |---|---|---|---|---|---|
-| M1 alone (the whole PMd array lost) | 34 | R² 0.753 (≈ 0.97) | 0.675 (≈ 0.94) | 0.529 (≈ 0.92) | 0.381 (≈ 0.89) |
-| PMd draws (M1 lost) | 34 of PMd's 66 | 0.324 | 0.272 | 0.191 | 0.048 |
+| All units, clean | 100 | 0.776 | 0.724 | 0.578 | 0.429 |
+| M1 alone (whole PMd array lost) | 34 | 0.753 (0.97) | 0.675 (0.93) | 0.529 (0.92) | 0.381 (0.89) |
+| Random 50% lost, retrained | 50 | 0.667 (0.86) | 0.583 (0.81) | 0.438 (0.76) | 0.273 (0.64) |
+| Random 75% lost, retrained | 25 | 0.475 (0.61) | 0.405 (0.57) | 0.276 (0.48) | 0.138 (0.32) |
+| PMd draws (M1 lost) | 34 of 66 | 0.324 (0.42) | 0.272 (0.38) | 0.192 (0.33) | 0.048 (0.11) |
 
-Compare random 75% loss, retrained (25 units survive): GRU 0.475 (0.61).
+**Test bins with true speed > 10 cm/s** (item 13's primary metric):
 
-Which units survive matters far more than how many:
-- 34 M1 units retain almost everything.
-- 34 PMd units retain less than 25 random units.
+| Model | Units | GRU | Transformer | Wiener | Kalman |
+|---|---|---|---|---|---|
+| All units, clean | 100 | 0.862 | 0.816 | 0.709 | 0.529 |
+| M1 alone | 34 | 0.843 (0.98) | 0.774 (0.95) | 0.647 (0.91) | 0.479 (0.91) |
+| Random 50% lost, retrained | 50 | 0.761 (0.88) | 0.697 (0.86) | 0.541 (0.76) | 0.350 (0.66) |
+| Random 75% lost, retrained | 25 | 0.589 (0.68) | 0.530 (0.66) | 0.356 (0.50) | 0.190 (0.36) |
+| PMd draws | 34 of 66 | 0.448 (0.52) | 0.399 (0.49) | 0.247 (0.35) | 0.055 (0.10) |
 
-Caveats on this comparison:
-- Item 13 selected its own settings.
+Same picture on either bin set: which units survive matters more than how many.
+- 34 M1 units keep 0.89–0.98 of clean R², more than 50 random survivors.
+- 34 PMd units keep less than 25 random survivors, for every decoder.
+
+Caveats:
+- Item 13 selected its own linear settings.
 - Its PMd models use 34 of the 66 PMd units, not all of them.
-- The unit counts differ.
+- No rule-13 line: item 13 has no without-duplicates models.
+- Unit counts differ between rows.
 
 ## Outputs
 - `results/channel_loss_retrain_draws.csv` (1,080 rows)
