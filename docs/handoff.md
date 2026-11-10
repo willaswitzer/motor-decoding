@@ -14,7 +14,7 @@
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Dropout sweep (item 12):** GRU channel-dropout max rate 0.25 / 0.5 / 0.75, 5 seeds.
+1. **Dropout sweep (item 12):** spec DRAFT `docs/specs/dropout-sweep-v1.md` (not frozen, nothing run): rates 0.25/0.75 (+0.9 option) next to the cached 0.5, a mixed-corruption variant (item 17 types; cross-talk hold-out option), zeroing at 10–90% and item 17's grid; deciding intervals fixed. Waits for Willa's 5 choices (rates, mix, implementation a/b, Transformer, rule 13).
 2. **Params / MACs (item 18):** parameter count and multiply-adds per 20 ms step for every decoder, next to CPU latency; record the CPU model.
 3. **Dropout-integration impulse-response test** (backlog hypothesis, not a claim): does GRU+dropout integrate past input longer than the plain GRU (no fixed point, |λ| ≈ 0.999, better position decoding), possibly behind its channel-loss robustness? Impulse response of the state at the mean input, seeds 1–5.
 4. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
@@ -26,5 +26,5 @@ Later / backlog:
 - **Figures 1–4** accepted (`experiments/paper_figures.py`, shared style `experiments/figure_style.py`); `figures/interpretability.png` from `experiments/interpretability.py --figure`.
 
 ## Open decisions (Willa)
-- Claims v16 is now unblocked (items 16 and 17 done; item 16's interval reading is post hoc): one v16 for the robustness group (Willa, 2026-11-10); retrain observations and the 'unit loss' relabel go in then.
+- **Claims v16 DRAFT** `docs/specs/phase1-claims-wording-v16.md` waits for Willa's review (robustness group; ledger regenerated and marked DRAFT). v15 stays the frozen wording until v16 is frozen.
 - C/T task template per fold is not computed (Figure 1c–d says so); compute it only if wanted.
