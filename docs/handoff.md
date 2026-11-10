@@ -13,7 +13,7 @@
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Corruptions (item 17):** spec DRAFT `docs/specs/channel-corruption-v1.md` (not frozen, nothing run). It waits for Willa's choices on the levels, grid (a/b/c; c recommended), clipping, and an electrode-level variant (not proposed). Scoring only, no training; ~30–45 min.
+1. **Corruptions (item 17):** spec FROZEN `docs/specs/channel-corruption-v1.md` (decision log 2026-11-10); run in progress, then the suite, then the report.
 2. **Dropout sweep (item 12):** GRU channel-dropout max rate 0.25 / 0.5 / 0.75, 5 seeds.
 3. **Params / MACs (item 18):** parameter count and multiply-adds per 20 ms step for every decoder, next to CPU latency; record the CPU model.
 4. **Dropout-integration impulse-response test** (backlog hypothesis, not a claim): does GRU+dropout integrate past input longer than the plain GRU (no fixed point, |λ| ≈ 0.999, better position decoding), possibly behind its channel-loss robustness? Impulse response of the state at the mean input, seeds 1–5.
