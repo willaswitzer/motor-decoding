@@ -53,6 +53,11 @@ STATUS = {
     "H8": ("pre-registered (README 2026-11-09); rule amended before any CCA", "h8-gru-latents", "H8"),
     "Replication (item 15)": ("pre-registered (spec frozen before any C or T result); trial CIs and the T dropout sentence descriptive", "item15-replication", None),
     "Experiment F, what the decoders learned (descriptive; no verdicts beyond H8)": ("descriptive (F1, F3 under spec v1; F2 under spec v2 after a spec defect)", "experiment-f-interpretability", None),
+    "Robustness group: shared limits (descriptive; read first)": ("scope", None, None),
+    "Unit loss (relabel)": ("scope (wording)", None, None),
+    "Retraining on surviving units (descriptive)": ("descriptive", "channel-loss-retrain", None),
+    "Electrode-level loss (item 16, descriptive)": ("descriptive; the interval reading at 50% is post hoc (chosen after results)", "electrode-loss", None),
+    "Channel corruptions (item 17, descriptive)": ("descriptive (deciding interval fixed before running); the mean-shift reading is post hoc", "channel-corruption", None),
     "H7 (Experiment C)": ("pre-registered (README 2026-11-09) with qualifiers fixed before any neural analysis; descriptive facts and post hoc paired comparisons stated with it", "h7-area2", "H7"),
 }
 
