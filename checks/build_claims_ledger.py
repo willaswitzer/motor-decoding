@@ -29,8 +29,8 @@ OUT = REPO / "docs" / "claims-ledger.md"
 
 # heading -> (status, protocol spec family or None, finding key or None)
 STATUS = {
-    "H1": ("pre-registered hypothesis; decision rule fixed after seeds 0–4 were seen", None, "H1"),
-    "Ranking": ("pre-specified (blocked-CV rule frozen before item 9)", "uncertainty-and-blocked-cv", None),
+    "H1": ("pre-registered hypothesis; on monkey M the rule was fixed after seeds 0–4 were seen; on C and T a pre-registered test (item 15)", "item15-replication", "H1"),
+    "Ranking": ("pre-specified (blocked-CV rule frozen before item 9; on C and T before their results)", "uncertainty-and-blocked-cv", None),
     "H2": ("pre-registered; rule amended before any same-array result", None, "H2"),
     "Uncertainty": ("pre-specified (coverage gate; G3 added after G1/G2 were seen)", "uncertainty-and-blocked-cv", None),
     "Everything": ("scope", None, None),
@@ -51,6 +51,7 @@ STATUS = {
     "Experiment B, latent model (descriptive)": ("descriptive (check corrected for an invalid baseline)", "experiment-b-dynamics", None),
     "Experiment B, target decoding over time (descriptive)": ("descriptive", "experiment-b-dynamics", None),
     "H8": ("pre-registered (README 2026-11-09); rule amended before any CCA", "h8-gru-latents", "H8"),
+    "Replication (item 15)": ("pre-registered (spec frozen before any C or T result); trial CIs and the T dropout sentence descriptive", "item15-replication", None),
     "H7 (Experiment C)": ("pre-registered (README 2026-11-09) with qualifiers fixed before any neural analysis; descriptive facts and post hoc paired comparisons stated with it", "h7-area2", "H7"),
 }
 
@@ -144,7 +145,7 @@ def build():
         "changed after it was first fixed (before or after results, as stated); pre-specified = an analysis rule fixed before its result; "
         "descriptive / post hoc = no verdict; scope = a caveat on what the results mean.",
         "",
-        "All results: offline, sorted units, one session each: day 0 of monkey M (DANDI 000688 version 0.250122.1735; cursor kinematics) for everything except H7, which uses monkey Han (DANDI 000127 version 0.220113.0359; hand kinematics).",
+        "All results: offline, sorted units, one session each: day 0 of monkey M (DANDI 000688 version 0.250122.1735; cursor kinematics) for everything except H7, which uses monkey Han (DANDI 000127 version 0.220113.0359; hand kinematics), and H1 and the ranking, which are also tested on one session each of monkeys C and T (item 15; same DANDI version; cursor kinematics).",
         "",
         "| # | Claim (short; exact wording in the claims spec) | Status | First stated | Commit | Protocol spec (sha) | Latest finding | Evidence |",
         "|---|---|---|---|---|---|---|---|",

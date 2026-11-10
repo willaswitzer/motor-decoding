@@ -1,0 +1,169 @@
+{
+  "n_resamples": 2000,
+  "coverage_gate_24_trials": 0.936,
+  "note": "descriptive; the frozen H1 verdicts are not re-decided",
+  "monkeys": {
+    "sub-C": {
+      "n_test_trials": 24,
+      "all units": {
+        "n_units": 68,
+        "GRU": {
+          "difference": -0.1754,
+          "two_se": 0.1663,
+          "trial_ci": [
+            -0.25011828663636443,
+            -0.07114547534580937
+          ],
+          "ci_includes_0": false
+        },
+        "Transformer": {
+          "difference": -0.1903,
+          "two_se": 0.1511,
+          "trial_ci": [
+            -0.22762556432063907,
+            -0.13168962280401666
+          ],
+          "ci_includes_0": false
+        },
+        "GRU+dropout": {
+          "difference": 0.3004,
+          "two_se": 0.1615,
+          "trial_ci": [
+            0.22664037971125364,
+            0.39682306914835747
+          ],
+          "ci_includes_0": false
+        },
+        "Transformer+dropout": {
+          "difference": 0.2537,
+          "two_se": 0.1526,
+          "trial_ci": [
+            0.18932569814776767,
+            0.3497982554748182
+          ],
+          "ci_includes_0": false
+        }
+      },
+      "without duplicates (rule 13)": {
+        "n_units": 59,
+        "GRU": {
+          "difference": -0.1655,
+          "two_se": 0.0888,
+          "trial_ci": [
+            -0.2718066587079916,
+            -0.06293548797855344
+          ],
+          "ci_includes_0": false
+        },
+        "Transformer": {
+          "difference": -0.2339,
+          "two_se": 0.1073,
+          "trial_ci": [
+            -0.353815586773694,
+            -0.12604353182900838
+          ],
+          "ci_includes_0": false
+        },
+        "GRU+dropout": {
+          "difference": 0.2018,
+          "two_se": 0.0694,
+          "trial_ci": [
+            0.1335705671210843,
+            0.30693288375173167
+          ],
+          "ci_includes_0": false
+        },
+        "Transformer+dropout": {
+          "difference": 0.102,
+          "two_se": 0.1113,
+          "trial_ci": [
+            0.0013099069801795404,
+            0.22367489215118022
+          ],
+          "ci_includes_0": false
+        }
+      }
+    },
+    "sub-T": {
+      "n_test_trials": 24,
+      "all units": {
+        "n_units": 57,
+        "GRU": {
+          "difference": -0.3496,
+          "two_se": 0.1208,
+          "trial_ci": [
+            -0.40361594103244275,
+            -0.2936958939622704
+          ],
+          "ci_includes_0": false
+        },
+        "Transformer": {
+          "difference": -0.3856,
+          "two_se": 0.1234,
+          "trial_ci": [
+            -0.4481742026713772,
+            -0.32648478008529297
+          ],
+          "ci_includes_0": false
+        },
+        "GRU+dropout": {
+          "difference": 0.2182,
+          "two_se": 0.1148,
+          "trial_ci": [
+            0.18188677625627578,
+            0.29508234078267664
+          ],
+          "ci_includes_0": false
+        },
+        "Transformer+dropout": {
+          "difference": 0.1064,
+          "two_se": 0.12,
+          "trial_ci": [
+            0.06056463983580218,
+            0.18114465091401163
+          ],
+          "ci_includes_0": false
+        }
+      },
+      "without duplicates (rule 13)": {
+        "n_units": 53,
+        "GRU": {
+          "difference": -0.2739,
+          "two_se": 0.0794,
+          "trial_ci": [
+            -0.29787850631762874,
+            -0.2330383280630965
+          ],
+          "ci_includes_0": false
+        },
+        "Transformer": {
+          "difference": -0.2743,
+          "two_se": 0.0685,
+          "trial_ci": [
+            -0.2950300066545891,
+            -0.23693122762605712
+          ],
+          "ci_includes_0": false
+        },
+        "GRU+dropout": {
+          "difference": 0.1523,
+          "two_se": 0.102,
+          "trial_ci": [
+            0.12486409750585843,
+            0.20902227259754474
+          ],
+          "ci_includes_0": false
+        },
+        "Transformer+dropout": {
+          "difference": 0.0112,
+          "two_se": 0.1169,
+          "trial_ci": [
+            -0.014835582325714797,
+            0.05961616183100703
+          ],
+          "ci_includes_0": true
+        }
+      }
+    }
+  }
+}
