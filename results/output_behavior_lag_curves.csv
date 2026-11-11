@@ -1,0 +1,1633 @@
+scoring,decoder,axis,lag,r
+test block,Wiener,vx,-25,0.33760094606769103
+test block,Wiener,vx,-24,0.348065519945707
+test block,Wiener,vx,-23,0.35920100011876
+test block,Wiener,vx,-22,0.371103099833425
+test block,Wiener,vx,-21,0.38388876978570335
+test block,Wiener,vx,-20,0.3976242826439808
+test block,Wiener,vx,-19,0.412443160568879
+test block,Wiener,vx,-18,0.4283521206544992
+test block,Wiener,vx,-17,0.4453534084389778
+test block,Wiener,vx,-16,0.4634782699007778
+test block,Wiener,vx,-15,0.48268051272512236
+test block,Wiener,vx,-14,0.5029254995485679
+test block,Wiener,vx,-13,0.524084512343764
+test block,Wiener,vx,-12,0.545947420717718
+test block,Wiener,vx,-11,0.5683341884411592
+test block,Wiener,vx,-10,0.5909784381804488
+test block,Wiener,vx,-9,0.6136166093470922
+test block,Wiener,vx,-8,0.6359439345131447
+test block,Wiener,vx,-7,0.6575142555858793
+test block,Wiener,vx,-6,0.6778349445209894
+test block,Wiener,vx,-5,0.6964460350357455
+test block,Wiener,vx,-4,0.712953093675043
+test block,Wiener,vx,-3,0.7268804016036835
+test block,Wiener,vx,-2,0.737788267041317
+test block,Wiener,vx,-1,0.7452916739241088
+test block,Wiener,vx,0,0.7490808173300778
+test block,Wiener,vx,1,0.7497673574400826
+test block,Wiener,vx,2,0.7463931493536994
+test block,Wiener,vx,3,0.7390830958268008
+test block,Wiener,vx,4,0.728066061099383
+test block,Wiener,vx,5,0.7136278871564881
+test block,Wiener,vx,6,0.6961833738589129
+test block,Wiener,vx,7,0.6762083226805867
+test block,Wiener,vx,8,0.65416410324023
+test block,Wiener,vx,9,0.6304897883767702
+test block,Wiener,vx,10,0.6055715999179981
+test block,Wiener,vx,11,0.5797984171953731
+test block,Wiener,vx,12,0.5535395176829366
+test block,Wiener,vx,13,0.5271435313274436
+test block,Wiener,vx,14,0.5009070600954403
+test block,Wiener,vx,15,0.4750674638521998
+test block,Wiener,vx,16,0.44979322811069516
+test block,Wiener,vx,17,0.42522928679705463
+test block,Wiener,vx,18,0.40151978935128946
+test block,Wiener,vx,19,0.37874208431564316
+test block,Wiener,vx,20,0.3570107502749979
+test block,Wiener,vx,21,0.3364004689534847
+test block,Wiener,vx,22,0.3169203846902163
+test block,Wiener,vx,23,0.2985337475873941
+test block,Wiener,vx,24,0.2811795365421952
+test block,Wiener,vx,25,0.26484528661358936
+test block,Wiener,vy,-25,0.2763387191399537
+test block,Wiener,vy,-24,0.28955309100936794
+test block,Wiener,vy,-23,0.30369625063173683
+test block,Wiener,vy,-22,0.3189418673660903
+test block,Wiener,vy,-21,0.3354133971108597
+test block,Wiener,vy,-20,0.35327258339285267
+test block,Wiener,vy,-19,0.3725818320576142
+test block,Wiener,vy,-18,0.3933579243717541
+test block,Wiener,vy,-17,0.4156585472156921
+test block,Wiener,vy,-16,0.43950510018742844
+test block,Wiener,vy,-15,0.46474365704335424
+test block,Wiener,vy,-14,0.49114517747716596
+test block,Wiener,vy,-13,0.5184213403203772
+test block,Wiener,vy,-12,0.5462891515946148
+test block,Wiener,vy,-11,0.5744688105773114
+test block,Wiener,vy,-10,0.6025846936797358
+test block,Wiener,vy,-9,0.6302192514173109
+test block,Wiener,vy,-8,0.6569514814385617
+test block,Wiener,vy,-7,0.6822614602771251
+test block,Wiener,vy,-6,0.7056161922958604
+test block,Wiener,vy,-5,0.7265564146404284
+test block,Wiener,vy,-4,0.7446002394921921
+test block,Wiener,vy,-3,0.7593222311590339
+test block,Wiener,vy,-2,0.7703844827420399
+test block,Wiener,vy,-1,0.777615657611674
+test block,Wiener,vy,0,0.7809158205258985
+test block,Wiener,vy,1,0.7810575525382075
+test block,Wiener,vy,2,0.777243612560062
+test block,Wiener,vy,3,0.7696653176168736
+test block,Wiener,vy,4,0.7585694998399467
+test block,Wiener,vy,5,0.7442623714431682
+test block,Wiener,vy,6,0.7270288149763664
+test block,Wiener,vy,7,0.7071862753741452
+test block,Wiener,vy,8,0.6850605425047113
+test block,Wiener,vy,9,0.6609768087665723
+test block,Wiener,vy,10,0.6353279883950971
+test block,Wiener,vy,11,0.608531022167562
+test block,Wiener,vy,12,0.580968685225003
+test block,Wiener,vy,13,0.5529837446092106
+test block,Wiener,vy,14,0.5248183976942884
+test block,Wiener,vy,15,0.4966510873747344
+test block,Wiener,vy,16,0.4687250069578287
+test block,Wiener,vy,17,0.4412259455224052
+test block,Wiener,vy,18,0.4142181621383799
+test block,Wiener,vy,19,0.3877368242413345
+test block,Wiener,vy,20,0.36189608040465554
+test block,Wiener,vy,21,0.3368606415879756
+test block,Wiener,vy,22,0.31277976341455
+test block,Wiener,vy,23,0.2898252602680237
+test block,Wiener,vy,24,0.2681101556289553
+test block,Wiener,vy,25,0.24767550590542142
+test block,Kalman,vx,-25,0.3056938693795755
+test block,Kalman,vx,-24,0.3130164632105167
+test block,Kalman,vx,-23,0.3213230627292925
+test block,Kalman,vx,-22,0.33071118054069654
+test block,Kalman,vx,-21,0.341234233015314
+test block,Kalman,vx,-20,0.35293968021257305
+test block,Kalman,vx,-19,0.36589122299909244
+test block,Kalman,vx,-18,0.38007262978701245
+test block,Kalman,vx,-17,0.3954749448250032
+test block,Kalman,vx,-16,0.41207272714860677
+test block,Kalman,vx,-15,0.4298358252113752
+test block,Kalman,vx,-14,0.4486574445559771
+test block,Kalman,vx,-13,0.46838657944838474
+test block,Kalman,vx,-12,0.4887976803763567
+test block,Kalman,vx,-11,0.5096517176948813
+test block,Kalman,vx,-10,0.5305933441633026
+test block,Kalman,vx,-9,0.551230059226688
+test block,Kalman,vx,-8,0.5711671916509282
+test block,Kalman,vx,-7,0.5899746814724797
+test block,Kalman,vx,-6,0.6072076577331127
+test block,Kalman,vx,-5,0.622407317938486
+test block,Kalman,vx,-4,0.6350753125608901
+test block,Kalman,vx,-3,0.6447252675324716
+test block,Kalman,vx,-2,0.6509951000392924
+test block,Kalman,vx,-1,0.6534834937441492
+test block,Kalman,vx,0,0.6518472760009949
+test block,Kalman,vx,1,0.647125797731098
+test block,Kalman,vx,2,0.6378263675578111
+test block,Kalman,vx,3,0.6239814937350552
+test block,Kalman,vx,4,0.605800096062457
+test block,Kalman,vx,5,0.583592912786601
+test block,Kalman,vx,6,0.5577096366095301
+test block,Kalman,vx,7,0.5285760409445357
+test block,Kalman,vx,8,0.49672989890167607
+test block,Kalman,vx,9,0.462613250890018
+test block,Kalman,vx,10,0.4266975906911873
+test block,Kalman,vx,11,0.38949792694883534
+test block,Kalman,vx,12,0.3514224542663069
+test block,Kalman,vx,13,0.3129175892173625
+test block,Kalman,vx,14,0.27446093989545167
+test block,Kalman,vx,15,0.23650360539431095
+test block,Kalman,vx,16,0.19934589070445816
+test block,Kalman,vx,17,0.1633619437407583
+test block,Kalman,vx,18,0.12887220184746503
+test block,Kalman,vx,19,0.09618606011252373
+test block,Kalman,vx,20,0.0656344924714376
+test block,Kalman,vx,21,0.03741898975247902
+test block,Kalman,vx,22,0.011733870380362704
+test block,Kalman,vx,23,-0.011334316439770637
+test block,Kalman,vx,24,-0.03170998053748047
+test block,Kalman,vx,25,-0.049298002977489645
+test block,Kalman,vy,-25,0.26276975326437746
+test block,Kalman,vy,-24,0.2760549959983909
+test block,Kalman,vy,-23,0.2900547112810779
+test block,Kalman,vy,-22,0.3048332085047416
+test block,Kalman,vy,-21,0.3204627443173873
+test block,Kalman,vy,-20,0.33706653966659816
+test block,Kalman,vy,-19,0.3547273758241668
+test block,Kalman,vy,-18,0.3735476259813639
+test block,Kalman,vy,-17,0.3936382195957868
+test block,Kalman,vy,-16,0.4149895611401095
+test block,Kalman,vy,-15,0.43748683411399253
+test block,Kalman,vy,-14,0.4609861340075088
+test block,Kalman,vy,-13,0.48523645375947083
+test block,Kalman,vy,-12,0.5099881218472888
+test block,Kalman,vy,-11,0.5349357704992749
+test block,Kalman,vy,-10,0.5597961419159614
+test block,Kalman,vy,-9,0.5842219553213063
+test block,Kalman,vy,-8,0.6077296727532124
+test block,Kalman,vy,-7,0.6298067551561789
+test block,Kalman,vy,-6,0.6499798978245737
+test block,Kalman,vy,-5,0.6676448726668888
+test block,Kalman,vy,-4,0.6821607166791611
+test block,Kalman,vy,-3,0.6929815147247148
+test block,Kalman,vy,-2,0.6996602126992557
+test block,Kalman,vy,-1,0.7019569483042377
+test block,Kalman,vy,0,0.6997215058223039
+test block,Kalman,vy,1,0.6940232755688465
+test block,Kalman,vy,2,0.6837502141687899
+test block,Kalman,vy,3,0.669312127555041
+test block,Kalman,vy,4,0.6510706456133045
+test block,Kalman,vy,5,0.6293800962488433
+test block,Kalman,vy,6,0.6045253665189138
+test block,Kalman,vy,7,0.5767664578056457
+test block,Kalman,vy,8,0.5463231382516995
+test block,Kalman,vy,9,0.5134256741894782
+test block,Kalman,vy,10,0.478336249230206
+test block,Kalman,vy,11,0.44130895629800043
+test block,Kalman,vy,12,0.4026706762527339
+test block,Kalman,vy,13,0.36292053762152987
+test block,Kalman,vy,14,0.32251411723869733
+test block,Kalman,vy,15,0.28193927320898976
+test block,Kalman,vy,16,0.24165736556838996
+test block,Kalman,vy,17,0.20214970604477392
+test block,Kalman,vy,18,0.16388297208513025
+test block,Kalman,vy,19,0.12735768591728552
+test block,Kalman,vy,20,0.09294956164213078
+test block,Kalman,vy,21,0.060994510736191936
+test block,Kalman,vy,22,0.0317218183525692
+test block,Kalman,vy,23,0.0053781513345927
+test block,Kalman,vy,24,-0.017848516694130727
+test block,Kalman,vy,25,-0.037842264986286026
+test block,GRU,vx,-25,0.16540781940664329
+test block,GRU,vx,-24,0.17897343274669006
+test block,GRU,vx,-23,0.19402531110779692
+test block,GRU,vx,-22,0.21073722308401038
+test block,GRU,vx,-21,0.22935920560005435
+test block,GRU,vx,-20,0.2500832205456782
+test block,GRU,vx,-19,0.27308867444836127
+test block,GRU,vx,-18,0.2984891591381385
+test block,GRU,vx,-17,0.326407174611588
+test block,GRU,vx,-16,0.35689918350627275
+test block,GRU,vx,-15,0.3899386815464858
+test block,GRU,vx,-14,0.4254163201197711
+test block,GRU,vx,-13,0.4630985153208467
+test block,GRU,vx,-12,0.5026399279296965
+test block,GRU,vx,-11,0.5436142019872092
+test block,GRU,vx,-10,0.5854769496170362
+test block,GRU,vx,-9,0.6276023668892716
+test block,GRU,vx,-8,0.6692918538334117
+test block,GRU,vx,-7,0.7097596059216785
+test block,GRU,vx,-6,0.7481701761552638
+test block,GRU,vx,-5,0.7836358186760034
+test block,GRU,vx,-4,0.8152721814335345
+test block,GRU,vx,-3,0.842119343770378
+test block,GRU,vx,-2,0.8632589200046423
+test block,GRU,vx,-1,0.877906776742439
+test block,GRU,vx,0,0.8854378731514023
+test block,GRU,vx,1,0.8857803984017993
+test block,GRU,vx,2,0.8785753994858261
+test block,GRU,vx,3,0.8640875953064177
+test block,GRU,vx,4,0.8429115769405982
+test block,GRU,vx,5,0.815841408438031
+test block,GRU,vx,6,0.7838512622380474
+test block,GRU,vx,7,0.7479592057610568
+test block,GRU,vx,8,0.7091729953339343
+test block,GRU,vx,9,0.6684209475514026
+test block,GRU,vx,10,0.6265679778967206
+test block,GRU,vx,11,0.5843781431609807
+test block,GRU,vx,12,0.5425498663023716
+test block,GRU,vx,13,0.5016796096165596
+test block,GRU,vx,14,0.4622443016721823
+test block,GRU,vx,15,0.42463219176234723
+test block,GRU,vx,16,0.3891253210123363
+test block,GRU,vx,17,0.3558701440471782
+test block,GRU,vx,18,0.3249790390044408
+test block,GRU,vx,19,0.2964738047789972
+test block,GRU,vx,20,0.27034416859373417
+test block,GRU,vx,21,0.24651105670556941
+test block,GRU,vx,22,0.2248557481849677
+test block,GRU,vx,23,0.20524878504268776
+test block,GRU,vx,24,0.18751659331952272
+test block,GRU,vx,25,0.17152387512743472
+test block,GRU,vy,-25,0.16765376982449826
+test block,GRU,vy,-24,0.18192792923924042
+test block,GRU,vy,-23,0.19747961349714035
+test block,GRU,vy,-22,0.21435494839226213
+test block,GRU,vy,-21,0.23257646386581662
+test block,GRU,vy,-20,0.25226525127513544
+test block,GRU,vy,-19,0.2735194253405336
+test block,GRU,vy,-18,0.296464168288741
+test block,GRU,vy,-17,0.3212623156187574
+test block,GRU,vy,-16,0.34810868797229916
+test block,GRU,vy,-15,0.37716778848836124
+test block,GRU,vy,-14,0.40855768921370783
+test block,GRU,vy,-13,0.442316821460896
+test block,GRU,vy,-12,0.47839785995777484
+test block,GRU,vy,-11,0.5166641284435448
+test block,GRU,vy,-10,0.5567948087128063
+test block,GRU,vy,-9,0.5982907114141003
+test block,GRU,vy,-8,0.6404736955061316
+test block,GRU,vy,-7,0.6825214118293007
+test block,GRU,vy,-6,0.72342401325677
+test block,GRU,vy,-5,0.7620198063012789
+test block,GRU,vy,-4,0.7970408700085594
+test block,GRU,vy,-3,0.8272266264913692
+test block,GRU,vy,-2,0.8514084670733266
+test block,GRU,vy,-1,0.8685367215689791
+test block,GRU,vy,0,0.8777924913520649
+test block,GRU,vy,1,0.8789207930306547
+test block,GRU,vy,2,0.8716176562978056
+test block,GRU,vy,3,0.8562748803544269
+test block,GRU,vy,4,0.8336370472661032
+test block,GRU,vy,5,0.8046901948390801
+test block,GRU,vy,6,0.7705489966872967
+test block,GRU,vy,7,0.7323954380501283
+test block,GRU,vy,8,0.691422339957986
+test block,GRU,vy,9,0.6487246077471668
+test block,GRU,vy,10,0.6052740231980112
+test block,GRU,vy,11,0.5619480784371703
+test block,GRU,vy,12,0.5195049624302618
+test block,GRU,vy,13,0.47858916675641733
+test block,GRU,vy,14,0.4396835369057718
+test block,GRU,vy,15,0.40313116608305677
+test block,GRU,vy,16,0.3691248905773868
+test block,GRU,vy,17,0.33771211958812997
+test block,GRU,vy,18,0.3087839694812362
+test block,GRU,vy,19,0.28220672717813616
+test block,GRU,vy,20,0.25785912333984734
+test block,GRU,vy,21,0.23559623223615284
+test block,GRU,vy,22,0.21527804911304432
+test block,GRU,vy,23,0.19679487329747172
+test block,GRU,vy,24,0.1800026723112735
+test block,GRU,vy,25,0.16476090963414647
+test block,Transformer,vx,-25,0.16177962464742207
+test block,Transformer,vx,-24,0.1760948278031817
+test block,Transformer,vx,-23,0.19154433228841453
+test block,Transformer,vx,-22,0.2082985606331345
+test block,Transformer,vx,-21,0.22687838280678335
+test block,Transformer,vx,-20,0.24736367929133002
+test block,Transformer,vx,-19,0.2699223045956107
+test block,Transformer,vx,-18,0.2945925055165783
+test block,Transformer,vx,-17,0.3214498713015316
+test block,Transformer,vx,-16,0.3504306724200095
+test block,Transformer,vx,-15,0.3814894177665142
+test block,Transformer,vx,-14,0.4144931193579972
+test block,Transformer,vx,-13,0.4494102083090746
+test block,Transformer,vx,-12,0.48597939122598105
+test block,Transformer,vx,-11,0.5239332222550497
+test block,Transformer,vx,-10,0.5628023500672767
+test block,Transformer,vx,-9,0.6021881790449244
+test block,Transformer,vx,-8,0.6414144558532288
+test block,Transformer,vx,-7,0.6797095016130953
+test block,Transformer,vx,-6,0.7163533916882223
+test block,Transformer,vx,-5,0.7506186523969239
+test block,Transformer,vx,-4,0.7817161259706247
+test block,Transformer,vx,-3,0.8086010170700293
+test block,Transformer,vx,-2,0.8303658849221828
+test block,Transformer,vx,-1,0.846355241109323
+test block,Transformer,vx,0,0.8560869469030464
+test block,Transformer,vx,1,0.8595842795372366
+test block,Transformer,vx,2,0.8564719431881695
+test block,Transformer,vx,3,0.8471839765566003
+test block,Transformer,vx,4,0.832437301613154
+test block,Transformer,vx,5,0.8130303111506839
+test block,Transformer,vx,6,0.789745280779462
+test block,Transformer,vx,7,0.7633595734176828
+test block,Transformer,vx,8,0.7345174242542486
+test block,Transformer,vx,9,0.703840532921806
+test block,Transformer,vx,10,0.6718805842568666
+test block,Transformer,vx,11,0.6391604777654111
+test block,Transformer,vx,12,0.6060120841881658
+test block,Transformer,vx,13,0.5728157079018918
+test block,Transformer,vx,14,0.5398842852113928
+test block,Transformer,vx,15,0.507442675541001
+test block,Transformer,vx,16,0.4757428140162543
+test block,Transformer,vx,17,0.44494621366280773
+test block,Transformer,vx,18,0.41523379087782863
+test block,Transformer,vx,19,0.38668059919391534
+test block,Transformer,vx,20,0.35952149979035175
+test block,Transformer,vx,21,0.33392019075050233
+test block,Transformer,vx,22,0.30994983308904434
+test block,Transformer,vx,23,0.2876450880521092
+test block,Transformer,vx,24,0.26707687775454814
+test block,Transformer,vx,25,0.2481840107713847
+test block,Transformer,vy,-25,0.1614134448728293
+test block,Transformer,vy,-24,0.17388494421296646
+test block,Transformer,vy,-23,0.18751962547275658
+test block,Transformer,vy,-22,0.20266671938940156
+test block,Transformer,vy,-21,0.21950486302783395
+test block,Transformer,vy,-20,0.23835782528627897
+test block,Transformer,vy,-19,0.2590421042125307
+test block,Transformer,vy,-18,0.2815543662632277
+test block,Transformer,vy,-17,0.3058934175255803
+test block,Transformer,vy,-16,0.3323141962164361
+test block,Transformer,vy,-15,0.3609685227943201
+test block,Transformer,vy,-14,0.3919187626721994
+test block,Transformer,vy,-13,0.4252184221094767
+test block,Transformer,vy,-12,0.4606604777382334
+test block,Transformer,vy,-11,0.49798618089611824
+test block,Transformer,vy,-10,0.5368812233995073
+test block,Transformer,vy,-9,0.5768783913311077
+test block,Transformer,vy,-8,0.6173873584794286
+test block,Transformer,vy,-7,0.6577135040003872
+test block,Transformer,vy,-6,0.6968878461274828
+test block,Transformer,vy,-5,0.7338631250536628
+test block,Transformer,vy,-4,0.7675942365418629
+test block,Transformer,vy,-3,0.7970776801432968
+test block,Transformer,vy,-2,0.8215411088222453
+test block,Transformer,vy,-1,0.8401232283744765
+test block,Transformer,vy,0,0.8523532244566502
+test block,Transformer,vy,1,0.8580534197536668
+test block,Transformer,vy,2,0.8569013285378656
+test block,Transformer,vy,3,0.8493135628858746
+test block,Transformer,vy,4,0.8359265890035719
+test block,Transformer,vy,5,0.8172480098053988
+test block,Transformer,vy,6,0.7938270901995719
+test block,Transformer,vy,7,0.7661466932749819
+test block,Transformer,vy,8,0.7348604543603111
+test block,Transformer,vy,9,0.7006783931212887
+test block,Transformer,vy,10,0.664256962245704
+test block,Transformer,vy,11,0.626432668413466
+test block,Transformer,vy,12,0.5878601664133433
+test block,Transformer,vy,13,0.5492408351651296
+test block,Transformer,vy,14,0.5110667805656918
+test block,Transformer,vy,15,0.47378289650800437
+test block,Transformer,vy,16,0.4379078699298874
+test block,Transformer,vy,17,0.4036376096069561
+test block,Transformer,vy,18,0.37114190285962617
+test block,Transformer,vy,19,0.34065115741290836
+test block,Transformer,vy,20,0.3123712210586737
+test block,Transformer,vy,21,0.2862733617484262
+test block,Transformer,vy,22,0.26240105852718565
+test block,Transformer,vy,23,0.24075314258821034
+test block,Transformer,vy,24,0.2211634691119307
+test block,Transformer,vy,25,0.20352175160724495
+test block,GRU+dropout,vx,-25,0.17999101524613687
+test block,GRU+dropout,vx,-24,0.19398359511159127
+test block,GRU+dropout,vx,-23,0.20962276399130805
+test block,GRU+dropout,vx,-22,0.22704446912626725
+test block,GRU+dropout,vx,-21,0.24647233124328566
+test block,GRU+dropout,vx,-20,0.2679762049224501
+test block,GRU+dropout,vx,-19,0.29164294832171594
+test block,GRU+dropout,vx,-18,0.3175004970369665
+test block,GRU+dropout,vx,-17,0.3455958274508859
+test block,GRU+dropout,vx,-16,0.37591627086807305
+test block,GRU+dropout,vx,-15,0.4084102366997069
+test block,GRU+dropout,vx,-14,0.4429191754741703
+test block,GRU+dropout,vx,-13,0.4791912303932646
+test block,GRU+dropout,vx,-12,0.5169028010725795
+test block,GRU+dropout,vx,-11,0.5556644262464323
+test block,GRU+dropout,vx,-10,0.595014672653224
+test block,GRU+dropout,vx,-9,0.634467722795437
+test block,GRU+dropout,vx,-8,0.6734198860676672
+test block,GRU+dropout,vx,-7,0.7111924652711823
+test block,GRU+dropout,vx,-6,0.747032586782086
+test block,GRU+dropout,vx,-5,0.7801846030730835
+test block,GRU+dropout,vx,-4,0.8098451021018468
+test block,GRU+dropout,vx,-3,0.8351273358793104
+test block,GRU+dropout,vx,-2,0.8551463514477089
+test block,GRU+dropout,vx,-1,0.8692110160444357
+test block,GRU+dropout,vx,0,0.8767774804921299
+test block,GRU+dropout,vx,1,0.8778327854960933
+test block,GRU+dropout,vx,2,0.8720405668649003
+test block,GRU+dropout,vx,3,0.8596570776267823
+test block,GRU+dropout,vx,4,0.8411953792006386
+test block,GRU+dropout,vx,5,0.8173473468145565
+test block,GRU+dropout,vx,6,0.7889299342673158
+test block,GRU+dropout,vx,7,0.756792261184947
+test block,GRU+dropout,vx,8,0.7217346459077005
+test block,GRU+dropout,vx,9,0.684514117023531
+test block,GRU+dropout,vx,10,0.6458414142579578
+test block,GRU+dropout,vx,11,0.6063589431640335
+test block,GRU+dropout,vx,12,0.5666706238730164
+test block,GRU+dropout,vx,13,0.5273142771538528
+test block,GRU+dropout,vx,14,0.4887765834319012
+test block,GRU+dropout,vx,15,0.45144534885825616
+test block,GRU+dropout,vx,16,0.41564991966509013
+test block,GRU+dropout,vx,17,0.381641662647976
+test block,GRU+dropout,vx,18,0.3496464759823075
+test block,GRU+dropout,vx,19,0.3198058564300501
+test block,GRU+dropout,vx,20,0.2921673610790787
+test block,GRU+dropout,vx,21,0.26670680345458797
+test block,GRU+dropout,vx,22,0.24336168046589707
+test block,GRU+dropout,vx,23,0.2220396274076839
+test block,GRU+dropout,vx,24,0.20256719309932514
+test block,GRU+dropout,vx,25,0.18478505892210412
+test block,GRU+dropout,vy,-25,0.16863448917210347
+test block,GRU+dropout,vy,-24,0.18326910348682585
+test block,GRU+dropout,vy,-23,0.19929899175993443
+test block,GRU+dropout,vy,-22,0.2167881950362714
+test block,GRU+dropout,vy,-21,0.23573069291416018
+test block,GRU+dropout,vy,-20,0.2561935485412043
+test block,GRU+dropout,vy,-19,0.27820351297623086
+test block,GRU+dropout,vy,-18,0.3018508402108334
+test block,GRU+dropout,vy,-17,0.32732445667245247
+test block,GRU+dropout,vy,-16,0.35491269438364464
+test block,GRU+dropout,vy,-15,0.3848396214651327
+test block,GRU+dropout,vy,-14,0.4172699572637124
+test block,GRU+dropout,vy,-13,0.4522411569866377
+test block,GRU+dropout,vy,-12,0.48963146135676083
+test block,GRU+dropout,vy,-11,0.5291967407643484
+test block,GRU+dropout,vy,-10,0.5705009519479594
+test block,GRU+dropout,vy,-9,0.6129351716443316
+test block,GRU+dropout,vy,-8,0.6557355710081775
+test block,GRU+dropout,vy,-7,0.6980153197421849
+test block,GRU+dropout,vy,-6,0.7387072404710229
+test block,GRU+dropout,vy,-5,0.7766355557713982
+test block,GRU+dropout,vy,-4,0.8105310059132359
+test block,GRU+dropout,vy,-3,0.8390919248395651
+test block,GRU+dropout,vy,-2,0.86119343479374
+test block,GRU+dropout,vy,-1,0.8758673578379772
+test block,GRU+dropout,vy,0,0.8824048690212694
+test block,GRU+dropout,vy,1,0.8806204153516706
+test block,GRU+dropout,vy,2,0.8703812697326274
+test block,GRU+dropout,vy,3,0.8521868944567776
+test block,GRU+dropout,vy,4,0.8269044286345582
+test block,GRU+dropout,vy,5,0.7956226019784578
+test block,GRU+dropout,vy,6,0.759512818462776
+test block,GRU+dropout,vy,7,0.7197095902022008
+test block,GRU+dropout,vy,8,0.6773379374605542
+test block,GRU+dropout,vy,9,0.6333918065080196
+test block,GRU+dropout,vy,10,0.5887829308771579
+test block,GRU+dropout,vy,11,0.544395628282039
+test block,GRU+dropout,vy,12,0.5009614517900727
+test block,GRU+dropout,vy,13,0.45908779170171865
+test block,GRU+dropout,vy,14,0.4192443173236436
+test block,GRU+dropout,vy,15,0.3818203125405704
+test block,GRU+dropout,vy,16,0.34705417229233965
+test block,GRU+dropout,vy,17,0.31504197149799
+test block,GRU+dropout,vy,18,0.2857393553536385
+test block,GRU+dropout,vy,19,0.2590500413905741
+test block,GRU+dropout,vy,20,0.2348567529513143
+test block,GRU+dropout,vy,21,0.21300269474178596
+test block,GRU+dropout,vy,22,0.19335039440784776
+test block,GRU+dropout,vy,23,0.17572228923795746
+test block,GRU+dropout,vy,24,0.1599222279805814
+test block,GRU+dropout,vy,25,0.14579511066875167
+test block,Transformer+dropout,vx,-25,0.17254663556358246
+test block,Transformer+dropout,vx,-24,0.18504292942134543
+test block,Transformer+dropout,vx,-23,0.19859083406110872
+test block,Transformer+dropout,vx,-22,0.21343289266442084
+test block,Transformer+dropout,vx,-21,0.22990590309439649
+test block,Transformer+dropout,vx,-20,0.24804300636498114
+test block,Transformer+dropout,vx,-19,0.26801402384522854
+test block,Transformer+dropout,vx,-18,0.2899047790321916
+test block,Transformer+dropout,vx,-17,0.3138638925834448
+test block,Transformer+dropout,vx,-16,0.3398539223796318
+test block,Transformer+dropout,vx,-15,0.3678746976209569
+test block,Transformer+dropout,vx,-14,0.3978774416376771
+test block,Transformer+dropout,vx,-13,0.4300186081742181
+test block,Transformer+dropout,vx,-12,0.4640927421182063
+test block,Transformer+dropout,vx,-11,0.49989168386803995
+test block,Transformer+dropout,vx,-10,0.537117921944809
+test block,Transformer+dropout,vx,-9,0.5753337528403712
+test block,Transformer+dropout,vx,-8,0.6138633872106954
+test block,Transformer+dropout,vx,-7,0.6520353388481597
+test block,Transformer+dropout,vx,-6,0.6890029723105588
+test block,Transformer+dropout,vx,-5,0.7241267585899831
+test block,Transformer+dropout,vx,-4,0.7565969482622901
+test block,Transformer+dropout,vx,-3,0.7853959153742658
+test block,Transformer+dropout,vx,-2,0.8095793467392841
+test block,Transformer+dropout,vx,-1,0.8284755653050929
+test block,Transformer+dropout,vx,0,0.8416601107368817
+test block,Transformer+dropout,vx,1,0.8491350402190936
+test block,Transformer+dropout,vx,2,0.8503752085571417
+test block,Transformer+dropout,vx,3,0.845771158490939
+test block,Transformer+dropout,vx,4,0.8358535222687078
+test block,Transformer+dropout,vx,5,0.8211908193632997
+test block,Transformer+dropout,vx,6,0.8024138088166708
+test block,Transformer+dropout,vx,7,0.7801612444258045
+test block,Transformer+dropout,vx,8,0.7550053067548383
+test block,Transformer+dropout,vx,9,0.7274668544555025
+test block,Transformer+dropout,vx,10,0.6981154822953828
+test block,Transformer+dropout,vx,11,0.6674810093245446
+test block,Transformer+dropout,vx,12,0.635926687648999
+test block,Transformer+dropout,vx,13,0.6039840978878251
+test block,Transformer+dropout,vx,14,0.5719178192703225
+test block,Transformer+dropout,vx,15,0.5399030335383456
+test block,Transformer+dropout,vx,16,0.5083039633701131
+test block,Transformer+dropout,vx,17,0.4773496992812962
+test block,Transformer+dropout,vx,18,0.4473322619473194
+test block,Transformer+dropout,vx,19,0.4184758502712218
+test block,Transformer+dropout,vx,20,0.3908916358588188
+test block,Transformer+dropout,vx,21,0.3647170373698882
+test block,Transformer+dropout,vx,22,0.33998904354886356
+test block,Transformer+dropout,vx,23,0.31678678153776973
+test block,Transformer+dropout,vx,24,0.2951045106438193
+test block,Transformer+dropout,vx,25,0.27481002645897173
+test block,Transformer+dropout,vy,-25,0.15633313597389367
+test block,Transformer+dropout,vy,-24,0.16846614272186505
+test block,Transformer+dropout,vy,-23,0.18173601198856043
+test block,Transformer+dropout,vy,-22,0.19653012643839543
+test block,Transformer+dropout,vy,-21,0.21294584293339605
+test block,Transformer+dropout,vy,-20,0.23127616149495678
+test block,Transformer+dropout,vy,-19,0.2513002400508414
+test block,Transformer+dropout,vy,-18,0.2730388527254129
+test block,Transformer+dropout,vy,-17,0.2964952584962533
+test block,Transformer+dropout,vy,-16,0.32199876501908997
+test block,Transformer+dropout,vy,-15,0.3497248978497044
+test block,Transformer+dropout,vy,-14,0.3797818563868468
+test block,Transformer+dropout,vy,-13,0.41233454030455724
+test block,Transformer+dropout,vy,-12,0.44729758549616144
+test block,Transformer+dropout,vy,-11,0.48464958381482975
+test block,Transformer+dropout,vy,-10,0.5240709049378873
+test block,Transformer+dropout,vy,-9,0.5650373140957312
+test block,Transformer+dropout,vy,-8,0.6066993946221346
+test block,Transformer+dropout,vy,-7,0.6482886090123712
+test block,Transformer+dropout,vy,-6,0.6888396682020005
+test block,Transformer+dropout,vy,-5,0.7274411561030926
+test block,Transformer+dropout,vy,-4,0.7630170870623848
+test block,Transformer+dropout,vy,-3,0.7945033318589148
+test block,Transformer+dropout,vy,-2,0.8209662823449664
+test block,Transformer+dropout,vy,-1,0.8414332809361392
+test block,Transformer+dropout,vy,0,0.8554566968488333
+test block,Transformer+dropout,vy,1,0.8629068099074173
+test block,Transformer+dropout,vy,2,0.8635618265407109
+test block,Transformer+dropout,vy,3,0.8577608771485649
+test block,Transformer+dropout,vy,4,0.8460572298447016
+test block,Transformer+dropout,vy,5,0.8289034011201813
+test block,Transformer+dropout,vy,6,0.8068602927285589
+test block,Transformer+dropout,vy,7,0.7805356219719181
+test block,Transformer+dropout,vy,8,0.7506074219821615
+test block,Transformer+dropout,vy,9,0.7176624077973387
+test block,Transformer+dropout,vy,10,0.6822752959740359
+test block,Transformer+dropout,vy,11,0.6452417498818248
+test block,Transformer+dropout,vy,12,0.6071131244233382
+test block,Transformer+dropout,vy,13,0.5684529349339194
+test block,Transformer+dropout,vy,14,0.5296566914532465
+test block,Transformer+dropout,vy,15,0.49127427809153523
+test block,Transformer+dropout,vy,16,0.45391230963442897
+test block,Transformer+dropout,vy,17,0.41791174001315057
+test block,Transformer+dropout,vy,18,0.38353518062365294
+test block,Transformer+dropout,vy,19,0.3510904800189512
+test block,Transformer+dropout,vy,20,0.320884849457393
+test block,Transformer+dropout,vy,21,0.2930813184689188
+test block,Transformer+dropout,vy,22,0.2677086640169616
+test block,Transformer+dropout,vy,23,0.24480238339232346
+test block,Transformer+dropout,vy,24,0.22414316321759134
+test block,Transformer+dropout,vy,25,0.2055539951482659
+"test block, rule 13 (92 units)",Wiener,vx,-25,0.3400476349019809
+"test block, rule 13 (92 units)",Wiener,vx,-24,0.3505003514831469
+"test block, rule 13 (92 units)",Wiener,vx,-23,0.36162603509957697
+"test block, rule 13 (92 units)",Wiener,vx,-22,0.3735163007900039
+"test block, rule 13 (92 units)",Wiener,vx,-21,0.38628652836119387
+"test block, rule 13 (92 units)",Wiener,vx,-20,0.39999805456764265
+"test block, rule 13 (92 units)",Wiener,vx,-19,0.41477865942919223
+"test block, rule 13 (92 units)",Wiener,vx,-18,0.4306312774043251
+"test block, rule 13 (92 units)",Wiener,vx,-17,0.4475571913594669
+"test block, rule 13 (92 units)",Wiener,vx,-16,0.4655875984816236
+"test block, rule 13 (92 units)",Wiener,vx,-15,0.4846768990516084
+"test block, rule 13 (92 units)",Wiener,vx,-14,0.504788634099492
+"test block, rule 13 (92 units)",Wiener,vx,-13,0.5257986315769474
+"test block, rule 13 (92 units)",Wiener,vx,-12,0.5474990846621657
+"test block, rule 13 (92 units)",Wiener,vx,-11,0.5697142745364563
+"test block, rule 13 (92 units)",Wiener,vx,-10,0.5921855544384043
+"test block, rule 13 (92 units)",Wiener,vx,-9,0.6146499927760101
+"test block, rule 13 (92 units)",Wiener,vx,-8,0.63680686240424
+"test block, rule 13 (92 units)",Wiener,vx,-7,0.6582144507287035
+"test block, rule 13 (92 units)",Wiener,vx,-6,0.6783801856032424
+"test block, rule 13 (92 units)",Wiener,vx,-5,0.6968406205947932
+"test block, rule 13 (92 units)",Wiener,vx,-4,0.7132047207542255
+"test block, rule 13 (92 units)",Wiener,vx,-3,0.7269926592469537
+"test block, rule 13 (92 units)",Wiener,vx,-2,0.7377631973911823
+"test block, rule 13 (92 units)",Wiener,vx,-1,0.7451373685400179
+"test block, rule 13 (92 units)",Wiener,vx,0,0.7488122211212037
+"test block, rule 13 (92 units)",Wiener,vx,1,0.7493920706845936
+"test block, rule 13 (92 units)",Wiener,vx,2,0.7459113024063672
+"test block, rule 13 (92 units)",Wiener,vx,3,0.7384938483296305
+"test block, rule 13 (92 units)",Wiener,vx,4,0.7273717031181145
+"test block, rule 13 (92 units)",Wiener,vx,5,0.7128354104113365
+"test block, rule 13 (92 units)",Wiener,vx,6,0.695300612348109
+"test block, rule 13 (92 units)",Wiener,vx,7,0.6752447550652979
+"test block, rule 13 (92 units)",Wiener,vx,8,0.6531312914461099
+"test block, rule 13 (92 units)",Wiener,vx,9,0.6294046768353548
+"test block, rule 13 (92 units)",Wiener,vx,10,0.6044559104995866
+"test block, rule 13 (92 units)",Wiener,vx,11,0.5786764736710279
+"test block, rule 13 (92 units)",Wiener,vx,12,0.5524477301784004
+"test block, rule 13 (92 units)",Wiener,vx,13,0.5261207068140615
+"test block, rule 13 (92 units)",Wiener,vx,14,0.4999880873707888
+"test block, rule 13 (92 units)",Wiener,vx,15,0.4742803955515474
+"test block, rule 13 (92 units)",Wiener,vx,16,0.4491643225981017
+"test block, rule 13 (92 units)",Wiener,vx,17,0.4247785719544513
+"test block, rule 13 (92 units)",Wiener,vx,18,0.401262108993892
+"test block, rule 13 (92 units)",Wiener,vx,19,0.37868525860438784
+"test block, rule 13 (92 units)",Wiener,vx,20,0.3571570818150517
+"test block, rule 13 (92 units)",Wiener,vx,21,0.3367506848882332
+"test block, rule 13 (92 units)",Wiener,vx,22,0.317475079707011
+"test block, rule 13 (92 units)",Wiener,vx,23,0.29929366904353427
+"test block, rule 13 (92 units)",Wiener,vx,24,0.2821411176292206
+"test block, rule 13 (92 units)",Wiener,vx,25,0.2659967099853689
+"test block, rule 13 (92 units)",Wiener,vy,-25,0.2738940101152029
+"test block, rule 13 (92 units)",Wiener,vy,-24,0.2873458699975026
+"test block, rule 13 (92 units)",Wiener,vy,-23,0.3017502939667062
+"test block, rule 13 (92 units)",Wiener,vy,-22,0.31727486526144866
+"test block, rule 13 (92 units)",Wiener,vy,-21,0.33403689032236106
+"test block, rule 13 (92 units)",Wiener,vy,-20,0.35219300222122335
+"test block, rule 13 (92 units)",Wiener,vy,-19,0.3718012908129864
+"test block, rule 13 (92 units)",Wiener,vy,-18,0.3928740327572231
+"test block, rule 13 (92 units)",Wiener,vy,-17,0.41546008281418895
+"test block, rule 13 (92 units)",Wiener,vy,-16,0.43957427991354175
+"test block, rule 13 (92 units)",Wiener,vy,-15,0.46505264592296786
+"test block, rule 13 (92 units)",Wiener,vy,-14,0.49165832165607226
+"test block, rule 13 (92 units)",Wiener,vy,-13,0.5191012735746858
+"test block, rule 13 (92 units)",Wiener,vy,-12,0.5471002362209617
+"test block, rule 13 (92 units)",Wiener,vy,-11,0.5753788990688534
+"test block, rule 13 (92 units)",Wiener,vy,-10,0.6035633050470445
+"test block, rule 13 (92 units)",Wiener,vy,-9,0.6312415889637191
+"test block, rule 13 (92 units)",Wiener,vy,-8,0.6580058444968797
+"test block, rule 13 (92 units)",Wiener,vy,-7,0.6833449452857246
+"test block, rule 13 (92 units)",Wiener,vy,-6,0.706727895859455
+"test block, rule 13 (92 units)",Wiener,vy,-5,0.7276912539266036
+"test block, rule 13 (92 units)",Wiener,vy,-4,0.7457492928924224
+"test block, rule 13 (92 units)",Wiener,vy,-3,0.760472953960092
+"test block, rule 13 (92 units)",Wiener,vy,-2,0.7715216462681366
+"test block, rule 13 (92 units)",Wiener,vy,-1,0.7787305435514703
+"test block, rule 13 (92 units)",Wiener,vy,0,0.782004195242736
+"test block, rule 13 (92 units)",Wiener,vy,1,0.7821257035899604
+"test block, rule 13 (92 units)",Wiener,vy,2,0.7782821794606557
+"test block, rule 13 (92 units)",Wiener,vy,3,0.7706629364175537
+"test block, rule 13 (92 units)",Wiener,vy,4,0.7595122294842249
+"test block, rule 13 (92 units)",Wiener,vy,5,0.7451367610547344
+"test block, rule 13 (92 units)",Wiener,vy,6,0.7278194235549083
+"test block, rule 13 (92 units)",Wiener,vy,7,0.707883009006042
+"test block, rule 13 (92 units)",Wiener,vy,8,0.6856618139001388
+"test block, rule 13 (92 units)",Wiener,vy,9,0.6614860097374023
+"test block, rule 13 (92 units)",Wiener,vy,10,0.6357546045740474
+"test block, rule 13 (92 units)",Wiener,vy,11,0.608885516540646
+"test block, rule 13 (92 units)",Wiener,vy,12,0.5812648902967039
+"test block, rule 13 (92 units)",Wiener,vy,13,0.55323827908552
+"test block, rule 13 (92 units)",Wiener,vy,14,0.5250433706372746
+"test block, rule 13 (92 units)",Wiener,vy,15,0.49685254671470774
+"test block, rule 13 (92 units)",Wiener,vy,16,0.4688949858113346
+"test block, rule 13 (92 units)",Wiener,vy,17,0.44134851286854476
+"test block, rule 13 (92 units)",Wiener,vy,18,0.4142753061801084
+"test block, rule 13 (92 units)",Wiener,vy,19,0.3877090428066377
+"test block, rule 13 (92 units)",Wiener,vy,20,0.361758422004564
+"test block, rule 13 (92 units)",Wiener,vy,21,0.3365858982429508
+"test block, rule 13 (92 units)",Wiener,vy,22,0.3123386713436063
+"test block, rule 13 (92 units)",Wiener,vy,23,0.28919377916217504
+"test block, rule 13 (92 units)",Wiener,vy,24,0.26727061599197144
+"test block, rule 13 (92 units)",Wiener,vy,25,0.24661836272253135
+"test block, rule 13 (92 units)",Kalman,vx,-25,0.30623279390845703
+"test block, rule 13 (92 units)",Kalman,vx,-24,0.3134153253444265
+"test block, rule 13 (92 units)",Kalman,vx,-23,0.32160490059588187
+"test block, rule 13 (92 units)",Kalman,vx,-22,0.33089353510916975
+"test block, rule 13 (92 units)",Kalman,vx,-21,0.34133337550298865
+"test block, rule 13 (92 units)",Kalman,vx,-20,0.3529687900209297
+"test block, rule 13 (92 units)",Kalman,vx,-19,0.3658629424080115
+"test block, rule 13 (92 units)",Kalman,vx,-18,0.3799941881527383
+"test block, rule 13 (92 units)",Kalman,vx,-17,0.3953530498347014
+"test block, rule 13 (92 units)",Kalman,vx,-16,0.41191231728068617
+"test block, rule 13 (92 units)",Kalman,vx,-15,0.42964066051054123
+"test block, rule 13 (92 units)",Kalman,vx,-14,0.44842921791695894
+"test block, rule 13 (92 units)",Kalman,vx,-13,0.46812935919788656
+"test block, rule 13 (92 units)",Kalman,vx,-12,0.4885173488202378
+"test block, rule 13 (92 units)",Kalman,vx,-11,0.5093577841598468
+"test block, rule 13 (92 units)",Kalman,vx,-10,0.5302978299437939
+"test block, rule 13 (92 units)",Kalman,vx,-9,0.5509459618248194
+"test block, rule 13 (92 units)",Kalman,vx,-8,0.5709079021153368
+"test block, rule 13 (92 units)",Kalman,vx,-7,0.5897520721358245
+"test block, rule 13 (92 units)",Kalman,vx,-6,0.6070331821597604
+"test block, rule 13 (92 units)",Kalman,vx,-5,0.6222876986217257
+"test block, rule 13 (92 units)",Kalman,vx,-4,0.6350157073012697
+"test block, rule 13 (92 units)",Kalman,vx,-3,0.6447229406771745
+"test block, rule 13 (92 units)",Kalman,vx,-2,0.6510408699081656
+"test block, rule 13 (92 units)",Kalman,vx,-1,0.6535648330583793
+"test block, rule 13 (92 units)",Kalman,vx,0,0.6519489860931229
+"test block, rule 13 (92 units)",Kalman,vx,1,0.6472295101094503
+"test block, rule 13 (92 units)",Kalman,vx,2,0.6379190857696008
+"test block, rule 13 (92 units)",Kalman,vx,3,0.6240526577817994
+"test block, rule 13 (92 units)",Kalman,vx,4,0.6058389592414587
+"test block, rule 13 (92 units)",Kalman,vx,5,0.5835918543273089
+"test block, rule 13 (92 units)",Kalman,vx,6,0.5576645522583249
+"test block, rule 13 (92 units)",Kalman,vx,7,0.5284865609691344
+"test block, rule 13 (92 units)",Kalman,vx,8,0.4966001168131397
+"test block, rule 13 (92 units)",Kalman,vx,9,0.4624519274529428
+"test block, rule 13 (92 units)",Kalman,vx,10,0.42651697734619737
+"test block, rule 13 (92 units)",Kalman,vx,11,0.38931189909719566
+"test block, rule 13 (92 units)",Kalman,vx,12,0.35124741190608805
+"test block, rule 13 (92 units)",Kalman,vx,13,0.3127714405248623
+"test block, rule 13 (92 units)",Kalman,vx,14,0.2743609548824654
+"test block, rule 13 (92 units)",Kalman,vx,15,0.23646405815685517
+"test block, rule 13 (92 units)",Kalman,vx,16,0.19937990017211613
+"test block, rule 13 (92 units)",Kalman,vx,17,0.16348252484919024
+"test block, rule 13 (92 units)",Kalman,vx,18,0.12909134486285537
+"test block, rule 13 (92 units)",Kalman,vx,19,0.09651389810307555
+"test block, rule 13 (92 units)",Kalman,vx,20,0.06608068995882495
+"test block, rule 13 (92 units)",Kalman,vx,21,0.037991372875563686
+"test block, rule 13 (92 units)",Kalman,vx,22,0.01244351298123151
+"test block, rule 13 (92 units)",Kalman,vx,23,-0.010474026086440614
+"test block, rule 13 (92 units)",Kalman,vx,24,-0.030685840856196783
+"test block, rule 13 (92 units)",Kalman,vx,25,-0.04809766979480903
+"test block, rule 13 (92 units)",Kalman,vy,-25,0.26152039950357714
+"test block, rule 13 (92 units)",Kalman,vy,-24,0.2750955919417405
+"test block, rule 13 (92 units)",Kalman,vy,-23,0.28934275029232176
+"test block, rule 13 (92 units)",Kalman,vy,-22,0.3043295137208578
+"test block, rule 13 (92 units)",Kalman,vy,-21,0.3201347476629045
+"test block, rule 13 (92 units)",Kalman,vy,-20,0.33688558755095466
+"test block, rule 13 (92 units)",Kalman,vy,-19,0.3546755087499442
+"test block, rule 13 (92 units)",Kalman,vy,-18,0.37361158922412363
+"test block, rule 13 (92 units)",Kalman,vy,-17,0.39381090961381804
+"test block, rule 13 (92 units)",Kalman,vy,-16,0.41526976385839476
+"test block, rule 13 (92 units)",Kalman,vy,-15,0.43786960550674003
+"test block, rule 13 (92 units)",Kalman,vy,-14,0.46146640144604795
+"test block, rule 13 (92 units)",Kalman,vy,-13,0.4858008887729208
+"test block, rule 13 (92 units)",Kalman,vy,-12,0.5106218216476944
+"test block, rule 13 (92 units)",Kalman,vy,-11,0.5356228176555392
+"test block, rule 13 (92 units)",Kalman,vy,-10,0.5605189600088567
+"test block, rule 13 (92 units)",Kalman,vy,-9,0.5849616807971184
+"test block, rule 13 (92 units)",Kalman,vy,-8,0.6084653896080746
+"test block, rule 13 (92 units)",Kalman,vy,-7,0.6305226024983954
+"test block, rule 13 (92 units)",Kalman,vy,-6,0.6506624837252449
+"test block, rule 13 (92 units)",Kalman,vy,-5,0.6682860413193338
+"test block, rule 13 (92 units)",Kalman,vy,-4,0.682752961077591
+"test block, rule 13 (92 units)",Kalman,vy,-3,0.6935183433933216
+"test block, rule 13 (92 units)",Kalman,vy,-2,0.7001262719860133
+"test block, rule 13 (92 units)",Kalman,vy,-1,0.7023320881178833
+"test block, rule 13 (92 units)",Kalman,vy,0,0.6999814562517115
+"test block, rule 13 (92 units)",Kalman,vy,1,0.6941669664472202
+"test block, rule 13 (92 units)",Kalman,vy,2,0.6837688516095687
+"test block, rule 13 (92 units)",Kalman,vy,3,0.6692070057902337
+"test block, rule 13 (92 units)",Kalman,vy,4,0.6508471066442961
+"test block, rule 13 (92 units)",Kalman,vy,5,0.6290428657250077
+"test block, rule 13 (92 units)",Kalman,vy,6,0.6040830754659069
+"test block, rule 13 (92 units)",Kalman,vy,7,0.5762291419671067
+"test block, rule 13 (92 units)",Kalman,vy,8,0.5457016673707659
+"test block, rule 13 (92 units)",Kalman,vy,9,0.5127352069345509
+"test block, rule 13 (92 units)",Kalman,vy,10,0.47759423690828434
+"test block, rule 13 (92 units)",Kalman,vy,11,0.4405392283729219
+"test block, rule 13 (92 units)",Kalman,vy,12,0.401902943032979
+"test block, rule 13 (92 units)",Kalman,vy,13,0.3621888194567725
+"test block, rule 13 (92 units)",Kalman,vy,14,0.3218552147957796
+"test block, rule 13 (92 units)",Kalman,vy,15,0.28138807732354054
+"test block, rule 13 (92 units)",Kalman,vy,16,0.24123895127971487
+"test block, rule 13 (92 units)",Kalman,vy,17,0.20187838625412807
+"test block, rule 13 (92 units)",Kalman,vy,18,0.16375996496301226
+"test block, rule 13 (92 units)",Kalman,vy,19,0.12737329647405174
+"test block, rule 13 (92 units)",Kalman,vy,20,0.09308669684263571
+"test block, rule 13 (92 units)",Kalman,vy,21,0.061233031204533744
+"test block, rule 13 (92 units)",Kalman,vy,22,0.03204012606942363
+"test block, rule 13 (92 units)",Kalman,vy,23,0.005759524860370443
+"test block, rule 13 (92 units)",Kalman,vy,24,-0.01742035333897067
+"test block, rule 13 (92 units)",Kalman,vy,25,-0.03738119222908882
+"test block, rule 13 (92 units)",GRU,vx,-25,0.16839496140446092
+"test block, rule 13 (92 units)",GRU,vx,-24,0.18187355319925716
+"test block, rule 13 (92 units)",GRU,vx,-23,0.1968637603219196
+"test block, rule 13 (92 units)",GRU,vx,-22,0.213523475035272
+"test block, rule 13 (92 units)",GRU,vx,-21,0.23208883381699347
+"test block, rule 13 (92 units)",GRU,vx,-20,0.2527074932326622
+"test block, rule 13 (92 units)",GRU,vx,-19,0.2755340420450333
+"test block, rule 13 (92 units)",GRU,vx,-18,0.30066211358364386
+"test block, rule 13 (92 units)",GRU,vx,-17,0.32821233071330463
+"test block, rule 13 (92 units)",GRU,vx,-16,0.35823004502844585
+"test block, rule 13 (92 units)",GRU,vx,-15,0.39067996008456496
+"test block, rule 13 (92 units)",GRU,vx,-14,0.4254569446446137
+"test block, rule 13 (92 units)",GRU,vx,-13,0.4623503977002798
+"test block, rule 13 (92 units)",GRU,vx,-12,0.5010435325364911
+"test block, rule 13 (92 units)",GRU,vx,-11,0.5411428204059969
+"test block, rule 13 (92 units)",GRU,vx,-10,0.5821451281576268
+"test block, rule 13 (92 units)",GRU,vx,-9,0.6234892792177892
+"test block, rule 13 (92 units)",GRU,vx,-8,0.6645210832185613
+"test block, rule 13 (92 units)",GRU,vx,-7,0.7044958494081232
+"test block, rule 13 (92 units)",GRU,vx,-6,0.7426004028665834
+"test block, rule 13 (92 units)",GRU,vx,-5,0.7779679408141005
+"test block, rule 13 (92 units)",GRU,vx,-4,0.8097328678010165
+"test block, rule 13 (92 units)",GRU,vx,-3,0.8369603416094741
+"test block, rule 13 (92 units)",GRU,vx,-2,0.8587300129002099
+"test block, rule 13 (92 units)",GRU,vx,-1,0.8742802167064362
+"test block, rule 13 (92 units)",GRU,vx,0,0.8830128458199406
+"test block, rule 13 (92 units)",GRU,vx,1,0.884922578332969
+"test block, rule 13 (92 units)",GRU,vx,2,0.8796172592201659
+"test block, rule 13 (92 units)",GRU,vx,3,0.8673634774774881
+"test block, rule 13 (92 units)",GRU,vx,4,0.8487167223445894
+"test block, rule 13 (92 units)",GRU,vx,5,0.8244134492836268
+"test block, rule 13 (92 units)",GRU,vx,6,0.7953408624224373
+"test block, rule 13 (92 units)",GRU,vx,7,0.7624070038947659
+"test block, rule 13 (92 units)",GRU,vx,8,0.7265314398670684
+"test block, rule 13 (92 units)",GRU,vx,9,0.688541315010012
+"test block, rule 13 (92 units)",GRU,vx,10,0.6492325204378492
+"test block, rule 13 (92 units)",GRU,vx,11,0.6092897093534255
+"test block, rule 13 (92 units)",GRU,vx,12,0.5693251216532527
+"test block, rule 13 (92 units)",GRU,vx,13,0.5298907143799293
+"test block, rule 13 (92 units)",GRU,vx,14,0.49143795733930445
+"test block, rule 13 (92 units)",GRU,vx,15,0.45434706482218556
+"test block, rule 13 (92 units)",GRU,vx,16,0.4189141722531639
+"test block, rule 13 (92 units)",GRU,vx,17,0.3853422935702754
+"test block, rule 13 (92 units)",GRU,vx,18,0.3537850424139423
+"test block, rule 13 (92 units)",GRU,vx,19,0.3243445594841664
+"test block, rule 13 (92 units)",GRU,vx,20,0.29706519208882964
+"test block, rule 13 (92 units)",GRU,vx,21,0.27192941861465264
+"test block, rule 13 (92 units)",GRU,vx,22,0.2488841431296458
+"test block, rule 13 (92 units)",GRU,vx,23,0.22783753462941397
+"test block, rule 13 (92 units)",GRU,vx,24,0.20864075995173312
+"test block, rule 13 (92 units)",GRU,vx,25,0.19116581717215622
+"test block, rule 13 (92 units)",GRU,vy,-25,0.16830964307954757
+"test block, rule 13 (92 units)",GRU,vy,-24,0.18237739195291042
+"test block, rule 13 (92 units)",GRU,vy,-23,0.19772378170284954
+"test block, rule 13 (92 units)",GRU,vy,-22,0.2144249752231154
+"test block, rule 13 (92 units)",GRU,vy,-21,0.23252869257670755
+"test block, rule 13 (92 units)",GRU,vy,-20,0.2521454190819178
+"test block, rule 13 (92 units)",GRU,vy,-19,0.27336045447441687
+"test block, rule 13 (92 units)",GRU,vy,-18,0.29628987078100294
+"test block, rule 13 (92 units)",GRU,vy,-17,0.3211214022683194
+"test block, rule 13 (92 units)",GRU,vy,-16,0.34808457183431407
+"test block, rule 13 (92 units)",GRU,vy,-15,0.37736471086625706
+"test block, rule 13 (92 units)",GRU,vy,-14,0.40906515736654836
+"test block, rule 13 (92 units)",GRU,vy,-13,0.44320897730044406
+"test block, rule 13 (92 units)",GRU,vy,-12,0.47974657319373454
+"test block, rule 13 (92 units)",GRU,vy,-11,0.5185371341116201
+"test block, rule 13 (92 units)",GRU,vy,-10,0.559229336470171
+"test block, rule 13 (92 units)",GRU,vy,-9,0.6012804072511478
+"test block, rule 13 (92 units)",GRU,vy,-8,0.6439799920147097
+"test block, rule 13 (92 units)",GRU,vy,-7,0.6864457888535487
+"test block, rule 13 (92 units)",GRU,vy,-6,0.7276212184370522
+"test block, rule 13 (92 units)",GRU,vy,-5,0.766330876863238
+"test block, rule 13 (92 units)",GRU,vy,-4,0.8013181324048965
+"test block, rule 13 (92 units)",GRU,vy,-3,0.8313298916383338
+"test block, rule 13 (92 units)",GRU,vy,-2,0.85521559914123
+"test block, rule 13 (92 units)",GRU,vy,-1,0.871968189065482
+"test block, rule 13 (92 units)",GRU,vy,0,0.8808399634124511
+"test block, rule 13 (92 units)",GRU,vy,1,0.8816820426080623
+"test block, rule 13 (92 units)",GRU,vy,2,0.8742104284278976
+"test block, rule 13 (92 units)",GRU,vy,3,0.8588619799697301
+"test block, rule 13 (92 units)",GRU,vy,4,0.8364504181412172
+"test block, rule 13 (92 units)",GRU,vy,5,0.8080098488413263
+"test block, rule 13 (92 units)",GRU,vy,6,0.7746778026856848
+"test block, rule 13 (92 units)",GRU,vy,7,0.7375767514489903
+"test block, rule 13 (92 units)",GRU,vy,8,0.697791928131364
+"test block, rule 13 (92 units)",GRU,vy,9,0.656322933972848
+"test block, rule 13 (92 units)",GRU,vy,10,0.6140449647537244
+"test block, rule 13 (92 units)",GRU,vy,11,0.57173597805504
+"test block, rule 13 (92 units)",GRU,vy,12,0.5300758345379393
+"test block, rule 13 (92 units)",GRU,vy,13,0.48965084765668393
+"test block, rule 13 (92 units)",GRU,vy,14,0.450916371642949
+"test block, rule 13 (92 units)",GRU,vy,15,0.4142143312726093
+"test block, rule 13 (92 units)",GRU,vy,16,0.3797813864830941
+"test block, rule 13 (92 units)",GRU,vy,17,0.34771435785936333
+"test block, rule 13 (92 units)",GRU,vy,18,0.31797031750559945
+"test block, rule 13 (92 units)",GRU,vy,19,0.2904630840657453
+"test block, rule 13 (92 units)",GRU,vy,20,0.26513181176188205
+"test block, rule 13 (92 units)",GRU,vy,21,0.24188544579579396
+"test block, rule 13 (92 units)",GRU,vy,22,0.22062832553653244
+"test block, rule 13 (92 units)",GRU,vy,23,0.20126586499335283
+"test block, rule 13 (92 units)",GRU,vy,24,0.18366017304105853
+"test block, rule 13 (92 units)",GRU,vy,25,0.1676737444035366
+"test block, rule 13 (92 units)",GRU+dropout,vx,-25,0.17425738079640068
+"test block, rule 13 (92 units)",GRU+dropout,vx,-24,0.18833891423946722
+"test block, rule 13 (92 units)",GRU+dropout,vx,-23,0.2041531367884648
+"test block, rule 13 (92 units)",GRU+dropout,vx,-22,0.2218540431656618
+"test block, rule 13 (92 units)",GRU+dropout,vx,-21,0.24166926492426918
+"test block, rule 13 (92 units)",GRU+dropout,vx,-20,0.26364747619477547
+"test block, rule 13 (92 units)",GRU+dropout,vx,-19,0.2878718194863647
+"test block, rule 13 (92 units)",GRU+dropout,vx,-18,0.31438528515470854
+"test block, rule 13 (92 units)",GRU+dropout,vx,-17,0.34321440525424246
+"test block, rule 13 (92 units)",GRU+dropout,vx,-16,0.374328953276785
+"test block, rule 13 (92 units)",GRU+dropout,vx,-15,0.40766395700172325
+"test block, rule 13 (92 units)",GRU+dropout,vx,-14,0.44305803386589543
+"test block, rule 13 (92 units)",GRU+dropout,vx,-13,0.4802407759347732
+"test block, rule 13 (92 units)",GRU+dropout,vx,-12,0.5188421780103634
+"test block, rule 13 (92 units)",GRU+dropout,vx,-11,0.5584172857996204
+"test block, rule 13 (92 units)",GRU+dropout,vx,-10,0.5984482596415573
+"test block, rule 13 (92 units)",GRU+dropout,vx,-9,0.6383839605596797
+"test block, rule 13 (92 units)",GRU+dropout,vx,-8,0.6775814479357568
+"test block, rule 13 (92 units)",GRU+dropout,vx,-7,0.715328774711209
+"test block, rule 13 (92 units)",GRU+dropout,vx,-6,0.7508259905226072
+"test block, rule 13 (92 units)",GRU+dropout,vx,-5,0.7832770418157706
+"test block, rule 13 (92 units)",GRU+dropout,vx,-4,0.8118753245974801
+"test block, rule 13 (92 units)",GRU+dropout,vx,-3,0.835728800953864
+"test block, rule 13 (92 units)",GRU+dropout,vx,-2,0.853978434852279
+"test block, rule 13 (92 units)",GRU+dropout,vx,-1,0.8658990632179734
+"test block, rule 13 (92 units)",GRU+dropout,vx,0,0.8709741522585988
+"test block, rule 13 (92 units)",GRU+dropout,vx,1,0.8692341097809658
+"test block, rule 13 (92 units)",GRU+dropout,vx,2,0.8604368237581053
+"test block, rule 13 (92 units)",GRU+dropout,vx,3,0.844950463663823
+"test block, rule 13 (92 units)",GRU+dropout,vx,4,0.8234082912816041
+"test block, rule 13 (92 units)",GRU+dropout,vx,5,0.796615130830188
+"test block, rule 13 (92 units)",GRU+dropout,vx,6,0.7655141397177728
+"test block, rule 13 (92 units)",GRU+dropout,vx,7,0.7310926276681506
+"test block, rule 13 (92 units)",GRU+dropout,vx,8,0.6942631592705477
+"test block, rule 13 (92 units)",GRU+dropout,vx,9,0.655859418032229
+"test block, rule 13 (92 units)",GRU+dropout,vx,10,0.6165944674678842
+"test block, rule 13 (92 units)",GRU+dropout,vx,11,0.5771194705804374
+"test block, rule 13 (92 units)",GRU+dropout,vx,12,0.5379577737094862
+"test block, rule 13 (92 units)",GRU+dropout,vx,13,0.4995860629849349
+"test block, rule 13 (92 units)",GRU+dropout,vx,14,0.46243844587595684
+"test block, rule 13 (92 units)",GRU+dropout,vx,15,0.4268341007705998
+"test block, rule 13 (92 units)",GRU+dropout,vx,16,0.3930175238604431
+"test block, rule 13 (92 units)",GRU+dropout,vx,17,0.36116677866967206
+"test block, rule 13 (92 units)",GRU+dropout,vx,18,0.33141819856146487
+"test block, rule 13 (92 units)",GRU+dropout,vx,19,0.3038686799375468
+"test block, rule 13 (92 units)",GRU+dropout,vx,20,0.27852375369516114
+"test block, rule 13 (92 units)",GRU+dropout,vx,21,0.2552991288907073
+"test block, rule 13 (92 units)",GRU+dropout,vx,22,0.23409753243362585
+"test block, rule 13 (92 units)",GRU+dropout,vx,23,0.21479405048715855
+"test block, rule 13 (92 units)",GRU+dropout,vx,24,0.19721376243944438
+"test block, rule 13 (92 units)",GRU+dropout,vx,25,0.18120598745575017
+"test block, rule 13 (92 units)",GRU+dropout,vy,-25,0.1838266711355215
+"test block, rule 13 (92 units)",GRU+dropout,vy,-24,0.1987757438496792
+"test block, rule 13 (92 units)",GRU+dropout,vy,-23,0.21495631530187706
+"test block, rule 13 (92 units)",GRU+dropout,vy,-22,0.23244112650086227
+"test block, rule 13 (92 units)",GRU+dropout,vy,-21,0.2512287675641913
+"test block, rule 13 (92 units)",GRU+dropout,vy,-20,0.2714239294786075
+"test block, rule 13 (92 units)",GRU+dropout,vy,-19,0.2930819638642623
+"test block, rule 13 (92 units)",GRU+dropout,vy,-18,0.3163114398193668
+"test block, rule 13 (92 units)",GRU+dropout,vy,-17,0.34131960320513743
+"test block, rule 13 (92 units)",GRU+dropout,vy,-16,0.36836046977986375
+"test block, rule 13 (92 units)",GRU+dropout,vy,-15,0.39763970008908667
+"test block, rule 13 (92 units)",GRU+dropout,vy,-14,0.4293012639691428
+"test block, rule 13 (92 units)",GRU+dropout,vy,-13,0.46337282609167507
+"test block, rule 13 (92 units)",GRU+dropout,vy,-12,0.4997773726767245
+"test block, rule 13 (92 units)",GRU+dropout,vy,-11,0.5382945365070497
+"test block, rule 13 (92 units)",GRU+dropout,vy,-10,0.5785051003018736
+"test block, rule 13 (92 units)",GRU+dropout,vy,-9,0.6198395591038685
+"test block, rule 13 (92 units)",GRU+dropout,vy,-8,0.6615721603861611
+"test block, rule 13 (92 units)",GRU+dropout,vy,-7,0.7028236134147015
+"test block, rule 13 (92 units)",GRU+dropout,vy,-6,0.7425512756469796
+"test block, rule 13 (92 units)",GRU+dropout,vy,-5,0.779584625927595
+"test block, rule 13 (92 units)",GRU+dropout,vy,-4,0.8126707463541063
+"test block, rule 13 (92 units)",GRU+dropout,vy,-3,0.8405433452460617
+"test block, rule 13 (92 units)",GRU+dropout,vy,-2,0.8620770177733437
+"test block, rule 13 (92 units)",GRU+dropout,vy,-1,0.8763255915500938
+"test block, rule 13 (92 units)",GRU+dropout,vy,0,0.8825813999474896
+"test block, rule 13 (92 units)",GRU+dropout,vy,1,0.8806260502288964
+"test block, rule 13 (92 units)",GRU+dropout,vy,2,0.8703242645353197
+"test block, rule 13 (92 units)",GRU+dropout,vy,3,0.8521770696652698
+"test block, rule 13 (92 units)",GRU+dropout,vy,4,0.8270354363436067
+"test block, rule 13 (92 units)",GRU+dropout,vy,5,0.7959690125459007
+"test block, rule 13 (92 units)",GRU+dropout,vy,6,0.7601407073059689
+"test block, rule 13 (92 units)",GRU+dropout,vy,7,0.7207165497284747
+"test block, rule 13 (92 units)",GRU+dropout,vy,8,0.6788575227908311
+"test block, rule 13 (92 units)",GRU+dropout,vy,9,0.6355987179436929
+"test block, rule 13 (92 units)",GRU+dropout,vy,10,0.5918769159778436
+"test block, rule 13 (92 units)",GRU+dropout,vy,11,0.5485229524220033
+"test block, rule 13 (92 units)",GRU+dropout,vy,12,0.506198722707891
+"test block, rule 13 (92 units)",GRU+dropout,vy,13,0.46546019435245867
+"test block, rule 13 (92 units)",GRU+dropout,vy,14,0.42670300568360914
+"test block, rule 13 (92 units)",GRU+dropout,vy,15,0.39022716682930975
+"test block, rule 13 (92 units)",GRU+dropout,vy,16,0.3562186027359977
+"test block, rule 13 (92 units)",GRU+dropout,vy,17,0.3247676929768363
+"test block, rule 13 (92 units)",GRU+dropout,vy,18,0.29583075599713354
+"test block, rule 13 (92 units)",GRU+dropout,vy,19,0.26930778824628543
+"test block, rule 13 (92 units)",GRU+dropout,vy,20,0.24512792441368653
+"test block, rule 13 (92 units)",GRU+dropout,vy,21,0.22316409268076226
+"test block, rule 13 (92 units)",GRU+dropout,vy,22,0.20327091027380648
+"test block, rule 13 (92 units)",GRU+dropout,vy,23,0.18528247584732724
+"test block, rule 13 (92 units)",GRU+dropout,vy,24,0.16900531678242553
+"test block, rule 13 (92 units)",GRU+dropout,vy,25,0.15428925776156988
+blocked CV,Wiener,vx,-25,0.32424549996658647
+blocked CV,Wiener,vx,-24,0.33466213699116926
+blocked CV,Wiener,vx,-23,0.34569739233357727
+blocked CV,Wiener,vx,-22,0.3574551085823482
+blocked CV,Wiener,vx,-21,0.36999546159066915
+blocked CV,Wiener,vx,-20,0.38336760066896025
+blocked CV,Wiener,vx,-19,0.39763691545506585
+blocked CV,Wiener,vx,-18,0.4128380703166873
+blocked CV,Wiener,vx,-17,0.42901165344093123
+blocked CV,Wiener,vx,-16,0.44617291496472
+blocked CV,Wiener,vx,-15,0.46431305402074524
+blocked CV,Wiener,vx,-14,0.4834128905817716
+blocked CV,Wiener,vx,-13,0.5034185499692717
+blocked CV,Wiener,vx,-12,0.5242163414277914
+blocked CV,Wiener,vx,-11,0.5456663802409663
+blocked CV,Wiener,vx,-10,0.5675817330757872
+blocked CV,Wiener,vx,-9,0.5897316908733412
+blocked CV,Wiener,vx,-8,0.6118526907105506
+blocked CV,Wiener,vx,-7,0.6336172298061334
+blocked CV,Wiener,vx,-6,0.654631364617258
+blocked CV,Wiener,vx,-5,0.67445808386044
+blocked CV,Wiener,vx,-4,0.6926237340069309
+blocked CV,Wiener,vx,-3,0.7086132188057805
+blocked CV,Wiener,vx,-2,0.7219265979170025
+blocked CV,Wiener,vx,-1,0.7320706078337025
+blocked CV,Wiener,vx,0,0.7385948763553902
+blocked CV,Wiener,vx,1,0.7418581635728326
+blocked CV,Wiener,vx,2,0.7408968077754117
+blocked CV,Wiener,vx,3,0.7356677040907844
+blocked CV,Wiener,vx,4,0.7262940879116934
+blocked CV,Wiener,vx,5,0.7130186254508177
+blocked CV,Wiener,vx,6,0.6962093376352958
+blocked CV,Wiener,vx,7,0.6763439577689484
+blocked CV,Wiener,vx,8,0.6539488649735304
+blocked CV,Wiener,vx,9,0.6295589508300098
+blocked CV,Wiener,vx,10,0.6037088439653807
+blocked CV,Wiener,vx,11,0.5768783841146612
+blocked CV,Wiener,vx,12,0.5495090195100629
+blocked CV,Wiener,vx,13,0.5219960397299507
+blocked CV,Wiener,vx,14,0.4946573158569653
+blocked CV,Wiener,vx,15,0.4677577726308344
+blocked CV,Wiener,vx,16,0.44151661253585334
+blocked CV,Wiener,vx,17,0.4161190812395201
+blocked CV,Wiener,vx,18,0.39171056804572796
+blocked CV,Wiener,vx,19,0.3684012218012187
+blocked CV,Wiener,vx,20,0.3462827059076152
+blocked CV,Wiener,vx,21,0.3254019679631369
+blocked CV,Wiener,vx,22,0.3057918398925886
+blocked CV,Wiener,vx,23,0.2874554018583219
+blocked CV,Wiener,vx,24,0.2703811368626091
+blocked CV,Wiener,vx,25,0.254547499679646
+blocked CV,Wiener,vy,-25,0.25287713616652335
+blocked CV,Wiener,vy,-24,0.26441925289615
+blocked CV,Wiener,vy,-23,0.27681629000181507
+blocked CV,Wiener,vy,-22,0.290185194608663
+blocked CV,Wiener,vy,-21,0.30460819428518454
+blocked CV,Wiener,vy,-20,0.32015632556903006
+blocked CV,Wiener,vy,-19,0.33691296413938937
+blocked CV,Wiener,vy,-18,0.3549240640155342
+blocked CV,Wiener,vy,-17,0.37423693265004754
+blocked CV,Wiener,vy,-16,0.39485343438542564
+blocked CV,Wiener,vy,-15,0.41673470130687196
+blocked CV,Wiener,vy,-14,0.43982117139385635
+blocked CV,Wiener,vy,-13,0.4640013193172019
+blocked CV,Wiener,vy,-12,0.489142875278194
+blocked CV,Wiener,vy,-11,0.5150661449353848
+blocked CV,Wiener,vy,-10,0.5415369497706608
+blocked CV,Wiener,vy,-9,0.5682773285169872
+blocked CV,Wiener,vy,-8,0.5949234036699744
+blocked CV,Wiener,vy,-7,0.6210180839891648
+blocked CV,Wiener,vy,-6,0.6460719313596078
+blocked CV,Wiener,vy,-5,0.669567780323189
+blocked CV,Wiener,vy,-4,0.690936965118216
+blocked CV,Wiener,vy,-3,0.7096051003295195
+blocked CV,Wiener,vy,-2,0.7250584062466252
+blocked CV,Wiener,vy,-1,0.7368461667260714
+blocked CV,Wiener,vy,0,0.7446495838570213
+blocked CV,Wiener,vy,1,0.7490189029318847
+blocked CV,Wiener,vy,2,0.7491411795164928
+blocked CV,Wiener,vy,3,0.7450509844851396
+blocked CV,Wiener,vy,4,0.7368678266337039
+blocked CV,Wiener,vy,5,0.7248356153546945
+blocked CV,Wiener,vy,6,0.7092847728817195
+blocked CV,Wiener,vy,7,0.6906190690732167
+blocked CV,Wiener,vy,8,0.6692769346745518
+blocked CV,Wiener,vy,9,0.645691449467706
+blocked CV,Wiener,vy,10,0.6203115302106196
+blocked CV,Wiener,vy,11,0.59356075807772
+blocked CV,Wiener,vy,12,0.565845024024368
+blocked CV,Wiener,vy,13,0.5375307071697266
+blocked CV,Wiener,vy,14,0.5089305196673052
+blocked CV,Wiener,vy,15,0.4803418752121929
+blocked CV,Wiener,vy,16,0.452016012922675
+blocked CV,Wiener,vy,17,0.42414808345020905
+blocked CV,Wiener,vy,18,0.3969022958867551
+blocked CV,Wiener,vy,19,0.3704009990656962
+blocked CV,Wiener,vy,20,0.3447842578410631
+blocked CV,Wiener,vy,21,0.32017072807497
+blocked CV,Wiener,vy,22,0.2966432732080215
+blocked CV,Wiener,vy,23,0.27425152747738724
+blocked CV,Wiener,vy,24,0.25302677471209195
+blocked CV,Wiener,vy,25,0.23299556462478255
+blocked CV,Kalman,vx,-25,0.29592459181975317
+blocked CV,Kalman,vx,-24,0.3038907169157027
+blocked CV,Kalman,vx,-23,0.3127255862441691
+blocked CV,Kalman,vx,-22,0.32250189461213913
+blocked CV,Kalman,vx,-21,0.33327336410303493
+blocked CV,Kalman,vx,-20,0.3451042555998555
+blocked CV,Kalman,vx,-19,0.358045885384412
+blocked CV,Kalman,vx,-18,0.3721133036135382
+blocked CV,Kalman,vx,-17,0.387308310948437
+blocked CV,Kalman,vx,-16,0.40361272731581066
+blocked CV,Kalman,vx,-15,0.42098687430070936
+blocked CV,Kalman,vx,-14,0.4393346372163843
+blocked CV,Kalman,vx,-13,0.45852305299878876
+blocked CV,Kalman,vx,-12,0.47837179168034244
+blocked CV,Kalman,vx,-11,0.4986729970272027
+blocked CV,Kalman,vx,-10,0.5191422256181726
+blocked CV,Kalman,vx,-9,0.5394674335689187
+blocked CV,Kalman,vx,-8,0.559300244289279
+blocked CV,Kalman,vx,-7,0.5782472484816995
+blocked CV,Kalman,vx,-6,0.5959068128612744
+blocked CV,Kalman,vx,-5,0.6118402662169555
+blocked CV,Kalman,vx,-4,0.6256040552463454
+blocked CV,Kalman,vx,-3,0.6367217854589268
+blocked CV,Kalman,vx,-2,0.6447594367566805
+blocked CV,Kalman,vx,-1,0.6493013579292073
+blocked CV,Kalman,vx,0,0.6499729355782664
+blocked CV,Kalman,vx,1,0.6478428753874408
+blocked CV,Kalman,vx,2,0.6413355377783688
+blocked CV,Kalman,vx,3,0.6304001366647272
+blocked CV,Kalman,vx,4,0.6151206772154327
+blocked CV,Kalman,vx,5,0.595704866565758
+blocked CV,Kalman,vx,6,0.5724733559559734
+blocked CV,Kalman,vx,7,0.5458202434834521
+blocked CV,Kalman,vx,8,0.5162193859684113
+blocked CV,Kalman,vx,9,0.48415997935368765
+blocked CV,Kalman,vx,10,0.4501237624280166
+blocked CV,Kalman,vx,11,0.41459407936951537
+blocked CV,Kalman,vx,12,0.3780360302913566
+blocked CV,Kalman,vx,13,0.3409240543825554
+blocked CV,Kalman,vx,14,0.3037164315286795
+blocked CV,Kalman,vx,15,0.26685746233274305
+blocked CV,Kalman,vx,16,0.23071063571247866
+blocked CV,Kalman,vx,17,0.19565891503628757
+blocked CV,Kalman,vx,18,0.16206670888887897
+blocked CV,Kalman,vx,19,0.13024555878785668
+blocked CV,Kalman,vx,20,0.10045095200981961
+blocked CV,Kalman,vx,21,0.07286245755993101
+blocked CV,Kalman,vx,22,0.0476465862484689
+blocked CV,Kalman,vx,23,0.024901654216497458
+blocked CV,Kalman,vx,24,0.004697647396724266
+blocked CV,Kalman,vx,25,-0.01292585045725791
+blocked CV,Kalman,vy,-25,0.2246806232476744
+blocked CV,Kalman,vy,-24,0.23647748756749298
+blocked CV,Kalman,vy,-23,0.24896736643438772
+blocked CV,Kalman,vy,-22,0.2622399724341954
+blocked CV,Kalman,vy,-21,0.2763992290855541
+blocked CV,Kalman,vy,-20,0.29157489619417337
+blocked CV,Kalman,vy,-19,0.30788265151318067
+blocked CV,Kalman,vy,-18,0.32540735724512587
+blocked CV,Kalman,vy,-17,0.3441890056434876
+blocked CV,Kalman,vy,-16,0.3642183794872372
+blocked CV,Kalman,vy,-15,0.3854487595093534
+blocked CV,Kalman,vy,-14,0.40778029820838
+blocked CV,Kalman,vy,-13,0.43106582340303484
+blocked CV,Kalman,vy,-12,0.45510676830395647
+blocked CV,Kalman,vy,-11,0.47965828035921176
+blocked CV,Kalman,vy,-10,0.5044630403585281
+blocked CV,Kalman,vy,-9,0.5292098412886628
+blocked CV,Kalman,vy,-8,0.5535072720785245
+blocked CV,Kalman,vy,-7,0.5768957675233327
+blocked CV,Kalman,vy,-6,0.5988482254376826
+blocked CV,Kalman,vy,-5,0.6188199372938685
+blocked CV,Kalman,vy,-4,0.6362378842315838
+blocked CV,Kalman,vy,-3,0.6505488123510066
+blocked CV,Kalman,vy,-2,0.6612398588923302
+blocked CV,Kalman,vy,-1,0.6678420399305776
+blocked CV,Kalman,vy,0,0.6699963494565649
+blocked CV,Kalman,vy,1,0.6689903578268038
+blocked CV,Kalman,vy,2,0.6633103630310176
+blocked CV,Kalman,vy,3,0.6531481809130474
+blocked CV,Kalman,vy,4,0.6387235172514689
+blocked CV,Kalman,vy,5,0.6203117537210524
+blocked CV,Kalman,vy,6,0.598186202975116
+blocked CV,Kalman,vy,7,0.5726617093331355
+blocked CV,Kalman,vy,8,0.5440728588112057
+blocked CV,Kalman,vy,9,0.5127679473484402
+blocked CV,Kalman,vy,10,0.4791152195144825
+blocked CV,Kalman,vy,11,0.4435036124979661
+blocked CV,Kalman,vy,12,0.4063947317148076
+blocked CV,Kalman,vy,13,0.3682578783411956
+blocked CV,Kalman,vy,14,0.32958541729461355
+blocked CV,Kalman,vy,15,0.2908878867662657
+blocked CV,Kalman,vy,16,0.2526506627786745
+blocked CV,Kalman,vy,17,0.21538309518306376
+blocked CV,Kalman,vy,18,0.17955541890923052
+blocked CV,Kalman,vy,19,0.14560991398232798
+blocked CV,Kalman,vy,20,0.11388990322408436
+blocked CV,Kalman,vy,21,0.08462298602782688
+blocked CV,Kalman,vy,22,0.05795330807222697
+blocked CV,Kalman,vy,23,0.03392700534383451
+blocked CV,Kalman,vy,24,0.012563007123002975
+blocked CV,Kalman,vy,25,-0.006160678310673181
+blocked CV,GRU,vx,-25,0.16515183597730576
+blocked CV,GRU,vx,-24,0.1773564914475891
+blocked CV,GRU,vx,-23,0.19110779521189497
+blocked CV,GRU,vx,-22,0.20662201947905556
+blocked CV,GRU,vx,-21,0.22411959997786762
+blocked CV,GRU,vx,-20,0.24379187691597454
+blocked CV,GRU,vx,-19,0.26581982504459506
+blocked CV,GRU,vx,-18,0.2903360322980641
+blocked CV,GRU,vx,-17,0.3174417003591164
+blocked CV,GRU,vx,-16,0.34717458572035953
+blocked CV,GRU,vx,-15,0.3795064866346779
+blocked CV,GRU,vx,-14,0.4143412813056459
+blocked CV,GRU,vx,-13,0.4514824142492449
+blocked CV,GRU,vx,-12,0.4906286561943773
+blocked CV,GRU,vx,-11,0.5313609774563934
+blocked CV,GRU,vx,-10,0.5731412103997171
+blocked CV,GRU,vx,-9,0.6153396778347583
+blocked CV,GRU,vx,-8,0.6572355821869789
+blocked CV,GRU,vx,-7,0.6980183985799965
+blocked CV,GRU,vx,-6,0.7367966653412666
+blocked CV,GRU,vx,-5,0.7726123970504339
+blocked CV,GRU,vx,-4,0.8045008121505578
+blocked CV,GRU,vx,-3,0.8314887863575923
+blocked CV,GRU,vx,-2,0.8526773065042542
+blocked CV,GRU,vx,-1,0.8672648852519863
+blocked CV,GRU,vx,0,0.8746220231567102
+blocked CV,GRU,vx,1,0.8745995679677765
+blocked CV,GRU,vx,2,0.8669462859854274
+blocked CV,GRU,vx,3,0.8519782578831496
+blocked CV,GRU,vx,4,0.830317289228484
+blocked CV,GRU,vx,5,0.802804847828507
+blocked CV,GRU,vx,6,0.7704136449605261
+blocked CV,GRU,vx,7,0.7342089366029383
+blocked CV,GRU,vx,8,0.6952480406509614
+blocked CV,GRU,vx,9,0.6545238833702998
+blocked CV,GRU,vx,10,0.6129444929440577
+blocked CV,GRU,vx,11,0.5713104201938624
+blocked CV,GRU,vx,12,0.5302932760502035
+blocked CV,GRU,vx,13,0.49044790245388714
+blocked CV,GRU,vx,14,0.45220729038413926
+blocked CV,GRU,vx,15,0.4158862026983449
+blocked CV,GRU,vx,16,0.38172017855673934
+blocked CV,GRU,vx,17,0.34985912661158935
+blocked CV,GRU,vx,18,0.3203705864438146
+blocked CV,GRU,vx,19,0.2932622383130477
+blocked CV,GRU,vx,20,0.26848157336476974
+blocked CV,GRU,vx,21,0.2459227244651439
+blocked CV,GRU,vx,22,0.2254435612248662
+blocked CV,GRU,vx,23,0.20689684871022215
+blocked CV,GRU,vx,24,0.19012904975149597
+blocked CV,GRU,vx,25,0.1749906084640937
+blocked CV,GRU,vy,-25,0.14739010963132543
+blocked CV,GRU,vy,-24,0.1588457196811917
+blocked CV,GRU,vy,-23,0.17147567343781617
+blocked CV,GRU,vy,-22,0.18547590544098017
+blocked CV,GRU,vy,-21,0.20105623111555695
+blocked CV,GRU,vy,-20,0.21843771940141074
+blocked CV,GRU,vy,-19,0.23786293236171335
+blocked CV,GRU,vy,-18,0.2595612920050937
+blocked CV,GRU,vy,-17,0.2837428531556713
+blocked CV,GRU,vy,-16,0.3105929343257253
+blocked CV,GRU,vy,-15,0.3402281505088525
+blocked CV,GRU,vy,-14,0.37270461234239216
+blocked CV,GRU,vy,-13,0.40797820389981937
+blocked CV,GRU,vy,-12,0.4458882622647443
+blocked CV,GRU,vy,-11,0.4861475377650878
+blocked CV,GRU,vy,-10,0.5283155532994013
+blocked CV,GRU,vy,-9,0.5717988141546423
+blocked CV,GRU,vy,-8,0.6158317942989647
+blocked CV,GRU,vy,-7,0.6594982233690153
+blocked CV,GRU,vy,-6,0.7017248506737774
+blocked CV,GRU,vy,-5,0.7413136015591926
+blocked CV,GRU,vy,-4,0.7769473002515366
+blocked CV,GRU,vy,-3,0.8072887953673694
+blocked CV,GRU,vy,-2,0.8310824471618735
+blocked CV,GRU,vy,-1,0.8472559974704048
+blocked CV,GRU,vy,0,0.8550441793542133
+blocked CV,GRU,vy,1,0.8543490757178109
+blocked CV,GRU,vy,2,0.845054116525817
+blocked CV,GRU,vy,3,0.8277101894591707
+blocked CV,GRU,vy,4,0.803209440685612
+blocked CV,GRU,vy,5,0.772681263533879
+blocked CV,GRU,vy,6,0.737372853430289
+blocked CV,GRU,vy,7,0.6985119316359818
+blocked CV,GRU,vy,8,0.6572432246446885
+blocked CV,GRU,vy,9,0.6146059405647002
+blocked CV,GRU,vy,10,0.5715154408901988
+blocked CV,GRU,vy,11,0.5287798638703908
+blocked CV,GRU,vy,12,0.48707216336624876
+blocked CV,GRU,vy,13,0.44695248169692
+blocked CV,GRU,vy,14,0.4088704282799953
+blocked CV,GRU,vy,15,0.3731619053653392
+blocked CV,GRU,vy,16,0.3400273161559837
+blocked CV,GRU,vy,17,0.3095456491592923
+blocked CV,GRU,vy,18,0.28168739272106286
+blocked CV,GRU,vy,19,0.2563357472467829
+blocked CV,GRU,vy,20,0.23337305524137064
+blocked CV,GRU,vy,21,0.21265619196615515
+blocked CV,GRU,vy,22,0.19402966685096867
+blocked CV,GRU,vy,23,0.1773084648382317
+blocked CV,GRU,vy,24,0.1623064156583251
+blocked CV,GRU,vy,25,0.14886059913433822
+blocked CV,Transformer,vx,-25,0.1613283923200766
+blocked CV,Transformer,vx,-24,0.17337228742162875
+blocked CV,Transformer,vx,-23,0.1867681274550695
+blocked CV,Transformer,vx,-22,0.2017325497765464
+blocked CV,Transformer,vx,-21,0.2184977750964805
+blocked CV,Transformer,vx,-20,0.23721449724978116
+blocked CV,Transformer,vx,-19,0.25807570926051
+blocked CV,Transformer,vx,-18,0.28120206890321614
+blocked CV,Transformer,vx,-17,0.3067244440933246
+blocked CV,Transformer,vx,-16,0.33463934672306284
+blocked CV,Transformer,vx,-15,0.36493386391941607
+blocked CV,Transformer,vx,-14,0.39750890948693657
+blocked CV,Transformer,vx,-13,0.43228429379045225
+blocked CV,Transformer,vx,-12,0.4689737132239212
+blocked CV,Transformer,vx,-11,0.5071849720771138
+blocked CV,Transformer,vx,-10,0.5464787549385447
+blocked CV,Transformer,vx,-9,0.5862461828391617
+blocked CV,Transformer,vx,-8,0.6259009286942853
+blocked CV,Transformer,vx,-7,0.6647209234351298
+blocked CV,Transformer,vx,-6,0.7019300066339312
+blocked CV,Transformer,vx,-5,0.7367158003699839
+blocked CV,Transformer,vx,-4,0.7682189738878887
+blocked CV,Transformer,vx,-3,0.7955445467867417
+blocked CV,Transformer,vx,-2,0.8178853344343906
+blocked CV,Transformer,vx,-1,0.8344414149415709
+blocked CV,Transformer,vx,0,0.84458873305264
+blocked CV,Transformer,vx,1,0.8481878790744204
+blocked CV,Transformer,vx,2,0.845082735327531
+blocked CV,Transformer,vx,3,0.8356545973009144
+blocked CV,Transformer,vx,4,0.8205204862512959
+blocked CV,Transformer,vx,5,0.8003664229230285
+blocked CV,Transformer,vx,6,0.7759783471945209
+blocked CV,Transformer,vx,7,0.7482192549042482
+blocked CV,Transformer,vx,8,0.7179124989576929
+blocked CV,Transformer,vx,9,0.6858411011933139
+blocked CV,Transformer,vx,10,0.6526637284832993
+blocked CV,Transformer,vx,11,0.6189154723965743
+blocked CV,Transformer,vx,12,0.5850171532324427
+blocked CV,Transformer,vx,13,0.5513334187994022
+blocked CV,Transformer,vx,14,0.5181757600196635
+blocked CV,Transformer,vx,15,0.485799411997597
+blocked CV,Transformer,vx,16,0.4544738434149432
+blocked CV,Transformer,vx,17,0.4244044089565868
+blocked CV,Transformer,vx,18,0.3956965251005715
+blocked CV,Transformer,vx,19,0.36849301044577626
+blocked CV,Transformer,vx,20,0.34287954967487383
+blocked CV,Transformer,vx,21,0.3188844643240163
+blocked CV,Transformer,vx,22,0.2964873438643192
+blocked CV,Transformer,vx,23,0.2756878983952503
+blocked CV,Transformer,vx,24,0.2564759194005663
+blocked CV,Transformer,vx,25,0.23883864437846788
+blocked CV,Transformer,vy,-25,0.14869041352820048
+blocked CV,Transformer,vy,-24,0.1591438078285712
+blocked CV,Transformer,vy,-23,0.17076921429274378
+blocked CV,Transformer,vy,-22,0.18382864243353367
+blocked CV,Transformer,vy,-21,0.19856481575052512
+blocked CV,Transformer,vy,-20,0.2151518895460498
+blocked CV,Transformer,vy,-19,0.23379717641556672
+blocked CV,Transformer,vy,-18,0.25472833323444316
+blocked CV,Transformer,vy,-17,0.2781343426470184
+blocked CV,Transformer,vy,-16,0.30413538350976443
+blocked CV,Transformer,vy,-15,0.33281441388877697
+blocked CV,Transformer,vy,-14,0.36416962134004505
+blocked CV,Transformer,vy,-13,0.39810653006343577
+blocked CV,Transformer,vy,-12,0.43441487766285986
+blocked CV,Transformer,vy,-11,0.4728167033820541
+blocked CV,Transformer,vy,-10,0.5129351019642024
+blocked CV,Transformer,vy,-9,0.5542620981178761
+blocked CV,Transformer,vy,-8,0.5961060287281051
+blocked CV,Transformer,vy,-7,0.6376923534858441
+blocked CV,Transformer,vy,-6,0.6780530501316538
+blocked CV,Transformer,vy,-5,0.7160929528950318
+blocked CV,Transformer,vy,-4,0.7505693660922153
+blocked CV,Transformer,vy,-3,0.7802612873598221
+blocked CV,Transformer,vy,-2,0.8040984757815804
+blocked CV,Transformer,vy,-1,0.8212053800471022
+blocked CV,Transformer,vy,0,0.831062474224957
+blocked CV,Transformer,vy,1,0.8336913353119406
+blocked CV,Transformer,vy,2,0.8290933965550653
+blocked CV,Transformer,vy,3,0.8177371553477168
+blocked CV,Transformer,vy,4,0.8003805977917631
+blocked CV,Transformer,vy,5,0.7778287838551153
+blocked CV,Transformer,vy,6,0.7509492912097828
+blocked CV,Transformer,vy,7,0.7205876668248696
+blocked CV,Transformer,vy,8,0.6875182418284974
+blocked CV,Transformer,vy,9,0.6524568058089926
+blocked CV,Transformer,vy,10,0.6161304574797438
+blocked CV,Transformer,vy,11,0.579156121067437
+blocked CV,Transformer,vy,12,0.5420994283076879
+blocked CV,Transformer,vy,13,0.5055777958694974
+blocked CV,Transformer,vy,14,0.47006029126153165
+blocked CV,Transformer,vy,15,0.435892898565157
+blocked CV,Transformer,vy,16,0.40330887438291735
+blocked CV,Transformer,vy,17,0.3724344944396687
+blocked CV,Transformer,vy,18,0.34332416644034003
+blocked CV,Transformer,vy,19,0.31599155505005394
+blocked CV,Transformer,vy,20,0.29056303502846353
+blocked CV,Transformer,vy,21,0.26700516785147693
+blocked CV,Transformer,vy,22,0.24536046945360424
+blocked CV,Transformer,vy,23,0.22558970290919764
+blocked CV,Transformer,vy,24,0.2075739982360687
+blocked CV,Transformer,vy,25,0.1912497970456552
+blocked CV,GRU+dropout,vx,-25,0.17840737539142565
+blocked CV,GRU+dropout,vx,-24,0.19105575047390683
+blocked CV,GRU+dropout,vx,-23,0.20515355288971143
+blocked CV,GRU+dropout,vx,-22,0.2209252584266856
+blocked CV,GRU+dropout,vx,-21,0.23858496902841714
+blocked CV,GRU+dropout,vx,-20,0.25831019040988057
+blocked CV,GRU+dropout,vx,-19,0.28027238510950797
+blocked CV,GRU+dropout,vx,-18,0.30460061884799716
+blocked CV,GRU+dropout,vx,-17,0.3313861075716925
+blocked CV,GRU+dropout,vx,-16,0.3606543726418138
+blocked CV,GRU+dropout,vx,-15,0.39236741971099476
+blocked CV,GRU+dropout,vx,-14,0.4264038560566399
+blocked CV,GRU+dropout,vx,-13,0.46256348886435783
+blocked CV,GRU+dropout,vx,-12,0.5005464454698105
+blocked CV,GRU+dropout,vx,-11,0.539944998563916
+blocked CV,GRU+dropout,vx,-10,0.5802456914545224
+blocked CV,GRU+dropout,vx,-9,0.6208555637059469
+blocked CV,GRU+dropout,vx,-8,0.6610989944897062
+blocked CV,GRU+dropout,vx,-7,0.7002070260067905
+blocked CV,GRU+dropout,vx,-6,0.7373343221571196
+blocked CV,GRU+dropout,vx,-5,0.7715816665620978
+blocked CV,GRU+dropout,vx,-4,0.8020272721259323
+blocked CV,GRU+dropout,vx,-3,0.8277497281564795
+blocked CV,GRU+dropout,vx,-2,0.847897822960092
+blocked CV,GRU+dropout,vx,-1,0.8617193594341395
+blocked CV,GRU+dropout,vx,0,0.8686427011134246
+blocked CV,GRU+dropout,vx,1,0.8685861322276986
+blocked CV,GRU+dropout,vx,2,0.8613329516330431
+blocked CV,GRU+dropout,vx,3,0.8472113354936137
+blocked CV,GRU+dropout,vx,4,0.8268235111550295
+blocked CV,GRU+dropout,vx,5,0.800955022484534
+blocked CV,GRU+dropout,vx,6,0.7705072562509108
+blocked CV,GRU+dropout,vx,7,0.7364447710287848
+blocked CV,GRU+dropout,vx,8,0.6997188236523999
+blocked CV,GRU+dropout,vx,9,0.6612207645825254
+blocked CV,GRU+dropout,vx,10,0.6217584602579228
+blocked CV,GRU+dropout,vx,11,0.5820431430468371
+blocked CV,GRU+dropout,vx,12,0.5426632419087234
+blocked CV,GRU+dropout,vx,13,0.5041211885400594
+blocked CV,GRU+dropout,vx,14,0.4668137614473443
+blocked CV,GRU+dropout,vx,15,0.431041130389317
+blocked CV,GRU+dropout,vx,16,0.3970607938472857
+blocked CV,GRU+dropout,vx,17,0.36505391746821225
+blocked CV,GRU+dropout,vx,18,0.335130513160885
+blocked CV,GRU+dropout,vx,19,0.3073451046092882
+blocked CV,GRU+dropout,vx,20,0.2816937227118198
+blocked CV,GRU+dropout,vx,21,0.25811799622526366
+blocked CV,GRU+dropout,vx,22,0.23651526932428127
+blocked CV,GRU+dropout,vx,23,0.2167732632807192
+blocked CV,GRU+dropout,vx,24,0.19877454974523204
+blocked CV,GRU+dropout,vx,25,0.18240397748315246
+blocked CV,GRU+dropout,vy,-25,0.17499491823674723
+blocked CV,GRU+dropout,vy,-24,0.18769603237218227
+blocked CV,GRU+dropout,vy,-23,0.20156888872997225
+blocked CV,GRU+dropout,vy,-22,0.2167756612080196
+blocked CV,GRU+dropout,vy,-21,0.23345918658928114
+blocked CV,GRU+dropout,vy,-20,0.2517666595717013
+blocked CV,GRU+dropout,vy,-19,0.2718719673083133
+blocked CV,GRU+dropout,vy,-18,0.2939297511364625
+blocked CV,GRU+dropout,vy,-17,0.3180940791138341
+blocked CV,GRU+dropout,vy,-16,0.3445118817335603
+blocked CV,GRU+dropout,vy,-15,0.37329161941690814
+blocked CV,GRU+dropout,vy,-14,0.404491200710717
+blocked CV,GRU+dropout,vy,-13,0.43807818857195924
+blocked CV,GRU+dropout,vy,-12,0.47391195165754213
+blocked CV,GRU+dropout,vy,-11,0.5117371821702046
+blocked CV,GRU+dropout,vy,-10,0.5511588381258887
+blocked CV,GRU+dropout,vy,-9,0.5916470037690157
+blocked CV,GRU+dropout,vy,-8,0.6325125770247444
+blocked CV,GRU+dropout,vy,-7,0.6729156638810541
+blocked CV,GRU+dropout,vy,-6,0.7118821951814229
+blocked CV,GRU+dropout,vy,-5,0.7483194763217033
+blocked CV,GRU+dropout,vy,-4,0.7810143754984322
+blocked CV,GRU+dropout,vy,-3,0.8087478694386242
+blocked CV,GRU+dropout,vy,-2,0.8303838019428481
+blocked CV,GRU+dropout,vy,-1,0.8449499282724571
+blocked CV,GRU+dropout,vy,0,0.8517728952413242
+blocked CV,GRU+dropout,vy,1,0.8508091410267152
+blocked CV,GRU+dropout,vy,2,0.8419348766263959
+blocked CV,GRU+dropout,vy,3,0.8256291768326804
+blocked CV,GRU+dropout,vy,4,0.8026537151045001
+blocked CV,GRU+dropout,vy,5,0.7739830900810417
+blocked CV,GRU+dropout,vy,6,0.7406952333694463
+blocked CV,GRU+dropout,vy,7,0.7038560701903829
+blocked CV,GRU+dropout,vy,8,0.6644736825318891
+blocked CV,GRU+dropout,vy,9,0.6234998340521614
+blocked CV,GRU+dropout,vy,10,0.5818030015822206
+blocked CV,GRU+dropout,vy,11,0.540165997720855
+blocked CV,GRU+dropout,vy,12,0.49924640597199
+blocked CV,GRU+dropout,vy,13,0.45961590832200266
+blocked CV,GRU+dropout,vy,14,0.4217371771174106
+blocked CV,GRU+dropout,vy,15,0.38596615083712205
+blocked CV,GRU+dropout,vy,16,0.35253359002515017
+blocked CV,GRU+dropout,vy,17,0.32156262029323124
+blocked CV,GRU+dropout,vy,18,0.29305548509966206
+blocked CV,GRU+dropout,vy,19,0.2669261923109677
+blocked CV,GRU+dropout,vy,20,0.24306809102539756
+blocked CV,GRU+dropout,vy,21,0.22134505906852545
+blocked CV,GRU+dropout,vy,22,0.20162287518128236
+blocked CV,GRU+dropout,vy,23,0.1837262002411622
+blocked CV,GRU+dropout,vy,24,0.16750666639249764
+blocked CV,GRU+dropout,vy,25,0.15284347648462715
+blocked CV,Transformer+dropout,vx,-25,0.16820311402867966
+blocked CV,Transformer+dropout,vx,-24,0.17935555322098842
+blocked CV,Transformer+dropout,vx,-23,0.19176846165817865
+blocked CV,Transformer+dropout,vx,-22,0.20565110387273577
+blocked CV,Transformer+dropout,vx,-21,0.22121334841834991
+blocked CV,Transformer+dropout,vx,-20,0.2385885116878555
+blocked CV,Transformer+dropout,vx,-19,0.2579474089389869
+blocked CV,Transformer+dropout,vx,-18,0.27942944379123597
+blocked CV,Transformer+dropout,vx,-17,0.3031362735700949
+blocked CV,Transformer+dropout,vx,-16,0.3290954141329272
+blocked CV,Transformer+dropout,vx,-15,0.3573283227444619
+blocked CV,Transformer+dropout,vx,-14,0.3877909398764691
+blocked CV,Transformer+dropout,vx,-13,0.4204614981328013
+blocked CV,Transformer+dropout,vx,-12,0.4550925808535625
+blocked CV,Transformer+dropout,vx,-11,0.49136588702955886
+blocked CV,Transformer+dropout,vx,-10,0.5289535112524825
+blocked CV,Transformer+dropout,vx,-9,0.5673085222993298
+blocked CV,Transformer+dropout,vx,-8,0.6058950574054912
+blocked CV,Transformer+dropout,vx,-7,0.6440699895026427
+blocked CV,Transformer+dropout,vx,-6,0.6811246051166926
+blocked CV,Transformer+dropout,vx,-5,0.7163161545591459
+blocked CV,Transformer+dropout,vx,-4,0.7488105102930444
+blocked CV,Transformer+dropout,vx,-3,0.7777166147468723
+blocked CV,Transformer+dropout,vx,-2,0.8021672185778586
+blocked CV,Transformer+dropout,vx,-1,0.8213258599842442
+blocked CV,Transformer+dropout,vx,0,0.8344769976863935
+blocked CV,Transformer+dropout,vx,1,0.8413755214419723
+blocked CV,Transformer+dropout,vx,2,0.8417548150300153
+blocked CV,Transformer+dropout,vx,3,0.8358960133905026
+blocked CV,Transformer+dropout,vx,4,0.8243583055297895
+blocked CV,Transformer+dropout,vx,5,0.8077488667542708
+blocked CV,Transformer+dropout,vx,6,0.7868010094915789
+blocked CV,Transformer+dropout,vx,7,0.7622964619810406
+blocked CV,Transformer+dropout,vx,8,0.735030126582429
+blocked CV,Transformer+dropout,vx,9,0.705683445483215
+blocked CV,Transformer+dropout,vx,10,0.6748239096289805
+blocked CV,Transformer+dropout,vx,11,0.6429701838917479
+blocked CV,Transformer+dropout,vx,12,0.6105063989627479
+blocked CV,Transformer+dropout,vx,13,0.5778363213090555
+blocked CV,Transformer+dropout,vx,14,0.545218774609266
+blocked CV,Transformer+dropout,vx,15,0.512912601347161
+blocked CV,Transformer+dropout,vx,16,0.48128959568376767
+blocked CV,Transformer+dropout,vx,17,0.4506329464377384
+blocked CV,Transformer+dropout,vx,18,0.4211596218159201
+blocked CV,Transformer+dropout,vx,19,0.39309525131625656
+blocked CV,Transformer+dropout,vx,20,0.3665695233116407
+blocked CV,Transformer+dropout,vx,21,0.34167362968023923
+blocked CV,Transformer+dropout,vx,22,0.31841243184291396
+blocked CV,Transformer+dropout,vx,23,0.2968064580349757
+blocked CV,Transformer+dropout,vx,24,0.27679605683974695
+blocked CV,Transformer+dropout,vx,25,0.2583590179130466
+blocked CV,Transformer+dropout,vy,-25,0.15206134186841813
+blocked CV,Transformer+dropout,vy,-24,0.16247716581114505
+blocked CV,Transformer+dropout,vy,-23,0.17397482234641135
+blocked CV,Transformer+dropout,vy,-22,0.18684514724761642
+blocked CV,Transformer+dropout,vy,-21,0.2013075214115872
+blocked CV,Transformer+dropout,vy,-20,0.21746981141253557
+blocked CV,Transformer+dropout,vy,-19,0.23550896991412765
+blocked CV,Transformer+dropout,vy,-18,0.2555611930737235
+blocked CV,Transformer+dropout,vy,-17,0.27774759877545596
+blocked CV,Transformer+dropout,vy,-16,0.30221396473311585
+blocked CV,Transformer+dropout,vy,-15,0.3290712439588274
+blocked CV,Transformer+dropout,vy,-14,0.3583332445689341
+blocked CV,Transformer+dropout,vy,-13,0.3899510502438643
+blocked CV,Transformer+dropout,vy,-12,0.4237888716197823
+blocked CV,Transformer+dropout,vy,-11,0.4596868166186877
+blocked CV,Transformer+dropout,vy,-10,0.4973988195626909
+blocked CV,Transformer+dropout,vy,-9,0.536541174937508
+blocked CV,Transformer+dropout,vy,-8,0.5765230723207119
+blocked CV,Transformer+dropout,vy,-7,0.6166653837635406
+blocked CV,Transformer+dropout,vy,-6,0.6560883087217524
+blocked CV,Transformer+dropout,vy,-5,0.693816275250773
+blocked CV,Transformer+dropout,vy,-4,0.7286727107348021
+blocked CV,Transformer+dropout,vy,-3,0.7594982125169357
+blocked CV,Transformer+dropout,vy,-2,0.7853048026479674
+blocked CV,Transformer+dropout,vy,-1,0.8052123087788464
+blocked CV,Transformer+dropout,vy,0,0.8186896780470747
+blocked CV,Transformer+dropout,vy,1,0.8256854388663124
+blocked CV,Transformer+dropout,vy,2,0.8260761585805192
+blocked CV,Transformer+dropout,vy,3,0.8201464550706806
+blocked CV,Transformer+dropout,vy,4,0.8084038637473139
+blocked CV,Transformer+dropout,vy,5,0.7914495852219312
+blocked CV,Transformer+dropout,vy,6,0.7699579873476774
+blocked CV,Transformer+dropout,vy,7,0.7446303589100582
+blocked CV,Transformer+dropout,vy,8,0.7161040668320531
+blocked CV,Transformer+dropout,vy,9,0.6849749732690471
+blocked CV,Transformer+dropout,vy,10,0.6518352531862701
+blocked CV,Transformer+dropout,vy,11,0.6172456971839473
+blocked CV,Transformer+dropout,vy,12,0.5817147263826594
+blocked CV,Transformer+dropout,vy,13,0.5458783047402331
+blocked CV,Transformer+dropout,vy,14,0.5102489610690664
+blocked CV,Transformer+dropout,vy,15,0.4752860851017765
+blocked CV,Transformer+dropout,vy,16,0.44135073868407854
+blocked CV,Transformer+dropout,vy,17,0.40871694852910456
+blocked CV,Transformer+dropout,vy,18,0.37756875917515326
+blocked CV,Transformer+dropout,vy,19,0.3479954567706968
+blocked CV,Transformer+dropout,vy,20,0.3202021399010435
+blocked CV,Transformer+dropout,vy,21,0.29427490642080373
+blocked CV,Transformer+dropout,vy,22,0.27031829827280457
+blocked CV,Transformer+dropout,vy,23,0.24828564962321303
+blocked CV,Transformer+dropout,vy,24,0.2281083878159298
+blocked CV,Transformer+dropout,vy,25,0.20973726389480954

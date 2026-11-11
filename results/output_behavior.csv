@@ -1,0 +1,116 @@
+scoring,decoder,measure,value,ci_low,ci_high,n_seeds,note
+test block,Wiener,lag_bins_vx,1.0,-1.0,2.0,1,peak r 0.750; r at lag 0 0.749
+test block,Wiener,lag_bins_vy,1.0,-1.0,1.0,1,peak r 0.781; r at lag 0 0.781
+test block,Wiener,hold_rms_decoded_speed,2.352434105039363,2.2098831045982856,2.472738844642111,1,true RMS 0.478 cm/s on 4137 hold bins; ratio 4.92
+test block,Wiener,gain_moving_vx,0.5088192286723052,0.469822443236213,0.5480644100670177,1,slope of decoded on true
+test block,Wiener,gain_moving_vy,0.48489066306079054,0.44269707390660334,0.5272711431473258,1,slope of decoded on true
+test block,Wiener,gain_post_go_moving_vx,0.5211144298243979,0.4719562980871859,0.5789756340200175,1,slope of decoded on true
+test block,Wiener,gain_post_go_moving_vy,0.4918496015058562,0.4441093394153077,0.536906105250207,1,slope of decoded on true
+test block,Kalman,lag_bins_vx,-1.0,-2.0,0.0,1,peak r 0.653; r at lag 0 0.652
+test block,Kalman,lag_bins_vy,-1.0,-2.0,1.0,1,peak r 0.702; r at lag 0 0.700
+test block,Kalman,hold_rms_decoded_speed,1.942544928390116,1.821230342560779,2.0342239113739247,1,true RMS 0.478 cm/s on 4137 hold bins; ratio 4.06
+test block,Kalman,gain_moving_vx,0.34482948425449395,0.3042696469041659,0.3809627355120671,1,slope of decoded on true
+test block,Kalman,gain_moving_vy,0.3326472620260989,0.29878039052106703,0.3687207255401815,1,slope of decoded on true
+test block,Kalman,gain_post_go_moving_vx,0.3679405649127846,0.31237349871301245,0.42275513915905605,1,slope of decoded on true
+test block,Kalman,gain_post_go_moving_vy,0.33876727918513583,0.29681729139010693,0.37983943165338385,1,slope of decoded on true
+test block,GRU,lag_bins_vx,1.0,0.0,1.0,5,peak r 0.886; r at lag 0 0.885
+test block,GRU,lag_bins_vy,1.0,0.0,1.0,5,peak r 0.879; r at lag 0 0.878
+test block,GRU,hold_rms_decoded_speed,1.1527916043900621,0.9779596945462441,1.2819648978315061,5,true RMS 0.478 cm/s on 4137 hold bins; ratio 2.41
+test block,GRU,gain_moving_vx,0.8311867209018287,0.7737234166936885,0.8920700027816681,5,slope of decoded on true
+test block,GRU,gain_moving_vy,0.774319006947285,0.7053175970448388,0.8408173213295463,5,slope of decoded on true
+test block,GRU,gain_post_go_moving_vx,0.8837904786827016,0.805669654402652,0.9751770387993565,5,slope of decoded on true
+test block,GRU,gain_post_go_moving_vy,0.789457792069706,0.7139829997345608,0.8610588799151573,5,slope of decoded on true
+test block,Transformer,lag_bins_vx,1.0,0.0,2.0,5,peak r 0.860; r at lag 0 0.856
+test block,Transformer,lag_bins_vy,1.0,1.0,2.0,5,peak r 0.858; r at lag 0 0.852
+test block,Transformer,hold_rms_decoded_speed,1.1473653670385298,1.0241880449669067,1.3084575247373758,5,true RMS 0.478 cm/s on 4137 hold bins; ratio 2.40
+test block,Transformer,gain_moving_vx,0.7983738619397085,0.7358585068646475,0.865571051530183,5,slope of decoded on true
+test block,Transformer,gain_moving_vy,0.7430275734516483,0.6664984672217531,0.8218370181797231,5,slope of decoded on true
+test block,Transformer,gain_post_go_moving_vx,0.8393083648798505,0.758400288715017,0.9297297355581522,5,slope of decoded on true
+test block,Transformer,gain_post_go_moving_vy,0.7629624418241224,0.672456299642722,0.8540955065752504,5,slope of decoded on true
+test block,GRU+dropout,lag_bins_vx,1.0,0.0,1.0,5,peak r 0.878; r at lag 0 0.877
+test block,GRU+dropout,lag_bins_vy,0.0,0.0,1.0,5,peak r 0.882; r at lag 0 0.882
+test block,GRU+dropout,hold_rms_decoded_speed,1.1619904195903072,1.040561731805758,1.3069276326777755,5,true RMS 0.478 cm/s on 4137 hold bins; ratio 2.43
+test block,GRU+dropout,gain_moving_vx,0.8472661966501471,0.7864822555677363,0.9149583903025967,5,slope of decoded on true
+test block,GRU+dropout,gain_moving_vy,0.8281551269104028,0.7674757867715533,0.8918081510880927,5,slope of decoded on true
+test block,GRU+dropout,gain_post_go_moving_vx,0.9284344818718882,0.8438617858222248,1.023543915189218,5,slope of decoded on true
+test block,GRU+dropout,gain_post_go_moving_vy,0.8859531473918549,0.8151222153283225,0.9563004269076953,5,slope of decoded on true
+test block,Transformer+dropout,lag_bins_vx,2.0,1.0,2.0,5,peak r 0.850; r at lag 0 0.842
+test block,Transformer+dropout,lag_bins_vy,2.0,1.0,3.0,5,peak r 0.864; r at lag 0 0.855
+test block,Transformer+dropout,hold_rms_decoded_speed,1.1673430354556218,1.0637738470675389,1.268950129885652,5,true RMS 0.478 cm/s on 4137 hold bins; ratio 2.44
+test block,Transformer+dropout,gain_moving_vx,0.7853131736402137,0.7143138370573578,0.8617039037021068,5,slope of decoded on true
+test block,Transformer+dropout,gain_moving_vy,0.7724384627872647,0.70879386097367,0.8309768305506873,5,slope of decoded on true
+test block,Transformer+dropout,gain_post_go_moving_vx,0.8331526685492909,0.7380277368731119,0.9385407989946938,5,slope of decoded on true
+test block,Transformer+dropout,gain_post_go_moving_vy,0.8216951761349405,0.7490048615160942,0.8871680859125864,5,slope of decoded on true
+test block,true velocity,hold_rms_true_speed,0.47832438158755525,0.42037606908493225,0.5498927533079404,0,
+"test block, rule 13 (92 units)",Wiener,lag_bins_vx,1.0,-1.0,2.0,1,peak r 0.749; r at lag 0 0.749
+"test block, rule 13 (92 units)",Wiener,lag_bins_vy,1.0,-1.0,1.0,1,peak r 0.782; r at lag 0 0.782
+"test block, rule 13 (92 units)",Wiener,hold_rms_decoded_speed,2.3294024088613994,2.1888163148137556,2.4503466893959014,1,true RMS 0.478 cm/s on 4137 hold bins; ratio 4.87
+"test block, rule 13 (92 units)",Wiener,gain_moving_vx,0.5060328005415065,0.46727284814229647,0.5452853177144233,1,slope of decoded on true
+"test block, rule 13 (92 units)",Wiener,gain_moving_vy,0.4821736768193871,0.43988574585569895,0.5246383284631098,1,slope of decoded on true
+"test block, rule 13 (92 units)",Wiener,gain_post_go_moving_vx,0.5180765049003676,0.4692514955902556,0.5753022591961771,1,slope of decoded on true
+"test block, rule 13 (92 units)",Wiener,gain_post_go_moving_vy,0.488164467733965,0.439818847689162,0.5334505351729192,1,slope of decoded on true
+"test block, rule 13 (92 units)",Kalman,lag_bins_vx,-1.0,-2.0,0.0,1,peak r 0.654; r at lag 0 0.652
+"test block, rule 13 (92 units)",Kalman,lag_bins_vy,-1.0,-3.0,1.0,1,peak r 0.702; r at lag 0 0.700
+"test block, rule 13 (92 units)",Kalman,hold_rms_decoded_speed,1.9239534037333776,1.8064925133957614,2.0109961872006816,1,true RMS 0.478 cm/s on 4137 hold bins; ratio 4.02
+"test block, rule 13 (92 units)",Kalman,gain_moving_vx,0.34306280845711334,0.30224926373529104,0.37908530134007784,1,slope of decoded on true
+"test block, rule 13 (92 units)",Kalman,gain_moving_vy,0.32969737651332726,0.2954259224992075,0.36589778761473724,1,slope of decoded on true
+"test block, rule 13 (92 units)",Kalman,gain_post_go_moving_vx,0.36604025119676037,0.3105648635118516,0.4206400600414892,1,slope of decoded on true
+"test block, rule 13 (92 units)",Kalman,gain_post_go_moving_vy,0.3347303588897832,0.2936315359900999,0.3753735324854921,1,slope of decoded on true
+"test block, rule 13 (92 units)",GRU,lag_bins_vx,1.0,0.0,1.0,5,peak r 0.885; r at lag 0 0.883
+"test block, rule 13 (92 units)",GRU,lag_bins_vy,1.0,0.0,1.0,5,peak r 0.882; r at lag 0 0.881
+"test block, rule 13 (92 units)",GRU,hold_rms_decoded_speed,1.231001193442947,1.048443327275729,1.3869275928573481,5,true RMS 0.478 cm/s on 4137 hold bins; ratio 2.57
+"test block, rule 13 (92 units)",GRU,gain_moving_vx,0.8622692367125822,0.8046646889646586,0.9246267194013982,5,slope of decoded on true
+"test block, rule 13 (92 units)",GRU,gain_moving_vy,0.7784019269568974,0.7138035455350419,0.8410083802043181,5,slope of decoded on true
+"test block, rule 13 (92 units)",GRU,gain_post_go_moving_vx,0.9197211193411242,0.8427323497677133,1.0112956171322953,5,slope of decoded on true
+"test block, rule 13 (92 units)",GRU,gain_post_go_moving_vy,0.7942033268760649,0.7213441373625439,0.8609712313835662,5,slope of decoded on true
+"test block, rule 13 (92 units)",GRU+dropout,lag_bins_vx,0.0,-1.0,1.0,5,peak r 0.871; r at lag 0 0.871
+"test block, rule 13 (92 units)",GRU+dropout,lag_bins_vy,0.0,-1.0,1.0,5,peak r 0.883; r at lag 0 0.883
+"test block, rule 13 (92 units)",GRU+dropout,hold_rms_decoded_speed,1.175830124650046,1.076065454963024,1.2778362047069352,5,true RMS 0.478 cm/s on 4137 hold bins; ratio 2.46
+"test block, rule 13 (92 units)",GRU+dropout,gain_moving_vx,0.7862055548093599,0.7151527540833434,0.8649089006670287,5,slope of decoded on true
+"test block, rule 13 (92 units)",GRU+dropout,gain_moving_vy,0.8168836666566015,0.7533633531609385,0.878452123187749,5,slope of decoded on true
+"test block, rule 13 (92 units)",GRU+dropout,gain_post_go_moving_vx,0.848860521190297,0.7527388069629579,0.9586681325274661,5,slope of decoded on true
+"test block, rule 13 (92 units)",GRU+dropout,gain_post_go_moving_vy,0.8569389905119893,0.7813331058236138,0.927549892844551,5,slope of decoded on true
+"test block, rule 13 (92 units)",true velocity,hold_rms_true_speed,0.47832438158755525,0.42037606908493225,0.5498927533079404,0,
+blocked CV,Wiener,lag_bins_vx,1.0,1.0,2.0,1,peak r 0.742; r at lag 0 0.739
+blocked CV,Wiener,lag_bins_vy,2.0,1.0,2.0,1,peak r 0.749; r at lag 0 0.745
+blocked CV,Wiener,hold_rms_decoded_speed,2.2858813813064525,2.2272802575314707,2.3479849036269203,1,true RMS 0.506 cm/s on 29739 hold bins; ratio 4.52
+blocked CV,Wiener,gain_moving_vx,0.4590793865926749,0.44110122157660153,0.47881539301807685,1,slope of decoded on true
+blocked CV,Wiener,gain_moving_vy,0.4604551867999622,0.4429565548542811,0.47760999194980563,1,slope of decoded on true
+blocked CV,Wiener,gain_post_go_moving_vx,0.4597979116998183,0.43852625652306354,0.48256976281506614,1,slope of decoded on true
+blocked CV,Wiener,gain_post_go_moving_vy,0.4800622951925591,0.4598388540432307,0.5002637774219572,1,slope of decoded on true
+blocked CV,Kalman,lag_bins_vx,0.0,-1.0,0.0,1,peak r 0.650; r at lag 0 0.650
+blocked CV,Kalman,lag_bins_vy,0.0,-1.0,1.0,1,peak r 0.670; r at lag 0 0.670
+blocked CV,Kalman,hold_rms_decoded_speed,1.89243052207597,1.8449037184244257,1.9362881271974797,1,true RMS 0.506 cm/s on 29739 hold bins; ratio 3.74
+blocked CV,Kalman,gain_moving_vx,0.3225620253959214,0.3040267372822968,0.3425172736898148,1,slope of decoded on true
+blocked CV,Kalman,gain_moving_vy,0.3179091649046406,0.3040058190441548,0.33178903927545017,1,slope of decoded on true
+blocked CV,Kalman,gain_post_go_moving_vx,0.32950059325892506,0.3067794845053657,0.35296796748816767,1,slope of decoded on true
+blocked CV,Kalman,gain_post_go_moving_vy,0.3289958647552615,0.31195866387080395,0.34514266784795566,1,slope of decoded on true
+blocked CV,GRU,lag_bins_vx,0.0,0.0,1.0,5,peak r 0.875; r at lag 0 0.875
+blocked CV,GRU,lag_bins_vy,0.0,0.0,1.0,5,peak r 0.855; r at lag 0 0.855
+blocked CV,GRU,hold_rms_decoded_speed,1.3135682069577217,1.1940690729417023,1.417888576759169,5,true RMS 0.506 cm/s on 29739 hold bins; ratio 2.60
+blocked CV,GRU,gain_moving_vx,0.7765135938108431,0.7515059960867315,0.8006847325620271,5,slope of decoded on true
+blocked CV,GRU,gain_moving_vy,0.737772296796332,0.7107958430062636,0.7631366180397622,5,slope of decoded on true
+blocked CV,GRU,gain_post_go_moving_vx,0.811899389986659,0.7815411001420306,0.8418360495788211,5,slope of decoded on true
+blocked CV,GRU,gain_post_go_moving_vy,0.7715170759502301,0.7407554018835317,0.8005967820398223,5,slope of decoded on true
+blocked CV,Transformer,lag_bins_vx,1.0,1.0,1.0,5,peak r 0.848; r at lag 0 0.845
+blocked CV,Transformer,lag_bins_vy,1.0,1.0,1.0,5,peak r 0.834; r at lag 0 0.831
+blocked CV,Transformer,hold_rms_decoded_speed,1.2597754392403189,1.1796048754850954,1.3458522619647897,5,true RMS 0.506 cm/s on 29739 hold bins; ratio 2.49
+blocked CV,Transformer,gain_moving_vx,0.7308163253214889,0.7057163763330117,0.755991323111579,5,slope of decoded on true
+blocked CV,Transformer,gain_moving_vy,0.6996693225646322,0.6714696256534058,0.7275610537789844,5,slope of decoded on true
+blocked CV,Transformer,gain_post_go_moving_vx,0.7577951938863163,0.7273425059486595,0.7894889047120802,5,slope of decoded on true
+blocked CV,Transformer,gain_post_go_moving_vy,0.741297543575282,0.7101839699769781,0.7714836120077531,5,slope of decoded on true
+blocked CV,GRU+dropout,lag_bins_vx,0.0,0.0,1.0,5,peak r 0.869; r at lag 0 0.869
+blocked CV,GRU+dropout,lag_bins_vy,0.0,0.0,1.0,5,peak r 0.852; r at lag 0 0.852
+blocked CV,GRU+dropout,hold_rms_decoded_speed,1.297707457278507,1.2158317555687777,1.3855021878506877,5,true RMS 0.506 cm/s on 29739 hold bins; ratio 2.57
+blocked CV,GRU+dropout,gain_moving_vx,0.7820185410563495,0.7583450846575828,0.8074464716269102,5,slope of decoded on true
+blocked CV,GRU+dropout,gain_moving_vy,0.7293544844851866,0.7025041034433994,0.755578714509237,5,slope of decoded on true
+blocked CV,GRU+dropout,gain_post_go_moving_vx,0.816263972958366,0.7885337537155567,0.8458108583544598,5,slope of decoded on true
+blocked CV,GRU+dropout,gain_post_go_moving_vy,0.774291668273111,0.7477059364088364,0.7995872231576866,5,slope of decoded on true
+blocked CV,Transformer+dropout,lag_bins_vx,2.0,1.0,2.0,5,peak r 0.842; r at lag 0 0.834
+blocked CV,Transformer+dropout,lag_bins_vy,2.0,1.0,2.0,5,peak r 0.826; r at lag 0 0.819
+blocked CV,Transformer+dropout,hold_rms_decoded_speed,1.3495946738175968,1.2740519398777364,1.4299381653835597,5,true RMS 0.506 cm/s on 29739 hold bins; ratio 2.67
+blocked CV,Transformer+dropout,gain_moving_vx,0.7196427197996672,0.6965392985419361,0.7454531353162418,5,slope of decoded on true
+blocked CV,Transformer+dropout,gain_moving_vy,0.6915011495020236,0.6629215657338673,0.7190694577750018,5,slope of decoded on true
+blocked CV,Transformer+dropout,gain_post_go_moving_vx,0.7543801298088402,0.7258155167983711,0.7830001441885368,5,slope of decoded on true
+blocked CV,Transformer+dropout,gain_post_go_moving_vy,0.7499134542138914,0.7225315345558578,0.7779473319159242,5,slope of decoded on true
+blocked CV,true velocity,hold_rms_true_speed,0.5056994154696204,0.47024215898974364,0.5453811701333109,0,
