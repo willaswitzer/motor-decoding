@@ -33,6 +33,7 @@ Plan renumbered 2026-11-07. Letters live only here and in the decision log/noteb
 ## Frozen rules
 1. Pre-registered hypotheses H1–H5 stand as written on 2026-11-07. Each is reported as supported, not supported or inconclusive, with the numbers, whatever the outcome. Changes go in a dated amendment, never by editing the original text.
 2. Data: DANDI 000688 version `0.250122.1735`, subject M, center-out sessions only.
+   - **Scope note (logged 2026-11-11, audit I4; wording unchanged):** rule 2 fixes the data for H1–H5 and the monkey M experiments built on them. Work on other subjects or tasks (item 15 on monkeys C and T, item 28 on M's random-target sessions, Experiment E's monkey C replication) is outside its literal text: each runs under its own frozen spec that names its sessions, and is reported as a replication or an extension, never as a test of H1–H5 on monkey M. See the decision-log entry "Scope note on frozen rule 2 (audit I4)".
 3. 20 ms bins. Linear decoders get spikes smoothed with a 50 ms Gaussian; deep decoders get raw bins.
    - **Amended (logged 2026-11-08):** every decoder gets the same causally smoothed inputs (50 ms half-Gaussian), so the comparison is fair. See the decision-log entry "Amendment to frozen rule 3: smoothed inputs for all decoders (logged after results)".
 4. Rewarded trials only (`result == "R"`).

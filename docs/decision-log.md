@@ -764,3 +764,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** An override is only as good as its evidence, so each code path batch B touched (with-replacement sampling, between-layer dropout, every predict row type, the augmented GRU) has a same-seed refit, and the two experiments whose scripts changed were re-scored end to end.
 - **Reference:** Audit `docs/audit-phase2-2026-11-11.md` readability plan (steps 2–6); Willa, 2026-11-11.
 - **Revisit if:** any later edit to `decoders/` is proposed under the same override (it needs its own entry), or a re-score of either experiment differs.
+
+## 2026-11-11 — Scope note on frozen rule 2 (audit I4)
+- **Decision:** A dated scope note under frozen rule 2 in `docs/research-manifest.md` records how the rule applies beyond H1–H5: other subjects or tasks (item 15's monkeys C and T, item 28's random-target sessions, Experiment E's monkey C replication) run under their own frozen specs naming their sessions, and are reported as replications or extensions, never as tests of H1–H5 on monkey M. Rule 2's wording is unchanged.
+- **Alternatives:** Amending rule 2's text is rejected (frozen rules are amended only to change what they require, and this note changes nothing already run); leaving the scope implicit is rejected because the audit found item 15 already outside the literal text with no record.
+- **Rationale:** The note writes down the practice item 15 already followed, before item 28 or Experiment E runs.
+- **Reference:** Audit `docs/audit-phase2-2026-11-11.md` finding I4; Willa approved the remaining audit fixes, 2026-11-11.
+- **Revisit if:** a later analysis on another subject or task is meant to decide H1–H5 itself.
