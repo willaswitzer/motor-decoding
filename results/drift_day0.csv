@@ -1,0 +1,14 @@
+decoder,quantity,value,note
+,channels,75,of 192 electrodes; 77 carry a sorted unit; 0.5 Hz filter on the training block
+,test trials,28,Experiment A test block (last 15%)
+Wiener,clean test R² (seed mean),0.5399,"[0.475, 0.586] trial bootstrap"
+Wiener,testable (floor),yes,clean test R² >= 0.2
+Kalman,clean test R² (seed mean),0.4062,"[0.350, 0.449] trial bootstrap"
+Kalman,testable (floor),yes,clean test R² >= 0.2
+GRU,clean test R² (seed mean),0.754,"[0.698, 0.799] trial bootstrap"
+GRU,seed SD,0.0086,"seeds [1, 2, 3, 4, 5]"
+GRU,testable (floor),yes,clean test R² >= 0.3
+Transformer,clean test R² (seed mean),0.6693,"[0.619, 0.706] trial bootstrap"
+Transformer,seed SD,0.021,"seeds [1, 2, 3, 4, 5]"
+Transformer,testable (floor),yes,clean test R² >= 0.3
+,files opened,sub-M_ses-CO-20140203_behavior+ecephys.nwb,day 0 only (guarded loaders)
