@@ -1,5 +1,6 @@
 """Experiment E: drift across days on monkey M (H4, H5). Spec (frozen 2026-11-11):
-docs/specs/experiment-e-drift-v1.md.
+docs/specs/experiment-e-drift-v2.md (v2: sessions missing an
+entire array that day 0 records are excluded, reported with the reason).
 
 Input space: electrode-pooled channels (each electrode's sorted units summed; electrodes matched by
 label), day 0's 0.5 Hz channel set read on every day, causal smoothing (SD 2.5 bins).
@@ -619,16 +620,38 @@ def decide_h5(r_ci, drop_ci, n_late_below_targets, n_late):
 
 
 # ----------------------------------------------------------------------------- main
+def array_counts(path):
+    """{array: electrode count} from a session's NWB electrodes table (read-only)."""
+    _, arrays = electrode_arrays(path)
+    counts = {}
+    for array in arrays:
+        counts[str(array)] = counts.get(str(array), 0) + 1
+    return counts
+
+
 def later_sessions(quick):
+    """([(day, path)] of the included later sessions, [excluded session records]). Spec v2: a session
+    whose electrodes table lacks an entire array that day 0 records is excluded, with the reason."""
     table = data.list_sessions()
+    day0_arrays = sorted(array_counts(prep.DAY0_PATH))
     out = []
+    excluded = []
     for date, day, path in zip(table.date, table.day, table.path):
         if day == 0:
             continue
+        counts = array_counts(path)
+        missing = []
+        for array in day0_arrays:
+            if counts.get(array, 0) == 0:
+                missing.append(array)
+        if missing:
+            excluded.append({"session": path.name.split("_")[1], "day": int(day), "group": group_of(int(day)),
+                             "electrodes": counts, "reason": f"no {', '.join(missing)} electrodes (spec v2 rule)"})
+            continue
         out.append((int(day), path))
     if quick:
-        return [out[0], out[-1]]
-    return out
+        return [out[0], out[-1]], excluded
+    return out, excluded
 
 
 def run(train_only, quick):
@@ -641,12 +664,16 @@ def run(train_only, quick):
         selection = json.loads(SELECTION_JSON.read_text())
     allow_train = train_only or quick
     sync_later = json.loads(SYNC_LATER.read_text())
-    sessions = later_sessions(quick)
+    sessions, excluded = later_sessions(quick)
+    for record in excluded:
+        print(f"excluded (spec v2): {record['session']} (+{record['day']}, {record['group']}): {record['reason']}; "
+              f"electrodes {record['electrodes']}", flush=True)
     rows, summary = [], []
     t0 = time.time()
     for variant in VARIANTS:
         day0 = Day0(variant, labels0, ARRAYS0, selection, allow_train, quick, rows)
         if variant == "all units" and (train_only or quick):
+            selection["excluded_sessions"] = excluded
             out = output_path(SELECTION_JSON, quick)
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(json.dumps(selection, indent=2) + "\n")
@@ -691,6 +718,11 @@ def run(train_only, quick):
             print(f"  [{variant}] {session_name} (+{day}) scored ({time.time() - t0:.0f} s)", flush=True)
         if train_only:
             continue
+        for record in excluded:
+            summary.append({"variant": variant, "quantity": "excluded session (spec v2)", "decoder": "",
+                            "value": record["session"], "ci_low": "", "ci_high": "",
+                            "note": f"+{record['day']}, {record['group']} group: {record['reason']}; "
+                                    f"electrodes {record['electrodes']}"})
         summarize(variant, day0, stats0, stats, n_trials, infos, rows, summary, quick)
     if train_only:
         print(f"train-only done ({time.time() - t0:.0f} s)")

@@ -1,4 +1,4 @@
-"""Cache gate for Experiment E (experiments/drift.py; spec docs/specs/experiment-e-drift-v1.md): every
+"""Cache gate for Experiment E (experiments/drift.py; spec docs/specs/experiment-e-drift-v2.md): every
 model the script trains. Its input spec carries "experiment": "drift". The prep's day-0 models are
 gated by tests/test_drift_day0_cache.py.
 
@@ -12,7 +12,8 @@ Checked both ways:
   - every model the spec needs is cached and loads:
     - day 0: GRU+dropout seeds 1-5; PC GRU seed 0 at each scored size and seeds 1-5 at the selected size;
       rule 13: GRU and Transformer seeds 1-5 and PC GRU seeds 1-5;
-    - each later session: full-recalibration GRU and Transformer seeds 1-3;
+    - each included later session: full-recalibration GRU and Transformer seeds 1-3 (spec v2: a session
+      whose electrodes table lacks an array day 0 has is excluded, rebuilt here from the raw tables);
   - every cached model marked "experiment": "drift" is one of those requests;
   - each recorded PC GRU selection val R² equals its seed-0 model's stored val_r2.
 Read-only.
@@ -134,13 +135,19 @@ def expected():
                         f"rule 13 {kind} seed {seed}")
         for seed in [1, 2, 3, 4, 5]:
             add("PC GRU", gru(pc_size, seed), pc_spec, DAY0, keep, train, val, f"{variant} PC GRU seed {seed}")
+    day0_arrays = set(arrays)
+    excluded = []
     for path in list(sessions.path)[1:]:
         session_dir = path.name.split("_")[1]
+        if not day0_arrays <= set(table(path)[1]):
+            excluded.append(session_dir)
+            continue
         keep, train, val = channels_of(get_session(path), labels, [])
         for kind in ["GRU", "Transformer"]:
             for seed in [1, 2, 3]:
                 add(kind, make(kind, sizes[kind], seed), {**BASE, "condition": "full_recalibration"}, session_dir,
                     keep, train, val, f"{session_dir} full recalibration {kind} seed {seed}")
+    assert excluded == [record["session"] for record in selection["excluded_sessions"]], excluded
     return out, selection
 
 
