@@ -1,0 +1,137 @@
+{
+  "all units | width 1024 | seed 0": {
+    "epochs_run": 19,
+    "file": "MLP_fd0b350912e1.pt",
+    "file_sha256": "f2f6aa47339d649f",
+    "history_sha": "26fcf8297efbe6a7",
+    "standardization_sha": "cf38667a606d51b5",
+    "val_r2": 0.7516631053450296,
+    "weights_sha": "65f259347b831880"
+  },
+  "all units | width 128 | seed 0": {
+    "epochs_run": 21,
+    "file": "MLP_b55bace415fd.pt",
+    "file_sha256": "895e376416e24c51",
+    "history_sha": "911b029a8891e175",
+    "standardization_sha": "cf38667a606d51b5",
+    "val_r2": 0.739967420371258,
+    "weights_sha": "b25b868768cb025c"
+  },
+  "all units | width 256 | seed 0": {
+    "epochs_run": 16,
+    "file": "MLP_258173774ddd.pt",
+    "file_sha256": "3986b803b3ffb041",
+    "history_sha": "9a2a1bc3637c3067",
+    "standardization_sha": "cf38667a606d51b5",
+    "val_r2": 0.7486928989526329,
+    "weights_sha": "3ffd098b7cce5d2e"
+  },
+  "all units | width 512 | seed 0": {
+    "epochs_run": 10,
+    "file": "MLP_82e7ca21a495.pt",
+    "file_sha256": "57fee2b0c53c7d2d",
+    "history_sha": "ef4feeb14ac7158f",
+    "standardization_sha": "cf38667a606d51b5",
+    "val_r2": 0.7500594732172849,
+    "weights_sha": "d9aa470e8cd9d656"
+  },
+  "all units | width 512 | seed 1": {
+    "epochs_run": 12,
+    "file": "MLP_20f93f7d9a2b.pt",
+    "file_sha256": "2f4662e94b6a3650",
+    "history_sha": "70068b0b7c841fb6",
+    "standardization_sha": "cf38667a606d51b5",
+    "val_r2": 0.7442783608792676,
+    "weights_sha": "f10a48da608915fd"
+  },
+  "all units | width 512 | seed 2": {
+    "epochs_run": 24,
+    "file": "MLP_57dc7b4568f4.pt",
+    "file_sha256": "67c2144a82de95ac",
+    "history_sha": "4decc61f4bab4f1e",
+    "standardization_sha": "cf38667a606d51b5",
+    "val_r2": 0.7542711963153159,
+    "weights_sha": "07c3cb9bc04d7514"
+  },
+  "all units | width 512 | seed 3": {
+    "epochs_run": 19,
+    "file": "MLP_c34d45d26117.pt",
+    "file_sha256": "4450e8e531cca0a9",
+    "history_sha": "668abb81f67746bf",
+    "standardization_sha": "cf38667a606d51b5",
+    "val_r2": 0.7520202460087765,
+    "weights_sha": "7ae49db4de348534"
+  },
+  "all units | width 512 | seed 4": {
+    "epochs_run": 20,
+    "file": "MLP_00265a5d74c7.pt",
+    "file_sha256": "f75f542d531c0523",
+    "history_sha": "704a4e2796244377",
+    "standardization_sha": "cf38667a606d51b5",
+    "val_r2": 0.7488732412551455,
+    "weights_sha": "d373dc97580f6c07"
+  },
+  "all units | width 512 | seed 5": {
+    "epochs_run": 23,
+    "file": "MLP_069801b5ae2e.pt",
+    "file_sha256": "557027f3a6f8ab6f",
+    "history_sha": "208cafbe1bcf2154",
+    "standardization_sha": "cf38667a606d51b5",
+    "val_r2": 0.7515090009715387,
+    "weights_sha": "46836309202d9edb"
+  },
+  "all units | width 64 | seed 0": {
+    "epochs_run": 9,
+    "file": "MLP_450a3e0498cf.pt",
+    "file_sha256": "4ce4ee67e9a0ba76",
+    "history_sha": "f791cb97b9d8814b",
+    "standardization_sha": "cf38667a606d51b5",
+    "val_r2": 0.7360512268693177,
+    "weights_sha": "d7abe3986e1e4f3d"
+  },
+  "without duplicates (rule 13) | width 512 | seed 1": {
+    "epochs_run": 13,
+    "file": "MLP_7e1b08b87161.pt",
+    "file_sha256": "80b68265b0358401",
+    "history_sha": "126fe8624853c36a",
+    "standardization_sha": "88e4d8605d155e41",
+    "val_r2": 0.746317982123427,
+    "weights_sha": "149a895ba8ff2858"
+  },
+  "without duplicates (rule 13) | width 512 | seed 2": {
+    "epochs_run": 10,
+    "file": "MLP_1aeb45ff3ece.pt",
+    "file_sha256": "21a2661fc08d4da3",
+    "history_sha": "fd80417fab40e8ab",
+    "standardization_sha": "88e4d8605d155e41",
+    "val_r2": 0.7470456993547487,
+    "weights_sha": "c7719577b4eb0859"
+  },
+  "without duplicates (rule 13) | width 512 | seed 3": {
+    "epochs_run": 13,
+    "file": "MLP_a287ac1a427f.pt",
+    "file_sha256": "fdd27e071af6a05c",
+    "history_sha": "5462f5fbae62a4e3",
+    "standardization_sha": "88e4d8605d155e41",
+    "val_r2": 0.7494315399131706,
+    "weights_sha": "1c576cf66dbfb131"
+  },
+  "without duplicates (rule 13) | width 512 | seed 4": {
+    "epochs_run": 16,
+    "file": "MLP_4cbade87d2b4.pt",
+    "file_sha256": "5379d6b921d2fe72",
+    "history_sha": "4c501331dbeadd2b",
+    "standardization_sha": "88e4d8605d155e41",
+    "val_r2": 0.7418122076458413,
+    "weights_sha": "9b9c3ddc38933440"
+  },
+  "without duplicates (rule 13) | width 512 | seed 5": {
+    "epochs_run": 12,
+    "file": "MLP_f3ef3c5219d5.pt",
+    "file_sha256": "4e6dbee5f1d4dd05",
+    "history_sha": "25a78bda3e466fbf",
+    "standardization_sha": "88e4d8605d155e41",
+    "val_r2": 0.7507951689053478,
+    "weights_sha": "7bd53ca3312299b3"
+  }
+}
