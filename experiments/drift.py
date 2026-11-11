@@ -20,6 +20,14 @@ Decisions (session-level bootstrap):
 Rule 13: H4 and H5 repeated with duplicate units dropped before pooling (item 15's cluster rule; day 0
 from checks/unit_synchrony.json, later days from checks/unit_synchrony_e.json), own day-0 models.
 
+Descriptive additions (Willa, logged before any cross-day result; they never change a verdict):
+  per session, the fraction of day 0's channels active on day d (same 0.5 Hz rule), total spike rate
+  relative to day 0 (all sorted units, training blocks) and the number of sorted units; per decoder,
+  Spearman of K(d) with channel survival across sessions, and K(d) ~ log10(days) + survival (OLS),
+  both with the session bootstrap; the correlation of log10(days) with survival, flagged as collinear
+  at |r| >= 0.7 (then the two effects are not separable with the
+  included sessions: 19 under spec v2).
+
 Two phases, so the cache gate runs before any cross-day number is read:
   python experiments/drift.py --train-only   # every model the spec needs (rule 12 runs the suite)
   python experiments/drift.py                # score; every model must be cached
@@ -33,6 +41,7 @@ import time
 from pathlib import Path
 
 import numpy as np
+from scipy.stats import rankdata, spearmanr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -61,6 +70,7 @@ CAL_FRACTION = 0.1
 MIN_TARGETS = 6
 DROP_FLOOR = 0.05
 RECOVERY_BAR = 0.5
+COLLINEAR_R = 0.7                      # descriptive flag, set before any cross-day result
 VARIANTS = ["all units", "without duplicates (rule 13)"]
 H4_DECODERS = ["Wiener", "Kalman", "GRU", "Transformer"]
 LINEAR = ["Wiener", "Kalman"]
@@ -181,6 +191,11 @@ def load_day(path, labels0, drop_units):
     train, val, test = split_trials(session["trial_ids"])
     return {"session": session, "pooled": pooled, "train": train, "val": val, "test": test,
             "y": session["velocity"], "go": go_table(session), "dropped_units": list(drop_units)}
+
+
+def total_rate(d):
+    """Summed spike rate (Hz) of all sorted units kept, over the training block."""
+    return float(d["pooled"][d["train"]].sum() / (d["train"].sum() * d["session"]["bin_size"]))
 
 
 def smooth(pooled, channels):
@@ -398,6 +413,8 @@ class Day0:
         self.channels = active_units(d["pooled"], d["train"], session["bin_size"], h1.MIN_RATE_HZ)
         self.channel_arrays = arrays0[self.channels]
         self.X = smooth(d["pooled"], self.channels)
+        self.total_rate = total_rate(d)
+        self.n_units = int(session["spikes"].shape[1] - len(drop))
         self.mu0 = self.X[d["train"]].mean(0)
         self.sd0 = self.X[d["train"]].std(0)
         self.pca = fit_pca(self.X, d["train"], self.channel_arrays)
@@ -456,7 +473,8 @@ class Day0:
                                                      quick)
         rows.append({"variant": variant, "session": DAY0, "day": 0, "group": "day 0", "decoder": "",
                      "condition": "channels", "value": int(self.channels.sum()),
-                     "note": f"PC dims {dict(zip(K_PCS, self.dims))}; units dropped before pooling {drop}"})
+                     "note": f"PC dims {dict(zip(K_PCS, self.dims))}; units dropped before pooling {drop}; "
+                             f"sorted units {self.n_units}; total rate {self.total_rate:.1f} Hz"})
 
     def inputs(self, name):
         if name.startswith("PC "):
@@ -530,6 +548,9 @@ def session_predictions(day0, d, selection, allow_train, quick, info):
     active_d = active_units(d["pooled"], d["train"], d["session"]["bin_size"], h1.MIN_RATE_HZ)
     info["day0_channels_below_filter_on_day_d"] = int((day0.channels & ~active_d).sum())
     info["day_d_channels_unused"] = int((active_d & ~day0.channels).sum())
+    info["channel_survival"] = float((day0.channels & active_d).sum() / day0.channels.sum())
+    info["total_rate_vs_day0"] = total_rate(d) / day0.total_rate
+    info["n_sorted_units"] = int(d["session"]["spikes"].shape[1] - len(d["dropped_units"]))
     vel_d = condition_averages(d["y"], d["go"], trials_in(d["session"], d["train"]))
     a, b = [], []
     for target in sorted(set(vel_d) & set(day0.velocity_averages)):
@@ -851,6 +872,56 @@ def summarize(variant, day0, stats0, stats, n_trials, infos, rows, summary, quic
             if condition == "naive" and name in H4_DECODERS:
                 holds[name] = high < 0
                 add_summary("H4 holds for decoder", name, str(holds[name]), note=f"testable {testable[name]}")
+    # Descriptive: K(d) against channel survival (Willa, added before any cross-day result).
+    survival = {}
+    for session_name in names:
+        survival[session_name] = infos[session_name][1]["channel_survival"]
+    xs_log, xs_surv = [], []
+    for session_name in names:
+        xs_log.append(np.log10(days[session_name]))
+        xs_surv.append(survival[session_name])
+    r_days_survival = float(np.corrcoef(xs_log, xs_surv)[0, 1])
+    collinear = abs(r_days_survival) >= COLLINEAR_R
+    note = f"VIF {1 / (1 - r_days_survival ** 2):.2f}; {len(names)} sessions"
+    if collinear:
+        note += ("; |r| >= 0.7: the days and survival effects cannot be separated well with these sessions, so a "
+                 "wide coefficient interval is not evidence of no effect")
+    add_summary("Pearson r, log10(days) vs channel survival (descriptive)", "", r_days_survival, note=note)
+    for name in H4_DECODERS + ["GRU+dropout"]:
+        if name not in stats0:
+            continue
+        point, per_group, _ = k_values(name, "naive")
+        ks, ss, ls = [], [], []
+        bk, bs, bl = [], [], []
+        for group, members in groups.items():
+            for m in members:
+                ks.append(point[m])
+                ss.append(survival[m])
+                ls.append(np.log10(days[m]))
+            bk.append(per_group[group])
+            bs.append(np.array(values_of(survival, members))[boot.draws[group]])
+            bl.append(np.log10(values_of(days, members))[boot.draws[group]])
+        bk, bs, bl = np.concatenate(bk, 1), np.concatenate(bs, 1), np.concatenate(bl, 1)
+        rho = float(spearmanr(ss, ks)[0])
+        rk, rs = rankdata(bk, axis=1), rankdata(bs, axis=1)
+        rk, rs = rk - rk.mean(1, keepdims=True), rs - rs.mean(1, keepdims=True)
+        denominator = np.sqrt((rk ** 2).sum(1) * (rs ** 2).sum(1))
+        valid = denominator > 0
+        rhos = (rk * rs).sum(1)[valid] / denominator[valid]
+        add_summary("Spearman K(d) vs channel survival (descriptive)", name, rho, *bootstrap.percentile_ci(rhos),
+                    note=f"{len(ks)} sessions; {int((~valid).sum())} resamples with tied ranks dropped")
+        design = np.column_stack([np.ones(len(ks)), ls, ss])
+        coef = np.linalg.lstsq(design, np.array(ks), rcond=None)[0]
+        boot_coef = []
+        for b in range(bk.shape[0]):
+            db = np.column_stack([np.ones(bk.shape[1]), bl[b], bs[b]])
+            if np.linalg.matrix_rank(db) == 3:
+                boot_coef.append(np.linalg.lstsq(db, bk[b], rcond=None)[0])
+        boot_coef = np.array(boot_coef)
+        add_summary("K ~ log10(days) + survival: log10(days) coefficient (descriptive)", name, float(coef[1]),
+                    *bootstrap.percentile_ci(boot_coef[:, 1]), note="slope with channel survival held fixed")
+        add_summary("K ~ log10(days) + survival: survival coefficient (descriptive)", name, float(coef[2]),
+                    *bootstrap.percentile_ci(boot_coef[:, 2]), note="K per unit of channel survival")
     verdict = decide_h4(holds, testable)
     hold_names, fail_names = [], []
     for name in H4_DECODERS:
