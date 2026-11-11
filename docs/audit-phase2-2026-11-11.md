@@ -312,8 +312,12 @@ The audit above is unchanged. Each fix is listed with its commits; the order is 
    - `4a93c8e`: `checks/batch_b_rescore.py`. Run against a throwaway clone with training disabled, the re-score gave 4 CSVs byte-identical and 264 + 968 results rows equal.
    - `8f9b6de`: the code, two overrides, `checks/batch_b_identity.py`/`.json` (AST identity outside the 11 edited functions; 9 bit-identical refits) and `checks/batch_b_rescore.json`. Full suite 277 passed (`scratch/suite-logs/suite-20261111-050759.log`).
 
+7. **Remaining fixes (Willa, 2026-11-11, "save_model guard first").** Full suite after all five: 282 passed of 282 collected (`scratch/suite-logs/suite-20261111-052421.log`).
+   - `7a02275`: `save_model` refuses a model whose pickle names a `__main__` class (the model or anything it holds). It writes under the same file name in a temporary directory, scans, then moves the file into place, so a refused model never reaches the cache (H1 prevention).
+   - `4ce2ac0`: `tests/test_dropout_mechanism.py:44-46` now checks the per-bin norm on `offset_sensitivity` itself; two mutants of its own source must fail (M3's pattern).
+   - `8c3f65e`: L2. `--ignore`, `--ignore-glob`, `-x` and `--maxfail` runs are not logged as full; every log records the collected count.
+   - `c5c8f10`: L4 (a)-(c) in `docs/literature-comparison.md`; (b)'s ranges re-derived from `results/output_behavior.csv` (test block 2.40–4.92×, blocked CV 2.49–4.52×).
+   - `a1e6a98`: I4. A dated scope note under frozen rule 2 (wording unchanged), with a decision-log entry.
+
 **Not yet done:**
-- L2 (the suite-log full-run detector).
-- L4 (literature-doc slips).
-- L6 beyond batch B.
-- I4 (rule-2 scope note in the manifest).
+- L6 beyond batch B: phase-2 scripts (11 files) still use conditional expressions and comprehensions. It needs batch B's proof per file (re-scoring each experiment), and editing `channel_corruption.py` or `corruption_training.py` changes the 10 augmented models' cache keys. Deferred to a batch C for Willa to schedule.
