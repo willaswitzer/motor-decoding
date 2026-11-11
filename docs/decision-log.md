@@ -701,3 +701,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The retrain result rests on monkey M alone; C (M1 only) and T (mostly PMd) test it on other animals and other areas with a criterion fixed before any result.
 - **Reference:** None — replication of the project's own result; Willa, 2026-11-10.
 - **Revisit if:** item 15's committed numbers fail to reproduce, or a monkey falls below item 15's testability floor.
+
+## 2026-11-11 — Claims wording v17 frozen (C/T retraining replication; impulse response)
+- **Decision:** Phase 1 claims now follow `docs/specs/phase1-claims-wording-v17.md` (sha256 e0233510ef7a), which replaces v16 (sha256 0ec073466b62, unchanged). v17 adds the retraining replication on monkeys C and T ("replicates in 2 of 2" under the criterion fixed in advance, with gap-closed shares for all three monkeys and M's recomputation labelled post hoc) and the impulse-response result (the pre-specified prediction is not supported; hidden-state decay lengthens slightly; F2 and trajectory eigenvalues overpredict decay 2–300×, explanation untested).
+- **Alternatives:** Editing v16 is rejected (frozen); reading the small slow tail as "dropout integrates longer" is rejected because the fixed criterion (10% output decay) is not met and the tail is post hoc.
+- **Rationale:** Both results ran under specs frozen before any number, with their limits stated first; the replication strengthens the retraining claim to three monkeys, and the impulse result removes one candidate mechanism for channel dropout's robustness.
+- **Reference:** None — claims wording for the project's own results. Willa, 2026-11-11; evidence `results/replication_retrain_summary.csv`, `results/impulse_response_decision.json`, `results/impulse_response_summary.csv`.
+- **Revisit if:** the sensitivity-concentration test (backlog) or a later mechanism test changes the reading of channel dropout's robustness.

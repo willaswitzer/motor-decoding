@@ -14,7 +14,7 @@
 - **Item 18 params/MACs done** (descriptive; results e691813; `docs/overnight-report-2026-11-10e.md`): analytic = counted for every decoder; Kalman 636, Wiener 8,000, GRU 273,920, Transformer 4,243,200 MACs per step; latency 1.9 / 7.8 / ~26 / ~238 µs on an Apple M3, single-threaded.
 - **Impulse-response test done** (results f1da32f; `docs/overnight-report-2026-11-10f.md`): prediction not supported (output decay 22–32 bins for every trained GRU, no rise with dropout rate; rule 13 partly supported); dropout adds only a ~1% slow tail; F2 / Jacobian eigenvalues overpredict decay 2–300×.
 - **Retrain replication on C and T done** (results 9165d7b; `docs/morning-report-2026-11-11.md`): replicates in 2 of 2 (retrained > dropout > zeroed for both deep decoders, joint intervals above 0; rule-13 GRU too); gap closed by dropout 0.63–0.82 (M recomputed 0.71–0.72).
-- **Open (Willa):** claims v17 for the impulse (negative) and replication results; neither is in v16.
+- **Claims v17 FROZEN** (`docs/specs/phase1-claims-wording-v17.md`; decision log 2026-11-11): adds the C/T retraining replication (2 of 2) and the impulse-response result (not supported). Ledger regenerated from v17.
 - **Suite logs:** every full-suite run writes `scratch/suite-logs/suite-<timestamp>.log` (conftest.py); cite it in notebook lines. Drafts and docs are repo writes during a run (CLAUDE.md).
 - **Pre-commit hook** installed (`.githooks/pre-commit`; `git config core.hooksPath .githooks` per clone).
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
@@ -23,6 +23,7 @@
 1. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
 
 Later / backlog:
+- **Sensitivity-concentration test (backlog, not now; Willa 2026-11-11):** a test of the textbook mechanism that channel dropout spreads reliance across input units. Measure how concentrated each model's input sensitivity is (e.g. the participation ratio across units of mean |∂output/∂input|), plain vs channel-dropout rates 0.25–0.9 (and corruption-augmented), with the untrained GRU as control. Spec first.
 - **Experiment E (plan later):** primary on monkey M, as H4/H5 are worded; monkey C's 53 CO sessions (2013-10 to 2016-10) as the replication afterwards.
 - Optional: trial CIs for H1's accuracy part (all three monkeys); not needed for v15.
 - Not started: item 35 (provenance table), item 37 (decoder gain), the timing/shape split (post hoc), the GRU fold-1 validation carry-over note for the CV write-up, the rest of Experiment B.
