@@ -785,3 +785,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** No RT session records target positions, so the fair task-structure baseline is the speed-profile template, and the endpoint template appears only as a labelled oracle (Willa's 11-11b rule).
 - **Reference:** `checks/rt_target_fields.json`; Willa, 2026-11-11 (decisions on morning report 11c; freeze pre-approved with these choices).
 - **Revisit if:** the duplicate check finds clusters that leave a session below item 15's floor, or a recorded target position is found in the raw files.
+
+## 2026-11-11 — Item 28 spec v2: blocked-CV seeds 1–3 (runtime); first run stopped and discarded unread
+- **Decision:** Item 28 now follows `docs/specs/item28-random-target-v2.md` (sha256 240683a0ee35), which replaces v1 (sha256 3c84b13e7051, unchanged): the blocked-CV ranking uses GRU and Transformer seeds 1–3 per fold instead of 1–5, and nothing else changes. The first run under v1 was stopped by Willa before any score was computed, and its 12 cached models and log were deleted unread (Willa approved the discard). Item 28 is re-run after Experiment E.
+- **Alternatives:** Keeping seeds 1–5 is rejected for runtime (blocked CV was 300 of about 840 models); keeping the partial models for reuse is rejected (Willa: discard unread).
+- **Rationale:** The amendment is made before any RT result exists and changes only how many seeds average each fold, so the ranking rule itself is unchanged.
+- **Reference:** Willa, 2026-11-11 ("Reorder, since E matters more right now").
+- **Revisit if:** a session's fold seed means are so close that 3 seeds leave the per-fold order unresolved (reported, not re-decided).

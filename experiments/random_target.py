@@ -1,5 +1,5 @@
 """Item 28: decoding on monkey M's random-target (RT) sessions. Spec (frozen 2026-11-11):
-docs/specs/item28-random-target-v1.md. DESCRIPTIVE: no hypothesis is tested here.
+docs/specs/item28-random-target-v2.md. DESCRIPTIVE: no hypothesis is tested here.
 
 Per RT session (data.py loads these files unchanged; the session's own Experiment A split):
   1. Settings re-selected by item 15's procedure (replication.py: per_area.fit_linear for Wiener
@@ -14,7 +14,7 @@ Per RT session (data.py loads these files unchanged; the session's own Experimen
   5. Testability floor (item 15's). Below it, 6 and 7 are "not testable" for that session.
   6. RT robustness: H1's design (50% zeroed random loss, channel_loss_random's draws, warm start),
      seeds 1-3, H1's three parts by the frozen functions; descriptive.
-  7. Ranking: blocked 5-fold CV as item 15 ("deep > linear" if both deep seed means exceed both
+  7. Ranking: blocked 5-fold CV as item 15 (deep seeds 1-3, spec v2) ("deep > linear" if both deep seed means exceed both
      linear in every fold).
   Rule 13: 2-7 repeated without duplicates (item 15's cluster rule; checks/unit_synchrony_rt.json),
   same settings, own models.
@@ -50,6 +50,7 @@ RT_SESSIONS = ["20140114", "20140115", "20140116", "20140214", "20140221", "2014
 PLAIN_SEEDS = [1, 2, 3, 4, 5]
 DROPOUT_SEEDS = [1, 2, 3]                 # CHOICE 4's seeds; the dropout variants are trained on these only
 ROBUSTNESS_SEEDS = [1, 2, 3]
+CV_SEEDS = [1, 2, 3]                      # spec v2: blocked-CV seeds (runtime)
 MIN_COVERAGE = 0.5                        # template_baseline's rule: an offset needs half of the reaches used
 MIN_DISTANCE_CM = 1.0                     # oracle profile: reaches shorter than this are not used to build it
 MOVING = 10.0
@@ -423,7 +424,7 @@ def run_session(day, drop_units, variant, rows, settings, quick):
             r2[linear_name] = metrics(velocity[fold.test], fresh.predict(ff)[fold.test])["r2"]
         for kind in PLAIN:
             values = []
-            for s in plain_seeds:
+            for s in first_seeds(CV_SEEDS, quick):
                 model = replication.deep_model(kind, settings[kind], s, 0.0, ff, velocity, fold.train, fold.val, session,
                                                fk, models_dir, quick, fold.excluded)
                 values.append(metrics(velocity[fold.test], model.predict(ff)[fold.test])["r2"])

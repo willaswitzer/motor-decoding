@@ -1,5 +1,5 @@
 """Known-answer tests for item 28's reach structure and templates (experiments/random_target.py;
-spec docs/specs/item28-random-target-v1.md, "Baselines")."""
+spec docs/specs/item28-random-target-v2.md, "Baselines")."""
 import sys
 from pathlib import Path
 

@@ -1,4 +1,4 @@
-"""Cache gate for item 28 (experiments/random_target.py; spec docs/specs/item28-random-target-v1.md):
+"""Cache gate for item 28 (experiments/random_target.py; spec docs/specs/item28-random-target-v2.md):
 the models in models/ses-RT-<day> for monkey M's 6 random-target sessions.
 
 Requests are rebuilt here, independently of random_target.py and replication.py: the kept units
@@ -9,7 +9,7 @@ results/random_target.csv. Checked both ways:
   - every cached model in those directories is one item 28 requests (key, path, and it loads);
   - every model the spec needs is cached: seed-0 selection models at each scored size (all units),
     and per run (all units, without duplicates) GRU and Transformer seeds 1-5, GRU+dropout and
-    Transformer+dropout seeds 1-3, plus GRU and Transformer seeds 1-5 in each of the 5 blocked-CV
+    Transformer+dropout seeds 1-3, plus GRU and Transformer seeds 1-3 (spec v2) in each of the 5 blocked-CV
     folds, for every session that passed the testability floor in that run;
   - each logged selection validation R² equals its seed-0 model's stored val_r2.
 Read-only: nothing is written to models/.
@@ -42,6 +42,8 @@ DAYS = ["20140114", "20140115", "20140116", "20140214", "20140221", "20140224"]
 VARIANTS = ["all units", "without duplicates (rule 13)"]
 SEEDS = {"GRU": [1, 2, 3, 4, 5], "Transformer": [1, 2, 3, 4, 5], "GRU+dropout": [1, 2, 3],
          "Transformer+dropout": [1, 2, 3]}
+
+CV_SEEDS = [1, 2, 3]
 
 pytestmark = pytest.mark.skipif(not RESULTS.exists(), reason="item 28 has not been run")
 
@@ -131,7 +133,7 @@ def expected_requests(day):
             fk = active_units(session["spikes"], fold.train, session["bin_size"], h1.MIN_RATE_HZ)
             fk[removed] = False
             for label in ["GRU", "Transformer"]:
-                for s in SEEDS[label]:
+                for s in CV_SEEDS:
                     add(label, sizes[label], s, fk, fold.train, fold.val, fold.excluded,
                         f"{variant} fold {fold.k} {label} seed {s}")
     return out, scored, drop
