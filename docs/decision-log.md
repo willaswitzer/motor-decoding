@@ -715,3 +715,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The impulse test ruled out longer integration as the mechanism; spreading reliance across inputs is the textbook dropout mechanism and is directly measurable on the cached models.
 - **Reference:** None — test design for the project's own models; Willa, 2026-11-11.
 - **Revisit if:** the linearity gate fails (sensitivities differ by more than 2% between ε = 0.01 and 0.003).
+
+## 2026-11-11 — Output behaviour (items 22, 23, 37): spec frozen
+- **Decision:** Items 22, 23 and 37 follow `docs/specs/output-behavior-v1.md` (sha256 86b360ba7f1c), descriptive, cached models only: per decoder (Wiener, Kalman, GRU, Transformer, GRU+dropout, Transformer+dropout), on the test block and under blocked CV, the lag maximizing the within-trial correlation of decoded with true velocity (±25 bins), RMS decoded speed on pre-go hold bins (true speed < 2 cm/s) next to the true RMS, and the slope of decoded on true velocity on moving bins (> 10 cm/s), each with a trial-bootstrap CI; rule 13 on the test block for the models that exist. Willa pre-approved freezing for this queue.
+- **Alternatives:** Regressing true on decoded is rejected (item 37 fixed the direction: decoded on true, slope < 1 = shrinkage); pairs across trial boundaries are excluded.
+- **Rationale:** R² alone hides lag, jitter at rest and gain, the output properties a closed-loop user would feel.
+- **Reference:** None — descriptive measures of the project's own decoders; Willa, 2026-11-11.
+- **Revisit if:** a reproduction check fails.
