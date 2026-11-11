@@ -381,44 +381,19 @@ def figure4(out):
     fig.savefig(out / "fig4_channel_loss.png")
 
 
-def figure4_robustness_draft(out):
-    """DRAFT for Willa's review (2026-11-11): Fig 4 with the robustness group, from committed results only.
-    (a) random silent loss (as the accepted Fig 4a); (b) retraining at 50%, monkey M; (c) the share of
-    the zeroed→retrained gap closed by channel dropout on M, C, T; (d) electrode vs matched unit loss;
-    (e) the worst undetected corruptions at 50%; (f) the channel-dropout rate trade-off (GRU)."""
+def figure4b(out):
+    """Fig 4b, the robustness group (accepted by Willa 2026-11-11; Fig 4 keeps the loss curves and H1 on three
+    monkeys). From committed results only: (a) retraining at 50%, monkey M; (b) the share of the
+    zeroed-to-retrained gap closed by channel dropout on M, C, T; (c) electrode vs matched unit loss;
+    (d) the worst undetected corruptions at 50%; (e) the channel-dropout rate trade-off (GRU)."""
     import matplotlib.pyplot as plt
     st.apply()
-    fig, axs = plt.subplots(2, 3, figsize=(12.6, 7.2))
-    axes = axs.ravel()
-    # (a) as the accepted panel a
-    d = pd.read_csv(RES / "channel_loss_random_draws.csv")
-    d = d[d["mode"] == "zeroed"]
+    fig = plt.figure(figsize=(12.6, 7.4))
+    grid = fig.add_gridspec(2, 6)
+    axes = [fig.add_subplot(grid[0, 0:2]), fig.add_subplot(grid[0, 2:4]), fig.add_subplot(grid[0, 4:6]),
+            fig.add_subplot(grid[1, 0:3]), fig.add_subplot(grid[1, 3:6])]
+    # (a) retraining at 50%, monkey M
     ax = axes[0]
-    order = ["GRU", "GRU+dropout", "Transformer", "Transformer+dropout", "Wiener", "Kalman"]
-    ends = []
-    for name in order:
-        g = d[d.decoder == name]
-        clean = g[g.loss_frac == 0].set_index("seed").r2
-        g = g.assign(kept=g.r2 / g.seed.map(clean))
-        m = g.groupby("loss_frac").kept.mean()
-        ax.plot(m.index, m.values, "--" if st.is_dropout(name) else "-", color=st.color(name), marker="o", ms=3.5,
-                mfc=st.SURFACE if st.is_dropout(name) else st.color(name), mew=1.3, lw=1.6)
-        ends.append((name, m.values[-1]))
-    placed = []
-    for name, y in sorted(ends, key=lambda kv: kv[1]):
-        y_lab = max(y, placed[-1] + 0.075) if placed else y
-        placed.append(y_lab)
-        ax.annotate(name, (0.9, y), xytext=(0.93, y_lab), fontsize=6.8, color=st.INK_2, va="center")
-    ax.axvline(0.5, color=st.MUTED, lw=0.8, ls=":")
-    ax.set_xlim(-0.03, 1.32)
-    ax.set_xticks([0, 0.25, 0.5, 0.75, 0.9])
-    ax.set_xticklabels(["0", "25", "50", "75", "90"])
-    ax.set_xlabel("Units silently zeroed (%)")
-    ax.set_ylabel("Kept fraction of clean R²")
-    ax.set_title("Random silent unit loss (M)")
-    st.panel_label(ax, "a")
-    # (b) retraining at 50%, monkey M
-    ax = axes[1]
     r = pd.read_csv(RES / "channel_loss_retrain_draws.csv")
     r = r[(r.variant == "all units") & (r.loss_frac == 0.5)]
     conds = [("silenced zeroed", "zeroed"), ("silenced imputed", "imputed"), ("dropout zeroed", "dropout-trained"),
@@ -440,9 +415,9 @@ def figure4_robustness_draft(out):
     hs = [ax.plot([], [], m, color=st.INK_2, mfc=f, alpha=a, mew=1.4)[0]
           for m, f, a in [("o", st.INK_2, 0.45), ("o", st.SURFACE, 1), ("s", st.SURFACE, 1), ("D", st.INK_2, 1)]]
     ax.legend(hs, ["zeroed (faint)", "imputed", "dropout-trained (deep only)", "retrained"], fontsize=6.5, loc="lower left")
-    st.panel_label(ax, "b")
-    # (c) gap closed by dropout on three monkeys
-    ax = axes[2]
+    st.panel_label(ax, "a")
+    # (b) gap closed by dropout on three monkeys
+    ax = axes[1]
     s = pd.read_csv(RES / "replication_retrain_summary.csv")
     s = s[s.quantity == "gap closed by dropout"]
     for k, (monkey, label) in enumerate([("M", "M (post hoc)"), ("sub-C", "C"), ("sub-T", "T")]):
@@ -463,9 +438,9 @@ def figure4_robustness_draft(out):
     hs = [ax.plot([], [], "o", color=st.color("GRU"))[0], ax.plot([], [], "o", color=st.color("Transformer"))[0],
           ax.plot([], [], "s", color=st.INK_2)[0]]
     ax.legend(hs, ["GRU", "Transformer", "GRU without duplicates"], fontsize=6.5, loc="lower right")
-    st.panel_label(ax, "c")
-    # (d) electrode vs matched unit loss
-    ax = axes[3]
+    st.panel_label(ax, "b")
+    # (c) electrode vs matched unit loss
+    ax = axes[2]
     e = pd.read_csv(RES / "electrode_loss_draws.csv")
     e = e[e.variant == "all units"]
     d_ends = []
@@ -487,9 +462,9 @@ def figure4_robustness_draft(out):
     ax.set_xlabel("Lost (%): electrodes (solid) or the same number of units (dotted)")
     ax.set_ylabel("Kept fraction of clean R²")
     ax.set_title("Electrode vs matched unit loss (M)")
-    st.panel_label(ax, "d")
-    # (e) worst undetected corruptions at 50%
-    ax = axes[4]
+    st.panel_label(ax, "c")
+    # (d) worst undetected corruptions at 50%
+    ax = axes[3]
     c = pd.read_csv(RES / "channel_corruption_draws.csv")
     c = c[(c.variant == "all units") & (c.loss_frac == 0.5)]
     names = ["Wiener", "Kalman", "GRU", "Transformer", "GRU+dropout", "Transformer+dropout"]
@@ -510,9 +485,9 @@ def figure4_robustness_draft(out):
     hs = [ax.plot([], [], m, color=st.INK_2, mfc=st.SURFACE if h else st.INK_2, mew=1.3)[0] for _, _, _, m, h in rows]
     ax.legend(hs, ["zeroed (reference)", "stuck high", "Poisson noise 2σ", "noise 0.5σ (mild)"], fontsize=6.5,
               loc="lower right")
-    st.panel_label(ax, "e")
-    # (f) channel-dropout rate trade-off (GRU)
-    ax = axes[5]
+    st.panel_label(ax, "d")
+    # (e) channel-dropout rate trade-off (GRU)
+    ax = axes[4]
     cl = pd.read_csv(RES / "dropout_sweep_clean.csv")
     cl = cl[cl.variant == "all units"].set_index("decoder")
     sw = pd.read_csv(RES / "dropout_sweep_draws.csv")
@@ -535,31 +510,33 @@ def figure4_robustness_draft(out):
     ax.set_title("Channel-dropout rate trade-off (GRU, M)")
     hs = [ax.plot([], [], "o", color=st.INK_2)[0], ax.plot([], [], "s", color=st.INK_2)[0]]
     ax.legend(hs, ["50% of units lost", "90% lost"], fontsize=6.5, loc="center left")
-    st.panel_label(ax, "f")
-    st.footer(fig, "DRAFT for review. Offline; one session per monkey; sorted units. (a) seeds 1-5, 10 draws; dashed/hollow: "
-                   "channel-dropout training. (b) means over draws and seeds (retrained: deep seeds 1-5 at 50%). (c) joint "
-                   "trial x draw 95% intervals, seeds 1-3; monkey M recomputed post hoc. (d) electrode loss (solid) and the "
-                   "same number of units lost at random (dotted): curves overlap. (e) stuck high and Poisson 2σ are the "
-                   "worst corruptions; a mild noise level shown for contrast. (f) points are seed means; clean costs are "
-                   "not resolved from 0 (trial CIs in results/dropout_sweep_clean.csv).")
+    st.panel_label(ax, "e")
+    st.footer(fig, "Offline; one session per monkey; sorted units. (a) means over "
+                   "draws and seeds (retrained: deep seeds 1-5 at 50%). (b) joint trial x draw 95% intervals, seeds 1-3; "
+                   "monkey M recomputed post hoc. (c) electrode loss (solid) and the same number of units lost at random "
+                   "(dotted); hollow: GRU+dropout. Close for GRU and GRU+dropout; Kalman's separate at 50% (0.56 vs 0.47) and 75% (0.12 vs 0.22), "
+                   "in opposite directions; at 50% no difference is resolved under the joint interval. (d) stuck high and "
+                   "Poisson 2σ are the worst corruptions; a mild noise level shown for contrast. (e) points are seed means; hollow: "
+                   "no channel dropout; "
+                   "clean costs are not resolved from 0 (trial CIs in results/dropout_sweep_clean.csv).")
     fig.tight_layout(h_pad=2.2, w_pad=2.0)
-    fig.savefig(out / "fig4_robustness_draft.png")
+    fig.savefig(out / "fig4b_robustness.png")
 
 
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", type=Path, default=REPO / "figures")
-    p.add_argument("--draft-fig4", action="store_true", help="draw only the robustness-group Fig 4 draft")
+    p.add_argument("--fig4b", action="store_true", help="draw only Fig 4b (the robustness group)")
     args = p.parse_args()
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
-    if args.draft_fig4:
-        figure4_robustness_draft(out)
-        print(f"wrote {out / 'fig4_robustness_draft.png'}")
+    if args.fig4b:
+        figure4b(out)
+        print(f"wrote {out / 'fig4b_robustness.png'}")
         return
-    for f in (figure1, figure2, figure3, figure4):
+    for f in (figure1, figure2, figure3, figure4, figure4b):
         f(out)
-    print(f"wrote 4 figures to {out}")
+    print(f"wrote 5 figures to {out}")
 
 
 if __name__ == "__main__":
