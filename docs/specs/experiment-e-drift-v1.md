@@ -1,105 +1,177 @@
-# Experiment E: drift across days (H4, H5) — v1 (DRAFT, NOT frozen, nothing run)
+# Experiment E: drift across days (H4, H5) — v1 (FROZEN 2026-11-11)
 
-- **Drafted** 2026-11-11 for Willa's review (her request: "Draft (do NOT freeze)").
-- **Revised** 2026-11-11 (b) with Willa's decisions: electrode-pooled input; align the draft with H5's frozen wording and the audit's baseline finding (audit M2); "show me the H4/H5 decision rules before freezing"; monkey C downloaded only after M's results.
-- Open choices are marked **[CHOICE]**, each with a recommendation. Nothing here is fixed until Willa approves the decision rules and the spec is frozen with a decision-log entry. Slug: `drift` (already in the manifest's E row).
+- **Drafted** 2026-11-11 and revised 2026-11-11 (b) with Willa's decisions (electrode-pooled input; alignment with H5's frozen wording; audit M2). A blind day-0 prep (descriptive) trained and scored the H4 family on day 0 only (`results/drift_day0.csv`, 48885ad).
+- **Frozen** 2026-11-11 with Willa's decisions on morning report 11c:
+  - **H4:** decided by the late-vs-early clause only, which matches the frozen wording. The log10-days slope is reported descriptively; this settles CHOICE F.
+  - **G:** supported if at least 3 of 4 decoders hold; otherwise not supported; the decoders are named; there is no "partly".
+  - **H5:** the inconclusive clause "the PC drop is not above 0" is replaced by "the lower CI bound of the late group's day-0 − naive drop is ≤ 0.05 R²".
+  - **Rule 13:** duplicate pairs sit on different electrodes, so for the without-duplicates line one unit per pair is dropped BEFORE pooling.
+  - **Everything else as recommended:** A strict carry-over decides, with a re-normalized arm reported; B yes, descriptive; C per-array PCs, 10 M1 + 15 PMd; D Wiener decides, GRU reported; E CCA decides, Procrustes reported; H the CI lower bound ≥ 0.5; I decided at download time.
+  - The README amendment is approved.
+- **Operational details** the draft left open are fixed below before any cross-day number, and are marked *(fixed at freeze)*. Only day 0 has been decoded; no later session has been loaded for decoding.
+- Slug: `drift`.
 
 ## Pre-registered hypotheses (README, 2026-11-07; frozen wording, quoted exactly)
 - **H4:** "**Drift grows with time.** Without recalibration, a day-0 decoder's R² falls as days elapse, and the drop at days 462–508 is larger than at days 14–32."
 - **H5:** "**Cheap alignment recovers most of the drift.** Latent-manifold alignment (Procrustes or CCA on the leading PCs) recovers at least half of the cross-day drop while using at most 10% of the trials a full recalibration uses."
-- Each will be reported as supported, not supported or inconclusive (frozen rule 1). H4 has two clauses and both are tested (below).
-- **Scope note (audit I4):** frozen rule 2 reads "subject M, center-out sessions only". E's monkey M part is within it; the monkey C replication is outside its literal text, as item 15 was, and is labelled a replication.
+- Each is reported as supported, not supported or inconclusive (frozen rule 1).
+- **Scope note (audit I4):** the monkey M part is within frozen rule 2. The monkey C replication is outside its literal text and is labelled a replication.
 
 ## Sessions (monkey M, center-out, all on disk)
 - **Day 0:** 2014-02-03 (frozen rule 8).
-- **21 later sessions** (days elapsed): 2014-02-17 (+14), 02-18 (+15), 03-03 (+28), 03-04 (+29), 03-06 (+31), 03-07 (+32), 06-26 (+143), 06-27 (+144), 09-29 (+238), 12-03 (+303); 2015-05-11 (+462), 05-12 (+463), 06-10 (+492), 06-11 (+493), 06-12 (+494), 06-15 (+497), 06-16 (+498), 06-17 (+499), 06-23 (+505), 06-25 (+507), 06-26 (+508).
-- **H4's two groups:** **early**, days 14–32 (6 sessions); **late**, days 462–508 (11 sessions). The 4 middle sessions (days 143–303) enter H4's first clause (the trend) but neither group.
-- Each later session uses its own Experiment A-style split (70/15/15 by trial in time order). Its test block (the last 15%) is the evaluation set; its training block (the first 70%) is the recalibration pool.
-- **Trial counts** (read-only, `checks/e_calibration_budget.json`): 174–733 rewarded trials per session. Three mid-2014 sessions are much longer (06-26: 671, 06-27: 609, 09-29: 733). 2014-06-27 uses only 5 target ids and 2014-03-06 uses 9, so the target sets are not identical across sessions; condition averages are matched by target id where both days have it.
+- **21 later sessions** (days elapsed):
+  - 2014-02-17 (+14), 02-18 (+15), 03-03 (+28), 03-04 (+29), 03-06 (+31), 03-07 (+32);
+  - 2014-06-26 (+143), 06-27 (+144), 09-29 (+238), 12-03 (+303);
+  - 2015-05-11 (+462), 05-12 (+463), 06-10 (+492), 06-11 (+493), 06-12 (+494), 06-15 (+497), 06-16 (+498), 06-17 (+499), 06-23 (+505), 06-25 (+507), 06-26 (+508).
+- **Groups:** early = days 14–32 (6 sessions); late = days 462–508 (11 sessions); middle = days 143–303 (4 sessions, which enter only the descriptive slope).
+- **Split:** each session uses its own Experiment A split (70/15/15 by trial, in time order). Its test block is the evaluation set; its training block is the recalibration pool.
+- **Trial counts** (`checks/e_calibration_budget.json`): 174–733 rewarded trials per session. Target sets differ in two sessions (2014-06-27: 5 ids; 2014-03-06: 9). Condition averages are matched by target id where both days have it.
 
-## Input space (decided: electrode-pooled)
-Sorted units are re-sorted each day, so a day-0 decoder needs inputs that mean the same thing every day. Willa chose **electrode pooling**:
-- Each electrode's sorted units are summed into one channel per electrode: 192 channels with fixed physical identity (the unit-to-electrode map is each file's `unit_label`, as item 16).
-- Smoothing as Experiment A (causal 50 ms).
-- The rate filter (0.5 Hz on day 0's training block) selects day 0's channels; the same channels are read on every day, active or not. An electrode silent on day d enters as zeros; one active on day d but not on day 0 is unused. Both are drift and are counted per session.
-- **README amendment (proposed text, for Willa; audit M2):** "*Amendment 2026-11-xx (H4/H5 input space, set before any cross-day result).* Sorted units are not matched across days, so H4 and H5 are tested on electrode-pooled channels (each electrode's sorted units summed), a decoder family distinct from Experiments A–D's unit-level decoders. The definition is in `docs/specs/experiment-e-drift-v1.md`."
+## Input space (electrode-pooled)
+- **Channels:** each electrode's sorted units are summed into one channel per electrode (192 electrodes; unit-to-electrode map from each file's `unit_label`, as item 16). Electrodes are matched across days by label.
+- **Channel set:** the 0.5 Hz filter on day 0's training block selects day 0's channels (75). The same channels are read on every day.
+  - An electrode silent on day d enters as zeros.
+  - One active on day d but not on day 0 is unused.
+  - Both are counted per session.
+- **Smoothing:** causal, SD 2.5 bins (as Experiment A).
+- **Array of a channel** *(fixed at freeze)*: its electrode group (M1 or PMd) in the electrodes table.
+- **README amendment (approved):** "*Amendment 2026-11-11 (H4/H5 input space, set before any cross-day result).* Sorted units are not matched across days, so H4 and H5 are tested on electrode-pooled channels (each electrode's sorted units summed), a decoder family distinct from Experiments A–D's unit-level decoders. The definition is in `docs/specs/experiment-e-drift-v1.md`."
 
-## Day-0 statistics carry over (audit M2a) **[CHOICE A]**
-"Without recalibration" means nothing is re-fitted on day d. Every normalization a decoder applies (Wiener's and the MLP-style column z-scores, the deep decoders' input z-scores, the PCA mean and loadings) keeps its **day-0 training-block statistics** on day d.
-- Recommended: as stated (strict).
-- Also reported, not deciding: a **re-normalized** arm that re-computes the input z-score statistics on day d's calibration trials only. This is an unsupervised recalibration, and it shows how much of the drop is a shift in mean rates.
+## Day-0 statistics carry over (CHOICE A: strict decides)
+- "Without recalibration" means nothing is re-fitted on day d. Every normalization a decoder applies keeps its day-0 training-block statistics on day d: the linear decoders' column z-scores, the deep decoders' input z-scores, and the PCA mean and loadings.
+- **Re-normalized arm (reported, not deciding)** *(fixed at freeze)*:
+  - Day d's smoothed channels are moment-matched per channel, x' = (x − μ_d) / σ_d · σ_0 + μ_0, where μ_d and σ_d come from day d's calibration bins (below) and μ_0 and σ_0 from day 0's training bins.
+  - Fed to a decoder that z-scores with (μ_0, σ_0), this equals z-scoring with day d's calibration statistics.
+  - A channel with σ_d = 0 on day d is set to μ_0 (z-score 0).
+  - Run for the H4 family.
 
 ## Decoders
-- **H4 family (electrode-pooled channels):** Wiener, Kalman, GRU, Transformer, at Experiment A settings re-selected on day 0's validation block for the new input space (frozen rules 9 and 10). Deep seeds 1–5 (seed 0 for selection only).
-- **[CHOICE B]** Add the channel-dropout GRU (rate 0.5) to the H4 family, descriptive only. Recommended: yes; it does not enter H4's rule.
-- **H5 family (day-0 PCs of the electrode-pooled channels):** the leading k PCs of day 0's smoothed electrode-pooled rates (training block); Wiener and GRU trained on these PCs. H5 is judged on this family's own drop (audit M2: the alignment acts on PC decoders, so the drop it recovers is the PC decoders' drop).
-  - **[CHOICE C]** k: Gallego's 10 for M1 plus 15 for PMd (two arrays aligned separately and concatenated), or one PCA over all 192 channels with k = 10. Recommended: 10 + 15 per array, as Gallego.
-  - **[CHOICE D]** Which PC decoders decide H5: Wiener only (Gallego's choice; fast), or Wiener and GRU. Recommended: Wiener decides, GRU reported.
+- **H4 family (electrode-pooled):**
+  - Wiener (n_lags 40, α 1e5), Kalman pva (lag 0, q 0.1, r 0.5), GRU hidden 512 and Transformer d_model 32, as selected on day 0 by the prep (`results/drift_day0_selection.json`; frozen rules 9 and 10).
+  - Deep seeds 1–5, the cached prep models.
+  - Day-0 testability floor: deep ≥ 0.30, linear ≥ 0.20. All four clear it (prep).
+- **CHOICE B (yes, descriptive):** GRU+dropout (Experiment A's scheme, per-chunk rate ~U(0, 0.5), dead channels zeroed) at hidden 512, seeds 1–5, trained on day 0. It is reported with the H4 family but does not enter H4's rule.
+- **H5 family (CHOICE C: per-array PCs):**
+  - Day 0's PCA per array on the smoothed electrode-pooled channels of day 0's training bins, centered on their mean (no scaling): the leading 10 PCs of the M1 channels and 15 of the PMd channels, concatenated (25 inputs).
+  - *(Fixed at freeze)*: an array with fewer kept channels than its k uses all of them.
+- **PC decoders (CHOICE D):** Wiener decides H5; GRU is reported.
+  - *(Fixed at freeze)*: Wiener re-selected on day 0's validation block over Experiment A's grid with rule 10 (`per_area.fit_linear`).
+  - *(Fixed at freeze)*: GRU hidden {128, 256, 512} with seed 0 and rule 10 at the edges, then seeds 1–5.
 
 ## Conditions per later session d
 | Condition | What is fitted on day d | Uses |
 |---|---|---|
 | **Day 0** | nothing; scored on day 0's own test block | the reference R² |
-| **Naive** | nothing: day-0 decoder, day-0 statistics, day-0 PCA loadings | H4; H5's starting point |
-| **Aligned** (H5) | day d's PCA and the alignment map, on the calibration trials only | H5 |
-| **Full recalibration** | each decoder retrained on day d's training block (70%) | the ceiling; H5's trial budget |
-| **Fine-tuning** at 5, 10, 20% (descriptive) | the day-0 deep model fine-tuned on the first 5/10/20% of day d's trials | the plan's recovery-vs-trials curve |
+| **Naive** | nothing: day-0 decoder, day-0 statistics, day-0 PCA mean and loadings | H4; H5's starting point |
+| **Re-normalized** (descriptive) | per-channel mean and SD on the calibration bins | how much of the drop is a rate shift (A) |
+| **Aligned** (H5) | day d's per-array PCA and the alignment map, on the calibration trials only | H5 (CCA decides; Procrustes reported) |
+| **Full recalibration** (descriptive) | each decoder retrained on day d's training block | the ceiling; H5's secondary denominator |
 
-## H5's calibration budget (audit M2, "calibration budget")
-- H5's "10% of the trials a full recalibration uses" = 10% of day d's training block, rounded down: **n_cal = floor(0.1 × n_train(d))**. Measured (`checks/e_calibration_budget.json`): n_cal is 12–15 trials in 18 of the 21 sessions (about 1.5–2 per target) and 42–51 in the three long mid-2014 sessions; the late group has 12–37.
-- **Calibration trials:** the first n_cal trials of day d's training block, in time order (what a user would record first). Day d's PCA is fitted on these trials only, so the trial budget covers every day-d fit.
-- **Pairing for CCA/Procrustes:** each calibration trial on day d is paired with day 0's **condition average for the same target** (day 0's training block), both aligned to the go cue over the same window. Because day 0 contributes averages, not single trials, the pairing needs only one day-d trial per target.
-- **Feasibility rule (fixed before any number):** a session whose calibration trials cover fewer than 6 of the 8 targets is reported, and aligned there with the targets it has. If more than a third of the late group falls below 6 targets, H5 is "inconclusive (calibration budget too small to align)". Measured: every late session's calibration trials cover 7 or 8 of 8 targets, so the rule is met; the only session below 6 is 2014-06-27 (5 of its 5 targets).
-- **[CHOICE E]** CCA or Procrustes as the deciding method (H5 names both). Recommended: **CCA decides** (Gallego's method), Procrustes reported.
+- **Full recalibration** *(fixed at freeze)*:
+  - Day d's own 0.5 Hz filter on its pooled channels (training block).
+  - The day-0 settings and sizes.
+  - Wiener and Kalman, and GRU and Transformer at seeds 1–3.
+  - The PC Wiener, with day d's per-array PCA fitted on its training bins.
+- **Fine-tuning at 5, 10 and 20% (descriptive): not in this spec** *(fixed at freeze)*. The decoders' `fit()` always starts from a fresh network, and `decoders/` is not changed (Willa). Fine-tuning gets its own descriptive add-on spec, with a warm-start subclass in `experiments/`, shown to Willa before it runs and after E's core verdicts. It decides nothing.
+- **Delay-period target decoding with day-0 weights:** still a plan item; not run.
+
+## H5's calibration budget
+- **Budget:** n_cal = floor(0.1 × n_train(d)), where n_train(d) is the number of trials in day d's training block. The calibration trials are the first n_cal of them, in time order.
+- **Fitted on the calibration trials only:** day d's PCA (on their bins) and the re-normalized arm's statistics. The trial budget therefore covers every day-d fit.
+- **Pairing for CCA and Procrustes:**
+  - Each calibration trial is paired with day 0's condition average for the same target, taken over day 0's training trials.
+  - Both are taken on the same window, from 10 bins before to 40 bins after the go bin (−200 to +800 ms; 51 bins) *(fixed at freeze)*.
+  - Each day-d trial contributes its 51 latent rows; the day-0 side contributes the matching average's 51 rows.
+  - A calibration trial whose target day 0 lacks is unused.
+- **Alignment maps** *(fixed at freeze)*: per array, on the centered paired rows L0 (day 0) and Ld (day d).
+  - **CCA (Gallego et al.):**
+    - L0 = Q0 R0 and Ld = Qd Rd (QR);
+    - U S Vᵀ = svd(Q0ᵀ Qd);
+    - M0 = R0⁻¹ U and Md = Rd⁻¹ V;
+    - day-d latents map to day 0's space as (z_d − mean_d) Md M0⁻¹ + mean_0.
+  - **Procrustes:** R = U Vᵀ from svd(Ldᵀ L0); the map is (z_d − mean_d) R + mean_0.
+  - In both, z_d is day d's PC scores (day d's loadings, centered on the calibration mean), and mean_d and mean_0 are the paired rows' means. The aligned latents are fed to the day-0 PC decoder.
+- **Feasibility rule:**
+  - A session whose calibration trials cover fewer than 6 of the 8 targets is reported, and aligned with the targets it has.
+  - If more than a third of the late group falls below 6, H5 is "inconclusive (calibration budget too small to align)".
+  - Measured beforehand: every late session covers 7 or 8.
 
 ## Measures
-- **R²:** on each later session's test block, all bins (Experiment A), with trial-bootstrap CIs.
-- **Kept fraction:** K(d) = R²_naive(d) / R²_day0, seed-matched; R²_day0 is the decoder's R² on day 0's own test block.
-- **Cross-day drop (H5's wording):** drop(d) = R²_day0 − R²_naive(d), for the PC decoder.
-- **Recovery (H5's wording, audit M2):** recovery(d) = (R²_aligned(d) − R²_naive(d)) / (R²_day0 − R²_naive(d)), i.e. the share of the cross-day drop that alignment recovers. The earlier draft's denominator (full recalibration − naive) is reported as a secondary measure, not deciding.
-- **Behaviour similarity** per session (the correlation of day d's and day 0's condition-averaged velocities), next to R², because behaviour drifts too.
-- **Secondary (plan):** delay-period target decoding (Experiment B's logistic decoder) with day-0 weights.
+- **R²:** on each session's test block, all bins, with trial-bootstrap CIs.
+- **Kept fraction:** K(d) = R²_naive(d) / R²_day0, seed-matched. For each seed, R²_naive(d, s) / R²_day0(s) is computed, then averaged over seeds.
+- **H5's quantities, on the PC decoder:**
+  - drop(d) = R²_day0 − R²_naive(d);
+  - gain(d) = R²_aligned(d) − R²_naive(d).
+  - **Secondary (not deciding):** recovery over the full-recalibration gap, gain(d) / (R²_full(d) − R²_naive(d)).
+- **Behaviour similarity** per session *(fixed at freeze)*: the Pearson correlation of day d's and day 0's condition-averaged velocities (training blocks; the 51-bin go-cue window; matched targets; both axes concatenated).
+- **Channel counts** per session: day-0 channels silent on day d; channels active on day d but unused.
 
-## Decision rules (draft, for Willa's approval before freezing; no cross-day number has been computed)
+## Decision rules
 
-**Intervals.** A session-level bootstrap: 2,000 resamples; each resamples the sessions within each group with replacement and, within each drawn session, its test trials with replacement (`bootstrap.resample_counts`); deep seeds are averaged. With 6 early sessions this interval is coarse and may undercover (audit M2, smaller points); that limit is stated with the result. The seed-and-session 2·SE is reported next to it.
+**Intervals (session-level bootstrap):**
+- 2,000 resamples, each resampling the sessions within each group with replacement.
+- Within each drawn session (each occurrence separately), its test trials are resampled with replacement (`bootstrap.resample_counts`).
+- Day 0's test trials are resampled once per resample *(fixed at freeze)*: K and drop share day 0's denominator.
+- Deep seeds are averaged within each resample.
+- The CI is the 2.5th to 97.5th percentile.
+- With 6 early sessions the interval is coarse and may undercover (stated with the result). The seed-and-session 2·SE is reported next to it.
 
-**H4 (electrode-pooled family; each decoder separately).** H4 is supported for a decoder if both clauses hold:
-1. **"R² falls as days elapse":** the slope of K(d) against log10(days elapsed), over all 21 sessions, has a bootstrap 95% CI below 0.
-   - **[CHOICE F]** the trend measure: the slope on log10(days) (recommended: the sessions cluster at 14–32 and 462–508 days, and log spacing weights the two clusters evenly), on days, or the early-group mean K < 1 (the simplest reading of "falls"). Recommended: the log-slope, with "early mean K < 1" reported.
-2. **"The drop at days 462–508 is larger than at days 14–32":** mean K(late) − mean K(early) has a bootstrap 95% CI below 0.
-- **Across decoders [CHOICE G]:** H4 is **supported** if both clauses hold for all four decoders (recommended, as H1's all-deep-decoders criterion), or for at least 3 of 4.
-  - **Not supported** if neither clause holds for any decoder.
-  - **Partly supported** otherwise, with the decoders named. README's three outcomes do not include "partly"; if Willa prefers, this case is "not supported", with the per-decoder results reported.
-- **Not testable** if a decoder's day-0 R² on electrode-pooled inputs is below item 15's testability floor (deep < 0.30, linear < 0.20). That decoder is reported, not counted.
+**H4 (electrode-pooled family; each decoder separately):**
+- **Clause tested:** a decoder holds H4 if mean K(late) − mean K(early) has a bootstrap 95% CI entirely below 0. This is the frozen wording's testable clause, "the drop at days 462–508 is larger than at days 14–32".
+- **Reported descriptively, not deciding:**
+  - the slope of K(d) against log10(days elapsed) over all 21 sessions, with its bootstrap CI (sessions resampled within the early, middle and late groups);
+  - the early-group mean K, against 1.
+- **Across decoders (CHOICE G):**
+  - **Supported** if at least 3 of the 4 decoders (Wiener, Kalman, GRU, Transformer) hold it.
+  - Otherwise **not supported**.
+  - The decoders that hold and those that do not are named.
+- **Not testable:** a decoder whose day-0 R² is below the floor is reported, not counted. With fewer than 3 testable decoders, H4 is "inconclusive (too few testable decoders)". On the prep's numbers, all four are testable.
 
-**H5 (PC family; the deciding PC decoder from CHOICE D; the deciding method from CHOICE E).**
-- **Where:** the late group, where the drop is largest.
-- **Group recovery:** the ratio of group means, R = mean(aligned − naive) / mean(day 0 − naive) over the late sessions. A ratio of means, not a mean of ratios, because sessions with a small drop make per-session ratios unstable.
-- **Supported** if the bootstrap 95% CI of R has its lower bound ≥ 0.5, with n_cal as defined above (≤ 10% of the full-recalibration trials).
-- **Not supported** if the CI's upper bound is < 0.5.
-- **Inconclusive** if the CI straddles 0.5, if the calibration feasibility rule fails, or if the late group's PC drop is not above 0 (its CI includes 0: there is no drop to recover).
-- **[CHOICE H]** Point estimate instead of the lower bound (weaker). Recommended: the CI rule above.
+**H5 (deciding: PC Wiener with CCA; reported: PC GRU, and Procrustes for both):**
+- **Where:** the late group.
+- **Group recovery:** R = mean(gain) / mean(drop) over the late sessions, a ratio of group means.
+- **Supported:** the bootstrap 95% CI of R has its lower bound ≥ 0.5 (CHOICE H), with n_cal as above (≤ 10% of the full-recalibration trials).
+- **Not supported:** the CI's upper bound is < 0.5.
+- **Inconclusive if any of these holds:**
+  - the CI straddles 0.5;
+  - the feasibility rule fails;
+  - the lower CI bound of the late group's mean drop (day 0 − naive, PC Wiener) is ≤ 0.05 R² (Willa: too little drop to recover).
+- **Order** *(fixed at freeze)*: the two gates (feasibility, then the drop) are checked first; only if both pass is the recovery interval read.
 
-## Monkey C as the later replication (decided: after M's results)
-- Monkey C has 53 center-out sessions from 2013-10 to 2016-10 (handoff). Only 2013-10-03 is on disk (item 15).
-- They are downloaded only after monkey M's E is reported (Willa). Then E's frozen protocol is re-run on C with C's own day 0 and day groups matched in elapsed days where possible, pre-registered before any C cross-day number, like item 15.
-- C's arrays are M1 only, so no PMd comparison.
-- **[CHOICE I]** C's day 0: its first session, or 2013-10-03 for continuity with item 15. To decide at download time.
+## Rule 13 (without duplicates)
+- **The duplicates:** day 0 from `checks/unit_synchrony.json`. The 21 later sessions from a new check run before any decoding (`checks/unit_synchrony_e.py`, `checks/unit_synchrony.py`'s method and thresholds; units passing the 0.5 Hz filter on each session's training block).
+- **Drop rule:** item 15's. In each connected cluster of duplicate pairs, keep the unit with the highest training rate. The other units are dropped BEFORE pooling (Willa).
+- **What is repeated:**
+  - H4: the four H4-family decoders, with their own day-0 models (deep seeds 1–5; linear refit; day-0 sizes and settings unchanged; channel set from the deduplicated day-0 pool);
+  - H5: the PC Wiener and PC GRU (CCA and Procrustes), with their own day-0 PCA;
+  - each later session dropped by its own pairs.
+- **Not repeated:** the dropout GRU, the re-normalized arm and full recalibration (all descriptive).
+- Each verdict gets a without-duplicates line, which never changes the verdict (rule 13).
 
-## Cost summary (first pass, choices as recommended)
-- Day-0 decoders on electrode inputs: about 25 models (size selection, seeds 1–5, dropout GRU).
-- PC decoders: Wiener fits plus about 6 GRUs.
-- Full recalibration: 21 sessions × 2 deep decoders × seeds 1–3 = 126 deep models, about 2–4 h on CPU.
-- Fine-tuning: about 378 short runs, about 2–3 h.
-- Alignment: minutes.
-- Scoring: 21 sessions × all conditions, about 1–2 h.
-- Total: an overnight run, plus the full suite and cache gates. Monkey M is on disk (2.7 GB).
+## Outputs
+- `results/drift_sessions.csv`: one row per variant × session × decoder × condition, with R² and its CI, K and the channel counts.
+- `results/drift_summary.csv`: the H4 and H5 quantities, CIs and verdicts, per variant.
+- Rows in `results.csv` (experiment "drift").
+- **Cache gate:** `tests/test_drift_cache.py` rebuilds every new request independently. It runs before any number is read. The new day-0 models carry `"experiment": "drift"` in their input spec, and `tests/test_cache_wiring.py` leaves them to this gate.
+
+## Monkey C (later replication)
+- Monkey C's 53 CO sessions are downloaded only after monkey M's E is reported.
+- The frozen protocol is then re-run with C's own day 0 (CHOICE I, decided at download time), pre-registered before any C cross-day number. C is M1 only.
+
+## Cost *(re-estimated at freeze)*
+- **Duplicate check:** 21 sessions, about 1.5 h.
+- **New day-0 models:**
+  - GRU+dropout: 5;
+  - PC GRU: about 8;
+  - rule-13 GRU, Transformer and PC GRU: 15.
+- **Full recalibration:** 21 × 2 × 3 = 126 deep models.
+- **Fine-tuning:** a separate add-on.
+- **In all:** about 155 models, roughly 3–4 h, plus scoring.
 
 ## Known limits, stated in advance
-- Offline, monkey M only (first pass), electrode-pooled sorted units (which merges units the sorter separated).
-- The unit-to-electrode map is from each file's `unit_label` (as item 16).
-- Behaviour drifts too, so not all of the R² drop is neural drift. Gallego reports behaviour correlation across days > 0.77; day-wise behaviour similarity is reported next to R².
-- Split and test blocks per session differ in size.
-- The session bootstrap resamples only 6 early and 11 late sessions; its coverage is untested at these sizes.
-- H5's calibration budget is 12–15 trials in most sessions; alignment against day 0's condition averages is the design choice that makes it feasible, and is ours, not Gallego's (who aligned with more trials).
+- **Scope:** offline; monkey M only (first pass); electrode-pooled sorted units, which merges units the sorter separated.
+- **Behaviour drifts too:** not all of the R² drop is neural drift. Behaviour similarity is reported next to R².
+- **Unequal blocks:** split and test blocks differ in size across sessions.
+- **Session bootstrap:** it resamples only 6 early and 11 late sessions, and its coverage is untested at these sizes.
+- **Small budget:** H5's calibration budget is 12–15 trials in most sessions. Alignment against day 0's condition averages makes it feasible; that design is ours, not Gallego's (who aligned with more trials).
+- **Fine-tuning is a separate add-on**, so the recovery-vs-trials curve is missing from this pass.

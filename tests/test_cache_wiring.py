@@ -221,6 +221,8 @@ def test_every_cached_model_is_the_one_its_experiment_requests(day0):
         label = sidecar_path.stem.rsplit("_", 1)[0]
         seed = stored["config"]["seed"]
         input_spec = stored["config"]["input"]
+        if input_spec.get("experiment") == "drift":
+            continue                          # Experiment E's own models: tests/test_drift_cache.py
         if "excluded_bins_hash" in stored["config"]:
             requested = fold_request(label, seed, stored, session)
         elif input_spec.get("unit_set", {}).get("experiment") == "mlp_control":

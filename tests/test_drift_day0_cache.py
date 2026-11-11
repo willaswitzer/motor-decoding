@@ -7,7 +7,8 @@ results/drift_day0_selection.json. Checked both ways:
   - every model the prep needs is cached and loads: seed 0 at every size in each selection's
     val R² record, seeds 1-5 at the selected size, for GRU and Transformer;
   - each recorded selection val R² equals its seed-0 model's stored val_r2;
-  - every cached model whose input spec says "pooling": "electrode" is one of those requests.
+  - every cached model whose input spec says "pooling": "electrode" is one of those requests, except
+    Experiment E's own models (marked "experiment": "drift"; tests/test_drift_cache.py).
 Read-only: nothing is written to models/.
 """
 import json
@@ -73,6 +74,7 @@ def test_every_pooled_model_is_requested(requests):
     wanted = {path.name for *_, path in requests}
     cached = set()
     for sidecar in (h1.MODELS / DAY0).glob("*.json"):
-        if json.loads(sidecar.read_text())["config"]["input"].get("pooling") == "electrode":
+        spec = json.loads(sidecar.read_text())["config"]["input"]
+        if spec.get("pooling") == "electrode" and spec.get("experiment") != "drift":   # E's own: test_drift_cache.py
             cached.add(sidecar.with_suffix(".pt").name)
     assert cached == wanted
