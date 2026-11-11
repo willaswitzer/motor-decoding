@@ -61,6 +61,9 @@ STATUS = {
     "Channel-dropout rate and corruption-augmented training (item 12, descriptive)": ("descriptive (deciding intervals fixed before running)", "dropout-sweep", None),
     "Retraining replication on monkeys C and T (descriptive)": ("descriptive (replication criterion fixed before any result); M's recomputation post hoc", "replication-retrain", None),
     "Impulse response: dropout and integration of past input (descriptive)": ("pre-specified prediction (not an H), not supported; tail and mechanism readings post hoc", "impulse-response", None),
+    "Dropout mechanism: spread of reliance across units (descriptive)": ("pre-specified prediction (not an H), supported; dead-weighted link post hoc", "dropout-mechanism", None),
+    "Output lag, hold jitter and gain (items 22, 23, 37; descriptive)": ("descriptive", "output-behavior", None),
+    "Published results, for context (scope)": ("scope (literature comparison)", None, None),
     "H7 (Experiment C)": ("pre-registered (README 2026-11-09) with qualifiers fixed before any neural analysis; descriptive facts and post hoc paired comparisons stated with it", "h7-area2", "H7"),
 }
 
