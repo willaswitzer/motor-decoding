@@ -274,3 +274,43 @@ Figures are not byte-compared: PNG metadata differs. Compare them by eye only.
 - **The pre-commit hook:** checked only through its tests (`tests/test_pre_commit_hook.py` passes). No commit was attempted, by rule.
 - **`channel_loss_structured.py`:** not re-scored, for time. Only `channel_loss_random.py` was re-scored as the batch B baseline.
 - **Clean-up:** both throwaway clones were deleted at the end of the audit. HEAD was f020afe at the end and the working tree was clean except for this file.
+
+## Fixes applied (after the audit; Willa's order of 2026-11-11)
+
+The audit above is unchanged. Each fix is listed with its commits; the order is Willa's.
+
+1. **H1, MLP repair (retrain).**
+   - `5fba79c`: `MLPDecoder` moved unchanged into `experiments/mlp_decoder.py`, whose own hash is the MLP's source fingerprint. Also: a suite test that rejects any cached model naming a `__main__` class (`tests/test_cached_pickles.py`; it found exactly the 15 MLPs before deletion), and the fingerprint check below.
+   - `878b4bb`: the 15 old models' weights fingerprinted before deletion.
+   - Deletion (Willa approved): the 15 old model files and sidecars were removed from `models/`; nothing is tracked there.
+   - `9f15e60`: retrained. All 15 new models are **bit-identical** to the deleted ones (weights, standardization, val R², history; `checks/mlp_model_fingerprints.json`), so the deletion lost nothing. Rule-12 suite: 254 passed, 0 failed (`scratch/suite-logs/suite-20261111-033050.log`); cache gate 16 passed.
+   - `89a873a`, `df0d92c`, `55773c2`: scored (reading "mostly nonlinearity"; reproduction checks passed); figure legend moved, CSV byte-identical.
+   - Not applied: the `save_model` guard against `__main__` classes (option 4's first bullet). The suite scan covers the same failure after a run; the guard would catch it before training ends. It is a one-line change to `experiments/model_cache.py`, left for Willa.
+2. **M1, tests for the phase-2 deciding functions.**
+   - `e7875eb`: `tests/test_phase2_verdicts.py`, 23 tests from each spec's rule text: every reading of both `decide` functions, both boundaries of the "CI above 0 **and** mean > 2·SE" conjunction (the S3 case uses the audit's numbers), the impulse censoring rule (2 censored plain seeds, not 1; censored dropout models do not count), the replication and electrode joint intervals against an explicit-loop reference, and the replication verdict's all-four conjunction with rule 13 not deciding.
+   - `f2176b9`: `checks/verdict_mutants.py` applies 10 mutants to a throwaway copy, including S1–S4, which survived the audit. **All 10 are caught** (`checks/verdict_mutants.json`).
+3. **M3, MLP standardization gate.**
+   - In `5fba79c`: the test now fits the model on data whose held-out rows are shifted, and checks `m.mu` and `m.sd` against the training-row statistics. Three mutants built from the real source run inside the suite and must fail it: C7 (all rows in `fit()`), rows ignored in `standardization()`, and training plus validation rows.
+   - The audit's C7 applied to a copy of the file fails 2 tests (it passed 4 of 4 before).
+   - Not changed: the same inline-literal pattern in `tests/test_dropout_mechanism.py:44-46`.
+4. **M4, the 19-of-21 erratum.**
+   - `5d8d56b`: decision-log erratum entry (v16 and v17 stay frozen and unedited), and claims v18 frozen with the corrected count.
+   - The same commit makes v18's L1 and L5 corrections (the mechanism prediction quoted whole; blocked-CV lags 0 to +40 ms), and adds the L3 dates note to the decision log (entries left as written, per Willa).
+5. **M2, Experiment E draft alignment.**
+   - `9f32f30`, `463c5b2`: `checks/e_calibration_budget.py`, read-only. n_cal is 12–15 trials in 18 sessions, and every late-group session covers 7–8 of 8 targets.
+   - `5494ea8`: the E draft, not frozen.
+     - Recovery is now over H5's cross-day drop: (aligned − naive) / (day 0 − naive), judged on the PC decoders' own drop.
+     - Day-0 statistics carry over.
+     - H4's first clause gets its own rule.
+     - Calibration: day d's first n_cal training trials, paired with day 0's condition averages.
+     - A README amendment line is proposed, not applied. The H4/H5 rules await Willa's approval.
+   - In the same commit: the item 28 draft (I5). No RT file records target positions (`checks/rt_target_fields.json`, `99aa043`), so the fair speed-profile template is the headline and the endpoint template is a labelled oracle.
+
+**Also done:** the Fig 4 decision (`c290598`, `81a0af9`), which carries the L5 footer fix. Fig 4 is unchanged, and the robustness group is Fig 4b, with five panels.
+
+**Not yet done:**
+- Readability batch B (after this).
+- L2 (the suite-log full-run detector).
+- L4 (literature-doc slips).
+- L6 beyond batch B.
+- I4 (rule-2 scope note in the manifest).
