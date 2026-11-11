@@ -182,7 +182,7 @@ def figure(df):
     ax.set_xticklabels(["Wiener (linear, 40 lags)", "MLP (nonlinear, 40 lags)", "GRU (recurrent)"], fontsize=8)
     ax.set_ylabel("test R² (28 trials)")
     ax.set_title("MLP control: nonlinearity vs recurrence")
-    ax.legend(fontsize=7)
+    ax.legend(fontsize=7, loc="lower right")
     fig.savefig(FIGURE)
 
 
