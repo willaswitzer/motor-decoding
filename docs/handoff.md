@@ -20,10 +20,10 @@
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
+1. **Queue before the audit (Willa, 2026-11-11), in order:** dropout-mechanism test (spec FROZEN `docs/specs/dropout-mechanism-v1.md`); items 22/23/37 (lag, hold jitter, gain); item 10 MLP control; literature comparison; Fig 4 robustness redraft (draft for review); Experiment E and item 28 spec drafts (not frozen); foundation-model feasibility (separate venv); claims v18 draft with all of these (v17 was already frozen); then the audit; then the morning report.
+2. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
 
 Later / backlog:
-- **Sensitivity-concentration test (backlog, not now; Willa 2026-11-11):** a test of the textbook mechanism that channel dropout spreads reliance across input units. Measure how concentrated each model's input sensitivity is (e.g. the participation ratio across units of mean |∂output/∂input|), plain vs channel-dropout rates 0.25–0.9 (and corruption-augmented), with the untrained GRU as control. Spec first.
 - **Experiment E (plan later):** primary on monkey M, as H4/H5 are worded; monkey C's 53 CO sessions (2013-10 to 2016-10) as the replication afterwards.
 - Optional: trial CIs for H1's accuracy part (all three monkeys); not needed for v15.
 - Not started: item 35 (provenance table), item 37 (decoder gain), the timing/shape split (post hoc), the GRU fold-1 validation carry-over note for the CV write-up, the rest of Experiment B.
