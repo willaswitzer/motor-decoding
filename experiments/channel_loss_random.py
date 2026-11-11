@@ -151,11 +151,17 @@ def run(session, quick=False):
     N = X.shape[1]
     print(f"{session['session']}: {N} units | test bins {test.sum()}")
 
-    seeds = REPORTED_SEEDS[:1] if quick else REPORTED_SEEDS
-    n_draws = 2 if quick else N_DRAWS
+    seeds = REPORTED_SEEDS
+    n_draws = N_DRAWS
+    if quick:
+        seeds = REPORTED_SEEDS[:1]
+        n_draws = 2
     rng = np.random.default_rng(DRAW_SEED)
-    draws = {p: [rng.choice(N, size=int(round(p * N)), replace=False) for _ in range(n_draws)]
-             for p in LOSS_FRACS}
+    draws = {}                                # loss fraction -> list of unit-index draws
+    for p in LOSS_FRACS:
+        draws[p] = []
+        for _ in range(n_draws):
+            draws[p].append(rng.choice(N, size=int(round(p * N)), replace=False))
 
     s0 = max(0, np.flatnonzero(test)[0] - WARMUP_BINS)
     Xs, ys, ts = X[s0:], y[s0:], test[s0:]
@@ -164,18 +170,29 @@ def run(session, quick=False):
     rows = []
     for label in DECODERS:
         t_label = time.time()
-        for seed in (seeds if label not in ("Wiener", "Kalman") else [0]):
+        model_seeds = seeds
+        if label in ("Wiener", "Kalman"):
+            model_seeds = [0]                 # deterministic decoders: one fit
+        for seed in model_seeds:
             m = get_model(label, seed, X, y, train, val, session, keep)
             for mode in MODES:
                 for p in [0.0] + LOSS_FRACS:
                     if p == 0.0 and mode == "imputed":
                         continue
                     r2s = []
-                    for d in (draws[p] if p > 0 else [np.array([], int)]):
+                    lost_sets = [np.array([], int)]   # clean: nothing lost
+                    if p > 0:
+                        lost_sets = draws[p]
+                    for d in lost_sets:
                         Xd = Xs.copy()
-                        Xd[:, d] = 0.0 if mode == "zeroed" else x_mean[d]
+                        if mode == "zeroed":
+                            Xd[:, d] = 0.0
+                        else:
+                            Xd[:, d] = x_mean[d]
                         r2s.append(metrics(ys[ts], m.predict(Xd, rows=ts))["r2"])
-                    modes_out = MODES if p == 0.0 else [mode]   # clean counts for both modes
+                    modes_out = [mode]
+                    if p == 0.0:
+                        modes_out = MODES                 # clean counts for both modes
                     for mo in modes_out:
                         for k, r in enumerate(r2s):
                             rows.append({"decoder": label, "seed": seed, "mode": mo,

@@ -1,0 +1,41 @@
+{
+  "clone_head": "8841819",
+  "repo_head": "4a93c8e",
+  "csv": {
+    "results/channel_loss_random_draws.csv": {
+      "committed_sha256": "6ca194bc9436e826",
+      "rescored_sha256": "6ca194bc9436e826",
+      "identical": true
+    },
+    "results/channel_loss_random_h1.csv": {
+      "committed_sha256": "751db256c855b240",
+      "rescored_sha256": "751db256c855b240",
+      "identical": true
+    },
+    "results/channel_loss_structured_draws.csv": {
+      "committed_sha256": "3c5c42c155c4c1b8",
+      "rescored_sha256": "3c5c42c155c4c1b8",
+      "identical": true
+    },
+    "results/channel_loss_structured_h2.csv": {
+      "committed_sha256": "1a30c224cc486b4a",
+      "rescored_sha256": "1a30c224cc486b4a",
+      "identical": true
+    }
+  },
+  "results_rows": {
+    "channel_loss_random": {
+      "committed": 264,
+      "rescored": 264,
+      "equal": 264,
+      "identical": true
+    },
+    "channel_loss_structured": {
+      "committed": 968,
+      "rescored": 968,
+      "equal": 968,
+      "identical": true
+    }
+  },
+  "all_identical": true
+}

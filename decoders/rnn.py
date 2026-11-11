@@ -103,8 +103,10 @@ def silence_units(batch, dead_value, max_rate):
 class _Net(nn.Module):
     def __init__(self, n_in, hidden, n_layers, dropout):
         super().__init__()
-        self.gru = nn.GRU(n_in, hidden, n_layers, batch_first=True,
-                          dropout=dropout if n_layers > 1 else 0.0)
+        gru_dropout = 0.0                     # torch applies GRU dropout only between layers
+        if n_layers > 1:
+            gru_dropout = dropout
+        self.gru = nn.GRU(n_in, hidden, n_layers, batch_first=True, dropout=gru_dropout)
         self.drop = nn.Dropout(dropout)
         self.out = nn.Linear(hidden, 2)
 
@@ -173,7 +175,8 @@ class GRUDecoder:
         best, best_state, bad, self.history = -np.inf, None, 0, []
         for epoch in range(self.max_epochs):
             self.net.train()
-            order = rng.choice(starts, size=per_epoch, replace=False if per_epoch <= len(starts) else True)
+            replace = per_epoch > len(starts)     # with replacement only when there are too few chunks
+            order = rng.choice(starts, size=per_epoch, replace=replace)
             for b in range(0, per_epoch, self.batch):
                 # Bin indices of this batch's chunks: [B, chunk] = start (column) + offset (row).
                 idx = torch.from_numpy(order[b:b + self.batch]).long()[:, None] + offs
@@ -214,7 +217,9 @@ class GRUDecoder:
             out.append(p[0])
         pred = torch.cat(out).numpy() * self.y_sd + self.y_mu
         pred = pred.astype(np.float32)
-        return pred if rows is None else pred[rows]
+        if rows is None:
+            return pred
+        return pred[rows]
 
     @torch.no_grad()
     def step_latency_us(self, X, n=2000):
@@ -224,7 +229,10 @@ class GRUDecoder:
         torch.set_num_threads(1)
         cells = []
         for k in range(self.n_layers):
-            c = nn.GRUCell(X.shape[1] if k == 0 else self.hidden, self.hidden)
+            n_in = self.hidden                    # layers after the first read the layer below
+            if k == 0:
+                n_in = X.shape[1]
+            c = nn.GRUCell(n_in, self.hidden)
             for p in ["weight_ih", "weight_hh", "bias_ih", "bias_hh"]:
                 getattr(c, p).data.copy_(getattr(self.net.gru, f"{p}_l{k}").data)
             cells.append(c.eval())

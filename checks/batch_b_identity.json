@@ -1,0 +1,242 @@
+{
+  "before_commit": "31bd741",
+  "after": "working tree at 31bd741",
+  "runtime": {
+    "torch": "2.15.0",
+    "threads": 4,
+    "device": "cpu"
+  },
+  "ast": {
+    "decoders/rnn.py": {
+      "n_compared": 13,
+      "differing": [
+        "GRUDecoder.fit",
+        "GRUDecoder.predict",
+        "GRUDecoder.step_latency_us",
+        "_Net.__init__"
+      ],
+      "unexpected_differences": [],
+      "listed_as_edited_but_identical": [],
+      "edited_source": {
+        "GRUDecoder.fit": {
+          "before": "def fit(self, X, y, train, val, excluded=None):\n        \"\"\"\n        Train on random chunks of the training bins, with early stopping on validation R\u00b2.\n        X [T, N]: features (smoothed or raw spike counts) for the whole session; y [T, 2]:\n        velocity; train, val [T]: boolean bin masks; excluded [T] or None: bins no training\n        chunk may contain (see chunk_starts). Inputs and targets are z-scored with\n        training-bin statistics. Each \"epoch\" draws per_epoch chunk starts, enough chunks\n        for their loss windows to cover about as many bins as the training set. After each\n        epoch the whole session is predicted and validation R\u00b2 recorded; the best epoch's\n        weights are kept, and training stops after `patience` epochs without improvement\n        (or at max_epochs). Returns self.\n        \"\"\"\n        torch.manual_seed(self.seed)\n        rng = np.random.default_rng(self.seed)\n        self.x_mu, self.x_sd = X[train].mean(0), X[train].std(0) + 1e-6\n        self.y_mu, self.y_sd = y[train].mean(0), y[train].std(0) + 1e-6\n        Xz = torch.from_numpy(((X - self.x_mu) / self.x_sd).astype(np.float32))\n        yz = torch.from_numpy(((y - self.y_mu) / self.y_sd).astype(np.float32))\n        w = torch.from_numpy(train.astype(np.float32))\n\n        starts = chunk_starts(train, self.chunk, self.burn_in, excluded)\n        # Chunks per epoch: training bins / loss bins per chunk, so one epoch covers about\n        # as many loss bins as there are training bins (chunks are drawn at random).\n        per_epoch = max(1, int(train.sum() // (self.chunk - self.burn_in)))\n\n        N = X.shape[1]\n        self.net = self._build_net(N)\n        opt = torch.optim.AdamW(self.net.parameters(), lr=self.lr,\n                                weight_decay=self.weight_decay)\n        offs = torch.arange(self.chunk)\n        zero_z = torch.from_numpy((-self.x_mu / self.x_sd).astype(np.float32))  # a dead unit\n        best, best_state, bad, self.history = -np.inf, None, 0, []\n        for epoch in range(self.max_epochs):\n            self.net.train()\n            order = rng.choice(starts, size=per_epoch, replace=False if per_epoch <= len(starts) else True)\n            for b in range(0, per_epoch, self.batch):\n                # Bin indices of this batch's chunks: [B, chunk] = start (column) + offset (row).\n                idx = torch.from_numpy(order[b:b + self.batch]).long()[:, None] + offs\n                xb, yb, wb = Xz[idx], yz[idx], w[idx].clone()\n                wb[:, :self.burn_in] = 0\n                if self.unit_dropout > 0:\n                    xb, _ = silence_units(xb, zero_z, self.unit_dropout)\n                pred, _ = self.net(xb)\n                loss = chunk_loss(pred, yb, wb)\n                opt.zero_grad()\n                loss.backward()\n                nn.utils.clip_grad_norm_(self.net.parameters(), 1.0)\n                opt.step()\n\n            r2 = _r2(y[val], self.predict(X, rows=val))\n            self.history.append(r2)\n            if self.verbose:\n                print(f\"      epoch {epoch:2d}  loss {loss.item():.3f}  val R\u00b2 {r2:.3f}\")\n            if r2 > best + 1e-4:\n                best, best_state, bad = r2, copy.deepcopy(self.net.state_dict()), 0\n            else:\n                bad += 1\n                if bad >= self.patience:\n                    break\n        self.net.load_state_dict(best_state)\n        self.val_r2, self.epochs_run = best, epoch + 1\n        return self",
+          "after": "def fit(self, X, y, train, val, excluded=None):\n        \"\"\"\n        Train on random chunks of the training bins, with early stopping on validation R\u00b2.\n        X [T, N]: features (smoothed or raw spike counts) for the whole session; y [T, 2]:\n        velocity; train, val [T]: boolean bin masks; excluded [T] or None: bins no training\n        chunk may contain (see chunk_starts). Inputs and targets are z-scored with\n        training-bin statistics. Each \"epoch\" draws per_epoch chunk starts, enough chunks\n        for their loss windows to cover about as many bins as the training set. After each\n        epoch the whole session is predicted and validation R\u00b2 recorded; the best epoch's\n        weights are kept, and training stops after `patience` epochs without improvement\n        (or at max_epochs). Returns self.\n        \"\"\"\n        torch.manual_seed(self.seed)\n        rng = np.random.default_rng(self.seed)\n        self.x_mu, self.x_sd = X[train].mean(0), X[train].std(0) + 1e-6\n        self.y_mu, self.y_sd = y[train].mean(0), y[train].std(0) + 1e-6\n        Xz = torch.from_numpy(((X - self.x_mu) / self.x_sd).astype(np.float32))\n        yz = torch.from_numpy(((y - self.y_mu) / self.y_sd).astype(np.float32))\n        w = torch.from_numpy(train.astype(np.float32))\n\n        starts = chunk_starts(train, self.chunk, self.burn_in, excluded)\n        # Chunks per epoch: training bins / loss bins per chunk, so one epoch covers about\n        # as many loss bins as there are training bins (chunks are drawn at random).\n        per_epoch = max(1, int(train.sum() // (self.chunk - self.burn_in)))\n\n        N = X.shape[1]\n        self.net = self._build_net(N)\n        opt = torch.optim.AdamW(self.net.parameters(), lr=self.lr,\n                                weight_decay=self.weight_decay)\n        offs = torch.arange(self.chunk)\n        zero_z = torch.from_numpy((-self.x_mu / self.x_sd).astype(np.float32))  # a dead unit\n        best, best_state, bad, self.history = -np.inf, None, 0, []\n        for epoch in range(self.max_epochs):\n            self.net.train()\n            replace = per_epoch > len(starts)     # with replacement only when there are too few chunks\n            order = rng.choice(starts, size=per_epoch, replace=replace)\n            for b in range(0, per_epoch, self.batch):\n                # Bin indices of this batch's chunks: [B, chunk] = start (column) + offset (row).\n                idx = torch.from_numpy(order[b:b + self.batch]).long()[:, None] + offs\n                xb, yb, wb = Xz[idx], yz[idx], w[idx].clone()\n                wb[:, :self.burn_in] = 0\n                if self.unit_dropout > 0:\n                    xb, _ = silence_units(xb, zero_z, self.unit_dropout)\n                pred, _ = self.net(xb)\n                loss = chunk_loss(pred, yb, wb)\n                opt.zero_grad()\n                loss.backward()\n                nn.utils.clip_grad_norm_(self.net.parameters(), 1.0)\n                opt.step()\n\n            r2 = _r2(y[val], self.predict(X, rows=val))\n            self.history.append(r2)\n            if self.verbose:\n                print(f\"      epoch {epoch:2d}  loss {loss.item():.3f}  val R\u00b2 {r2:.3f}\")\n            if r2 > best + 1e-4:\n                best, best_state, bad = r2, copy.deepcopy(self.net.state_dict()), 0\n            else:\n                bad += 1\n                if bad >= self.patience:\n                    break\n        self.net.load_state_dict(best_state)\n        self.val_r2, self.epochs_run = best, epoch + 1\n        return self"
+        },
+        "GRUDecoder.predict": {
+          "before": "def predict(self, X, rows=None, block=5000):\n        \"\"\"Run forward over the whole session, carrying the hidden state across blocks.\"\"\"\n        self.net.eval()\n        Xz = torch.from_numpy(((X - self.x_mu) / self.x_sd).astype(np.float32))[None]\n        h, out = None, []\n        for s in range(0, Xz.shape[1], block):\n            p, h = self.net(Xz[:, s:s + block], h)\n            out.append(p[0])\n        pred = torch.cat(out).numpy() * self.y_sd + self.y_mu\n        pred = pred.astype(np.float32)\n        return pred if rows is None else pred[rows]",
+          "after": "def predict(self, X, rows=None, block=5000):\n        \"\"\"Run forward over the whole session, carrying the hidden state across blocks.\"\"\"\n        self.net.eval()\n        Xz = torch.from_numpy(((X - self.x_mu) / self.x_sd).astype(np.float32))[None]\n        h, out = None, []\n        for s in range(0, Xz.shape[1], block):\n            p, h = self.net(Xz[:, s:s + block], h)\n            out.append(p[0])\n        pred = torch.cat(out).numpy() * self.y_sd + self.y_mu\n        pred = pred.astype(np.float32)\n        if rows is None:\n            return pred\n        return pred[rows]"
+        },
+        "GRUDecoder.step_latency_us": {
+          "before": "def step_latency_us(self, X, n=2000):\n        \"\"\"Mean time for one online step (z-score, one GRU cell update per layer, readout),\n        single-threaded CPU, batch of one.\"\"\"\n        threads = torch.get_num_threads()\n        torch.set_num_threads(1)\n        cells = []\n        for k in range(self.n_layers):\n            c = nn.GRUCell(X.shape[1] if k == 0 else self.hidden, self.hidden)\n            for p in [\"weight_ih\", \"weight_hh\", \"bias_ih\", \"bias_hh\"]:\n                getattr(c, p).data.copy_(getattr(self.net.gru, f\"{p}_l{k}\").data)\n            cells.append(c.eval())\n        out = self.net.out.eval()\n        mu, sd = torch.from_numpy(self.x_mu), torch.from_numpy(self.x_sd)\n        Xt = torch.from_numpy(X[:n].astype(np.float32))\n        h = [torch.zeros(1, self.hidden) for _ in cells]\n        t0 = time.perf_counter()\n        for t in range(n):\n            z = ((Xt[t % len(Xt)] - mu) / sd)[None]\n            for k, c in enumerate(cells):\n                h[k] = c(z, h[k])\n                z = h[k]\n            _ = out(z)\n        dt = 1e6 * (time.perf_counter() - t0) / n\n        torch.set_num_threads(threads)\n        return dt",
+          "after": "def step_latency_us(self, X, n=2000):\n        \"\"\"Mean time for one online step (z-score, one GRU cell update per layer, readout),\n        single-threaded CPU, batch of one.\"\"\"\n        threads = torch.get_num_threads()\n        torch.set_num_threads(1)\n        cells = []\n        for k in range(self.n_layers):\n            n_in = self.hidden                    # layers after the first read the layer below\n            if k == 0:\n                n_in = X.shape[1]\n            c = nn.GRUCell(n_in, self.hidden)\n            for p in [\"weight_ih\", \"weight_hh\", \"bias_ih\", \"bias_hh\"]:\n                getattr(c, p).data.copy_(getattr(self.net.gru, f\"{p}_l{k}\").data)\n            cells.append(c.eval())\n        out = self.net.out.eval()\n        mu, sd = torch.from_numpy(self.x_mu), torch.from_numpy(self.x_sd)\n        Xt = torch.from_numpy(X[:n].astype(np.float32))\n        h = [torch.zeros(1, self.hidden) for _ in cells]\n        t0 = time.perf_counter()\n        for t in range(n):\n            z = ((Xt[t % len(Xt)] - mu) / sd)[None]\n            for k, c in enumerate(cells):\n                h[k] = c(z, h[k])\n                z = h[k]\n            _ = out(z)\n        dt = 1e6 * (time.perf_counter() - t0) / n\n        torch.set_num_threads(threads)\n        return dt"
+        },
+        "_Net.__init__": {
+          "before": "def __init__(self, n_in, hidden, n_layers, dropout):\n        super().__init__()\n        self.gru = nn.GRU(n_in, hidden, n_layers, batch_first=True,\n                          dropout=dropout if n_layers > 1 else 0.0)\n        self.drop = nn.Dropout(dropout)\n        self.out = nn.Linear(hidden, 2)",
+          "after": "def __init__(self, n_in, hidden, n_layers, dropout):\n        super().__init__()\n        gru_dropout = 0.0                     # torch applies GRU dropout only between layers\n        if n_layers > 1:\n            gru_dropout = dropout\n        self.gru = nn.GRU(n_in, hidden, n_layers, batch_first=True, dropout=gru_dropout)\n        self.drop = nn.Dropout(dropout)\n        self.out = nn.Linear(hidden, 2)"
+        }
+      }
+    },
+    "decoders/transformer.py": {
+      "n_compared": 8,
+      "differing": [
+        "TransformerDecoder.predict"
+      ],
+      "unexpected_differences": [],
+      "listed_as_edited_but_identical": [],
+      "edited_source": {
+        "TransformerDecoder.predict": {
+          "before": "def predict(self, X, rows=None, block=2000):\n        \"\"\"Velocity at each requested bin from the `window` bins ending there (zero-padded\n        before the session starts, i.e. the training mean).\"\"\"\n        self.net.eval()\n        W = self.window\n        Xz = ((X - self.x_mu) / self.x_sd).astype(np.float32)\n        Xp = torch.from_numpy(np.concatenate([np.zeros((W - 1, X.shape[1]), np.float32), Xz]))\n        idx = np.arange(len(X)) if rows is None else (\n            np.flatnonzero(rows) if rows.dtype == bool else np.asarray(rows))\n        offs = torch.arange(W)\n        out = []\n        for s in range(0, len(idx), block):\n            b = torch.from_numpy(idx[s:s + block]).long()[:, None] + offs   # padded coords\n            p, _ = self.net(Xp[b])\n            out.append(p[:, -1])\n        pred = torch.cat(out).numpy() * self.y_sd + self.y_mu\n        return pred.astype(np.float32)",
+          "after": "def predict(self, X, rows=None, block=2000):\n        \"\"\"Velocity at each requested bin from the `window` bins ending there (zero-padded\n        before the session starts, i.e. the training mean).\"\"\"\n        self.net.eval()\n        W = self.window\n        Xz = ((X - self.x_mu) / self.x_sd).astype(np.float32)\n        Xp = torch.from_numpy(np.concatenate([np.zeros((W - 1, X.shape[1]), np.float32), Xz]))\n        if rows is None:\n            idx = np.arange(len(X))\n        elif rows.dtype == bool:\n            idx = np.flatnonzero(rows)\n        else:\n            idx = np.asarray(rows)\n        offs = torch.arange(W)\n        out = []\n        for s in range(0, len(idx), block):\n            b = torch.from_numpy(idx[s:s + block]).long()[:, None] + offs   # padded coords\n            p, _ = self.net(Xp[b])\n            out.append(p[:, -1])\n        pred = torch.cat(out).numpy() * self.y_sd + self.y_mu\n        return pred.astype(np.float32)"
+        }
+      }
+    },
+    "experiments/channel_loss_random.py": {
+      "n_compared": 15,
+      "differing": [
+        "run"
+      ],
+      "unexpected_differences": [],
+      "listed_as_edited_but_identical": [],
+      "edited_source": {
+        "run": {
+          "before": "def run(session, quick=False):\n    y = session[\"velocity\"]\n    train, val, test = split_trials(session[\"trial_ids\"])\n    keep = active_units(session[\"spikes\"], train, session[\"bin_size\"], MIN_RATE_HZ)\n    X = causal_gaussian_smooth(session[\"spikes\"][:, keep], SMOOTH_SD_BINS)\n    N = X.shape[1]\n    print(f\"{session['session']}: {N} units | test bins {test.sum()}\")\n\n    seeds = REPORTED_SEEDS[:1] if quick else REPORTED_SEEDS\n    n_draws = 2 if quick else N_DRAWS\n    rng = np.random.default_rng(DRAW_SEED)\n    draws = {p: [rng.choice(N, size=int(round(p * N)), replace=False) for _ in range(n_draws)]\n             for p in LOSS_FRACS}\n\n    s0 = max(0, np.flatnonzero(test)[0] - WARMUP_BINS)\n    Xs, ys, ts = X[s0:], y[s0:], test[s0:]\n    x_mean = X[train].mean(0)\n\n    rows = []\n    for label in DECODERS:\n        t_label = time.time()\n        for seed in (seeds if label not in (\"Wiener\", \"Kalman\") else [0]):\n            m = get_model(label, seed, X, y, train, val, session, keep)\n            for mode in MODES:\n                for p in [0.0] + LOSS_FRACS:\n                    if p == 0.0 and mode == \"imputed\":\n                        continue\n                    r2s = []\n                    for d in (draws[p] if p > 0 else [np.array([], int)]):\n                        Xd = Xs.copy()\n                        Xd[:, d] = 0.0 if mode == \"zeroed\" else x_mean[d]\n                        r2s.append(metrics(ys[ts], m.predict(Xd, rows=ts))[\"r2\"])\n                    modes_out = MODES if p == 0.0 else [mode]   # clean counts for both modes\n                    for mo in modes_out:\n                        for k, r in enumerate(r2s):\n                            rows.append({\"decoder\": label, \"seed\": seed, \"mode\": mo,\n                                         \"loss_frac\": p, \"draw\": k, \"r2\": r})\n                        log_result({\"experiment\": \"channel_loss_random\", \"session\": session[\"session\"],\n                                    \"decoder\": label, \"condition\": f\"{mo}_loss{p:.2f}\",\n                                    \"seed\": seed, \"split\": \"test\", \"r2\": round(float(np.mean(r2s)), 4),\n                                    \"params\": json.dumps({\"n_draws\": len(r2s),\n                                                          \"r2_sd_over_draws\": round(float(np.std(r2s)), 4),\n                                                          \"train_dropout\": TRAIN_DROPOUT if \"+dropout\" in label else 0.0})})\n        print(f\"  {label:20s} done ({time.time() - t_label:.0f} s)\")\n\n    with open(DRAWS_CSV, \"w\", newline=\"\") as f:\n        w = csv.DictWriter(f, fieldnames=list(rows[0]))\n        w.writeheader()\n        w.writerows(rows)\n    summarize(rows)\n    plot_figure(rows, session[\"session\"])\n    return rows",
+          "after": "def run(session, quick=False):\n    y = session[\"velocity\"]\n    train, val, test = split_trials(session[\"trial_ids\"])\n    keep = active_units(session[\"spikes\"], train, session[\"bin_size\"], MIN_RATE_HZ)\n    X = causal_gaussian_smooth(session[\"spikes\"][:, keep], SMOOTH_SD_BINS)\n    N = X.shape[1]\n    print(f\"{session['session']}: {N} units | test bins {test.sum()}\")\n\n    seeds = REPORTED_SEEDS\n    n_draws = N_DRAWS\n    if quick:\n        seeds = REPORTED_SEEDS[:1]\n        n_draws = 2\n    rng = np.random.default_rng(DRAW_SEED)\n    draws = {}                                # loss fraction -> list of unit-index draws\n    for p in LOSS_FRACS:\n        draws[p] = []\n        for _ in range(n_draws):\n            draws[p].append(rng.choice(N, size=int(round(p * N)), replace=False))\n\n    s0 = max(0, np.flatnonzero(test)[0] - WARMUP_BINS)\n    Xs, ys, ts = X[s0:], y[s0:], test[s0:]\n    x_mean = X[train].mean(0)\n\n    rows = []\n    for label in DECODERS:\n        t_label = time.time()\n        model_seeds = seeds\n        if label in (\"Wiener\", \"Kalman\"):\n            model_seeds = [0]                 # deterministic decoders: one fit\n        for seed in model_seeds:\n            m = get_model(label, seed, X, y, train, val, session, keep)\n            for mode in MODES:\n                for p in [0.0] + LOSS_FRACS:\n                    if p == 0.0 and mode == \"imputed\":\n                        continue\n                    r2s = []\n                    lost_sets = [np.array([], int)]   # clean: nothing lost\n                    if p > 0:\n                        lost_sets = draws[p]\n                    for d in lost_sets:\n                        Xd = Xs.copy()\n                        if mode == \"zeroed\":\n                            Xd[:, d] = 0.0\n                        else:\n                            Xd[:, d] = x_mean[d]\n                        r2s.append(metrics(ys[ts], m.predict(Xd, rows=ts))[\"r2\"])\n                    modes_out = [mode]\n                    if p == 0.0:\n                        modes_out = MODES                 # clean counts for both modes\n                    for mo in modes_out:\n                        for k, r in enumerate(r2s):\n                            rows.append({\"decoder\": label, \"seed\": seed, \"mode\": mo,\n                                         \"loss_frac\": p, \"draw\": k, \"r2\": r})\n                        log_result({\"experiment\": \"channel_loss_random\", \"session\": session[\"session\"],\n                                    \"decoder\": label, \"condition\": f\"{mo}_loss{p:.2f}\",\n                                    \"seed\": seed, \"split\": \"test\", \"r2\": round(float(np.mean(r2s)), 4),\n                                    \"params\": json.dumps({\"n_draws\": len(r2s),\n                                                          \"r2_sd_over_draws\": round(float(np.std(r2s)), 4),\n                                                          \"train_dropout\": TRAIN_DROPOUT if \"+dropout\" in label else 0.0})})\n        print(f\"  {label:20s} done ({time.time() - t_label:.0f} s)\")\n\n    with open(DRAWS_CSV, \"w\", newline=\"\") as f:\n        w = csv.DictWriter(f, fieldnames=list(rows[0]))\n        w.writeheader()\n        w.writerows(rows)\n    summarize(rows)\n    plot_figure(rows, session[\"session\"])\n    return rows"
+        }
+      }
+    },
+    "experiments/channel_loss_structured.py": {
+      "n_compared": 12,
+      "differing": [
+        "_pairs",
+        "_summarize",
+        "conditions",
+        "plot_figure",
+        "run"
+      ],
+      "unexpected_differences": [],
+      "listed_as_edited_but_identical": [],
+      "edited_source": {
+        "_pairs": {
+          "before": "def _pairs(rows, control=\"random\"):\n    \"\"\"{(decoder, mode, condition): (n_units, structured R\u00b2 mean, control R\u00b2 mean)},\n    averaged over seeds (and draws for the control). Conditions without that control\n    (whole arrays have no same-array control) are left out.\"\"\"\n    acc = {}\n    for r in rows:\n        k = (r[\"decoder\"], r[\"mode\"], r[\"condition\"])\n        a = acc.setdefault(k, {\"n\": int(r[\"n_units\"]), \"structured\": [], \"random\": [],\n                               \"same_array\": []})\n        a[r[\"kind\"]].append(float(r[\"r2\"]))\n    return {k: (v[\"n\"], float(np.mean(v[\"structured\"])), float(np.mean(v[control])))\n            for k, v in acc.items() if v[control]}",
+          "after": "def _pairs(rows, control=\"random\"):\n    \"\"\"{(decoder, mode, condition): (n_units, structured R\u00b2 mean, control R\u00b2 mean)},\n    averaged over seeds (and draws for the control). Conditions without that control\n    (whole arrays have no same-array control) are left out.\"\"\"\n    acc = {}\n    for r in rows:\n        k = (r[\"decoder\"], r[\"mode\"], r[\"condition\"])\n        a = acc.setdefault(k, {\"n\": int(r[\"n_units\"]), \"structured\": [], \"random\": [],\n                               \"same_array\": []})\n        a[r[\"kind\"]].append(float(r[\"r2\"]))\n    out = {}\n    for k, v in acc.items():\n        if v[control]:\n            out[k] = (v[\"n\"], float(np.mean(v[\"structured\"])), float(np.mean(v[control])))\n    return out"
+        },
+        "_summarize": {
+          "before": "def _summarize(rows, control, label):\n    P = _pairs(rows, control)\n    conds = sorted({k[2] for k in P}, key=lambda c: (c.startswith(\"array\"), c))\n    for mode in MODES:\n        print(f\"\\n  {mode}, control = {label}\")\n        print(f\"  effect = R\u00b2(control) - R\u00b2(structured); positive = structured loss hurts more\")\n        print(f\"  {'decoder':20s} \" + \" \".join(f\"{c.split()[1]:>7s}\" for c in conds)\n              + \" | banks worse\")\n        print(f\"  {'(units lost)':20s} \" + \" \".join(f\"{P[(DECODERS[0], mode, c)][0]:7d}\" for c in conds))\n        for dec in DECODERS:\n            if (dec, mode, conds[0]) not in P:\n                continue\n            eff = [P[(dec, mode, c)][2] - P[(dec, mode, c)][1] for c in conds]\n            banks = [e for c, e in zip(conds, eff) if c.startswith(\"bank\")]\n            print(f\"  {dec:20s} \" + \" \".join(f\"{e:+7.3f}\" for e in eff)\n                  + f\" | {sum(e > 0 for e in banks)}/{len(banks)}\")",
+          "after": "def _summarize(rows, control, label):\n    P = _pairs(rows, control)\n    names = set()\n    for k in P:\n        names.add(k[2])\n    conds = sorted(names, key=lambda c: (c.startswith(\"array\"), c))   # banks first, then arrays\n    for mode in MODES:\n        print(f\"\\n  {mode}, control = {label}\")\n        print(f\"  effect = R\u00b2(control) - R\u00b2(structured); positive = structured loss hurts more\")\n        header, sizes = [], []\n        for c in conds:\n            header.append(f\"{c.split()[1]:>7s}\")\n            sizes.append(f\"{P[(DECODERS[0], mode, c)][0]:7d}\")\n        print(f\"  {'decoder':20s} \" + \" \".join(header) + \" | banks worse\")\n        print(f\"  {'(units lost)':20s} \" + \" \".join(sizes))\n        for dec in DECODERS:\n            if (dec, mode, conds[0]) not in P:\n                continue\n            cells, n_worse, n_banks = [], 0, 0\n            for c in conds:\n                effect = P[(dec, mode, c)][2] - P[(dec, mode, c)][1]\n                cells.append(f\"{effect:+7.3f}\")\n                if c.startswith(\"bank\"):\n                    n_banks += 1\n                    if effect > 0:\n                        n_worse += 1\n            print(f\"  {dec:20s} \" + \" \".join(cells) + f\" | {n_worse}/{n_banks}\")"
+        },
+        "conditions": {
+          "before": "def conditions(unit_array, unit_bank):\n    \"\"\"{name: unit indices} for each bank (array-bank) and each whole array.\"\"\"\n    out = {}\n    for arr in [\"M1\", \"PMd\"]:\n        for bank in sorted(set(unit_bank[unit_array == arr])):\n            out[f\"bank {arr}-{bank}\"] = np.flatnonzero((unit_array == arr) & (unit_bank == bank))\n    for arr in [\"M1\", \"PMd\"]:\n        out[f\"array {arr}\"] = np.flatnonzero(unit_array == arr)\n    return {k: v for k, v in out.items() if len(v) > 0}",
+          "after": "def conditions(unit_array, unit_bank):\n    \"\"\"{name: unit indices} for each bank (array-bank) and each whole array.\"\"\"\n    out = {}\n    for arr in [\"M1\", \"PMd\"]:\n        for bank in sorted(set(unit_bank[unit_array == arr])):\n            out[f\"bank {arr}-{bank}\"] = np.flatnonzero((unit_array == arr) & (unit_bank == bank))\n    for arr in [\"M1\", \"PMd\"]:\n        out[f\"array {arr}\"] = np.flatnonzero(unit_array == arr)\n    nonempty = {}\n    for k, v in out.items():\n        if len(v) > 0:\n            nonempty[k] = v\n    return nonempty"
+        },
+        "plot_figure": {
+          "before": "def plot_figure(rows, session_name):\n    import matplotlib\n    matplotlib.use(\"Agg\")\n    import matplotlib.pyplot as plt\n\n    FIGURES.mkdir(exist_ok=True)\n    color = {\"Wiener\": \"#2a6fdb\", \"Kalman\": \"#d9822b\", \"GRU\": \"#2f9e6e\",\n             \"GRU+dropout\": \"#2f9e6e\", \"Transformer\": \"#8a4fbf\", \"Transformer+dropout\": \"#8a4fbf\"}\n    fig, axes = plt.subplots(2, 2, figsize=(10, 9), sharex=True, sharey=True)\n    PP = {c: _pairs(rows, c) for c in [\"random\", \"same_array\"]}\n    vals = [v for P in PP.values() for (n, s, r) in P.values() for v in (s, r)]\n    lo, hi = min(vals) - 0.05, max(vals) + 0.05\n    for (ax, (control, mode)) in zip(axes.ravel(), [(c, m) for c in PP for m in MODES]):\n        P = PP[control]\n        ax.plot([lo, hi], [lo, hi], color=\"grey\", lw=0.8, zorder=0)\n        for (dec, mo, cond), (n, s, r) in P.items():\n            if mo != mode:\n                continue\n            filled = \"+dropout\" not in dec\n            ax.scatter(r, s, s=46 if cond.startswith(\"array\") else 24,\n                       marker=\"s\" if cond.startswith(\"array\") else \"o\",\n                       facecolor=color[dec] if filled else \"white\", edgecolor=color[dec], lw=1.2)\n            if cond.startswith(\"array\") and dec == \"GRU\":\n                ax.annotate(cond.split()[1], (r, s), textcoords=\"offset points\", xytext=(6, -4),\n                            fontsize=8)\n        ax.set_title({\"zeroed\": \"read zero (decoder not told)\",\n                      \"imputed\": \"known, filled with training mean\"}[mode]\n                     + (\"\" if control == \"random\" else \", same-array control\"), fontsize=10)\n        ax.set_xlabel(\"R\u00b2 with the same number of units lost at random\"\n                      + (\"\" if control == \"random\" else \" in the same array\"))\n        ax.text(0.97, 0.04, \"below the line:\\nstructured loss hurts more\", transform=ax.transAxes,\n                ha=\"right\", va=\"bottom\", fontsize=8, color=\"grey\")\n        ax.spines[[\"top\", \"right\"]].set_visible(False)\n        ax.set_xlim(lo, hi)\n        ax.set_ylim(lo, hi)\n    for a in axes[:, 0]:\n        a.set_ylabel(\"R\u00b2 with a bank or array lost\")\n    from matplotlib.lines import Line2D\n    handles = [Line2D([], [], marker=\"o\", ls=\"\", markerfacecolor=c if \"+\" not in d else \"white\",\n                      markeredgecolor=c, label=d) for d, c in color.items()]\n    handles += [Line2D([], [], marker=\"o\", ls=\"\", color=\"grey\", label=\"one bank\"),\n                Line2D([], [], marker=\"s\", ls=\"\", color=\"grey\", label=\"whole array\")]\n    fig.legend(handles=handles, frameon=False, fontsize=8, loc=\"lower center\", ncol=8)\n    fig.suptitle(f\"Structured versus random channel loss, {session_name.split('_')[1]}\",\n                 fontsize=11)\n    fig.tight_layout(rect=(0, 0.05, 1, 1))\n    out = FIGURES / \"channel_loss_structured.png\"\n    fig.savefig(out, dpi=160)\n    print(f\"  figure saved to {out}\")",
+          "after": "def plot_figure(rows, session_name):\n    import matplotlib\n    matplotlib.use(\"Agg\")\n    import matplotlib.pyplot as plt\n\n    FIGURES.mkdir(exist_ok=True)\n    color = {\"Wiener\": \"#2a6fdb\", \"Kalman\": \"#d9822b\", \"GRU\": \"#2f9e6e\",\n             \"GRU+dropout\": \"#2f9e6e\", \"Transformer\": \"#8a4fbf\", \"Transformer+dropout\": \"#8a4fbf\"}\n    fig, axes = plt.subplots(2, 2, figsize=(10, 9), sharex=True, sharey=True)\n    PP = {}\n    for c in [\"random\", \"same_array\"]:\n        PP[c] = _pairs(rows, c)\n    vals = []                                 # every structured and control R\u00b2, for the axis range\n    panels = []                               # (control, mode) per panel, row by row\n    for c, P in PP.items():\n        for (n, s, r) in P.values():\n            vals.append(s)\n            vals.append(r)\n        for m in MODES:\n            panels.append((c, m))\n    lo, hi = min(vals) - 0.05, max(vals) + 0.05\n    for (ax, (control, mode)) in zip(axes.ravel(), panels):\n        P = PP[control]\n        ax.plot([lo, hi], [lo, hi], color=\"grey\", lw=0.8, zorder=0)\n        for (dec, mo, cond), (n, s, r) in P.items():\n            if mo != mode:\n                continue\n            size, marker = 24, \"o\"            # one bank\n            if cond.startswith(\"array\"):\n                size, marker = 46, \"s\"        # a whole array\n            face = color[dec]\n            if \"+dropout\" in dec:\n                face = \"white\"                # hollow: channel-dropout training\n            ax.scatter(r, s, s=size, marker=marker, facecolor=face, edgecolor=color[dec], lw=1.2)\n            if cond.startswith(\"array\") and dec == \"GRU\":\n                ax.annotate(cond.split()[1], (r, s), textcoords=\"offset points\", xytext=(6, -4),\n                            fontsize=8)\n        title = {\"zeroed\": \"read zero (decoder not told)\", \"imputed\": \"known, filled with training mean\"}[mode]\n        xlabel = \"R\u00b2 with the same number of units lost at random\"\n        if control != \"random\":\n            title += \", same-array control\"\n            xlabel += \" in the same array\"\n        ax.set_title(title, fontsize=10)\n        ax.set_xlabel(xlabel)\n        ax.text(0.97, 0.04, \"below the line:\\nstructured loss hurts more\", transform=ax.transAxes,\n                ha=\"right\", va=\"bottom\", fontsize=8, color=\"grey\")\n        ax.spines[[\"top\", \"right\"]].set_visible(False)\n        ax.set_xlim(lo, hi)\n        ax.set_ylim(lo, hi)\n    for a in axes[:, 0]:\n        a.set_ylabel(\"R\u00b2 with a bank or array lost\")\n    from matplotlib.lines import Line2D\n    handles = []\n    for d, c in color.items():\n        face = c\n        if \"+\" in d:\n            face = \"white\"\n        handles.append(Line2D([], [], marker=\"o\", ls=\"\", markerfacecolor=face, markeredgecolor=c, label=d))\n    handles += [Line2D([], [], marker=\"o\", ls=\"\", color=\"grey\", label=\"one bank\"),\n                Line2D([], [], marker=\"s\", ls=\"\", color=\"grey\", label=\"whole array\")]\n    fig.legend(handles=handles, frameon=False, fontsize=8, loc=\"lower center\", ncol=8)\n    fig.suptitle(f\"Structured versus random channel loss, {session_name.split('_')[1]}\",\n                 fontsize=11)\n    fig.tight_layout(rect=(0, 0.05, 1, 1))\n    out = FIGURES / \"channel_loss_structured.png\"\n    fig.savefig(out, dpi=160)\n    print(f\"  figure saved to {out}\")"
+        },
+        "run": {
+          "before": "def run(session, quick=False):\n    y = session[\"velocity\"]\n    train, val, test = split_trials(session[\"trial_ids\"])\n    keep = active_units(session[\"spikes\"], train, session[\"bin_size\"], MIN_RATE_HZ)\n    X = causal_gaussian_smooth(session[\"spikes\"][:, keep], SMOOTH_SD_BINS)\n    N = X.shape[1]\n    conds = conditions(np.asarray(session[\"unit_array\"])[keep], np.asarray(session[\"unit_bank\"])[keep])\n    print(f\"{session['session']}: {N} units | conditions: \"\n          + \", \".join(f\"{k} ({len(v)})\" for k, v in conds.items()))\n\n    seeds = REPORTED_SEEDS[:1] if quick else REPORTED_SEEDS\n    n_draws = 2 if quick else N_DRAWS\n    rng = np.random.default_rng(DRAW_SEED)\n    arr_of = np.asarray(session[\"unit_array\"])[keep]\n    matched = {k: [rng.choice(N, size=len(v), replace=False) for _ in range(n_draws)]\n               for k, v in conds.items()}\n    same_array = {}\n    for k, v in conds.items():\n        if k.startswith(\"bank\"):\n            pool = np.flatnonzero(arr_of == arr_of[v[0]])\n            same_array[k] = [rng.choice(pool, size=len(v), replace=False) for _ in range(n_draws)]\n\n    s0 = max(0, np.flatnonzero(test)[0] - WARMUP_BINS)\n    Xs, ys, ts = X[s0:], y[s0:], test[s0:]\n    x_mean = X[train].mean(0)\n\n    def score(m, units, mode):\n        Xd = Xs.copy()\n        Xd[:, units] = 0.0 if mode == \"zeroed\" else x_mean[units]\n        return metrics(ys[ts], m.predict(Xd, rows=ts))[\"r2\"]\n\n    rows = []\n    for label in DECODERS:\n        t0 = time.time()\n        for seed in (seeds if label not in (\"Wiener\", \"Kalman\") else [0]):\n            m = get_model(label, seed, X, y, train, val, session, keep)\n            for mode in MODES:\n                for name, units in conds.items():\n                    r_struct = score(m, units, mode)\n                    r_rand = [score(m, d, mode) for d in matched[name]]\n                    r_same = [score(m, d, mode) for d in same_array.get(name, [])]\n                    rows.append({\"decoder\": label, \"seed\": seed, \"mode\": mode, \"condition\": name,\n                                 \"n_units\": len(units), \"kind\": \"structured\", \"draw\": 0,\n                                 \"r2\": r_struct})\n                    rows += [{\"decoder\": label, \"seed\": seed, \"mode\": mode, \"condition\": name,\n                              \"n_units\": len(units), \"kind\": \"random\", \"draw\": k, \"r2\": r}\n                             for k, r in enumerate(r_rand)]\n                    rows += [{\"decoder\": label, \"seed\": seed, \"mode\": mode, \"condition\": name,\n                              \"n_units\": len(units), \"kind\": \"same_array\", \"draw\": k, \"r2\": r}\n                             for k, r in enumerate(r_same)]\n                    common = {\"experiment\": \"channel_loss_structured\", \"session\": session[\"session\"], \"decoder\": label,\n                              \"seed\": seed, \"split\": \"test\"}\n                    extra = {\"n_units\": len(units),\n                             \"train_dropout\": TRAIN_DROPOUT if \"+dropout\" in label else 0.0}\n                    log_result({**common, \"condition\": f\"{mode}_{name.replace(' ', '_')}\",\n                                \"r2\": round(r_struct, 4), \"params\": json.dumps(extra)})\n                    log_result({**common, \"condition\": f\"{mode}_{name.replace(' ', '_')}_matched_random\",\n                                \"r2\": round(float(np.mean(r_rand)), 4),\n                                \"params\": json.dumps({**extra, \"n_draws\": len(r_rand),\n                                                      \"r2_sd_over_draws\": round(float(np.std(r_rand)), 4)})})\n                    if r_same:\n                        log_result({**common, \"condition\": f\"{mode}_{name.replace(' ', '_')}_matched_same_array\",\n                                    \"r2\": round(float(np.mean(r_same)), 4),\n                                    \"params\": json.dumps({**extra, \"n_draws\": len(r_same),\n                                                          \"r2_sd_over_draws\": round(float(np.std(r_same)), 4)})})\n        print(f\"  {label:20s} done ({time.time() - t0:.0f} s)\")\n\n    with open(DRAWS_CSV, \"w\", newline=\"\") as f:\n        w = csv.DictWriter(f, fieldnames=list(rows[0]))\n        w.writeheader()\n        w.writerows(rows)\n    summarize(rows)\n    plot_figure(rows, session[\"session\"])\n    return rows",
+          "after": "def run(session, quick=False):\n    y = session[\"velocity\"]\n    train, val, test = split_trials(session[\"trial_ids\"])\n    keep = active_units(session[\"spikes\"], train, session[\"bin_size\"], MIN_RATE_HZ)\n    X = causal_gaussian_smooth(session[\"spikes\"][:, keep], SMOOTH_SD_BINS)\n    N = X.shape[1]\n    conds = conditions(np.asarray(session[\"unit_array\"])[keep], np.asarray(session[\"unit_bank\"])[keep])\n    described = []\n    for k, v in conds.items():\n        described.append(f\"{k} ({len(v)})\")\n    print(f\"{session['session']}: {N} units | conditions: \" + \", \".join(described))\n\n    seeds = REPORTED_SEEDS\n    n_draws = N_DRAWS\n    if quick:\n        seeds = REPORTED_SEEDS[:1]\n        n_draws = 2\n    rng = np.random.default_rng(DRAW_SEED)\n    arr_of = np.asarray(session[\"unit_array\"])[keep]\n    # Draw order matters (one RNG): every condition's random draws first, then the same-array draws.\n    matched = {}\n    for k, v in conds.items():\n        matched[k] = []\n        for _ in range(n_draws):\n            matched[k].append(rng.choice(N, size=len(v), replace=False))\n    same_array = {}\n    for k, v in conds.items():\n        if k.startswith(\"bank\"):\n            pool = np.flatnonzero(arr_of == arr_of[v[0]])\n            same_array[k] = []\n            for _ in range(n_draws):\n                same_array[k].append(rng.choice(pool, size=len(v), replace=False))\n\n    s0 = max(0, np.flatnonzero(test)[0] - WARMUP_BINS)\n    Xs, ys, ts = X[s0:], y[s0:], test[s0:]\n    x_mean = X[train].mean(0)\n\n    def score(m, units, mode):\n        Xd = Xs.copy()\n        if mode == \"zeroed\":\n            Xd[:, units] = 0.0\n        else:\n            Xd[:, units] = x_mean[units]\n        return metrics(ys[ts], m.predict(Xd, rows=ts))[\"r2\"]\n\n    rows = []\n    for label in DECODERS:\n        t0 = time.time()\n        model_seeds = seeds\n        if label in (\"Wiener\", \"Kalman\"):\n            model_seeds = [0]                 # deterministic decoders: one fit\n        for seed in model_seeds:\n            m = get_model(label, seed, X, y, train, val, session, keep)\n            for mode in MODES:\n                for name, units in conds.items():\n                    r_struct = score(m, units, mode)\n                    r_rand = []\n                    for d in matched[name]:\n                        r_rand.append(score(m, d, mode))\n                    r_same = []\n                    for d in same_array.get(name, []):\n                        r_same.append(score(m, d, mode))\n                    rows.append({\"decoder\": label, \"seed\": seed, \"mode\": mode, \"condition\": name,\n                                 \"n_units\": len(units), \"kind\": \"structured\", \"draw\": 0,\n                                 \"r2\": r_struct})\n                    for k, r in enumerate(r_rand):\n                        rows.append({\"decoder\": label, \"seed\": seed, \"mode\": mode, \"condition\": name,\n                                     \"n_units\": len(units), \"kind\": \"random\", \"draw\": k, \"r2\": r})\n                    for k, r in enumerate(r_same):\n                        rows.append({\"decoder\": label, \"seed\": seed, \"mode\": mode, \"condition\": name,\n                                     \"n_units\": len(units), \"kind\": \"same_array\", \"draw\": k, \"r2\": r})\n                    common = {\"experiment\": \"channel_loss_structured\", \"session\": session[\"session\"], \"decoder\": label,\n                              \"seed\": seed, \"split\": \"test\"}\n                    train_dropout = 0.0\n                    if \"+dropout\" in label:\n                        train_dropout = TRAIN_DROPOUT\n                    extra = {\"n_units\": len(units), \"train_dropout\": train_dropout}\n                    log_result({**common, \"condition\": f\"{mode}_{name.replace(' ', '_')}\",\n                                \"r2\": round(r_struct, 4), \"params\": json.dumps(extra)})\n                    log_result({**common, \"condition\": f\"{mode}_{name.replace(' ', '_')}_matched_random\",\n                                \"r2\": round(float(np.mean(r_rand)), 4),\n                                \"params\": json.dumps({**extra, \"n_draws\": len(r_rand),\n                                                      \"r2_sd_over_draws\": round(float(np.std(r_rand)), 4)})})\n                    if r_same:\n                        log_result({**common, \"condition\": f\"{mode}_{name.replace(' ', '_')}_matched_same_array\",\n                                    \"r2\": round(float(np.mean(r_same)), 4),\n                                    \"params\": json.dumps({**extra, \"n_draws\": len(r_same),\n                                                          \"r2_sd_over_draws\": round(float(np.std(r_same)), 4)})})\n        print(f\"  {label:20s} done ({time.time() - t0:.0f} s)\")\n\n    with open(DRAWS_CSV, \"w\", newline=\"\") as f:\n        w = csv.DictWriter(f, fieldnames=list(rows[0]))\n        w.writeheader()\n        w.writerows(rows)\n    summarize(rows)\n    plot_figure(rows, session[\"session\"])\n    return rows"
+        }
+      }
+    }
+  },
+  "ast_ok": true,
+  "refits": {
+    "gru_plain": {
+      "tensors": "6/6",
+      "stats_equal": true,
+      "history_equal": true,
+      "epochs": [
+        3,
+        3
+      ],
+      "predict_equal": {
+        "rows=None": true,
+        "rows=bool": true,
+        "rows=int": true
+      },
+      "identical": true
+    },
+    "gru_dropout": {
+      "tensors": "6/6",
+      "stats_equal": true,
+      "history_equal": true,
+      "epochs": [
+        3,
+        3
+      ],
+      "predict_equal": {
+        "rows=None": true,
+        "rows=bool": true,
+        "rows=int": true
+      },
+      "identical": true
+    },
+    "gru_2_layers": {
+      "tensors": "10/10",
+      "stats_equal": true,
+      "history_equal": true,
+      "epochs": [
+        3,
+        3
+      ],
+      "predict_equal": {
+        "rows=None": true,
+        "rows=bool": true,
+        "rows=int": true
+      },
+      "identical": true
+    },
+    "gru_with_replacement": {
+      "tensors": "6/6",
+      "stats_equal": true,
+      "history_equal": true,
+      "epochs": [
+        3,
+        3
+      ],
+      "predict_equal": {
+        "rows=None": true,
+        "rows=bool": true,
+        "rows=int": true
+      },
+      "identical": true
+    },
+    "transformer_plain": {
+      "tensors": "19/19",
+      "stats_equal": true,
+      "history_equal": true,
+      "epochs": [
+        3,
+        3
+      ],
+      "predict_equal": {
+        "rows=None": true,
+        "rows=bool": true,
+        "rows=int": true
+      },
+      "identical": true
+    },
+    "transformer_dropout": {
+      "tensors": "19/19",
+      "stats_equal": true,
+      "history_equal": true,
+      "epochs": [
+        3,
+        3
+      ],
+      "predict_equal": {
+        "rows=None": true,
+        "rows=bool": true,
+        "rows=int": true
+      },
+      "identical": true
+    },
+    "augmented_gru": {
+      "tensors": "6/6",
+      "stats_equal": true,
+      "history_equal": true,
+      "epochs": [
+        3,
+        3
+      ],
+      "predict_equal": {
+        "rows=None": true,
+        "rows=bool": true,
+        "rows=int": true
+      },
+      "identical": true
+    },
+    "real_gru_seed1": {
+      "tensors": "6/6",
+      "stats_equal": true,
+      "history_equal": true,
+      "epochs": [
+        3,
+        3
+      ],
+      "predict_equal": {
+        "rows=None": true,
+        "rows=bool": true,
+        "rows=int": true
+      },
+      "identical": true
+    },
+    "real_transformer_seed1": {
+      "tensors": "19/19",
+      "stats_equal": true,
+      "history_equal": true,
+      "epochs": [
+        3,
+        3
+      ],
+      "predict_equal": {
+        "rows=None": true,
+        "rows=bool": true,
+        "rows=int": true
+      },
+      "identical": true
+    }
+  },
+  "refits_ok": true,
+  "all_identical": true
+}

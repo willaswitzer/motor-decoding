@@ -36,5 +36,31 @@
       "tests/test_cv_gaps.py: gapped synthetic masks, each test paired with a failing mutant"
     ],
     "applies_to": "every model cached under b1e64b7bb117 (all 22 in models/ses-CO-20140203: the bin-end models of seeds 1-5 and the 2 raw-input models)"
+  },
+  {
+    "from_source": "e8778fa8e002",
+    "from_code": "decoders/ with the blocked-CV gap fixes (865067d; unchanged until batch B): the code the 1,392 newer cached models were trained under",
+    "to_source": "581eb60da67e",
+    "to_code": "decoders/ after readability batch B (plain control flow: 4 conditional expressions in rnn.py, the nested one in transformer.py)",
+    "reason": "Control-flow rewrite only: conditional expressions replaced by if/else with the same conditions; no other function changed (per-function AST identity); same-seed refits and predictions bit-identical; channel_loss_random and channel_loss_structured re-scored from the cache reproduce their committed CSVs byte for byte.",
+    "evidence": [
+      "checks/batch_b_identity.py + checks/batch_b_identity.json: per-function AST identity outside the edited functions; 9 same-seed refits (synthetic and real data; GRU 1 and 2 layers, with-replacement sampling, Transformer, unit dropout, AugmentedGRUDecoder) bit-identical in weights, statistics, history and predictions",
+      "checks/batch_b_rescore.json: cache re-score of channel_loss_random and channel_loss_structured byte-identical to the committed draws and H1/H2 CSVs",
+      "decision log 2026-11-11: readability batch B"
+    ],
+    "applies_to": "every model cached under e8778fa8e002 (GRU, Transformer, MLP and AugmentedGRU sidecars)"
+  },
+  {
+    "from_source": "b1e64b7bb117",
+    "from_code": "decoders/ before readability batch A (the 22 oldest cached models); overrides are not transitive, so this needs its own entry",
+    "to_source": "581eb60da67e",
+    "to_code": "decoders/ after readability batch B (plain control flow: 4 conditional expressions in rnn.py, the nested one in transformer.py)",
+    "reason": "Control-flow rewrite only: conditional expressions replaced by if/else with the same conditions; no other function changed (per-function AST identity); same-seed refits and predictions bit-identical; channel_loss_random and channel_loss_structured re-scored from the cache reproduce their committed CSVs byte for byte.",
+    "evidence": [
+      "checks/batch_b_identity.py + checks/batch_b_identity.json: per-function AST identity outside the edited functions; 9 same-seed refits (synthetic and real data; GRU 1 and 2 layers, with-replacement sampling, Transformer, unit dropout, AugmentedGRUDecoder) bit-identical in weights, statistics, history and predictions",
+      "checks/batch_b_rescore.json: cache re-score of channel_loss_random and channel_loss_structured byte-identical to the committed draws and H1/H2 CSVs",
+      "decision log 2026-11-11: readability batch B"
+    ],
+    "applies_to": "every model cached under b1e64b7bb117 (12 GRU, 10 Transformer)"
   }
 ]

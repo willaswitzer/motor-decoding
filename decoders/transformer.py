@@ -80,8 +80,12 @@ class TransformerDecoder(GRUDecoder):
         W = self.window
         Xz = ((X - self.x_mu) / self.x_sd).astype(np.float32)
         Xp = torch.from_numpy(np.concatenate([np.zeros((W - 1, X.shape[1]), np.float32), Xz]))
-        idx = np.arange(len(X)) if rows is None else (
-            np.flatnonzero(rows) if rows.dtype == bool else np.asarray(rows))
+        if rows is None:
+            idx = np.arange(len(X))
+        elif rows.dtype == bool:
+            idx = np.flatnonzero(rows)
+        else:
+            idx = np.asarray(rows)
         offs = torch.arange(W)
         out = []
         for s in range(0, len(idx), block):
