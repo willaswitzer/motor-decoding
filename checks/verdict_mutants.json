@@ -1,0 +1,72 @@
+{
+  "unmutated_pass": true,
+  "n_mutants": 10,
+  "survived": [],
+  "rows": [
+    {
+      "mutant": "none (unmutated)",
+      "tests_fail": false,
+      "pytest": "23 passed in 1.60s"
+    },
+    {
+      "mutant": "S1 replication joint: no draw pairing",
+      "file": "experiments/replication_retrain.py",
+      "tests_fail": true,
+      "pytest": "1 failed, 22 passed in 1.59s"
+    },
+    {
+      "mutant": "S1b replication joint: draw resample shared across trial resamples",
+      "file": "experiments/replication_retrain.py",
+      "tests_fail": true,
+      "pytest": "1 failed, 22 passed in 1.46s"
+    },
+    {
+      "mutant": "S2 mechanism Part A and->or",
+      "file": "experiments/dropout_mechanism.py",
+      "tests_fail": true,
+      "pytest": "3 failed, 20 passed in 1.47s"
+    },
+    {
+      "mutant": "S2b mechanism Part B and->or",
+      "file": "experiments/dropout_mechanism.py",
+      "tests_fail": true,
+      "pytest": "2 failed, 21 passed in 1.43s"
+    },
+    {
+      "mutant": "S3 impulse Part A and->or",
+      "file": "experiments/impulse_response.py",
+      "tests_fail": true,
+      "pytest": "3 failed, 20 passed in 1.57s"
+    },
+    {
+      "mutant": "S3b impulse Part B and->or",
+      "file": "experiments/impulse_response.py",
+      "tests_fail": true,
+      "pytest": "2 failed, 21 passed in 1.76s"
+    },
+    {
+      "mutant": "S3c impulse inconclusive at 1 censored seed",
+      "file": "experiments/impulse_response.py",
+      "tests_fail": true,
+      "pytest": "1 failed, 22 passed in 1.56s"
+    },
+    {
+      "mutant": "S4 electrode joint: no draw pairing",
+      "file": "checks/electrode_loss_joint_ci.py",
+      "tests_fail": true,
+      "pytest": "1 failed, 22 passed in 1.56s"
+    },
+    {
+      "mutant": "S5 replication verdict all->any",
+      "file": "experiments/replication_retrain.py",
+      "tests_fail": true,
+      "pytest": "4 failed, 19 passed in 1.50s"
+    },
+    {
+      "mutant": "S6 replication verdict reads rule 13",
+      "file": "experiments/replication_retrain.py",
+      "tests_fail": true,
+      "pytest": "1 failed, 22 passed in 1.48s"
+    }
+  ]
+}
