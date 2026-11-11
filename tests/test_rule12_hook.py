@@ -79,3 +79,38 @@ def test_start_run_registers_the_hook_once(monkeypatch):
     common.start_run([])
     common.start_run([])
     assert registered == [common.suite_after_cache_growth]
+
+
+class Inner:
+    """Stands in for a class defined in a training script run as __main__."""
+    pass
+
+
+class Holder:
+    def __init__(self, inner):
+        self.inner = inner
+
+
+def test_save_model_refuses_a_main_class(tmp_path):
+    outer = type("ScriptDecoder", (), {"__module__": "__main__"})()
+    with pytest.raises(ValueError, match="__main__"):
+        model_cache.save_model(outer, {"seed": 0}, tmp_path / "m" / "GRU_k.pt")
+    assert not (tmp_path / "m" / "GRU_k.pt").exists()
+
+
+def test_save_model_refuses_a_nested_main_class_and_writes_nothing(monkeypatch, tmp_path):
+    # The held object's class is findable as __main__.Inner, so torch.save succeeds; the scan must refuse it.
+    monkeypatch.setattr(Inner, "__module__", "__main__")
+    monkeypatch.setattr(sys.modules["__main__"], "Inner", Inner, raising=False)
+    with pytest.raises(ValueError, match="Inner"):
+        model_cache.save_model(Holder(Inner()), {"seed": 0}, tmp_path / "m" / "GRU_k.pt")
+    assert list((tmp_path / "m").iterdir()) == []                 # no model, no sidecar, no staging dir
+
+
+def test_save_model_writes_an_importable_model_under_its_name(monkeypatch, tmp_path):
+    monkeypatch.setattr(common, "record_cache_addition", lambda path: None)
+    model_cache.save_model(Holder(None), {"seed": 0}, tmp_path / "m" / "GRU_k.pt")
+    assert sorted(p.name for p in (tmp_path / "m").iterdir()) == ["GRU_k.json", "GRU_k.pt"]
+    assert model_cache.main_class_references(tmp_path / "m" / "GRU_k.pt") == []
+    import zipfile
+    assert zipfile.ZipFile(tmp_path / "m" / "GRU_k.pt").namelist()[0].startswith("GRU_k/")   # archive named as before

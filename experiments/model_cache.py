@@ -20,6 +20,10 @@ fingerprint (a hash of decoders/*.py).
 """
 import hashlib
 import json
+import os
+import pickletools
+import tempfile
+import zipfile
 from datetime import datetime
 from pathlib import Path
 
@@ -103,11 +107,50 @@ def model_path(directory, label, config):
     return Path(directory) / config["session"] / f"{label}_{cache_key(config)}.pt"
 
 
+PICKLE_STRING_OPS = {"SHORT_BINUNICODE", "BINUNICODE", "BINUNICODE8", "UNICODE", "STRING", "BINSTRING",
+                     "SHORT_BINSTRING"}
+
+
+def main_class_references(saved_path):
+    """Names of the `__main__` classes that a torch.save file's pickle imports (audit 2026-11-11, H1:
+    such a file loads only where `__main__` defines the class)."""
+    out = set()
+    with zipfile.ZipFile(saved_path) as archive:
+        for name in archive.namelist():
+            if not name.endswith("data.pkl"):
+                continue
+            strings = []
+            for opcode, arg, _ in pickletools.genops(archive.read(name)):
+                if opcode.name in PICKLE_STRING_OPS:
+                    strings.append(arg)
+                elif opcode.name == "GLOBAL":
+                    module, cls = arg.split(" ", 1)
+                    if module == "__main__":
+                        out.add(cls)
+                elif opcode.name == "STACK_GLOBAL" and strings[-2] == "__main__":
+                    out.add(strings[-1])
+    return sorted(out)
+
+
 def save_model(model, config, path):
-    """Save the model and a JSON sidecar with its configuration and library versions."""
+    """Save the model and a JSON sidecar with its configuration and library versions.
+
+    Refuses a model whose pickle names a class defined in `__main__` (the model itself or any
+    object it holds; audit 2026-11-11, H1). The file is written under its own name in a temporary
+    directory beside the cache file, scanned, and only then moved into place, so a refused model
+    never reaches the cache."""
     path = Path(path)
+    if type(model).__module__ == "__main__":
+        raise ValueError(f"refusing to cache {type(model).__name__} defined in __main__: import the class "
+                         f"from its module so the cached file can be loaded anywhere ({path.name})")
     path.parent.mkdir(parents=True, exist_ok=True)
-    torch.save(model, path)
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".saving-") as scratch:
+        staged = Path(scratch) / path.name
+        torch.save(model, staged)
+        found = main_class_references(staged)
+        if found:
+            raise ValueError(f"refusing to cache {path.name}: its pickle names __main__ classes {found}")
+        os.replace(staged, path)
     sidecar = {"key": cache_key(config), "config": config, "torch": torch.__version__,
                "numpy": np.__version__, "saved_at": datetime.now().isoformat(timespec="seconds")}
     path.with_suffix(".json").write_text(json.dumps(sidecar, indent=2, sort_keys=True))
