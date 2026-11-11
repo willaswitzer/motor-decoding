@@ -10,7 +10,9 @@ units minus the lower-rate member of each duplicate pair; the retrain-on-survivo
 marked "channel_loss_retrain") to the survivors of channel_loss_random's draw; item 16's retrained
 models (unit set marked "electrode_loss") to the survivors of the electrode draw or its matched
 unit draw; item 12's models (unit set marked "dropout_sweep") to their channel-dropout rate or
-corruption-augmented training on all units or the 92 without duplicates.
+corruption-augmented training on all units or the 92 without duplicates. Experiment E's blind day-0
+models (input spec "pooling": "electrode") are matched to electrode-pooled channels rebuilt here, at a
+size from results/drift_day0_selection.json (tests/test_drift_day0_cache.py checks them in full).
 
 Uses the real model cache (models/ses-CO-20140203) and day 0 prepared exactly as
 channel_loss_random.run prepares it. Read-only: nothing is written to models/.
@@ -170,6 +172,29 @@ def dropout_sweep_request(label, seed, stored, session, train, val):
                                     experiment.target_spec(session), SESSION_DIR, units, train, val)
 
 
+def drift_day0_request(label, seed, stored, session, train, val):
+    """Experiment E prep's request, rebuilt independently of drift_day0.py: the day-0 units summed per
+    electrode (np.add.at), the 0.5 Hz filter on the training block, plain GRU or Transformer at a size
+    the selection file records (seed 0: any scored size; seeds 1-5: the selected size)."""
+    from pynwb import NWBHDF5IO
+    from decoders.rnn import GRUDecoder
+    from decoders.transformer import TransformerDecoder
+    with NWBHDF5IO(str(list_sessions().path[0]), "r", load_namespaces=True) as io:
+        labels = [str(x) for x in io.read().electrodes.to_dataframe()["label"]]
+    column = np.array([labels.index(str(lab)) for lab in session["unit_label"]])
+    pooled = np.zeros((session["spikes"].shape[0], len(labels)))
+    np.add.at(pooled.T, column, session["spikes"].T)
+    channels = active_units(pooled, train, session["bin_size"], experiment.MIN_RATE_HZ)
+    record = json.loads((REPO / "results" / "drift_day0_selection.json").read_text())["deep"][label]
+    size_key = "hidden" if label == "GRU" else "d_model"
+    size = int(stored["config"]["params"][size_key])
+    assert (str(size) in record["val_r2"]) if seed == 0 else (size == int(record["size"]))
+    make = GRUDecoder if label == "GRU" else TransformerDecoder
+    decoder = make(**{**experiment.CONFIG[label], size_key: size}, unit_dropout=0.0, seed=seed)
+    return model_cache.cache_config(decoder, {**experiment.INPUT_SPEC, "pooling": "electrode"},
+                                    experiment.target_spec(session), SESSION_DIR, channels, train, val)
+
+
 def fold_request(label, seed, stored, session):
     """The blocked_cv request for a fold model: the fold whose train mask the sidecar names."""
     import folds as folds_module
@@ -202,6 +227,8 @@ def test_every_cached_model_is_the_one_its_experiment_requests(day0):
             requested = mlp_control_request(seed, stored, session, train, val)
         elif input_spec.get("unit_set", {}).get("experiment") == "dropout_sweep":
             requested = dropout_sweep_request(label, seed, stored, session, train, val)
+        elif input_spec.get("pooling") == "electrode":
+            requested = drift_day0_request(label, seed, stored, session, train, val)
         elif "unit_set" in input_spec:
             requested = per_area_request(label, seed, stored, session, train, val)
         else:
@@ -216,7 +243,8 @@ def test_every_cached_model_is_the_one_its_experiment_requests(day0):
         model_cache.load_model(sidecar_path.with_suffix(".pt"), requested)
         group = (f"smooth_sd_bins {input_spec['smooth_sd_bins']}", stored["config"]["source"],
                  "blocked CV fold" if "excluded_bins_hash" in stored["config"]
-                 else ("per-area unit set" if "unit_set" in input_spec else "Experiment A split"))
+                 else ("per-area unit set" if "unit_set" in input_spec
+                       else ("electrode-pooled (E prep)" if input_spec.get("pooling") else "Experiment A split")))
         by_input_and_source[group] = by_input_and_source.get(group, 0) + 1
     # An empty cache (e.g. right after an archive) is a valid state: the round-trip test
     # below checks the wiring regardless, and frozen rule 12 reruns this suite after every
