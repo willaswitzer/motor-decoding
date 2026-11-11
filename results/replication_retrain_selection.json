@@ -1,0 +1,54 @@
+{
+  "linear": {
+    "sub-C | all units | Wiener | 0.5": {
+      "setting": {
+        "n_lags": 40,
+        "alpha": 10000.0
+      },
+      "mean_val_r2": 0.38816055953502654,
+      "n_settings_scored": 19
+    },
+    "sub-C | all units | Kalman | 0.5": {
+      "setting": {
+        "lag": 0,
+        "q_scale": 0.1,
+        "r_shrink": 0.0
+      },
+      "mean_val_r2": 0.29614692330360415,
+      "n_settings_scored": 32
+    },
+    "sub-T | all units | Wiener | 0.5": {
+      "setting": {
+        "n_lags": 60,
+        "alpha": 10000.0
+      },
+      "mean_val_r2": 0.37926378548145295,
+      "n_settings_scored": 21
+    },
+    "sub-T | all units | Kalman | 0.5": {
+      "setting": {
+        "lag": 0,
+        "q_scale": 0.1,
+        "r_shrink": 0.0
+      },
+      "mean_val_r2": 0.22913210690021515,
+      "n_settings_scored": 32
+    }
+  },
+  "verdict": {
+    "sub-C": {
+      "replicates": true,
+      "rule13_gru_ordering_holds": true
+    },
+    "sub-T": {
+      "replicates": true,
+      "rule13_gru_ordering_holds": true
+    }
+  },
+  "n_trials": {
+    "sub-C": 24,
+    "sub-T": 24,
+    "M": 28
+  },
+  "references_reproduced": 310
+}
