@@ -1,0 +1,309 @@
+{
+  "n_identical": 15,
+  "n_new": 15,
+  "n_old": 15,
+  "new": {
+    "all units | width 1024 | seed 0": {
+      "epochs_run": 19,
+      "file": "MLP_8280f986bec8.pt",
+      "file_sha256": "cc6999d2a7b2afe9",
+      "history_sha": "26fcf8297efbe6a7",
+      "standardization_sha": "cf38667a606d51b5",
+      "val_r2": 0.7516631053450296,
+      "weights_sha": "65f259347b831880"
+    },
+    "all units | width 128 | seed 0": {
+      "epochs_run": 21,
+      "file": "MLP_4e197cab9847.pt",
+      "file_sha256": "9f1cd14fb878d193",
+      "history_sha": "911b029a8891e175",
+      "standardization_sha": "cf38667a606d51b5",
+      "val_r2": 0.739967420371258,
+      "weights_sha": "b25b868768cb025c"
+    },
+    "all units | width 256 | seed 0": {
+      "epochs_run": 16,
+      "file": "MLP_9a4f29f90a66.pt",
+      "file_sha256": "ba5914398938e46d",
+      "history_sha": "9a2a1bc3637c3067",
+      "standardization_sha": "cf38667a606d51b5",
+      "val_r2": 0.7486928989526329,
+      "weights_sha": "3ffd098b7cce5d2e"
+    },
+    "all units | width 512 | seed 0": {
+      "epochs_run": 10,
+      "file": "MLP_8850d4d07357.pt",
+      "file_sha256": "ac73324ba32cd7e4",
+      "history_sha": "ef4feeb14ac7158f",
+      "standardization_sha": "cf38667a606d51b5",
+      "val_r2": 0.7500594732172849,
+      "weights_sha": "d9aa470e8cd9d656"
+    },
+    "all units | width 512 | seed 1": {
+      "epochs_run": 12,
+      "file": "MLP_32fd96dc1d86.pt",
+      "file_sha256": "822cd6f3592689d9",
+      "history_sha": "70068b0b7c841fb6",
+      "standardization_sha": "cf38667a606d51b5",
+      "val_r2": 0.7442783608792676,
+      "weights_sha": "f10a48da608915fd"
+    },
+    "all units | width 512 | seed 2": {
+      "epochs_run": 24,
+      "file": "MLP_0fea88cfeaed.pt",
+      "file_sha256": "937941f0e085cddf",
+      "history_sha": "4decc61f4bab4f1e",
+      "standardization_sha": "cf38667a606d51b5",
+      "val_r2": 0.7542711963153159,
+      "weights_sha": "07c3cb9bc04d7514"
+    },
+    "all units | width 512 | seed 3": {
+      "epochs_run": 19,
+      "file": "MLP_6304b0ce1057.pt",
+      "file_sha256": "67d83395f4a61965",
+      "history_sha": "668abb81f67746bf",
+      "standardization_sha": "cf38667a606d51b5",
+      "val_r2": 0.7520202460087765,
+      "weights_sha": "7ae49db4de348534"
+    },
+    "all units | width 512 | seed 4": {
+      "epochs_run": 20,
+      "file": "MLP_7dc6ab80f25b.pt",
+      "file_sha256": "726eca1b6d398e32",
+      "history_sha": "704a4e2796244377",
+      "standardization_sha": "cf38667a606d51b5",
+      "val_r2": 0.7488732412551455,
+      "weights_sha": "d373dc97580f6c07"
+    },
+    "all units | width 512 | seed 5": {
+      "epochs_run": 23,
+      "file": "MLP_55612891c89b.pt",
+      "file_sha256": "0abc528b24e6bb2d",
+      "history_sha": "208cafbe1bcf2154",
+      "standardization_sha": "cf38667a606d51b5",
+      "val_r2": 0.7515090009715387,
+      "weights_sha": "46836309202d9edb"
+    },
+    "all units | width 64 | seed 0": {
+      "epochs_run": 9,
+      "file": "MLP_13229bbfb6d8.pt",
+      "file_sha256": "11792faa2294c9b5",
+      "history_sha": "f791cb97b9d8814b",
+      "standardization_sha": "cf38667a606d51b5",
+      "val_r2": 0.7360512268693177,
+      "weights_sha": "d7abe3986e1e4f3d"
+    },
+    "without duplicates (rule 13) | width 512 | seed 1": {
+      "epochs_run": 13,
+      "file": "MLP_16a86e7690be.pt",
+      "file_sha256": "d04955b49fa32e02",
+      "history_sha": "126fe8624853c36a",
+      "standardization_sha": "88e4d8605d155e41",
+      "val_r2": 0.746317982123427,
+      "weights_sha": "149a895ba8ff2858"
+    },
+    "without duplicates (rule 13) | width 512 | seed 2": {
+      "epochs_run": 10,
+      "file": "MLP_3c738227ccbb.pt",
+      "file_sha256": "04cd389a5efedb2e",
+      "history_sha": "fd80417fab40e8ab",
+      "standardization_sha": "88e4d8605d155e41",
+      "val_r2": 0.7470456993547487,
+      "weights_sha": "c7719577b4eb0859"
+    },
+    "without duplicates (rule 13) | width 512 | seed 3": {
+      "epochs_run": 13,
+      "file": "MLP_9c87381e7a55.pt",
+      "file_sha256": "3094e518f0814f84",
+      "history_sha": "5462f5fbae62a4e3",
+      "standardization_sha": "88e4d8605d155e41",
+      "val_r2": 0.7494315399131706,
+      "weights_sha": "1c576cf66dbfb131"
+    },
+    "without duplicates (rule 13) | width 512 | seed 4": {
+      "epochs_run": 16,
+      "file": "MLP_655588224035.pt",
+      "file_sha256": "0f2a0cec4019114a",
+      "history_sha": "4c501331dbeadd2b",
+      "standardization_sha": "88e4d8605d155e41",
+      "val_r2": 0.7418122076458413,
+      "weights_sha": "9b9c3ddc38933440"
+    },
+    "without duplicates (rule 13) | width 512 | seed 5": {
+      "epochs_run": 12,
+      "file": "MLP_cdc0ddb823e3.pt",
+      "file_sha256": "47a9075b11fa9adc",
+      "history_sha": "25a78bda3e466fbf",
+      "standardization_sha": "88e4d8605d155e41",
+      "val_r2": 0.7507951689053478,
+      "weights_sha": "7bd53ca3312299b3"
+    }
+  },
+  "rows": [
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "all units | width 1024 | seed 0",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "all units | width 128 | seed 0",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "all units | width 256 | seed 0",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "all units | width 512 | seed 0",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "all units | width 512 | seed 1",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "all units | width 512 | seed 2",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "all units | width 512 | seed 3",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "all units | width 512 | seed 4",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "all units | width 512 | seed 5",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "all units | width 64 | seed 0",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "without duplicates (rule 13) | width 512 | seed 1",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "without duplicates (rule 13) | width 512 | seed 2",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "without duplicates (rule 13) | width 512 | seed 3",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "without duplicates (rule 13) | width 512 | seed 4",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    },
+    {
+      "epochs_run_equal": true,
+      "history_sha_equal": true,
+      "identical": true,
+      "in_new": true,
+      "in_old": true,
+      "model": "without duplicates (rule 13) | width 512 | seed 5",
+      "standardization_sha_equal": true,
+      "val_r2_equal": true,
+      "weights_sha_equal": true
+    }
+  ]
+}
