@@ -175,7 +175,7 @@ def blocked_cv_predictions(session):
             for s, p in zip(seeds, plist):
                 r2 = metrics(velocity[fold.test], p[fold.test])["r2"]
                 if label.endswith("+dropout"):
-                    ref = h1cv[(h1cv.fold == fold.k) & (h1cv.decoder == label) & (h1cv.seed == s) & (h1cv.loss_frac == 0.0)].r2
+                    ref = h1cv[(h1cv.fold.astype(str) == str(fold.k)) & (h1cv.decoder == label) & (h1cv.seed == s) & (h1cv.loss_frac == 0.0)].r2
                     ub.check(f"cv fold {fold.k} {label} seed {s}", r2, float(ref.iloc[0]), 2e-4)
                 else:
                     ub.check(f"cv fold {fold.k} {label} seed {s}", r2,
