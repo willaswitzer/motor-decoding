@@ -308,8 +308,11 @@ The audit above is unchanged. Each fix is listed with its commits; the order is 
 
 **Also done:** the Fig 4 decision (`c290598`, `81a0af9`), which carries the L5 footer fix. Fig 4 is unchanged, and the robustness group is Fig 4b, with five panels.
 
+6. **Readability batch B** (plan steps 2–6).
+   - `4a93c8e`: `checks/batch_b_rescore.py`. Run against a throwaway clone with training disabled, the re-score gave 4 CSVs byte-identical and 264 + 968 results rows equal.
+   - `8f9b6de`: the code, two overrides, `checks/batch_b_identity.py`/`.json` (AST identity outside the 11 edited functions; 9 bit-identical refits) and `checks/batch_b_rescore.json`. Full suite 277 passed (`scratch/suite-logs/suite-20261111-050759.log`).
+
 **Not yet done:**
-- Readability batch B (after this).
 - L2 (the suite-log full-run detector).
 - L4 (literature-doc slips).
 - L6 beyond batch B.
