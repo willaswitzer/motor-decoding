@@ -12,14 +12,14 @@
 - **Item 17 channel corruptions done** (descriptive; results 74f07a7; `docs/overnight-report-2026-11-10c.md`): stuck-high and Poisson 2σ hurt most; damage tracks the mean shift for the dropout models only (post hoc, `checks/corruption_mean_shift.json`), shift and added variance are not separable for the plain decoders; mild corruptions beat zeroing; mean imputation helps only for severe corruptions; dropout advantage kept under gain/stuck/Poisson 2σ, gone or reversed under noise and cross-talk. Rule 13 the same.
 - **Item 12 dropout sweep done** (descriptive; results b3366ca; `docs/overnight-report-2026-11-10d.md`): higher channel-dropout rates keep more under zeroing with no clear clean cost; 0.9 does not rescue 90% loss; corruption-augmented training generalizes to held-out cross-talk but loses most of the zeroing advantage. GRU only.
 - **Item 18 params/MACs done** (descriptive; results e691813; `docs/overnight-report-2026-11-10e.md`): analytic = counted for every decoder; Kalman 636, Wiener 8,000, GRU 273,920, Transformer 4,243,200 MACs per step; latency 1.9 / 7.8 / ~26 / ~238 µs on an Apple M3, single-threaded.
+- **Impulse-response test done** (results f1da32f; `docs/overnight-report-2026-11-10f.md`): prediction not supported (output decay 22–32 bins for every trained GRU, no rise with dropout rate; rule 13 partly supported); dropout adds only a ~1% slow tail; F2 / Jacobian eigenvalues overpredict decay 2–300×.
 - **Suite logs:** every full-suite run writes `scratch/suite-logs/suite-<timestamp>.log` (conftest.py); cite it in notebook lines. Drafts and docs are repo writes during a run (CLAUDE.md).
 - **Pre-commit hook** installed (`.githooks/pre-commit`; `git config core.hooksPath .githooks` per clone).
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Dropout-integration impulse-response test:** spec FROZEN `docs/specs/impulse-response-v1.md` (sha256 e998afe61a8a; decision log); running overnight, then the gates, suite and morning report.
-2. **Retrain replication on C and T:** spec FROZEN `docs/specs/replication-retrain-v1.md` (sha256 bd93dae1697d; decision log); runs after step 1 (no overlap).
-3. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
+1. **Retrain replication on C and T:** spec FROZEN `docs/specs/replication-retrain-v1.md` (sha256 bd93dae1697d; decision log); runs after step 1 (no overlap).
+2. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
 
 Later / backlog:
 - **Experiment E (plan later):** primary on monkey M, as H4/H5 are worded; monkey C's 53 CO sessions (2013-10 to 2016-10) as the replication afterwards.
