@@ -24,12 +24,14 @@
 - **Pre-commit hook** installed (`.githooks/pre-commit`; `git config core.hooksPath .githooks` per clone).
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
+- **Overnight 2026-11-11 (c)** (`docs/morning-report-2026-11-11c.md`): audit fixes done except L6 (suite 282/282, `suite-20261111-052421.log`); E prep, blind, day 0 only (DESCRIPTIVE; 48885ad): electrode-pooled (75 channels) day-0 test R² Wiener 0.540, Kalman 0.406, GRU 0.754, Transformer 0.669, all above the testability floor; 18 models cached. Item 28 NOT run (no confirmed choices reached the session).
+
 ## Next steps, in order
-1. **Waiting for Willa (2026-11-11):**
-   - **Experiment E spec** (`docs/specs/experiment-e-drift-v1.md`, draft, electrode-pooled): approve the H4/H5 decision rules and the README amendment text before freezing; then run on monkey M; monkey C's download after M's results.
-   - **Item 28 spec** (`docs/specs/item28-random-target-v1.md`, draft): no RT session records targets (`checks/rt_target_fields.json`), so the speed-profile template is the fair baseline and the endpoint template a labelled oracle; 4 choices to confirm.
-   - **Deleting** `figures/fig4_robustness_draft.png` (superseded by Fig 4b).
-   - **Audit leftovers not applied:** a `save_model` guard against `__main__` classes, `tests/test_dropout_mechanism.py:44-46`, Lows L2, L4, L6 and I4.
+1. **Waiting for Willa:**
+   - **Item 28:** resend the 4 choices (morning report 11c, section 2); then freeze, run, cache gate, suite.
+   - **Experiment E:** approve or change the H4/H5 rules, choices A–I and the README amendment (report 11c, section 4); then freeze and run the cross-day part on monkey M (day-0 models are cached). Monkey C after M's results.
+   - **Batch C (audit L6)** readability across 11 phase-2 scripts: schedule or drop.
+   - **Deleting** `figures/fig4_robustness_draft.png`.
 2. **Phase 3:** foundation-model comparison, NDT3 on a GPU (Colab); plan only.
 
 Later / backlog:
