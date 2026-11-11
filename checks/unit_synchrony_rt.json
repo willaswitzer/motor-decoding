@@ -1,0 +1,229 @@
+{
+  "ses-RT-20140114": {
+    "file": "sub-M_ses-RT-20140114_behavior+ecephys.nwb",
+    "n_units": 153,
+    "counts": {
+      "none": 11627,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          50,
+          52
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05112092391304348,
+        "z": 10.574000944438202,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-RT-20140115": {
+    "file": "sub-M_ses-RT-20140115_behavior+ecephys.nwb",
+    "n_units": 153,
+    "counts": {
+      "none": 11625,
+      "elevated": 1,
+      "duplicate": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          116,
+          119
+        ],
+        "areas": [
+          "PMd",
+          "PMd"
+        ],
+        "same_electrode": false,
+        "index": 0.8966436594938422,
+        "z": 130.23079663285537,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          41,
+          42
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3574420677361854,
+        "z": 52.32245352180524,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          34,
+          38
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05906613214893433,
+        "z": 11.399798657983078,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-RT-20140116": {
+    "file": "sub-M_ses-RT-20140116_behavior+ecephys.nwb",
+    "n_units": 154,
+    "counts": {
+      "none": 11776,
+      "elevated": 3,
+      "duplicate": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          112,
+          116
+        ],
+        "areas": [
+          "PMd",
+          "PMd"
+        ],
+        "same_electrode": false,
+        "index": 0.85503003003003,
+        "z": 136.99602954458703,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          113,
+          117
+        ],
+        "areas": [
+          "PMd",
+          "PMd"
+        ],
+        "same_electrode": false,
+        "index": 0.47816523605150213,
+        "z": 170.01305574261465,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          111,
+          116
+        ],
+        "areas": [
+          "PMd",
+          "PMd"
+        ],
+        "same_electrode": false,
+        "index": 0.07527527527527528,
+        "z": 25.23696351005924,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          37,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06575206505730934,
+        "z": 11.600883910507754,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          36,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06281179845347967,
+        "z": 12.441736689674352,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-RT-20140214": {
+    "file": "sub-M_ses-RT-20140214_behavior+ecephys.nwb",
+    "n_units": 113,
+    "counts": {
+      "none": 6328
+    },
+    "flagged_pairs": []
+  },
+  "ses-RT-20140221": {
+    "file": "sub-M_ses-RT-20140221_behavior+ecephys.nwb",
+    "n_units": 119,
+    "counts": {
+      "none": 7018,
+      "duplicate": 2,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          59,
+          61
+        ],
+        "areas": [
+          "PMd",
+          "PMd"
+        ],
+        "same_electrode": false,
+        "index": 0.864760543245175,
+        "z": 226.26141563077002,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          60,
+          62
+        ],
+        "areas": [
+          "PMd",
+          "PMd"
+        ],
+        "same_electrode": false,
+        "index": 0.7140632486823191,
+        "z": 625.7880873573915,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          60,
+          61
+        ],
+        "areas": [
+          "PMd",
+          "PMd"
+        ],
+        "same_electrode": false,
+        "index": 0.08541076487252124,
+        "z": 36.20668844875277,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-RT-20140224": {
+    "file": "sub-M_ses-RT-20140224_behavior+ecephys.nwb",
+    "n_units": 115,
+    "counts": {
+      "none": 6555
+    },
+    "flagged_pairs": []
+  }
+}
