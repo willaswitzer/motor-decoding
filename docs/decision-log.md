@@ -736,3 +736,24 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Retraining from an importable class removes the fault at its source, and the spec's frozen design, settings and reading are unchanged (only the class's file moves, still inside `experiments/`).
 - **Reference:** Audit `docs/audit-phase2-2026-11-11.md` findings H1 and M3; Willa, 2026-11-11.
 - **Revisit if:** the retrained models differ from the old fingerprints (training is then not deterministic on this machine, and the width selection must be re-read).
+
+## 2026-11-11 — Erratum: item 16's trial-only count is 19 of 21, not 18 (audit M4)
+- **Decision:** The count "18 of 21 under the trial-only CI" in frozen claims v16 and v17 (electrode-level loss bullet), the item 16 interval follow-up entry above, the notebook and the handoff is wrong: `checks/electrode_loss_joint_ci.json` gives 19 of 21 (13 of 14 all-unit rows and 6 of 7 rule-13 rows; the two CIs that include 0 are Transformer silenced zeroed and rule-13 Wiener silenced zeroed). v16 and v17 stay frozen and unedited, and v18 carries the corrected count.
+- **Alternatives:** Editing v16 or v17 in place is rejected (frozen claims are never edited); leaving the count to v18 without an entry is rejected because the frozen versions would carry it unflagged.
+- **Rationale:** The headline (0 of 21 under the joint trial × draw interval; 1 of 21 under 2·SE) is unaffected; only a supporting count was wrong, and readers of v16 and v17 need a dated pointer to the correction.
+- **Reference:** Audit `docs/audit-phase2-2026-11-11.md` finding M4; Willa, 2026-11-11.
+- **Revisit if:** the joint-interval check is re-run and its counts change.
+
+## 2026-11-11 — Note: entries dated a day ahead of their commits (audit L3)
+- **Decision:** Several entries and files dated 2026-11-11 were committed on 2026-11-10 between 21:56 and 23:41 (−0500); they are left as written (Willa), and this note lists them. Decision-log entries: "Claims wording v17 frozen" (19241d2, 21:59), "Dropout mechanism: spec frozen" (4ccfa87, 22:03), "Output behaviour (items 22, 23, 37): spec frozen" (d7d2564, 22:25), "MLP control (item 10): spec frozen" (4838d5c, 22:48). Files: `docs/morning-report-2026-11-11.md` (33ca6d2), `docs/specs/phase1-claims-wording-v17.md` (19241d2), `docs/specs/dropout-mechanism-v1.md` (4ccfa87), `docs/overnight-report-2026-11-11a.md` (82fb17f), `docs/specs/output-behavior-v1.md` (d7d2564), `docs/overnight-report-2026-11-11b.md` (da5897c), `docs/specs/mlp-control-v1.md` (4838d5c), `docs/literature-comparison.md` (532e3c5), `docs/specs/experiment-e-drift-v1.md` and `docs/specs/item28-random-target-v1.md` (fdb46d9), `docs/specs/phase1-claims-wording-v18.md` (68106f5), `docs/audit-phase2-2026-11-11.md` and `docs/morning-report-2026-11-11b.md` (ed07801, 23:41).
+- **Alternatives:** Re-dating the entries and file names is rejected (Willa): it would rewrite frozen spec headers and break cited paths.
+- **Rationale:** Commit order, not the written date, is what every "fixed before results" claim rests on, and the audit found that order correct for every experiment; the note lets a reader auditing by date reconcile the two.
+- **Reference:** Audit `docs/audit-phase2-2026-11-11.md` finding L3 (`git log --date=iso` on the files); Willa, 2026-11-11.
+- **Revisit if:** another entry is found dated ahead of its commit; from now on entries are dated by the commit clock.
+
+## 2026-11-11 — Claims wording v18 frozen (dropout mechanism; output behaviour; literature; MLP control; 19-of-21 erratum)
+- **Decision:** Phase 1 claims now follow `docs/specs/phase1-claims-wording-v18.md` (sha256 39684a27b3a2), which replaces v17 (sha256 e0233510ef7a, unchanged), adding the dropout-mechanism, output-behaviour, literature and MLP-control bullets (the MLP reading "mostly nonlinearity", fixed before training). It corrects the item 16 trial-only count to 19 of 21 (erratum entry above) and makes the audit's two wording corrections (L1: the mechanism prediction quoted whole; L5: blocked-CV lags 0 to +40 ms).
+- **Alternatives:** Freezing without the MLP and adding it in a v19 is rejected (Willa: hold v18 and freeze once); leaving the audit's L1 and L5 slips in a frozen version is rejected because they misstate a frozen prediction and a committed number.
+- **Rationale:** Each added result ran under a spec frozen before its first number, with its limits written into the bullet; the MLP result is scored from models proven bit-identical to the first training run.
+- **Reference:** None — claims wording for the project's own results. Willa, 2026-11-11; evidence `results/mlp_control.csv`, `checks/mlp_model_fingerprints.json`, `checks/electrode_loss_joint_ci.json`.
+- **Revisit if:** the MLP's width or optimization is revisited (its training stopped early, best epoch at index 0–15), or the electrode joint-interval check changes.
