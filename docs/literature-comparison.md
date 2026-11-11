@@ -66,6 +66,6 @@ Compiled 2026-11-11 (Willa's request). Every number below is quoted verbatim fro
 
 ## What can and cannot be said
 - No published number matches our setup closely enough to be put next to ours as a like-for-like comparison. The closest is POYO's, on the same dataset, but it is scored on reach-only bins with a different split and bin size.
-- Every source agrees on the ordering, as ours does: nonlinear decoders (GRU, LSTM, MLP) beat a Wiener filter on motor cortex velocity.
+- Glaser and POYO agree with ours on the ordering: nonlinear decoders (GRU, LSTM, MLP) beat a Wiener filter on motor cortex velocity. Gallego compared only Wiener filters.
 - Both Glaser and POYO report feedforward networks close to or above recurrent ones. That is a prior for item 10 (the MLP control), not a test of it.
 - Not found (searched, not exhaustive): any paper reporting R² for monkey M's 2014-02-03 session specifically. FALCON M1/M2 and NLB MC_Maze use other datasets and are left for Experiment G.
