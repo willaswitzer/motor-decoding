@@ -15,12 +15,17 @@
 - **Impulse-response test done** (results f1da32f; `docs/overnight-report-2026-11-10f.md`): prediction not supported (output decay 22–32 bins for every trained GRU, no rise with dropout rate; rule 13 partly supported); dropout adds only a ~1% slow tail; F2 / Jacobian eigenvalues overpredict decay 2–300×.
 - **Retrain replication on C and T done** (results 9165d7b; `docs/morning-report-2026-11-11.md`): replicates in 2 of 2 (retrained > dropout > zeroed for both deep decoders, joint intervals above 0; rule-13 GRU too); gap closed by dropout 0.63–0.82 (M recomputed 0.71–0.72).
 - **Claims v17 FROZEN** (`docs/specs/phase1-claims-wording-v17.md`; decision log 2026-11-11): adds the C/T retraining replication (2 of 2) and the impulse-response result (not supported). Ledger regenerated from v17.
+- **Done 2026-11-11 (descriptive):** dropout mechanism (supported: reliance spreads, a step from plain to any rate; `docs/overnight-report-2026-11-11a.md`); items 22/23/37 (lag negligible, hold jitter 2.5–4.9× true, gain shrinkage; `-11b.md`); literature comparison (`docs/literature-comparison.md`; library L16, L17); foundation-model feasibility (POYO+ CPU forward OK at random init; NDT3 blocked by CUDA; notebook).
 - **Suite logs:** every full-suite run writes `scratch/suite-logs/suite-<timestamp>.log` (conftest.py); cite it in notebook lines. Drafts and docs are repo writes during a run (CLAUDE.md).
 - **Pre-commit hook** installed (`.githooks/pre-commit`; `git config core.hooksPath .githooks` per clone).
 - Limits that apply to everything: offline; sorted units; one session per monkey (~24 test trials on C and T, 28 on M's test block); cursor velocity (H7: hand velocity, monkey Han).
 
 ## Next steps, in order
-1. **Queue before the audit (Willa, 2026-11-11), in order:** dropout-mechanism test (spec FROZEN `docs/specs/dropout-mechanism-v1.md`); items 22/23/37 (lag, hold jitter, gain); item 10 MLP control; literature comparison; Fig 4 robustness redraft (draft for review); Experiment E and item 28 spec drafts (not frozen); foundation-model feasibility (separate venv); claims v18 draft with all of these (v17 was already frozen); then the audit; then the morning report.
+1. **Waiting for Willa (2026-11-11):**
+   - **MLP control (item 10) BLOCKED:** 15 models trained (width 512 selected), but pickled as `__main__.MLPDecoder` (script bug), so they cannot be loaded; the full suite FAILS 2 tests until the cached files are repaired (re-pickle in place, weights unchanged) or deleted and retrained. Either needs Willa's OK.
+   - **Claims v18 DRAFT** (`docs/specs/phase1-claims-wording-v18.md`): dropout mechanism, output behaviour, literature comparison (v17 was already frozen when these were asked for).
+   - **Fig 4 robustness DRAFT** (`figures/fig4_robustness_draft.png`): the accepted H1 three-monkey panel is not in the draft.
+   - **Spec drafts, not frozen:** Experiment E (`docs/specs/experiment-e-drift-v1.md`, 7 choices) and item 28 (`docs/specs/item28-random-target-v1.md`, 4 choices).
 2. **Phase 2→3 audit:** the scheduled fresh-context /ml-engineer audit, with readability batch B (`docs/backlog-status.md`).
 
 Later / backlog:
