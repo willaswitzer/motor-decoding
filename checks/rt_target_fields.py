@@ -4,7 +4,8 @@
 `data.py` drops the `target_corners` column when it loads a session, so the item 28 draft's first
 check (on the loaded table) could not see it. This check reads the raw trial table of each monkey M
 random-target file read-only and records, per session: the columns, the shape and an example of
-every array-valued column, whether `target_corners` varies within and across trials, and how its
+every array-valued column, the distinct values of target_id, target_dir and target_size over all
+trials (NaN excluded), the behaviour interfaces in the file, whether `target_corners` varies within and across trials, and how its
 entries line up with each trial's reaches (`num_targets`, go cues). Nothing is loaded through data.py.
 
 Usage:  python checks/rt_target_fields.py      # writes checks/rt_target_fields.json
@@ -42,7 +43,18 @@ def session_report(path):
             else:
                 columns[name] = {"array_valued": False, "n_unique": int(trials[name].nunique()),
                                  "example": str(first)}
+        interfaces = {}
+        for module_name, module in nwb.processing.items():
+            for name, interface in module.data_interfaces.items():
+                series = getattr(interface, "time_series", None) or getattr(interface, "spatial_series", None)
+                interfaces[f"{module_name}/{name}"] = sorted(series) if series else type(interface).__name__
+        values = {}
+        for name in ["target_id", "target_dir", "target_size"]:
+            if name in trials:
+                flat = np.concatenate([np.atleast_1d(np.asarray(v, float)) for v in trials[name]])
+                values[name] = sorted(float(v) for v in np.unique(flat[np.isfinite(flat)]))
         report = {"file": path.name, "n_trials": int(len(trials)),
+                  "processing_interfaces": interfaces, "distinct_values_over_all_trials": values,
                   "n_rewarded": int((trials.result == "R").sum()) if "result" in trials else None,
                   "columns": columns}
         if "target_corners" in trials:
