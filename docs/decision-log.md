@@ -729,3 +729,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The GRU's advantage over Wiener mixes nonlinearity and memory; a feedforward network on Wiener's window keeps memory fixed and adds only nonlinearity.
 - **Reference:** Glaser et al. 2020 (`docs/library.md`) compare feedforward and recurrent decoders; this control is ours. Willa, 2026-11-11.
 - **Revisit if:** the selected width is at an extended edge, or the MLP fails to beat a linear fit on its own training data (optimization failure).
+
+## 2026-11-11 — MLP control: repair by retraining (audit H1, M3)
+- **Decision:** The 15 item 10 MLP models, pickled as `__main__.MLPDecoder` and loadable nowhere else, are deleted and retrained (Willa approved the deletion) after `MLPDecoder` moves unchanged into `experiments/mlp_decoder.py`, whose own hash is now the MLP's source fingerprint, so edits to the scoring script no longer change cache keys. The "training rows only" gate now calls `fit()` and is shown to fail on three all-rows mutants built from the real source, and a new suite test rejects any cached model that names a `__main__` class. The old models' weights are fingerprinted before deletion (`checks/mlp_model_fingerprints.py`), so the retrained models can be compared bit for bit.
+- **Alternatives:** A class remap in the cache loader and re-pickling in place keep the old files but add a special case to the loader or rewrite cached artefacts; Willa chose retraining.
+- **Rationale:** Retraining from an importable class removes the fault at its source, and the spec's frozen design, settings and reading are unchanged (only the class's file moves, still inside `experiments/`).
+- **Reference:** Audit `docs/audit-phase2-2026-11-11.md` findings H1 and M3; Willa, 2026-11-11.
+- **Revisit if:** the retrained models differ from the old fingerprints (training is then not deterministic on this machine, and the width selection must be re-read).
