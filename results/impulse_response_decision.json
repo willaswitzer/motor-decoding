@@ -1,0 +1,406 @@
+{
+  "deciding_variant": "all units",
+  "reading": "not supported",
+  "rule13_reading": "partly supported",
+  "n_points": 77,
+  "n_trials_used": 26,
+  "horizon": 1500,
+  "variants": {
+    "all units": {
+      "part_A": {
+        "GRU+dropout0.25": {
+          "rate": 0.25,
+          "paired_diffs": [
+            4.0,
+            -1.0,
+            2.0,
+            3.0,
+            0.0
+          ],
+          "mean_diff": 1.6,
+          "two_se": 1.8547236990991405,
+          "trial_ci": [
+            0.2,
+            3.2
+          ],
+          "censored_dropout_seeds": 0,
+          "passes": false
+        },
+        "GRU+dropout": {
+          "rate": 0.5,
+          "paired_diffs": [
+            1.0,
+            -1.0,
+            -1.0,
+            3.0,
+            -2.0
+          ],
+          "mean_diff": 0.0,
+          "two_se": 1.7888543819998317,
+          "trial_ci": [
+            -1.6,
+            1.8
+          ],
+          "censored_dropout_seeds": 0,
+          "passes": false
+        },
+        "GRU+dropout0.75": {
+          "rate": 0.75,
+          "paired_diffs": [
+            0.0,
+            -3.0,
+            1.0,
+            -1.0,
+            -3.0
+          ],
+          "mean_diff": -1.2,
+          "two_se": 1.5999999999999999,
+          "trial_ci": [
+            -3.2,
+            1.2
+          ],
+          "censored_dropout_seeds": 0,
+          "passes": false
+        },
+        "GRU+dropout0.9": {
+          "rate": 0.9,
+          "paired_diffs": [
+            0.0,
+            -4.0,
+            -1.0,
+            0.0,
+            -6.0
+          ],
+          "mean_diff": -2.2,
+          "two_se": 2.4,
+          "trial_ci": [
+            -4.0,
+            0.0
+          ],
+          "censored_dropout_seeds": 0,
+          "passes": false
+        }
+      },
+      "plain_censored_seeds": 0,
+      "part_B": {
+        "slope_bins_per_unit_rate": -3.031894934333949,
+        "trial_ci": [
+          -5.013508442776738,
+          -0.7276735459662312
+        ],
+        "seed_slopes": [
+          -1.6885553470919343,
+          -4.277673545966237,
+          -1.18198874296436,
+          -1.6885553470919425,
+          -6.322701688555352
+        ],
+        "mean_seed_slope": -3.031894934333965,
+        "two_se": 1.97041360394209,
+        "passes": false
+      },
+      "part_A_holds": false,
+      "reading": "not supported",
+      "point_tau10": {
+        "GRU": {
+          "1": 27,
+          "2": 27,
+          "3": 28,
+          "4": 24,
+          "5": 28
+        },
+        "GRU+dropout0.25": {
+          "1": 31,
+          "2": 26,
+          "3": 30,
+          "4": 27,
+          "5": 28
+        },
+        "GRU+dropout": {
+          "1": 28,
+          "2": 26,
+          "3": 27,
+          "4": 27,
+          "5": 26
+        },
+        "GRU+dropout0.75": {
+          "1": 27,
+          "2": 24,
+          "3": 29,
+          "4": 23,
+          "5": 25
+        },
+        "GRU+dropout0.9": {
+          "1": 27,
+          "2": 23,
+          "3": 27,
+          "4": 24,
+          "5": 22
+        },
+        "GRU+augmented": {
+          "1": 28,
+          "2": 27,
+          "3": 32,
+          "4": 30,
+          "5": 27
+        },
+        "untrained GRU": {
+          "1": 5,
+          "2": 5,
+          "3": 4,
+          "4": 4,
+          "5": 4
+        }
+      },
+      "censored": {
+        "GRU": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "GRU+dropout0.25": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "GRU+dropout": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "GRU+dropout0.75": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "GRU+dropout0.9": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "GRU+augmented": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "untrained GRU": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        }
+      }
+    },
+    "without duplicates (rule 13)": {
+      "part_A": {
+        "GRU+dropout0.25": {
+          "rate": 0.25,
+          "paired_diffs": [
+            3.0,
+            6.0,
+            0.0,
+            3.0,
+            2.0
+          ],
+          "mean_diff": 2.8,
+          "two_se": 1.9390719429665315,
+          "trial_ci": [
+            1.2,
+            4.404999999999973
+          ],
+          "censored_dropout_seeds": 0,
+          "passes": true
+        },
+        "GRU+dropout": {
+          "rate": 0.5,
+          "paired_diffs": [
+            2.0,
+            5.0,
+            0.0,
+            2.0,
+            -2.0
+          ],
+          "mean_diff": 1.4,
+          "two_se": 2.33238075793812,
+          "trial_ci": [
+            -0.4,
+            2.8
+          ],
+          "censored_dropout_seeds": 0,
+          "passes": false
+        },
+        "GRU+dropout0.75": {
+          "rate": 0.75,
+          "paired_diffs": [
+            2.0,
+            2.0,
+            -2.0,
+            2.0,
+            -1.0
+          ],
+          "mean_diff": 0.6,
+          "two_se": 1.7435595774162693,
+          "trial_ci": [
+            -1.4,
+            2.0
+          ],
+          "censored_dropout_seeds": 0,
+          "passes": false
+        },
+        "GRU+dropout0.9": {
+          "rate": 0.9,
+          "paired_diffs": [
+            1.0,
+            0.0,
+            -3.0,
+            0.0,
+            -5.0
+          ],
+          "mean_diff": -1.4,
+          "two_se": 2.244994432064365,
+          "trial_ci": [
+            -3.8,
+            0.6
+          ],
+          "censored_dropout_seeds": 0,
+          "passes": false
+        }
+      },
+      "plain_censored_seeds": 0,
+      "part_B": {
+        "slope_bins_per_unit_rate": -1.9549718574108894,
+        "trial_ci": [
+          -4.416791744840524,
+          -0.2589118198874332
+        ],
+        "seed_slopes": [
+          0.5816135084427684,
+          -1.3883677298311439,
+          -3.377110694183874,
+          -0.20637898686679487,
+          -5.3846153846153975
+        ],
+        "mean_seed_slope": -1.9549718574108883,
+        "two_se": 2.172455577328327,
+        "passes": false
+      },
+      "part_A_holds": false,
+      "reading": "partly supported",
+      "point_tau10": {
+        "GRU": {
+          "1": 26,
+          "2": 25,
+          "3": 28,
+          "4": 25,
+          "5": 28
+        },
+        "GRU+dropout0.25": {
+          "1": 29,
+          "2": 31,
+          "3": 28,
+          "4": 28,
+          "5": 30
+        },
+        "GRU+dropout": {
+          "1": 28,
+          "2": 30,
+          "3": 28,
+          "4": 27,
+          "5": 26
+        },
+        "GRU+dropout0.75": {
+          "1": 28,
+          "2": 27,
+          "3": 26,
+          "4": 27,
+          "5": 27
+        },
+        "GRU+dropout0.9": {
+          "1": 27,
+          "2": 25,
+          "3": 25,
+          "4": 25,
+          "5": 23
+        },
+        "GRU+augmented": {
+          "1": 28,
+          "2": 31,
+          "3": 28,
+          "4": 29,
+          "5": 28
+        },
+        "untrained GRU": {
+          "1": 5,
+          "2": 4,
+          "3": 5,
+          "4": 5,
+          "5": 5
+        }
+      },
+      "censored": {
+        "GRU": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "GRU+dropout0.25": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "GRU+dropout": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "GRU+dropout0.75": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "GRU+dropout0.9": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "GRU+augmented": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        },
+        "untrained GRU": {
+          "1": false,
+          "2": false,
+          "3": false,
+          "4": false,
+          "5": false
+        }
+      }
+    }
+  }
+}
