@@ -129,6 +129,25 @@ def per_area_request(label, seed, stored, session, train, val):
                                     experiment.target_spec(session), SESSION_DIR, units, train, val)
 
 
+def mlp_control_request(seed, stored, session, train, val):
+    """Item 10's MLP request, rebuilt independently of mlp_control.py: MLPDecoder at the stored width
+    (its width is a selection outcome, read from the sidecar), on all filtered units or on those
+    minus the lower-rate member of each duplicate pair."""
+    from mlp_control import MLPDecoder
+    decoder = MLPDecoder(hidden=stored["config"]["params"]["hidden"], seed=seed)
+    units = active_units(session["spikes"], train, session["bin_size"], experiment.MIN_RATE_HZ)
+    rebuilt = {"kind": "all units", "experiment": "mlp_control"}
+    if stored["config"]["input"]["unit_set"].get("deduplicated"):
+        pairs = [q["units"] for q in json.loads((REPO / "checks" / "unit_synchrony.json").read_text())["flagged_pairs"]
+                 if q["flag"] == "duplicate"]
+        rates_hz = session["spikes"][train].mean(0) / session["bin_size"]
+        drop = np.array(sorted({min(q, key=lambda u: rates_hz[u]) for q in pairs}))
+        units[drop] = False
+        rebuilt.update({"deduplicated": True, "dropped_hash": model_cache.index_hash(drop)})
+    return model_cache.cache_config(decoder, {**experiment.INPUT_SPEC, "unit_set": rebuilt},
+                                    experiment.target_spec(session), SESSION_DIR, units, train, val)
+
+
 def dropout_sweep_request(label, seed, stored, session, train, val):
     """Item 12's request, rebuilt independently of dropout_sweep.py: GRU (hidden 256) with channel
     dropout 0.25 / 0.75 / 0.9, or corruption-augmented training (max rate 0.5), on all filtered
@@ -179,6 +198,8 @@ def test_every_cached_model_is_the_one_its_experiment_requests(day0):
         input_spec = stored["config"]["input"]
         if "excluded_bins_hash" in stored["config"]:
             requested = fold_request(label, seed, stored, session)
+        elif input_spec.get("unit_set", {}).get("experiment") == "mlp_control":
+            requested = mlp_control_request(seed, stored, session, train, val)
         elif input_spec.get("unit_set", {}).get("experiment") == "dropout_sweep":
             requested = dropout_sweep_request(label, seed, stored, session, train, val)
         elif "unit_set" in input_spec:

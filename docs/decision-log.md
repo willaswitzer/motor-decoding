@@ -722,3 +722,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** R² alone hides lag, jitter at rest and gain, the output properties a closed-loop user would feel.
 - **Reference:** None — descriptive measures of the project's own decoders; Willa, 2026-11-11.
 - **Revisit if:** a reproduction check fails.
+
+## 2026-11-11 — MLP control (item 10): spec frozen
+- **Decision:** Item 10 follows `docs/specs/mlp-control-v1.md` (sha256 aad9d2b00c17): a 2-hidden-layer ReLU MLP on exactly Wiener's input (40 causal lags × units, columns z-scored on training rows), width selected on validation with seed 0 over {64, 128, 256, 512} with rule 10, seeds 1–5 on all units and on the 92 units; scored like Experiment A (test block, trial CIs) with paired differences against Wiener and the GRU. Reading fixed before training (Willa): "≈" = paired 95% trial CI includes 0; MLP ≈ GRU and above Wiener → mostly nonlinearity; MLP ≈ Wiener and below GRU → mostly recurrence; clearly between → both contribute (share recovered reported); ≈ both → unresolved. The MLP class lives in `experiments/` so no cached model's fingerprint changes.
+- **Alternatives:** A wider lag window than Wiener's is rejected (the control must see exactly Wiener's input); tuning dropout or depth is rejected (width only, to keep the budget comparable).
+- **Rationale:** The GRU's advantage over Wiener mixes nonlinearity and memory; a feedforward network on Wiener's window keeps memory fixed and adds only nonlinearity.
+- **Reference:** Glaser et al. 2020 (`docs/library.md`) compare feedforward and recurrent decoders; this control is ours. Willa, 2026-11-11.
+- **Revisit if:** the selected width is at an extended edge, or the MLP fails to beat a linear fit on its own training data (optimization failure).
