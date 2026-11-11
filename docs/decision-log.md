@@ -778,3 +778,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Batch C changes no result, so it can wait until the experiments that might still edit those scripts are done; the draft figure is no longer cited by any spec or claims version.
 - **Reference:** Audit `docs/audit-phase2-2026-11-11.md` finding L6; Willa, 2026-11-11 (decisions on morning report 11c).
 - **Revisit if:** a phase-2 script needs a substantive edit before then (batch C's rewrite would then be done with it, under the same proof).
+
+## 2026-11-11 — Item 28 (random-target sessions): spec frozen with Willa's four choices
+- **Decision:** Item 28 follows `docs/specs/item28-random-target-v1.md` (sha256 3c84b13e7051), frozen with Willa's choices: within-session training on monkey M's 6 RT sessions; the endpoint oracle template (i) only; the ranking per session as item 9's rule, reported as "k of 6"; and RT robustness (H1's 50% zeroed loss), seeds 1–3. Every result is descriptive. The operational details the draft left open (reach bins and displacement, the oracle's 1 cm minimum, zero prediction on the 10–18% of rewarded trials without go-cue times with a go-cue-only sensitivity line, item 15's testability floor, dropout seeds 1–3) are fixed in the spec before any RT result.
+- **Alternatives:** Cross-task transfer of day-0 CO decoders and the oracle sector templates are not run (Willa); excluding the no-go-cue trials from scoring is rejected, because the decoders are scored on every rewarded test trial as in Experiment A, and the go-cue-only margins show the effect of keeping them.
+- **Rationale:** No RT session records target positions, so the fair task-structure baseline is the speed-profile template, and the endpoint template appears only as a labelled oracle (Willa's 11-11b rule).
+- **Reference:** `checks/rt_target_fields.json`; Willa, 2026-11-11 (decisions on morning report 11c; freeze pre-approved with these choices).
+- **Revisit if:** the duplicate check finds clusters that leave a session below item 15's floor, or a recorded target position is found in the raw files.
