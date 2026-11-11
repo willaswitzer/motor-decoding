@@ -15,7 +15,7 @@ Compiled 2026-11-11 (Willa's request). Every number below is quoted verbatim fro
 - **Split:** "we used 10-fold cross-validation. For each fold, we split the data into a training set (80% of data), a contiguous validation set (10% of data), and a contiguous testing set (10% of data)."
 - **Metric:** fraction of variance accounted for; "The reported R2 values are the average across the x and y components of velocity or position."
 - **Tuning:** hyperparameters by "Bayesian optimization" on the validation set.
-- **Numbers (motor cortex is the first of three datasets):** "the LSTM decoder explained over 40% of the unexplained variance from a Wiener filter (R2's of 0.88, 0.86, 0.62 vs. 0.78, 0.75, 0.35)." So motor cortex is LSTM 0.88 vs Wiener 0.78. Other decoders appear only in Fig. 4. Also: "the feedforward neural network did almost as well as the LSTM in all brain areas."
+- **Numbers (motor cortex taken as the first of three datasets; our inference, see below):** "the LSTM decoder explained >40% of the unexplained variance from a Wiener filter (R2's of 0.88, 0.86, 0.62 vs. 0.78, 0.75, 0.35)." The sentence does not say which pair is motor cortex; taking the datasets in the paper's order (an inference, corrected 2026-11-11 per audit L4c), motor cortex is LSTM 0.88 vs Wiener 0.78. Other decoders appear only in Fig. 4. Also: "the feedforward neural network did almost as well as the LSTM in all brain areas."
 - **Comparability: low on absolute R², moderate on the ranking.**
   - Different dataset: not DANDI 000688 as far as stated (164 neurons, 21 minutes).
   - 50 ms bins (ours 20 ms), and no smoothing stated (ours: causal 50 ms).
@@ -39,7 +39,7 @@ Compiled 2026-11-11 (Willa's request). Every number below is quoted verbatim fro
 ## 3. Azabou et al. 2023, POYO, NeurIPS (L17)
 - **Data:** DANDI 000688 itself. Table 1, "Perich et al.": "4" individuals, "117" sessions, tasks "CO, RT", regions "M1, PMd".
   - Single-session models were trained on "100 different recording sessions acquired from three nonhuman primates (Monkey C, Monkey M, Monkey Ja)".
-  - Table 5 lists "Monkey M, CO, 2014/02/03", our day-0 session, for unit re-identification only.
+  - Table 5 lists "Monkey M, CO, 2014/02/03", our day-0 session, as the unit re-identification session, and App. C.2 says that session "was already seen during pre-training" (§3.3 pretrains on all 100 single-session sessions of monkeys C, M and Ja). So it is in POYO's training data, as claims v18 says (corrected 2026-11-11 per audit L4a; this line said "for unit re-identification only").
 - **Inputs:** spike tokens, no bins (POYO). Baselines: "we use a 10 ms binning rate for the neural data and behavior".
 - **Target:** "hand velocity" (manipulandum; cursor vs hand not specified). "We do not resample or process the velocity timeseries."
 - **Split:** "For every session, we holdout 20% of the trials for testing, and 10% for validation." Random vs time-ordered is not stated.
@@ -57,7 +57,7 @@ Compiled 2026-11-11 (Willa's request). Every number below is quoted verbatim fro
 
   - Across 100 training sessions: "an average R2 of 0.9347 on CO".
 - **Comparability: same dataset; numbers not comparable as stated.**
-  - Their R² is computed only during reaching on successful trials. Ours covers all test bins, holds included. Reach-only R² is higher because holds add near-zero-velocity bins that decoders jitter on (our item 23: 2.4–4.9× true RMS at rest). Our moving-bin R² (> 10 cm/s) is the closer analogue: GRU 0.847 [blocked CV, pooled].
+  - Their R² is computed only during reaching on successful trials. Ours covers all test bins, holds included. Reach-only R² is higher because holds add near-zero-velocity bins that decoders jitter on (our item 23: 2.4–4.9× true RMS at rest on the test block, 2.5–4.5× under blocked CV; scoring labelled 2026-11-11 per audit L4b). Our moving-bin R² (> 10 cm/s) is the closer analogue: GRU 0.847 [blocked CV, pooled].
   - 10 ms bins for their baselines vs our 20 ms.
   - A 70/10/20 trial split of unstated ordering vs our time-ordered 70/15/15.
   - Their monkeys C and T sessions are not ours: their C and T are held-out sets of 2 and 6 sessions; ours are single item 15 sessions.
