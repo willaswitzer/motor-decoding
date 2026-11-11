@@ -1,0 +1,637 @@
+{
+  "rt_sessions": [
+    {
+      "file": "sub-M_ses-RT-20140114_behavior+ecephys.nwb",
+      "n_trials": 252,
+      "processing_interfaces": {
+        "behavior/Acceleration": [
+          "cursor_acc"
+        ],
+        "behavior/Position": [
+          "cursor_pos"
+        ],
+        "behavior/Velocity": [
+          "cursor_vel"
+        ]
+      },
+      "distinct_values_over_all_trials": {
+        "target_id": [
+          1.0
+        ],
+        "target_dir": [
+          0.7853981633974483
+        ],
+        "target_size": [
+          2.0
+        ]
+      },
+      "n_rewarded": 215,
+      "columns": {
+        "start_time": {
+          "array_valued": false,
+          "n_unique": 252,
+          "example": "26.898"
+        },
+        "stop_time": {
+          "array_valued": false,
+          "n_unique": 252,
+          "example": "35.71"
+        },
+        "go_cue_time_array": {
+          "array_valued": true,
+          "first_trial": {
+            "dtype": "float64",
+            "shape": [
+              4
+            ],
+            "min": 26.9997,
+            "max": 35.09276666666667,
+            "n_nan": 0
+          }
+        },
+        "target_id": {
+          "array_valued": true,
+          "first_trial": {
+            "dtype": "float64",
+            "shape": [
+              4
+            ],
+            "min": 1.0,
+            "max": 1.0,
+            "n_nan": 0
+          }
+        },
+        "num_targets": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "4"
+        },
+        "num_attempted": {
+          "array_valued": false,
+          "n_unique": 4,
+          "example": "4.0"
+        },
+        "target_dir": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "0.7853981633974483"
+        },
+        "target_size": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "2.0"
+        },
+        "result": {
+          "array_valued": false,
+          "n_unique": 3,
+          "example": "R"
+        }
+      }
+    },
+    {
+      "file": "sub-M_ses-RT-20140115_behavior+ecephys.nwb",
+      "n_trials": 246,
+      "processing_interfaces": {
+        "behavior/Acceleration": [
+          "cursor_acc"
+        ],
+        "behavior/Position": [
+          "cursor_pos"
+        ],
+        "behavior/Velocity": [
+          "cursor_vel"
+        ]
+      },
+      "distinct_values_over_all_trials": {
+        "target_id": [
+          1.0
+        ],
+        "target_dir": [
+          0.7853981633974483
+        ],
+        "target_size": [
+          2.0
+        ]
+      },
+      "n_rewarded": 216,
+      "columns": {
+        "start_time": {
+          "array_valued": false,
+          "n_unique": 246,
+          "example": "27.689"
+        },
+        "stop_time": {
+          "array_valued": false,
+          "n_unique": 246,
+          "example": "31.823"
+        },
+        "go_cue_time_array": {
+          "array_valued": true,
+          "first_trial": {
+            "dtype": "float64",
+            "shape": [
+              4
+            ],
+            "min": 27.7904,
+            "max": 31.033466666666666,
+            "n_nan": 0
+          }
+        },
+        "target_id": {
+          "array_valued": true,
+          "first_trial": {
+            "dtype": "float64",
+            "shape": [
+              4
+            ],
+            "min": 1.0,
+            "max": 1.0,
+            "n_nan": 0
+          }
+        },
+        "num_targets": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "4"
+        },
+        "num_attempted": {
+          "array_valued": false,
+          "n_unique": 4,
+          "example": "4.0"
+        },
+        "target_dir": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "0.7853981633974483"
+        },
+        "target_size": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "2.0"
+        },
+        "result": {
+          "array_valued": false,
+          "n_unique": 3,
+          "example": "R"
+        }
+      }
+    },
+    {
+      "file": "sub-M_ses-RT-20140116_behavior+ecephys.nwb",
+      "n_trials": 198,
+      "processing_interfaces": {
+        "behavior/Acceleration": [
+          "cursor_acc"
+        ],
+        "behavior/Position": [
+          "cursor_pos"
+        ],
+        "behavior/Velocity": [
+          "cursor_vel"
+        ]
+      },
+      "distinct_values_over_all_trials": {
+        "target_id": [
+          1.0
+        ],
+        "target_dir": [
+          0.7853981633974483
+        ],
+        "target_size": [
+          2.0
+        ]
+      },
+      "n_rewarded": 174,
+      "columns": {
+        "start_time": {
+          "array_valued": false,
+          "n_unique": 198,
+          "example": "23.891"
+        },
+        "stop_time": {
+          "array_valued": false,
+          "n_unique": 198,
+          "example": "27.373"
+        },
+        "go_cue_time_array": {
+          "array_valued": true,
+          "first_trial": {
+            "dtype": "float64",
+            "shape": [
+              4
+            ],
+            "min": 23.992066666666666,
+            "max": 26.6126,
+            "n_nan": 0
+          }
+        },
+        "target_id": {
+          "array_valued": true,
+          "first_trial": {
+            "dtype": "float64",
+            "shape": [
+              4
+            ],
+            "min": 1.0,
+            "max": 1.0,
+            "n_nan": 0
+          }
+        },
+        "num_targets": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "4"
+        },
+        "num_attempted": {
+          "array_valued": false,
+          "n_unique": 4,
+          "example": "4.0"
+        },
+        "target_dir": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "0.7853981633974483"
+        },
+        "target_size": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "2.0"
+        },
+        "result": {
+          "array_valued": false,
+          "n_unique": 3,
+          "example": "R"
+        }
+      }
+    },
+    {
+      "file": "sub-M_ses-RT-20140214_behavior+ecephys.nwb",
+      "n_trials": 201,
+      "processing_interfaces": {
+        "behavior/Acceleration": [
+          "cursor_acc"
+        ],
+        "behavior/Position": [
+          "cursor_pos"
+        ],
+        "behavior/Velocity": [
+          "cursor_vel"
+        ]
+      },
+      "distinct_values_over_all_trials": {
+        "target_id": [
+          1.0
+        ],
+        "target_dir": [
+          0.7853981633974483
+        ],
+        "target_size": [
+          2.0
+        ]
+      },
+      "n_rewarded": 178,
+      "columns": {
+        "start_time": {
+          "array_valued": false,
+          "n_unique": 201,
+          "example": "13.604"
+        },
+        "stop_time": {
+          "array_valued": false,
+          "n_unique": 201,
+          "example": "39.167"
+        },
+        "go_cue_time_array": {
+          "array_valued": true,
+          "first_trial": {
+            "dtype": "float64",
+            "shape": [
+              4
+            ],
+            "min": 13.705233333333334,
+            "max": 38.667233333333336,
+            "n_nan": 0
+          }
+        },
+        "target_id": {
+          "array_valued": true,
+          "first_trial": {
+            "dtype": "float64",
+            "shape": [
+              4
+            ],
+            "min": 1.0,
+            "max": 1.0,
+            "n_nan": 0
+          }
+        },
+        "num_targets": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "4"
+        },
+        "num_attempted": {
+          "array_valued": false,
+          "n_unique": 4,
+          "example": "4.0"
+        },
+        "target_dir": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "0.7853981633974483"
+        },
+        "target_size": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "2.0"
+        },
+        "result": {
+          "array_valued": false,
+          "n_unique": 3,
+          "example": "R"
+        }
+      }
+    },
+    {
+      "file": "sub-M_ses-RT-20140221_behavior+ecephys.nwb",
+      "n_trials": 209,
+      "processing_interfaces": {
+        "behavior/Acceleration": [
+          "cursor_acc"
+        ],
+        "behavior/Position": [
+          "cursor_pos"
+        ],
+        "behavior/Velocity": [
+          "cursor_vel"
+        ]
+      },
+      "distinct_values_over_all_trials": {
+        "target_id": [
+          1.0
+        ],
+        "target_dir": [
+          0.7853981633974483
+        ],
+        "target_size": [
+          2.0
+        ]
+      },
+      "n_rewarded": 187,
+      "columns": {
+        "start_time": {
+          "array_valued": false,
+          "n_unique": 209,
+          "example": "14.075"
+        },
+        "stop_time": {
+          "array_valued": false,
+          "n_unique": 209,
+          "example": "16.252"
+        },
+        "go_cue_time_array": {
+          "array_valued": true,
+          "first_trial": {
+            "dtype": "float64",
+            "shape": [
+              4
+            ],
+            "min": 14.176633333333333,
+            "max": 14.948533333333334,
+            "n_nan": 2
+          }
+        },
+        "target_id": {
+          "array_valued": true,
+          "first_trial": {
+            "dtype": "float64",
+            "shape": [
+              4
+            ],
+            "min": 1.0,
+            "max": 1.0,
+            "n_nan": 2
+          }
+        },
+        "num_targets": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "4"
+        },
+        "num_attempted": {
+          "array_valued": false,
+          "n_unique": 4,
+          "example": "2.0"
+        },
+        "target_dir": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "0.7853981633974483"
+        },
+        "target_size": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "2.0"
+        },
+        "result": {
+          "array_valued": false,
+          "n_unique": 3,
+          "example": "F"
+        }
+      }
+    },
+    {
+      "file": "sub-M_ses-RT-20140224_behavior+ecephys.nwb",
+      "n_trials": 182,
+      "processing_interfaces": {
+        "behavior/Acceleration": [
+          "cursor_acc"
+        ],
+        "behavior/Position": [
+          "cursor_pos"
+        ],
+        "behavior/Velocity": [
+          "cursor_vel"
+        ]
+      },
+      "distinct_values_over_all_trials": {
+        "target_id": [
+          1.0
+        ],
+        "target_dir": [
+          0.7853981633974483
+        ],
+        "target_size": [
+          2.0
+        ]
+      },
+      "n_rewarded": 165,
+      "columns": {
+        "start_time": {
+          "array_valued": false,
+          "n_unique": 182,
+          "example": "12.279"
+        },
+        "stop_time": {
+          "array_valued": false,
+          "n_unique": 182,
+          "example": "18.906"
+        },
+        "go_cue_time_array": {
+          "array_valued": true,
+          "first_trial": {
+            "dtype": "float64",
+            "shape": [
+              4
+            ],
+            "min": 12.380166666666666,
+            "max": 18.3119,
+            "n_nan": 0
+          }
+        },
+        "target_id": {
+          "array_valued": true,
+          "first_trial": {
+            "dtype": "float64",
+            "shape": [
+              4
+            ],
+            "min": 1.0,
+            "max": 1.0,
+            "n_nan": 0
+          }
+        },
+        "num_targets": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "4"
+        },
+        "num_attempted": {
+          "array_valued": false,
+          "n_unique": 4,
+          "example": "4.0"
+        },
+        "target_dir": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "0.7853981633974483"
+        },
+        "target_size": {
+          "array_valued": false,
+          "n_unique": 1,
+          "example": "2.0"
+        },
+        "result": {
+          "array_valued": false,
+          "n_unique": 3,
+          "example": "R"
+        }
+      }
+    }
+  ],
+  "co_day0_for_comparison": {
+    "file": "sub-M_ses-CO-20140203_behavior+ecephys.nwb",
+    "n_trials": 245,
+    "processing_interfaces": {
+      "behavior/Acceleration": [
+        "cursor_acc"
+      ],
+      "behavior/Position": [
+        "cursor_pos"
+      ],
+      "behavior/Velocity": [
+        "cursor_vel"
+      ]
+    },
+    "distinct_values_over_all_trials": {
+      "target_id": [
+        0.0,
+        1.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        6.0,
+        7.0
+      ],
+      "target_dir": [
+        -2.356194490192345,
+        -1.5707963267948966,
+        -0.7853981633974483,
+        0.0,
+        0.7853981633974483,
+        1.5707963267948966,
+        2.356194490192345,
+        3.141592653589793
+      ]
+    },
+    "n_rewarded": 182,
+    "columns": {
+      "start_time": {
+        "array_valued": false,
+        "n_unique": 245,
+        "example": "9.034"
+      },
+      "stop_time": {
+        "array_valued": false,
+        "n_unique": 245,
+        "example": "13.03"
+      },
+      "target_on_time": {
+        "array_valued": false,
+        "n_unique": 224,
+        "example": "10.7252"
+      },
+      "go_cue_time": {
+        "array_valued": false,
+        "n_unique": 218,
+        "example": "11.346733333333333"
+      },
+      "target_id": {
+        "array_valued": false,
+        "n_unique": 8,
+        "example": "6.0"
+      },
+      "target_corners": {
+        "array_valued": true,
+        "first_trial": {
+          "dtype": "float64",
+          "shape": [
+            4
+          ],
+          "min": -6.656854152679443,
+          "max": -4.656854152679443,
+          "n_nan": 0
+        }
+      },
+      "target_dir": {
+        "array_valued": false,
+        "n_unique": 8,
+        "example": "3.141592653589793"
+      },
+      "result": {
+        "array_valued": false,
+        "n_unique": 4,
+        "example": "R"
+      }
+    },
+    "target_corners": {
+      "shapes_seen": [
+        [
+          4
+        ]
+      ],
+      "num_targets_seen": [],
+      "finite_go_cues_seen": [
+        0
+      ],
+      "n_distinct_across_rewarded_trials": 8,
+      "first_rewarded_trial": [
+        -6.657,
+        -4.657,
+        -4.657,
+        -6.657
+      ]
+    }
+  }
+}
