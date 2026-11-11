@@ -12,6 +12,8 @@ selection rows of results/replication.csv. Checked both ways:
     Transformer and Transformer+dropout at the selected sizes plus GRU and Transformer
     seeds 1-5 in each of the 5 blocked-CV folds;
   - each logged selection validation R² equals its seed-0 model's stored val_r2.
+Models of the retrain replication (unit set marked "replication_retrain") are left to
+tests/test_replication_retrain_cache.py.
 Read-only: nothing is written to models/.
 
 Usage:  python -m pytest tests/test_replication_cache.py -v -s
@@ -136,6 +138,8 @@ def test_replication_cache_matches_the_requests_both_ways(sub):
     cached = {}
     for sidecar in sorted(directory.glob("*.json")):
         stored = json.loads(sidecar.read_text())
+        if stored["config"]["input"].get("unit_set", {}).get("experiment") == "replication_retrain":
+            continue                          # the retrain replication's models: tests/test_replication_retrain_cache.py
         cached[(sidecar.stem.rsplit("_", 1)[0], stored["key"])] = sidecar
     unexpected = sorted(set(cached) - set(expected))
     missing = sorted(expected[k][1] for k in set(expected) - set(cached))
