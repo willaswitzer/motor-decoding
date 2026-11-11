@@ -320,4 +320,4 @@ The audit above is unchanged. Each fix is listed with its commits; the order is 
    - `a1e6a98`: I4. A dated scope note under frozen rule 2 (wording unchanged), with a decision-log entry.
 
 **Not yet done:**
-- L6 beyond batch B: phase-2 scripts (11 files) still use conditional expressions and comprehensions. It needs batch B's proof per file (re-scoring each experiment), and editing `channel_corruption.py` or `corruption_training.py` changes the 10 augmented models' cache keys. Deferred to a batch C for Willa to schedule.
+- L6 beyond batch B: phase-2 scripts (11 files) still use conditional expressions and comprehensions. It needs batch B's proof per file (re-scoring each experiment), and editing `channel_corruption.py` or `corruption_training.py` changes the 10 augmented models' cache keys. Deferred to a batch C for Willa to schedule. Willa (2026-11-11): batch C deferred to the end of the project, optional.
