@@ -1,0 +1,161 @@
+variant,quantity,decoder,value,ci_low,ci_high,note
+all units,excluded session (spec v2),,ses-CO-20140626,,,"+143, middle group: no PMd electrodes (spec v2 rule); electrodes {'M1': 96}"
+all units,excluded session (spec v2),,ses-CO-20140627,,,"+144, middle group: no PMd electrodes (spec v2 rule); electrodes {'M1': 96}"
+all units,day-0 test R²,Wiener,0.539929714950804,0.47535229683957714,0.5856331842151541,seeds [0]; testable True
+all units,day-0 test R²,Kalman,0.4062367330442417,0.3498591365277655,0.4485026872067956,seeds [0]; testable True
+all units,day-0 test R²,GRU,0.7539976832360953,0.6975628618934361,0.799221327366583,"seeds [1, 2, 3, 4, 5]; testable True"
+all units,day-0 test R²,Transformer,0.6692919325463997,0.6192738614585614,0.7062283784533367,"seeds [1, 2, 3, 4, 5]; testable True"
+all units,day-0 test R²,GRU+dropout,0.7501199722538485,0.7145168968353333,0.7781218318655853,"seeds [1, 2, 3, 4, 5]; testable True"
+all units,day-0 test R²,PC Wiener,0.46802516114703213,0.3909515578444191,0.530144249553633,seeds [0]; testable True
+all units,day-0 test R²,PC GRU,0.7206641888000094,0.6676693256516658,0.7621241002782467,"seeds [1, 2, 3, 4, 5]; testable True"
+all units,H4 mean K(late) - mean K(early),Wiener,-1.4199659240499822,-2.260443001816171,-0.6845065594318168,seed-and-session 2·SE 0.7896
+all units,early-group mean K (descriptive),Wiener,0.37691648933780925,-0.2219644411643455,0.7126366342820923,
+all units,late-group mean K (descriptive),Wiener,-1.043049434712173,-1.785093729295217,-0.5867330944220951,
+all units,slope of K on log10(days) (descriptive),Wiener,-1.0408027780461837,-1.6570934801251533,-0.5363748060382353,
+all units,H4 holds for decoder,Wiener,True,,,testable True
+all units,H4 mean K(late) - mean K(early) (re-normalized; descriptive),Wiener,-0.7193578266390954,-0.8745776432100165,-0.6130622694372998,seed-and-session 2·SE 0.0929
+all units,early-group mean K (descriptive) (re-normalized; descriptive),Wiener,0.8689993130196646,0.7866701486085723,0.9904195137267015,
+all units,late-group mean K (descriptive) (re-normalized; descriptive),Wiener,0.14964148638056915,0.035542901803256755,0.22955968401128274,
+all units,slope of K on log10(days) (descriptive) (re-normalized; descriptive),Wiener,-0.5410099348609427,-0.6840465032260261,-0.446464770440298,
+all units,H4 mean K(late) - mean K(early),Kalman,-0.8050811217380365,-1.0502343320119678,-0.5552944278642247,seed-and-session 2·SE 0.2149
+all units,early-group mean K (descriptive),Kalman,0.7770632442449902,0.5358723738513848,0.9752216712718917,
+all units,late-group mean K (descriptive),Kalman,-0.028017877493046284,-0.16687790261601484,0.054871185832823265,
+all units,slope of K on log10(days) (descriptive),Kalman,-0.6077212851244277,-0.8032971636026406,-0.4374172011348164,
+all units,H4 holds for decoder,Kalman,True,,,testable True
+all units,H4 mean K(late) - mean K(early) (re-normalized; descriptive),Kalman,-0.6839348360078727,-0.8119131786521417,-0.5866124121825506,seed-and-session 2·SE 0.0699
+all units,early-group mean K (descriptive) (re-normalized; descriptive),Kalman,0.8728223592896992,0.7687430042956601,1.0140986724499772,
+all units,late-group mean K (descriptive) (re-normalized; descriptive),Kalman,0.18888752328182645,0.13111611942641918,0.25385004657851734,
+all units,slope of K on log10(days) (descriptive) (re-normalized; descriptive),Kalman,-0.513453879737457,-0.6473674077200314,-0.42498022327418705,
+all units,H4 mean K(late) - mean K(early),GRU,-0.7095135984782575,-1.0359612838789585,-0.4245198610405165,seed-and-session 2·SE 0.3285
+all units,early-group mean K (descriptive),GRU,0.4061856211097237,0.20614954517705714,0.5384451654492953,
+all units,late-group mean K (descriptive),GRU,-0.3033279773685337,-0.5988081411469596,-0.11029236454979416,
+all units,slope of K on log10(days) (descriptive),GRU,-0.5399957034396711,-0.7942224828242217,-0.34678917288285627,
+all units,H4 holds for decoder,GRU,True,,,testable True
+all units,H4 mean K(late) - mean K(early) (re-normalized; descriptive),GRU,-0.6617700055672597,-0.7636035001743539,-0.5720833056473237,seed-and-session 2·SE 0.0875
+all units,early-group mean K (descriptive) (re-normalized; descriptive),GRU,0.771963734768168,0.6865499308772494,0.869237294939648,
+all units,late-group mean K (descriptive) (re-normalized; descriptive),GRU,0.11019372920090827,0.06284144910745759,0.1597393466937525,
+all units,slope of K on log10(days) (descriptive) (re-normalized; descriptive),GRU,-0.49736951094689175,-0.6266862942421009,-0.405289341176767,
+all units,H4 mean K(late) - mean K(early),Transformer,-0.5694491598380902,-0.906784942977619,-0.28324827373626954,seed-and-session 2·SE 0.3412
+all units,early-group mean K (descriptive),Transformer,0.31478346127529244,0.13603626604199803,0.45674611055007935,
+all units,late-group mean K (descriptive),Transformer,-0.25466569856279775,-0.5607979268377135,-0.04050346456312624,
+all units,slope of K on log10(days) (descriptive),Transformer,-0.42128217793684525,-0.6674669108528415,-0.22687613635000065,
+all units,H4 holds for decoder,Transformer,True,,,testable True
+all units,H4 mean K(late) - mean K(early) (re-normalized; descriptive),Transformer,-0.6412014389520939,-0.7315342971839719,-0.5683833964877707,seed-and-session 2·SE 0.0770
+all units,early-group mean K (descriptive) (re-normalized; descriptive),Transformer,0.7050596855065824,0.6334848224276463,0.7861082256534475,
+all units,late-group mean K (descriptive) (re-normalized; descriptive),Transformer,0.06385824655448842,0.02608086842578531,0.10379771468134026,
+all units,slope of K on log10(days) (descriptive) (re-normalized; descriptive),Transformer,-0.4850349097946509,-0.594974654019198,-0.40595793903247934,
+all units,H4 mean K(late) - mean K(early),GRU+dropout,-0.6614602089071395,-0.815901652396192,-0.5367020694555203,seed-and-session 2·SE 0.1882
+all units,early-group mean K (descriptive),GRU+dropout,0.4705227148717546,0.3957422659336346,0.5235254616298134,
+all units,late-group mean K (descriptive),GRU+dropout,-0.19093749403538487,-0.33093550970586183,-0.09371073514977646,
+all units,slope of K on log10(days) (descriptive),GRU+dropout,-0.5011305521356275,-0.6389764699075178,-0.40061977538343785,
+all units,H4 mean K(late) - mean K(early) (re-normalized; descriptive),GRU+dropout,-0.6241780703010193,-0.713458227849555,-0.5432018952762296,seed-and-session 2·SE 0.0890
+all units,early-group mean K (descriptive) (re-normalized; descriptive),GRU+dropout,0.7228294222729282,0.6464275714278684,0.8024531105660855,
+all units,late-group mean K (descriptive) (re-normalized; descriptive),GRU+dropout,0.0986513519719089,0.05703455436358326,0.1428844923699522,
+all units,slope of K on log10(days) (descriptive) (re-normalized; descriptive),GRU+dropout,-0.4613133953982642,-0.5787386884278475,-0.37697450136644994,
+all units,"Pearson r, log10(days) vs channel survival (descriptive)",,-0.8983485074277753,,,"VIF 5.18; 19 sessions; |r| >= 0.7: the days and survival effects cannot be separated well with these sessions, so a wide coefficient interval is not evidence of no effect"
+all units,Spearman K(d) vs channel survival (descriptive),Wiener,0.46561498303857357,0.13687883421495642,0.7555051525395691,19 sessions; 0 resamples with tied ranks dropped
+all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),Wiener,-1.9196888654292334,-4.511703817124466,0.023425395756438115,slope with channel survival held fixed; 2000 of 2000 resamples of full rank
+all units,K ~ log10(days) + survival: survival coefficient (descriptive),Wiener,-3.2096680866773557,-11.62301639869449,2.448912133063106,K per unit of channel survival; 2000 of 2000 resamples of full rank
+all units,Spearman K(d) vs channel survival (descriptive),Kalman,0.6596212259713126,0.46732030662579177,0.850138684776061,19 sessions; 0 resamples with tied ranks dropped
+all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),Kalman,-0.581568983809302,-1.0483335437373655,-0.09157693896807188,slope with channel survival held fixed; 2000 of 2000 resamples of full rank
+all units,K ~ log10(days) + survival: survival coefficient (descriptive),Kalman,0.09550749309761933,-1.3052899996429155,1.5537392273989896,K per unit of channel survival; 2000 of 2000 resamples of full rank
+all units,Spearman K(d) vs channel survival (descriptive),GRU,0.5555633320346617,0.29681739088686276,0.7232143783144451,19 sessions; 0 resamples with tied ranks dropped
+all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),GRU,-0.8059860788629479,-1.8339809452956983,-0.10961596064166416,slope with channel survival held fixed; 2000 of 2000 resamples of full rank
+all units,K ~ log10(days) + survival: survival coefficient (descriptive),GRU,-0.9713896164877251,-4.083325709321854,1.1297934660767666,K per unit of channel survival; 2000 of 2000 resamples of full rank
+all units,Spearman K(d) vs channel survival (descriptive),Transformer,0.49383407291969933,0.25645449767113404,0.7580266112401214,19 sessions; 0 resamples with tied ranks dropped
+all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),Transformer,-0.8453150772756597,-1.9061840992458845,-0.04418018578769303,slope with channel survival held fixed; 2000 of 2000 resamples of full rank
+all units,K ~ log10(days) + survival: survival coefficient (descriptive),Transformer,-1.5485566152964818,-5.04883204175289,0.7038163203595497,K per unit of channel survival; 2000 of 2000 resamples of full rank
+all units,Spearman K(d) vs channel survival (descriptive),GRU+dropout,0.6137652049144834,0.4578047095196557,0.7945181183100517,19 sessions; 0 resamples with tied ranks dropped
+all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),GRU+dropout,-0.5739412838391789,-0.8034731542162251,-0.20563427654590938,slope with channel survival held fixed; 2000 of 2000 resamples of full rank
+all units,K ~ log10(days) + survival: survival coefficient (descriptive),GRU+dropout,-0.26590281183352193,-1.0198060845479504,1.0664973494939323,K per unit of channel survival; 2000 of 2000 resamples of full rank
+all units,H4 verdict,,supported,,,"holds: ['Wiener', 'Kalman', 'GRU', 'Transformer']; does not hold: []"
+all units,late sessions aligned at reduced k (spec v3),,0,,,"of 11; day 0 k {'M1': 10, 'PMd': 15}; []"
+all units,late sessions with calibration covering < 6 targets,,0,,,of 11
+all units,H5 late-group drop (day 0 - naive) [CCA],PC Wiener,0.8448242181689765,0.6399437758601484,1.1508734816067132,
+all units,H5 late-group gain (aligned - naive) [CCA],PC Wiener,0.5121209409675509,0.3329264032835243,0.7656096118783694,
+all units,H5 recovery R [CCA],PC Wiener,0.6061863875984669,0.4699972425951156,0.7300415742036901,"n_cal per session: [37, 31, 13, 13, 12, 12, 12, 12, 12, 12, 12]"
+all units,recovery over the full-recalibration gap (secondary) [CCA],PC Wiener,0.6412676658556496,,,
+all units,H5 verdict,,inconclusive (CI straddles 0.5),,,"deciding: PC Wiener, CCA; gates (feasibility, drop) checked first; late sessions: ['ses-CO-20150511', 'ses-CO-20150512', 'ses-CO-20150610', 'ses-CO-20150611', 'ses-CO-20150612', 'ses-CO-20150615', 'ses-CO-20150616', 'ses-CO-20150617', 'ses-CO-20150623', 'ses-CO-20150625', 'ses-CO-20150626']"
+all units,H5 late-group drop (day 0 - naive) [Procrustes],PC Wiener,0.8448242181689765,0.6399437758601484,1.1508734816067132,
+all units,H5 late-group gain (aligned - naive) [Procrustes],PC Wiener,0.11897356346508804,-0.5123215747762532,0.5430063853530936,
+all units,H5 recovery R [Procrustes],PC Wiener,0.14082641205876475,-0.4694911332185251,0.6655390130609213,"n_cal per session: [37, 31, 13, 13, 12, 12, 12, 12, 12, 12, 12]"
+all units,recovery over the full-recalibration gap (secondary) [Procrustes],PC Wiener,0.14897633203134367,,,
+all units,H5 late-group drop (day 0 - naive) [CCA],PC GRU,0.7551409271206289,0.6552415717077019,0.9038156313011187,
+all units,H5 late-group gain (aligned - naive) [CCA],PC GRU,0.30539708389198295,0.20288833515609178,0.47464912700151835,
+all units,H5 recovery R [CCA],PC GRU,0.4044239597189754,0.28999803101866944,0.5361539626567212,"n_cal per session: [37, 31, 13, 13, 12, 12, 12, 12, 12, 12, 12]"
+all units,H5 late-group drop (day 0 - naive) [Procrustes],PC GRU,0.7551409271206289,0.6552415717077019,0.9038156313011187,
+all units,H5 late-group gain (aligned - naive) [Procrustes],PC GRU,0.23735232170905965,0.10824225249457581,0.4210677826642963,
+all units,H5 recovery R [Procrustes],PC GRU,0.3143152664418415,0.15593758532840232,0.4733677477637416,"n_cal per session: [37, 31, 13, 13, 12, 12, 12, 12, 12, 12, 12]"
+without duplicates (rule 13),excluded session (spec v2),,ses-CO-20140626,,,"+143, middle group: no PMd electrodes (spec v2 rule); electrodes {'M1': 96}"
+without duplicates (rule 13),excluded session (spec v2),,ses-CO-20140627,,,"+144, middle group: no PMd electrodes (spec v2 rule); electrodes {'M1': 96}"
+without duplicates (rule 13),day-0 test R²,Wiener,0.5412146083352932,0.4780645848014716,0.5862704224921698,seeds [0]; testable True
+without duplicates (rule 13),day-0 test R²,Kalman,0.41066988452590597,0.35355198136677624,0.4544099488918554,seeds [0]; testable True
+without duplicates (rule 13),day-0 test R²,GRU,0.7520510354044457,0.693260407963475,0.7994509143841565,"seeds [1, 2, 3, 4, 5]; testable True"
+without duplicates (rule 13),day-0 test R²,Transformer,0.6739009315901457,0.6328607853846445,0.7075808025364382,"seeds [1, 2, 3, 4, 5]; testable True"
+without duplicates (rule 13),day-0 test R²,PC Wiener,0.468734102041548,0.39011339523119504,0.5304413381944468,seeds [0]; testable True
+without duplicates (rule 13),day-0 test R²,PC GRU,0.7277276076938685,0.6791314371688312,0.7657646252941795,"seeds [1, 2, 3, 4, 5]; testable True"
+without duplicates (rule 13),H4 mean K(late) - mean K(early),Wiener,-1.3623906707848126,-2.1428450140032758,-0.6694221180660372,seed-and-session 2·SE 0.7374
+without duplicates (rule 13),early-group mean K (descriptive),Wiener,0.3990737168766394,-0.18598657332269755,0.7317064145535432,
+without duplicates (rule 13),late-group mean K (descriptive),Wiener,-0.9633169539081731,-1.6309847562474007,-0.5447320297698326,
+without duplicates (rule 13),slope of K on log10(days) (descriptive),Wiener,-1.0021662761536938,-1.5589765556898376,-0.5317119843161319,
+without duplicates (rule 13),H4 holds for decoder,Wiener,True,,,testable True
+without duplicates (rule 13),H4 mean K(late) - mean K(early) (re-normalized; descriptive),Wiener,-0.7105208515076649,-0.8482487745875759,-0.6146857715157483,seed-and-session 2·SE 0.0804
+without duplicates (rule 13),early-group mean K (descriptive) (re-normalized; descriptive),Wiener,0.8684214918294183,0.7860286099455186,0.9876486467145752,
+without duplicates (rule 13),late-group mean K (descriptive) (re-normalized; descriptive),Wiener,0.1579006403217534,0.06641511830080057,0.22935863618561975,
+without duplicates (rule 13),slope of K on log10(days) (descriptive) (re-normalized; descriptive),Wiener,-0.5358819724811827,-0.6659101222998073,-0.44509770401121584,
+without duplicates (rule 13),H4 mean K(late) - mean K(early),Kalman,-0.7979690776099937,-1.0291074194808574,-0.5623349064579511,seed-and-session 2·SE 0.1933
+without duplicates (rule 13),early-group mean K (descriptive),Kalman,0.7806860239163848,0.5578022029503816,0.9708887464261253,
+without duplicates (rule 13),late-group mean K (descriptive),Kalman,-0.017283053693608993,-0.1404683628300087,0.05952302919152731,
+without duplicates (rule 13),slope of K on log10(days) (descriptive),Kalman,-0.6032923595936914,-0.7868211698281323,-0.44474292845406804,
+without duplicates (rule 13),H4 holds for decoder,Kalman,True,,,testable True
+without duplicates (rule 13),H4 mean K(late) - mean K(early) (re-normalized; descriptive),Kalman,-0.6811483256564923,-0.8106026589857033,-0.5845877084984483,seed-and-session 2·SE 0.0681
+without duplicates (rule 13),early-group mean K (descriptive) (re-normalized; descriptive),Kalman,0.8682121353871336,0.7648246552877899,1.011592230870967,
+without duplicates (rule 13),late-group mean K (descriptive) (re-normalized; descriptive),Kalman,0.18706380973064124,0.1305456845362229,0.25067938840746884,
+without duplicates (rule 13),slope of K on log10(days) (descriptive) (re-normalized; descriptive),Kalman,-0.5113872789718594,-0.6452102985694491,-0.4221106939518041,
+without duplicates (rule 13),H4 mean K(late) - mean K(early),GRU,-0.801202508732386,-1.1110335251458523,-0.5420473318829372,seed-and-session 2·SE 0.2948
+without duplicates (rule 13),early-group mean K (descriptive),GRU,0.4435845017253306,0.2990710834223581,0.5549134785369987,
+without duplicates (rule 13),late-group mean K (descriptive),GRU,-0.3576180070070553,-0.6330624845432586,-0.13763513893173548,
+without duplicates (rule 13),slope of K on log10(days) (descriptive),GRU,-0.5973957158507933,-0.8391686690882714,-0.41726653537377706,
+without duplicates (rule 13),H4 holds for decoder,GRU,True,,,testable True
+without duplicates (rule 13),H4 mean K(late) - mean K(early) (re-normalized; descriptive),GRU,-0.6535237138339786,-0.7678643853021496,-0.5564051829708894,seed-and-session 2·SE 0.0988
+without duplicates (rule 13),early-group mean K (descriptive) (re-normalized; descriptive),GRU,0.7632995516844344,0.6656696740816279,0.8740496279709754,
+without duplicates (rule 13),late-group mean K (descriptive) (re-normalized; descriptive),GRU,0.10977583785045586,0.0653284288566065,0.15909770752469057,
+without duplicates (rule 13),slope of K on log10(days) (descriptive) (re-normalized; descriptive),GRU,-0.48895082679066804,-0.6289270582089916,-0.3875025314841371,
+without duplicates (rule 13),H4 mean K(late) - mean K(early),Transformer,-0.536177482204115,-0.7501003418496207,-0.31297660121351484,seed-and-session 2·SE 0.2401
+without duplicates (rule 13),early-group mean K (descriptive),Transformer,0.33482980566341913,0.17471771353016996,0.45548815250059216,
+without duplicates (rule 13),late-group mean K (descriptive),Transformer,-0.2013476765406959,-0.37602829388440884,-0.056412599546541355,
+without duplicates (rule 13),slope of K on log10(days) (descriptive),Transformer,-0.40317210487959115,-0.5559206188590168,-0.2502605773991353,
+without duplicates (rule 13),H4 holds for decoder,Transformer,True,,,testable True
+without duplicates (rule 13),H4 mean K(late) - mean K(early) (re-normalized; descriptive),Transformer,-0.6368624012848991,-0.7349797845262293,-0.5548184876270936,seed-and-session 2·SE 0.0838
+without duplicates (rule 13),early-group mean K (descriptive) (re-normalized; descriptive),Transformer,0.6877891171399577,0.610369836633123,0.7692974452069374,
+without duplicates (rule 13),late-group mean K (descriptive) (re-normalized; descriptive),Transformer,0.05092671585505854,0.00916029071497392,0.09406417338218136,
+without duplicates (rule 13),slope of K on log10(days) (descriptive) (re-normalized; descriptive),Transformer,-0.4809595032418965,-0.588674420053327,-0.397096768368049,
+without duplicates (rule 13),"Pearson r, log10(days) vs channel survival (descriptive)",,-0.9163116606104711,,,"VIF 6.24; 19 sessions; |r| >= 0.7: the days and survival effects cannot be separated well with these sessions, so a wide coefficient interval is not evidence of no effect"
+without duplicates (rule 13),Spearman K(d) vs channel survival (descriptive),Wiener,0.49472137672901073,0.14384642160096414,0.7655831678270033,19 sessions; 0 resamples with tied ranks dropped
+without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),Wiener,-1.4050463456076772,-3.762814687674047,0.02286971722037782,slope with channel survival held fixed; 2000 of 2000 resamples of full rank
+without duplicates (rule 13),K ~ log10(days) + survival: survival coefficient (descriptive),Wiener,-1.4528189208142097,-9.043276631541566,2.4501863833564426,K per unit of channel survival; 2000 of 2000 resamples of full rank
+without duplicates (rule 13),Spearman K(d) vs channel survival (descriptive),Kalman,0.6795816776419862,0.502669261094489,0.853892267113534,19 sessions; 0 resamples with tied ranks dropped
+without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),Kalman,-0.48693669133250056,-0.8356968036913983,-0.044246323226907504,slope with channel survival held fixed; 2000 of 2000 resamples of full rank
+without duplicates (rule 13),K ~ log10(days) + survival: survival coefficient (descriptive),Kalman,0.41958818321030916,-0.5523659085567827,1.673495075708011,K per unit of channel survival; 2000 of 2000 resamples of full rank
+without duplicates (rule 13),Spearman K(d) vs channel survival (descriptive),GRU,0.536094872647629,0.3833013693994109,0.7467522578934919,19 sessions; 0 resamples with tied ranks dropped
+without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),GRU,-0.9725722659910113,-1.849135930515152,-0.20944883465249756,slope with channel survival held fixed; 2000 of 2000 resamples of full rank
+without duplicates (rule 13),K ~ log10(days) + survival: survival coefficient (descriptive),GRU,-1.3529177341242649,-4.008907697316645,0.9295524370980842,K per unit of channel survival; 2000 of 2000 resamples of full rank
+without duplicates (rule 13),Spearman K(d) vs channel survival (descriptive),Transformer,0.6144404287488425,0.3458522397364758,0.804071537495098,19 sessions; 0 resamples with tied ranks dropped
+without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),Transformer,-0.5554523098693593,-1.166487575917896,-0.10680161121862129,slope with channel survival held fixed; 2000 of 2000 resamples of full rank
+without duplicates (rule 13),K ~ log10(days) + survival: survival coefficient (descriptive),Transformer,-0.5491350400491111,-2.5281350269642653,0.7155504896394581,K per unit of channel survival; 2000 of 2000 resamples of full rank
+without duplicates (rule 13),H4 verdict,,supported,,,"holds: ['Wiener', 'Kalman', 'GRU', 'Transformer']; does not hold: []"
+without duplicates (rule 13),late sessions aligned at reduced k (spec v3),,0,,,"of 11; day 0 k {'M1': 10, 'PMd': 15}; []"
+without duplicates (rule 13),late sessions with calibration covering < 6 targets,,0,,,of 11
+without duplicates (rule 13),H5 late-group drop (day 0 - naive) [CCA],PC Wiener,0.826730422820554,0.6308421315786092,1.1102824741116375,
+without duplicates (rule 13),H5 late-group gain (aligned - naive) [CCA],PC Wiener,0.491558610205009,0.3220378023660299,0.7284695302527757,
+without duplicates (rule 13),H5 recovery R [CCA],PC Wiener,0.594581494325514,0.46038690287855155,0.7231508510185486,"n_cal per session: [37, 31, 13, 13, 12, 12, 12, 12, 12, 12, 12]"
+without duplicates (rule 13),H5 verdict,,inconclusive (CI straddles 0.5),,,"deciding: PC Wiener, CCA; gates (feasibility, drop) checked first; late sessions: ['ses-CO-20150511', 'ses-CO-20150512', 'ses-CO-20150610', 'ses-CO-20150611', 'ses-CO-20150612', 'ses-CO-20150615', 'ses-CO-20150616', 'ses-CO-20150617', 'ses-CO-20150623', 'ses-CO-20150625', 'ses-CO-20150626']"
+without duplicates (rule 13),H5 late-group drop (day 0 - naive) [Procrustes],PC Wiener,0.826730422820554,0.6308421315786092,1.1102824741116375,
+without duplicates (rule 13),H5 late-group gain (aligned - naive) [Procrustes],PC Wiener,0.023996781584141747,-0.8604988108910352,0.532629845915313,
+without duplicates (rule 13),H5 recovery R [Procrustes],PC Wiener,0.029026126197548158,-0.8243899645049093,0.6552337520941258,"n_cal per session: [37, 31, 13, 13, 12, 12, 12, 12, 12, 12, 12]"
+without duplicates (rule 13),H5 late-group drop (day 0 - naive) [CCA],PC GRU,0.7730854376542435,0.6717688401093277,0.9281222941154246,
+without duplicates (rule 13),H5 late-group gain (aligned - naive) [CCA],PC GRU,0.3241038970313783,0.20967980829841204,0.502239632379537,
+without duplicates (rule 13),H5 recovery R [CCA],PC GRU,0.41923425438564693,0.29655962611569653,0.5509921099472344,"n_cal per session: [37, 31, 13, 13, 12, 12, 12, 12, 12, 12, 12]"
+without duplicates (rule 13),H5 late-group drop (day 0 - naive) [Procrustes],PC GRU,0.7730854376542435,0.6717688401093277,0.9281222941154246,
+without duplicates (rule 13),H5 late-group gain (aligned - naive) [Procrustes],PC GRU,0.22206036557893247,0.06909988305126842,0.42166406560668246,
+without duplicates (rule 13),H5 recovery R [Procrustes],PC GRU,0.28723910031564615,0.0984406396516271,0.46073047545104096,"n_cal per session: [37, 31, 13, 13, 12, 12, 12, 12, 12, 12, 12]"
