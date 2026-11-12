@@ -862,3 +862,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The paper shows rotations from any consistent peak-time order across conditions and calls the mean subtraction "arbitrary and questionable", but reports no null statistic and does not address TME surrogates, so it qualifies the reading of B2 without contradicting its numbers. Every quote was matched word for word against the PDF text by script.
 - **Reference:** docs/library.md L14; Lebedev MA et al. (2019), Sci Rep 9:18978, doi 10.1038/s41598-019-54760-4; shelf `motor-decoding/lebedev-2019-rotation-dynamics-pitfalls.md`.
 - **Revisit if:** Willa wants the Experiment B bullet to carry the counterpoint (a new claims version), or a B2 sensitivity run without the mean subtraction is specified.
+
+## 2026-11-12 — FALCON M2 setup: held-in calibration download deferred
+- **Decision:** For FALCON M2 setup, only the 2 missing held-out calibration files (0.55 GB, sha256 checked against DANDI) were downloaded; the 4 missing held-in calibration files (8.71 GB) were not, and the sample decoder was run on the 3 minival files its 2026-11-07 model covers. No official local minival score exists yet: the scorer requires all 7 held-in minival files.
+- **Alternatives:** Downloading all 8.71 GB now is deferred to Willa: it would leave about 2 GB free on the laptop (10 GiB free now), and the files are useful only for refitting the decoder, which this task excluded. Moving the 4 set-aside minival files back is rejected: the existing model cannot reset on their sessions.
+- **Rationale:** The conservative option changes the least and keeps the machine usable; the 3-file metric (R² mean 0.190) is a plumbing check on the scorer's own function, not a FALCON result.
+- **Reference:** None — setup choice. github.com/snel-repo/falcon-challenge at 770c9b9 (README; falcon_challenge/evaluator.py); DANDI 000953.
+- **Revisit if:** Willa approves the 8.71 GB download (or the external SSD is available), or a FALCON spec is frozen that needs a scored minival run.
