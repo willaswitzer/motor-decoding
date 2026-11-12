@@ -1,0 +1,1165 @@
+session,variant,quantity,value,note
+ses-RT-20140114,all units,units,153,
+ses-RT-20140114,all units,selection Wiener,0.783811092376709,"{""n_lags"": 30.0, ""alpha"": 100000.0}"
+ses-RT-20140114,all units,selection Kalman,0.6289361715316772,"{""lag"": 4.0, ""q_scale"": 0.1, ""r_shrink"": 1.0}"
+ses-RT-20140114,all units,selection GRU,512,"val R² {""128"": 0.8417, ""256"": 0.8517, ""512"": 0.8571, ""1024"": 0.8483}"
+ses-RT-20140114,all units,selection Transformer,64,"val R² {""32"": 0.8133, ""64"": 0.8204, ""128"": 0.7981}"
+ses-RT-20140114,all units,test trials,33,5 without go-cue times (templates predict 0 there)
+ses-RT-20140114,all units,template offsets,40,oracle offsets 40; training reaches 492
+ses-RT-20140114,all units,test R² Wiener [all test trials],0.7927755923904652,"[0.776, 0.808] (33 trials; seeds [0])"
+ses-RT-20140114,all units,test R² > 10 cm/s Wiener [all test trials],0.8472882494090122,"[0.829, 0.864]"
+ses-RT-20140114,all units,test R² Kalman [all test trials],0.6403222159175914,"[0.619, 0.659] (33 trials; seeds [0])"
+ses-RT-20140114,all units,test R² > 10 cm/s Kalman [all test trials],0.6851081528312837,"[0.662, 0.709]"
+ses-RT-20140114,all units,test R² GRU [all test trials],0.858608265543795,"[0.842, 0.872] (33 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140114,all units,test R² > 10 cm/s GRU [all test trials],0.9040887019370066,"[0.887, 0.917]"
+ses-RT-20140114,all units,test R² Transformer [all test trials],0.8080195380636148,"[0.789, 0.824] (33 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140114,all units,test R² > 10 cm/s Transformer [all test trials],0.8653443916858462,"[0.849, 0.879]"
+ses-RT-20140114,all units,test R² GRU+dropout [all test trials],0.8500446677523176,"[0.835, 0.863] (33 trials; seeds [1, 2, 3])"
+ses-RT-20140114,all units,test R² > 10 cm/s GRU+dropout [all test trials],0.9046839560106306,"[0.891, 0.915]"
+ses-RT-20140114,all units,test R² Transformer+dropout [all test trials],0.8366564404753446,"[0.819, 0.851] (33 trials; seeds [1, 2, 3])"
+ses-RT-20140114,all units,test R² > 10 cm/s Transformer+dropout [all test trials],0.8958585962735107,"[0.882, 0.907]"
+ses-RT-20140114,all units,test R² Speed-profile template (iii) [all test trials],-0.0018987842083860729,"[-0.011, 0.001] (33 trials; seeds [0])"
+ses-RT-20140114,all units,test R² > 10 cm/s Speed-profile template (iii) [all test trials],-0.0010234136959762496,"[-0.017, 0.002]"
+ses-RT-20140114,all units,test R² Oracle-target template (i; uses the reach endpoint) [all test trials],0.5997396612847895,"[0.491, 0.696] (33 trials; seeds [0])"
+ses-RT-20140114,all units,test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [all test trials],0.6948089494170029,"[0.568, 0.803]"
+ses-RT-20140114,all units,test R² Zero (iv) [all test trials],-0.00023015176705432072,"[-0.007, -0.000] (33 trials; seeds [0])"
+ses-RT-20140114,all units,test R² > 10 cm/s Zero (iv) [all test trials],-4.6053194234230155e-05,"[-0.015, -0.000]"
+ses-RT-20140114,all units,margin over task structure (iii) Wiener [all test trials],0.7946743765988513,"[0.779, 0.813]"
+ses-RT-20140114,all units,beats task structure Wiener [all test trials],True,paired 95% CI above 0
+ses-RT-20140114,all units,oracle margin (i; uses the reach endpoint) Wiener [all test trials],0.19303593110567574,"[0.099, 0.298]"
+ses-RT-20140114,all units,margin over task structure (iii) Kalman [all test trials],0.6422210001259775,"[0.623, 0.665]"
+ses-RT-20140114,all units,beats task structure Kalman [all test trials],True,paired 95% CI above 0
+ses-RT-20140114,all units,oracle margin (i; uses the reach endpoint) Kalman [all test trials],0.040582554632801915,"[-0.056, 0.146]"
+ses-RT-20140114,all units,margin over task structure (iii) GRU [all test trials],0.8605070497521811,"[0.845, 0.877]"
+ses-RT-20140114,all units,beats task structure GRU [all test trials],True,paired 95% CI above 0
+ses-RT-20140114,all units,oracle margin (i; uses the reach endpoint) GRU [all test trials],0.2588686042590055,"[0.163, 0.365]"
+ses-RT-20140114,all units,margin over task structure (iii) Transformer [all test trials],0.8099183222720009,"[0.792, 0.829]"
+ses-RT-20140114,all units,beats task structure Transformer [all test trials],True,paired 95% CI above 0
+ses-RT-20140114,all units,oracle margin (i; uses the reach endpoint) Transformer [all test trials],0.2082798767788253,"[0.116, 0.313]"
+ses-RT-20140114,all units,margin over task structure (iii) GRU+dropout [all test trials],0.8519434519607036,"[0.839, 0.868]"
+ses-RT-20140114,all units,beats task structure GRU+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140114,all units,oracle margin (i; uses the reach endpoint) GRU+dropout [all test trials],0.25030500646752807,"[0.153, 0.357]"
+ses-RT-20140114,all units,margin over task structure (iii) Transformer+dropout [all test trials],0.8385552246837307,"[0.823, 0.857]"
+ses-RT-20140114,all units,beats task structure Transformer+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140114,all units,oracle margin (i; uses the reach endpoint) Transformer+dropout [all test trials],0.2369167791905551,"[0.141, 0.343]"
+ses-RT-20140114,all units,test R² Wiener [test trials with go cues],0.7968648463255008,"[0.778, 0.813] (28 trials; seeds [0])"
+ses-RT-20140114,all units,test R² > 10 cm/s Wiener [test trials with go cues],0.8501409420906433,"[0.831, 0.871]"
+ses-RT-20140114,all units,test R² Kalman [test trials with go cues],0.6433069053969025,"[0.619, 0.666] (28 trials; seeds [0])"
+ses-RT-20140114,all units,test R² > 10 cm/s Kalman [test trials with go cues],0.687427430321881,"[0.660, 0.715]"
+ses-RT-20140114,all units,test R² GRU [test trials with go cues],0.8604139946911052,"[0.842, 0.875] (28 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140114,all units,test R² > 10 cm/s GRU [test trials with go cues],0.9044449624048795,"[0.884, 0.919]"
+ses-RT-20140114,all units,test R² Transformer [test trials with go cues],0.8139934192145724,"[0.793, 0.830] (28 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140114,all units,test R² > 10 cm/s Transformer [test trials with go cues],0.8690795175282184,"[0.849, 0.883]"
+ses-RT-20140114,all units,test R² GRU+dropout [test trials with go cues],0.8515660758517888,"[0.833, 0.865] (28 trials; seeds [1, 2, 3])"
+ses-RT-20140114,all units,test R² > 10 cm/s GRU+dropout [test trials with go cues],0.9049990363723842,"[0.888, 0.917]"
+ses-RT-20140114,all units,test R² Transformer+dropout [test trials with go cues],0.8394730516007866,"[0.819, 0.856] (28 trials; seeds [1, 2, 3])"
+ses-RT-20140114,all units,test R² > 10 cm/s Transformer+dropout [test trials with go cues],0.8958890315308548,"[0.879, 0.908]"
+ses-RT-20140114,all units,test R² Speed-profile template (iii) [test trials with go cues],-0.004061902757842573,"[-0.020, 0.001] (28 trials; seeds [0])"
+ses-RT-20140114,all units,test R² > 10 cm/s Speed-profile template (iii) [test trials with go cues],-0.0030682360172431533,"[-0.028, 0.002]"
+ses-RT-20140114,all units,test R² Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.7158604047575098,"[0.666, 0.759] (28 trials; seeds [0])"
+ses-RT-20140114,all units,test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.8291756153477208,"[0.786, 0.863]"
+ses-RT-20140114,all units,test R² Zero (iv) [test trials with go cues],-0.002045289498855296,"[-0.015, -0.000] (28 trials; seeds [0])"
+ses-RT-20140114,all units,test R² > 10 cm/s Zero (iv) [test trials with go cues],-0.001877107606174655,"[-0.025, -0.000]"
+ses-RT-20140114,all units,margin over task structure (iii) Wiener [test trials with go cues],0.8009267490833434,"[0.782, 0.824]"
+ses-RT-20140114,all units,beats task structure Wiener [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140114,all units,oracle margin (i; uses the reach endpoint) Wiener [test trials with go cues],0.08100444156799103,"[0.041, 0.129]"
+ses-RT-20140114,all units,margin over task structure (iii) Kalman [test trials with go cues],0.6473688081547451,"[0.623, 0.676]"
+ses-RT-20140114,all units,beats task structure Kalman [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140114,all units,oracle margin (i; uses the reach endpoint) Kalman [test trials with go cues],-0.07255349936060729,"[-0.115, -0.024]"
+ses-RT-20140114,all units,margin over task structure (iii) GRU [test trials with go cues],0.8644758974489478,"[0.846, 0.887]"
+ses-RT-20140114,all units,beats task structure GRU [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140114,all units,oracle margin (i; uses the reach endpoint) GRU [test trials with go cues],0.14455358993359546,"[0.104, 0.190]"
+ses-RT-20140114,all units,margin over task structure (iii) Transformer [test trials with go cues],0.8180553219724149,"[0.798, 0.840]"
+ses-RT-20140114,all units,beats task structure Transformer [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140114,all units,oracle margin (i; uses the reach endpoint) Transformer [test trials with go cues],0.09813301445706257,"[0.057, 0.147]"
+ses-RT-20140114,all units,margin over task structure (iii) GRU+dropout [test trials with go cues],0.8556279786096314,"[0.838, 0.877]"
+ses-RT-20140114,all units,beats task structure GRU+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140114,all units,oracle margin (i; uses the reach endpoint) GRU+dropout [test trials with go cues],0.135705671094279,"[0.094, 0.184]"
+ses-RT-20140114,all units,margin over task structure (iii) Transformer+dropout [test trials with go cues],0.8435349543586291,"[0.824, 0.867]"
+ses-RT-20140114,all units,beats task structure Transformer+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140114,all units,oracle margin (i; uses the reach endpoint) Transformer+dropout [test trials with go cues],0.12361264684327677,"[0.080, 0.175]"
+ses-RT-20140114,all units,testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+ses-RT-20140114,all units,robustness kept fraction Wiener,0.6390707817193056,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140114,all units,robustness kept fraction Kalman,0.6440939683029047,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140114,all units,robustness kept fraction GRU,0.49721031250562797,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140114,all units,robustness kept fraction Transformer,0.4350547445153889,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140114,all units,robustness kept fraction GRU+dropout,0.8767120427408841,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140114,all units,robustness kept fraction Transformer+dropout,0.889018600442169,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140114,all units,robustness clean R² GRU - Kalman,0.2213,2·SE 0.0024
+ses-RT-20140114,all units,robustness clean R² Transformer - Kalman,0.1669,2·SE 0.0141
+ses-RT-20140114,all units,robustness kept fraction GRU - Kalman,-0.1469,2·SE 0.0594
+ses-RT-20140114,all units,robustness kept fraction Transformer - Kalman,-0.209,2·SE 0.0640
+ses-RT-20140114,all units,robustness kept fraction GRU+dropout - Kalman,0.2326,2·SE 0.0496
+ses-RT-20140114,all units,robustness kept fraction Transformer+dropout - Kalman,0.2449,2·SE 0.0314
+ses-RT-20140114,all units,robustness: H1's three parts (descriptive),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+ses-RT-20140114,all units,blocked CV fold 1 R²,,"{""GRU"": 0.8357, ""Kalman"": 0.6338, ""Transformer"": 0.788, ""Wiener"": 0.7606}"
+ses-RT-20140114,all units,blocked CV fold 2 R²,,"{""GRU"": 0.7669, ""Kalman"": 0.5764, ""Transformer"": 0.719, ""Wiener"": 0.7001}"
+ses-RT-20140114,all units,blocked CV fold 3 R²,,"{""GRU"": 0.4657, ""Kalman"": 0.3772, ""Transformer"": 0.4395, ""Wiener"": 0.4248}"
+ses-RT-20140114,all units,blocked CV fold 4 R²,,"{""GRU"": 0.8331, ""Kalman"": 0.6752, ""Transformer"": 0.7658, ""Wiener"": 0.7535}"
+ses-RT-20140114,all units,blocked CV fold 5 R²,,"{""GRU"": 0.8565, ""Kalman"": 0.6423, ""Transformer"": 0.8079, ""Wiener"": 0.7995}"
+ses-RT-20140114,all units,ranking: deep > linear in every fold,True,5 folds
+ses-RT-20140114,without duplicates (rule 13),units,153,
+ses-RT-20140114,without duplicates (rule 13),test trials,33,5 without go-cue times (templates predict 0 there)
+ses-RT-20140114,without duplicates (rule 13),template offsets,40,oracle offsets 40; training reaches 492
+ses-RT-20140114,without duplicates (rule 13),test R² Wiener [all test trials],0.7927755923904652,"[0.776, 0.808] (33 trials; seeds [0])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Wiener [all test trials],0.8472882494090122,"[0.829, 0.864]"
+ses-RT-20140114,without duplicates (rule 13),test R² Kalman [all test trials],0.6403222159175914,"[0.619, 0.659] (33 trials; seeds [0])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Kalman [all test trials],0.6851081528312837,"[0.662, 0.709]"
+ses-RT-20140114,without duplicates (rule 13),test R² GRU [all test trials],0.858608265543795,"[0.842, 0.872] (33 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s GRU [all test trials],0.9040887019370066,"[0.887, 0.917]"
+ses-RT-20140114,without duplicates (rule 13),test R² Transformer [all test trials],0.8080195380636148,"[0.789, 0.824] (33 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Transformer [all test trials],0.8653443916858462,"[0.849, 0.879]"
+ses-RT-20140114,without duplicates (rule 13),test R² GRU+dropout [all test trials],0.8500446677523176,"[0.835, 0.863] (33 trials; seeds [1, 2, 3])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s GRU+dropout [all test trials],0.9046839560106306,"[0.891, 0.915]"
+ses-RT-20140114,without duplicates (rule 13),test R² Transformer+dropout [all test trials],0.8366564404753446,"[0.819, 0.851] (33 trials; seeds [1, 2, 3])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Transformer+dropout [all test trials],0.8958585962735107,"[0.882, 0.907]"
+ses-RT-20140114,without duplicates (rule 13),test R² Speed-profile template (iii) [all test trials],-0.0018987842083860729,"[-0.011, 0.001] (33 trials; seeds [0])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Speed-profile template (iii) [all test trials],-0.0010234136959762496,"[-0.017, 0.002]"
+ses-RT-20140114,without duplicates (rule 13),test R² Oracle-target template (i; uses the reach endpoint) [all test trials],0.5997396612847895,"[0.491, 0.696] (33 trials; seeds [0])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [all test trials],0.6948089494170029,"[0.568, 0.803]"
+ses-RT-20140114,without duplicates (rule 13),test R² Zero (iv) [all test trials],-0.00023015176705432072,"[-0.007, -0.000] (33 trials; seeds [0])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Zero (iv) [all test trials],-4.6053194234230155e-05,"[-0.015, -0.000]"
+ses-RT-20140114,without duplicates (rule 13),margin over task structure (iii) Wiener [all test trials],0.7946743765988513,"[0.779, 0.813]"
+ses-RT-20140114,without duplicates (rule 13),beats task structure Wiener [all test trials],True,paired 95% CI above 0
+ses-RT-20140114,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Wiener [all test trials],0.19303593110567574,"[0.099, 0.298]"
+ses-RT-20140114,without duplicates (rule 13),margin over task structure (iii) Kalman [all test trials],0.6422210001259775,"[0.623, 0.665]"
+ses-RT-20140114,without duplicates (rule 13),beats task structure Kalman [all test trials],True,paired 95% CI above 0
+ses-RT-20140114,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Kalman [all test trials],0.040582554632801915,"[-0.056, 0.146]"
+ses-RT-20140114,without duplicates (rule 13),margin over task structure (iii) GRU [all test trials],0.8605070497521811,"[0.845, 0.877]"
+ses-RT-20140114,without duplicates (rule 13),beats task structure GRU [all test trials],True,paired 95% CI above 0
+ses-RT-20140114,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU [all test trials],0.2588686042590055,"[0.163, 0.365]"
+ses-RT-20140114,without duplicates (rule 13),margin over task structure (iii) Transformer [all test trials],0.8099183222720009,"[0.792, 0.829]"
+ses-RT-20140114,without duplicates (rule 13),beats task structure Transformer [all test trials],True,paired 95% CI above 0
+ses-RT-20140114,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer [all test trials],0.2082798767788253,"[0.116, 0.313]"
+ses-RT-20140114,without duplicates (rule 13),margin over task structure (iii) GRU+dropout [all test trials],0.8519434519607036,"[0.839, 0.868]"
+ses-RT-20140114,without duplicates (rule 13),beats task structure GRU+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140114,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU+dropout [all test trials],0.25030500646752807,"[0.153, 0.357]"
+ses-RT-20140114,without duplicates (rule 13),margin over task structure (iii) Transformer+dropout [all test trials],0.8385552246837307,"[0.823, 0.857]"
+ses-RT-20140114,without duplicates (rule 13),beats task structure Transformer+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140114,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer+dropout [all test trials],0.2369167791905551,"[0.141, 0.343]"
+ses-RT-20140114,without duplicates (rule 13),test R² Wiener [test trials with go cues],0.7968648463255008,"[0.778, 0.813] (28 trials; seeds [0])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Wiener [test trials with go cues],0.8501409420906433,"[0.831, 0.871]"
+ses-RT-20140114,without duplicates (rule 13),test R² Kalman [test trials with go cues],0.6433069053969025,"[0.619, 0.666] (28 trials; seeds [0])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Kalman [test trials with go cues],0.687427430321881,"[0.660, 0.715]"
+ses-RT-20140114,without duplicates (rule 13),test R² GRU [test trials with go cues],0.8604139946911052,"[0.842, 0.875] (28 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s GRU [test trials with go cues],0.9044449624048795,"[0.884, 0.919]"
+ses-RT-20140114,without duplicates (rule 13),test R² Transformer [test trials with go cues],0.8139934192145724,"[0.793, 0.830] (28 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Transformer [test trials with go cues],0.8690795175282184,"[0.849, 0.883]"
+ses-RT-20140114,without duplicates (rule 13),test R² GRU+dropout [test trials with go cues],0.8515660758517888,"[0.833, 0.865] (28 trials; seeds [1, 2, 3])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s GRU+dropout [test trials with go cues],0.9049990363723842,"[0.888, 0.917]"
+ses-RT-20140114,without duplicates (rule 13),test R² Transformer+dropout [test trials with go cues],0.8394730516007866,"[0.819, 0.856] (28 trials; seeds [1, 2, 3])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Transformer+dropout [test trials with go cues],0.8958890315308548,"[0.879, 0.908]"
+ses-RT-20140114,without duplicates (rule 13),test R² Speed-profile template (iii) [test trials with go cues],-0.004061902757842573,"[-0.020, 0.001] (28 trials; seeds [0])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Speed-profile template (iii) [test trials with go cues],-0.0030682360172431533,"[-0.028, 0.002]"
+ses-RT-20140114,without duplicates (rule 13),test R² Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.7158604047575098,"[0.666, 0.759] (28 trials; seeds [0])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.8291756153477208,"[0.786, 0.863]"
+ses-RT-20140114,without duplicates (rule 13),test R² Zero (iv) [test trials with go cues],-0.002045289498855296,"[-0.015, -0.000] (28 trials; seeds [0])"
+ses-RT-20140114,without duplicates (rule 13),test R² > 10 cm/s Zero (iv) [test trials with go cues],-0.001877107606174655,"[-0.025, -0.000]"
+ses-RT-20140114,without duplicates (rule 13),margin over task structure (iii) Wiener [test trials with go cues],0.8009267490833434,"[0.782, 0.824]"
+ses-RT-20140114,without duplicates (rule 13),beats task structure Wiener [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140114,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Wiener [test trials with go cues],0.08100444156799103,"[0.041, 0.129]"
+ses-RT-20140114,without duplicates (rule 13),margin over task structure (iii) Kalman [test trials with go cues],0.6473688081547451,"[0.623, 0.676]"
+ses-RT-20140114,without duplicates (rule 13),beats task structure Kalman [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140114,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Kalman [test trials with go cues],-0.07255349936060729,"[-0.115, -0.024]"
+ses-RT-20140114,without duplicates (rule 13),margin over task structure (iii) GRU [test trials with go cues],0.8644758974489478,"[0.846, 0.887]"
+ses-RT-20140114,without duplicates (rule 13),beats task structure GRU [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140114,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU [test trials with go cues],0.14455358993359546,"[0.104, 0.190]"
+ses-RT-20140114,without duplicates (rule 13),margin over task structure (iii) Transformer [test trials with go cues],0.8180553219724149,"[0.798, 0.840]"
+ses-RT-20140114,without duplicates (rule 13),beats task structure Transformer [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140114,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer [test trials with go cues],0.09813301445706257,"[0.057, 0.147]"
+ses-RT-20140114,without duplicates (rule 13),margin over task structure (iii) GRU+dropout [test trials with go cues],0.8556279786096314,"[0.838, 0.877]"
+ses-RT-20140114,without duplicates (rule 13),beats task structure GRU+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140114,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU+dropout [test trials with go cues],0.135705671094279,"[0.094, 0.184]"
+ses-RT-20140114,without duplicates (rule 13),margin over task structure (iii) Transformer+dropout [test trials with go cues],0.8435349543586291,"[0.824, 0.867]"
+ses-RT-20140114,without duplicates (rule 13),beats task structure Transformer+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140114,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer+dropout [test trials with go cues],0.12361264684327677,"[0.080, 0.175]"
+ses-RT-20140114,without duplicates (rule 13),testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+ses-RT-20140114,without duplicates (rule 13),robustness kept fraction Wiener,0.6390707817193056,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140114,without duplicates (rule 13),robustness kept fraction Kalman,0.6440939683029047,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140114,without duplicates (rule 13),robustness kept fraction GRU,0.49721031250562797,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140114,without duplicates (rule 13),robustness kept fraction Transformer,0.4350547445153889,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140114,without duplicates (rule 13),robustness kept fraction GRU+dropout,0.8767120427408841,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140114,without duplicates (rule 13),robustness kept fraction Transformer+dropout,0.889018600442169,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140114,without duplicates (rule 13),robustness clean R² GRU - Kalman,0.2213,2·SE 0.0024
+ses-RT-20140114,without duplicates (rule 13),robustness clean R² Transformer - Kalman,0.1669,2·SE 0.0141
+ses-RT-20140114,without duplicates (rule 13),robustness kept fraction GRU - Kalman,-0.1469,2·SE 0.0594
+ses-RT-20140114,without duplicates (rule 13),robustness kept fraction Transformer - Kalman,-0.209,2·SE 0.0640
+ses-RT-20140114,without duplicates (rule 13),robustness kept fraction GRU+dropout - Kalman,0.2326,2·SE 0.0496
+ses-RT-20140114,without duplicates (rule 13),robustness kept fraction Transformer+dropout - Kalman,0.2449,2·SE 0.0314
+ses-RT-20140114,without duplicates (rule 13),robustness: H1's three parts (descriptive),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+ses-RT-20140114,without duplicates (rule 13),blocked CV fold 1 R²,,"{""GRU"": 0.8357, ""Kalman"": 0.6338, ""Transformer"": 0.788, ""Wiener"": 0.7606}"
+ses-RT-20140114,without duplicates (rule 13),blocked CV fold 2 R²,,"{""GRU"": 0.7669, ""Kalman"": 0.5764, ""Transformer"": 0.719, ""Wiener"": 0.7001}"
+ses-RT-20140114,without duplicates (rule 13),blocked CV fold 3 R²,,"{""GRU"": 0.4657, ""Kalman"": 0.3772, ""Transformer"": 0.4395, ""Wiener"": 0.4248}"
+ses-RT-20140114,without duplicates (rule 13),blocked CV fold 4 R²,,"{""GRU"": 0.8331, ""Kalman"": 0.6752, ""Transformer"": 0.7658, ""Wiener"": 0.7535}"
+ses-RT-20140114,without duplicates (rule 13),blocked CV fold 5 R²,,"{""GRU"": 0.8565, ""Kalman"": 0.6423, ""Transformer"": 0.8079, ""Wiener"": 0.7995}"
+ses-RT-20140114,without duplicates (rule 13),ranking: deep > linear in every fold,True,5 folds
+ses-RT-20140115,all units,units,153,
+ses-RT-20140115,all units,selection Wiener,0.8095943331718445,"{""n_lags"": 40.0, ""alpha"": 100000.0}"
+ses-RT-20140115,all units,selection Kalman,0.7516332864761353,"{""lag"": 2.0, ""q_scale"": 0.1, ""r_shrink"": 0.5}"
+ses-RT-20140115,all units,selection GRU,512,"val R² {""128"": 0.8441, ""256"": 0.8661, ""512"": 0.8711, ""1024"": 0.8679}"
+ses-RT-20140115,all units,selection Transformer,64,"val R² {""32"": 0.8203, ""64"": 0.8311, ""128"": 0.8262}"
+ses-RT-20140115,all units,test trials,33,3 without go-cue times (templates predict 0 there)
+ses-RT-20140115,all units,template offsets,39,oracle offsets 39; training reaches 540
+ses-RT-20140115,all units,test R² Wiener [all test trials],0.8058861859720226,"[0.769, 0.829] (33 trials; seeds [0])"
+ses-RT-20140115,all units,test R² > 10 cm/s Wiener [all test trials],0.8789380756033016,"[0.865, 0.893]"
+ses-RT-20140115,all units,test R² Kalman [all test trials],0.740445613369354,"[0.721, 0.758] (33 trials; seeds [0])"
+ses-RT-20140115,all units,test R² > 10 cm/s Kalman [all test trials],0.7917473072927681,"[0.772, 0.812]"
+ses-RT-20140115,all units,test R² GRU [all test trials],0.8655995094375687,"[0.846, 0.880] (33 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140115,all units,test R² > 10 cm/s GRU [all test trials],0.9148074684433543,"[0.904, 0.924]"
+ses-RT-20140115,all units,test R² Transformer [all test trials],0.8401073302855233,"[0.819, 0.855] (33 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140115,all units,test R² > 10 cm/s Transformer [all test trials],0.8998768303663344,"[0.891, 0.906]"
+ses-RT-20140115,all units,test R² GRU+dropout [all test trials],0.8496084636114097,"[0.829, 0.865] (33 trials; seeds [1, 2, 3])"
+ses-RT-20140115,all units,test R² > 10 cm/s GRU+dropout [all test trials],0.9066117059754419,"[0.897, 0.914]"
+ses-RT-20140115,all units,test R² Transformer+dropout [all test trials],0.8466689954817038,"[0.818, 0.865] (33 trials; seeds [1, 2, 3])"
+ses-RT-20140115,all units,test R² > 10 cm/s Transformer+dropout [all test trials],0.9112972753406893,"[0.899, 0.920]"
+ses-RT-20140115,all units,test R² Speed-profile template (iii) [all test trials],-0.004769210745622199,"[-0.014, -0.000] (33 trials; seeds [0])"
+ses-RT-20140115,all units,test R² > 10 cm/s Speed-profile template (iii) [all test trials],-0.0013808101170697529,"[-0.018, 0.003]"
+ses-RT-20140115,all units,test R² Oracle-target template (i; uses the reach endpoint) [all test trials],0.6070381917802983,"[0.516, 0.692] (33 trials; seeds [0])"
+ses-RT-20140115,all units,test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [all test trials],0.7478406440026032,"[0.651, 0.831]"
+ses-RT-20140115,all units,test R² Zero (iv) [all test trials],-1.1133028739784834e-05,"[-0.005, -0.000] (33 trials; seeds [0])"
+ses-RT-20140115,all units,test R² > 10 cm/s Zero (iv) [all test trials],-4.8267279121216866e-05,"[-0.014, -0.000]"
+ses-RT-20140115,all units,margin over task structure (iii) Wiener [all test trials],0.8106553967176447,"[0.775, 0.836]"
+ses-RT-20140115,all units,beats task structure Wiener [all test trials],True,paired 95% CI above 0
+ses-RT-20140115,all units,oracle margin (i; uses the reach endpoint) Wiener [all test trials],0.19884799419172428,"[0.109, 0.288]"
+ses-RT-20140115,all units,margin over task structure (iii) Kalman [all test trials],0.7452148241149762,"[0.726, 0.764]"
+ses-RT-20140115,all units,beats task structure Kalman [all test trials],True,paired 95% CI above 0
+ses-RT-20140115,all units,oracle margin (i; uses the reach endpoint) Kalman [all test trials],0.13340742158905572,"[0.050, 0.220]"
+ses-RT-20140115,all units,margin over task structure (iii) GRU [all test trials],0.8703687201831909,"[0.850, 0.888]"
+ses-RT-20140115,all units,beats task structure GRU [all test trials],True,paired 95% CI above 0
+ses-RT-20140115,all units,oracle margin (i; uses the reach endpoint) GRU [all test trials],0.2585613176572704,"[0.170, 0.350]"
+ses-RT-20140115,all units,margin over task structure (iii) Transformer [all test trials],0.8448765410311455,"[0.824, 0.863]"
+ses-RT-20140115,all units,beats task structure Transformer [all test trials],True,paired 95% CI above 0
+ses-RT-20140115,all units,oracle margin (i; uses the reach endpoint) Transformer [all test trials],0.23306913850522504,"[0.143, 0.325]"
+ses-RT-20140115,all units,margin over task structure (iii) GRU+dropout [all test trials],0.8543776743570319,"[0.833, 0.873]"
+ses-RT-20140115,all units,beats task structure GRU+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140115,all units,oracle margin (i; uses the reach endpoint) GRU+dropout [all test trials],0.24257027183111146,"[0.158, 0.329]"
+ses-RT-20140115,all units,margin over task structure (iii) Transformer+dropout [all test trials],0.851438206227326,"[0.824, 0.872]"
+ses-RT-20140115,all units,beats task structure Transformer+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140115,all units,oracle margin (i; uses the reach endpoint) Transformer+dropout [all test trials],0.23963080370140555,"[0.151, 0.332]"
+ses-RT-20140115,all units,test R² Wiener [test trials with go cues],0.8099554266506621,"[0.770, 0.833] (30 trials; seeds [0])"
+ses-RT-20140115,all units,test R² > 10 cm/s Wiener [test trials with go cues],0.88244077901696,"[0.867, 0.896]"
+ses-RT-20140115,all units,test R² Kalman [test trials with go cues],0.7449535976460229,"[0.723, 0.762] (30 trials; seeds [0])"
+ses-RT-20140115,all units,test R² > 10 cm/s Kalman [test trials with go cues],0.7963968116789087,"[0.775, 0.817]"
+ses-RT-20140115,all units,test R² GRU [test trials with go cues],0.8668389686304192,"[0.846, 0.882] (30 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140115,all units,test R² > 10 cm/s GRU [test trials with go cues],0.9161889080391619,"[0.905, 0.926]"
+ses-RT-20140115,all units,test R² Transformer [test trials with go cues],0.8396695746185138,"[0.819, 0.854] (30 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140115,all units,test R² > 10 cm/s Transformer [test trials with go cues],0.8986464923266947,"[0.890, 0.905]"
+ses-RT-20140115,all units,test R² GRU+dropout [test trials with go cues],0.8528762236506742,"[0.830, 0.868] (30 trials; seeds [1, 2, 3])"
+ses-RT-20140115,all units,test R² > 10 cm/s GRU+dropout [test trials with go cues],0.9088575575631026,"[0.899, 0.917]"
+ses-RT-20140115,all units,test R² Transformer+dropout [test trials with go cues],0.8480880336561327,"[0.824, 0.866] (30 trials; seeds [1, 2, 3])"
+ses-RT-20140115,all units,test R² > 10 cm/s Transformer+dropout [test trials with go cues],0.9103903773722526,"[0.898, 0.919]"
+ses-RT-20140115,all units,test R² Speed-profile template (iii) [test trials with go cues],-0.005167485079815015,"[-0.015, 0.000] (30 trials; seeds [0])"
+ses-RT-20140115,all units,test R² > 10 cm/s Speed-profile template (iii) [test trials with go cues],-0.0014807913601787015,"[-0.021, 0.003]"
+ses-RT-20140115,all units,test R² Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.6645347036885444,"[0.594, 0.729] (30 trials; seeds [0])"
+ses-RT-20140115,all units,test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.8146083578030392,"[0.766, 0.857]"
+ses-RT-20140115,all units,test R² Zero (iv) [test trials with go cues],-6.389277148310946e-05,"[-0.006, -0.000] (30 trials; seeds [0])"
+ses-RT-20140115,all units,test R² > 10 cm/s Zero (iv) [test trials with go cues],-0.0001422034467776223,"[-0.016, -0.000]"
+ses-RT-20140115,all units,margin over task structure (iii) Wiener [test trials with go cues],0.8151229117304771,"[0.776, 0.842]"
+ses-RT-20140115,all units,beats task structure Wiener [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140115,all units,oracle margin (i; uses the reach endpoint) Wiener [test trials with go cues],0.14542072296211772,"[0.072, 0.222]"
+ses-RT-20140115,all units,margin over task structure (iii) Kalman [test trials with go cues],0.7501210827258379,"[0.730, 0.770]"
+ses-RT-20140115,all units,beats task structure Kalman [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140115,all units,oracle margin (i; uses the reach endpoint) Kalman [test trials with go cues],0.08041889395747848,"[0.015, 0.152]"
+ses-RT-20140115,all units,margin over task structure (iii) GRU [test trials with go cues],0.8720064537102342,"[0.851, 0.890]"
+ses-RT-20140115,all units,beats task structure GRU [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140115,all units,oracle margin (i; uses the reach endpoint) GRU [test trials with go cues],0.2023042649418748,"[0.130, 0.276]"
+ses-RT-20140115,all units,margin over task structure (iii) Transformer [test trials with go cues],0.8448370596983288,"[0.823, 0.864]"
+ses-RT-20140115,all units,beats task structure Transformer [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140115,all units,oracle margin (i; uses the reach endpoint) Transformer [test trials with go cues],0.17513487092996938,"[0.104, 0.251]"
+ses-RT-20140115,all units,margin over task structure (iii) GRU+dropout [test trials with go cues],0.8580437087304892,"[0.837, 0.877]"
+ses-RT-20140115,all units,beats task structure GRU+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140115,all units,oracle margin (i; uses the reach endpoint) GRU+dropout [test trials with go cues],0.18834151996212978,"[0.121, 0.260]"
+ses-RT-20140115,all units,margin over task structure (iii) Transformer+dropout [test trials with go cues],0.8532555187359477,"[0.829, 0.875]"
+ses-RT-20140115,all units,beats task structure Transformer+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140115,all units,oracle margin (i; uses the reach endpoint) Transformer+dropout [test trials with go cues],0.18355332996758833,"[0.112, 0.258]"
+ses-RT-20140115,all units,testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+ses-RT-20140115,all units,robustness kept fraction Wiener,0.6436863338473173,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140115,all units,robustness kept fraction Kalman,0.640529145561336,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140115,all units,robustness kept fraction GRU,0.4508144941254977,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140115,all units,robustness kept fraction Transformer,0.41193221193012214,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140115,all units,robustness kept fraction GRU+dropout,0.8906931183479373,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140115,all units,robustness kept fraction Transformer+dropout,0.8763196975017555,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140115,all units,robustness clean R² GRU - Kalman,0.1254,2·SE 0.0029
+ses-RT-20140115,all units,robustness clean R² Transformer - Kalman,0.1012,2·SE 0.0021
+ses-RT-20140115,all units,robustness kept fraction GRU - Kalman,-0.1897,2·SE 0.0617
+ses-RT-20140115,all units,robustness kept fraction Transformer - Kalman,-0.2286,2·SE 0.0594
+ses-RT-20140115,all units,robustness kept fraction GRU+dropout - Kalman,0.2502,2·SE 0.0421
+ses-RT-20140115,all units,robustness kept fraction Transformer+dropout - Kalman,0.2358,2·SE 0.0394
+ses-RT-20140115,all units,robustness: H1's three parts (descriptive),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+ses-RT-20140115,all units,blocked CV fold 1 R²,,"{""GRU"": 0.8851, ""Kalman"": 0.7455, ""Transformer"": 0.8502, ""Wiener"": 0.8082}"
+ses-RT-20140115,all units,blocked CV fold 2 R²,,"{""GRU"": 0.8817, ""Kalman"": 0.7502, ""Transformer"": 0.8304, ""Wiener"": 0.8095}"
+ses-RT-20140115,all units,blocked CV fold 3 R²,,"{""GRU"": 0.8677, ""Kalman"": 0.742, ""Transformer"": 0.8198, ""Wiener"": 0.7806}"
+ses-RT-20140115,all units,blocked CV fold 4 R²,,"{""GRU"": 0.8673, ""Kalman"": 0.758, ""Transformer"": 0.8364, ""Wiener"": 0.8194}"
+ses-RT-20140115,all units,blocked CV fold 5 R²,,"{""GRU"": 0.8617, ""Kalman"": 0.7385, ""Transformer"": 0.824, ""Wiener"": 0.8015}"
+ses-RT-20140115,all units,ranking: deep > linear in every fold,True,5 folds
+ses-RT-20140115,without duplicates (rule 13),units,151,"dropped for rule 13: [41, 119]"
+ses-RT-20140115,without duplicates (rule 13),test trials,33,3 without go-cue times (templates predict 0 there)
+ses-RT-20140115,without duplicates (rule 13),template offsets,39,oracle offsets 39; training reaches 540
+ses-RT-20140115,without duplicates (rule 13),test R² Wiener [all test trials],0.8056888746241161,"[0.768, 0.829] (33 trials; seeds [0])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Wiener [all test trials],0.8790037965657095,"[0.865, 0.893]"
+ses-RT-20140115,without duplicates (rule 13),test R² Kalman [all test trials],0.7407817108626726,"[0.720, 0.758] (33 trials; seeds [0])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Kalman [all test trials],0.7921289628051318,"[0.773, 0.812]"
+ses-RT-20140115,without duplicates (rule 13),test R² GRU [all test trials],0.8647349194366649,"[0.847, 0.878] (33 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s GRU [all test trials],0.9140529048813812,"[0.904, 0.923]"
+ses-RT-20140115,without duplicates (rule 13),test R² Transformer [all test trials],0.8392494630268506,"[0.817, 0.854] (33 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Transformer [all test trials],0.8991421107628417,"[0.891, 0.904]"
+ses-RT-20140115,without duplicates (rule 13),test R² GRU+dropout [all test trials],0.8368558327552552,"[0.813, 0.855] (33 trials; seeds [1, 2, 3])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s GRU+dropout [all test trials],0.9013764434984887,"[0.891, 0.910]"
+ses-RT-20140115,without duplicates (rule 13),test R² Transformer+dropout [all test trials],0.845606659070834,"[0.819, 0.863] (33 trials; seeds [1, 2, 3])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Transformer+dropout [all test trials],0.9106354411743696,"[0.899, 0.919]"
+ses-RT-20140115,without duplicates (rule 13),test R² Speed-profile template (iii) [all test trials],-0.004769210745622199,"[-0.014, -0.000] (33 trials; seeds [0])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Speed-profile template (iii) [all test trials],-0.0013808101170697529,"[-0.018, 0.003]"
+ses-RT-20140115,without duplicates (rule 13),test R² Oracle-target template (i; uses the reach endpoint) [all test trials],0.6070381917802983,"[0.516, 0.692] (33 trials; seeds [0])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [all test trials],0.7478406440026032,"[0.651, 0.831]"
+ses-RT-20140115,without duplicates (rule 13),test R² Zero (iv) [all test trials],-1.1133028739784834e-05,"[-0.005, -0.000] (33 trials; seeds [0])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Zero (iv) [all test trials],-4.8267279121216866e-05,"[-0.014, -0.000]"
+ses-RT-20140115,without duplicates (rule 13),margin over task structure (iii) Wiener [all test trials],0.8104580853697383,"[0.774, 0.837]"
+ses-RT-20140115,without duplicates (rule 13),beats task structure Wiener [all test trials],True,paired 95% CI above 0
+ses-RT-20140115,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Wiener [all test trials],0.19865068284381782,"[0.109, 0.288]"
+ses-RT-20140115,without duplicates (rule 13),margin over task structure (iii) Kalman [all test trials],0.7455509216082948,"[0.726, 0.765]"
+ses-RT-20140115,without duplicates (rule 13),beats task structure Kalman [all test trials],True,paired 95% CI above 0
+ses-RT-20140115,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Kalman [all test trials],0.13374351908237436,"[0.050, 0.220]"
+ses-RT-20140115,without duplicates (rule 13),margin over task structure (iii) GRU [all test trials],0.8695041301822871,"[0.851, 0.886]"
+ses-RT-20140115,without duplicates (rule 13),beats task structure GRU [all test trials],True,paired 95% CI above 0
+ses-RT-20140115,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU [all test trials],0.25769672765636664,"[0.170, 0.349]"
+ses-RT-20140115,without duplicates (rule 13),margin over task structure (iii) Transformer [all test trials],0.8440186737724727,"[0.822, 0.862]"
+ses-RT-20140115,without duplicates (rule 13),beats task structure Transformer [all test trials],True,paired 95% CI above 0
+ses-RT-20140115,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer [all test trials],0.23221127124655228,"[0.144, 0.324]"
+ses-RT-20140115,without duplicates (rule 13),margin over task structure (iii) GRU+dropout [all test trials],0.8416250435008774,"[0.817, 0.862]"
+ses-RT-20140115,without duplicates (rule 13),beats task structure GRU+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140115,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU+dropout [all test trials],0.22981764097495694,"[0.145, 0.316]"
+ses-RT-20140115,without duplicates (rule 13),margin over task structure (iii) Transformer+dropout [all test trials],0.8503758698164562,"[0.824, 0.871]"
+ses-RT-20140115,without duplicates (rule 13),beats task structure Transformer+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140115,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer+dropout [all test trials],0.2385684672905357,"[0.151, 0.330]"
+ses-RT-20140115,without duplicates (rule 13),test R² Wiener [test trials with go cues],0.8097977369054937,"[0.769, 0.834] (30 trials; seeds [0])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Wiener [test trials with go cues],0.8825745346522255,"[0.868, 0.897]"
+ses-RT-20140115,without duplicates (rule 13),test R² Kalman [test trials with go cues],0.7452180246089875,"[0.723, 0.763] (30 trials; seeds [0])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Kalman [test trials with go cues],0.7967590260443054,"[0.776, 0.817]"
+ses-RT-20140115,without duplicates (rule 13),test R² GRU [test trials with go cues],0.8661624805893716,"[0.847, 0.880] (30 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s GRU [test trials with go cues],0.9153827277329079,"[0.904, 0.925]"
+ses-RT-20140115,without duplicates (rule 13),test R² Transformer [test trials with go cues],0.8403522440944189,"[0.819, 0.855] (30 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Transformer [test trials with go cues],0.8988515251287664,"[0.890, 0.904]"
+ses-RT-20140115,without duplicates (rule 13),test R² GRU+dropout [test trials with go cues],0.8404155535996708,"[0.814, 0.858] (30 trials; seeds [1, 2, 3])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s GRU+dropout [test trials with go cues],0.9042087588357051,"[0.894, 0.913]"
+ses-RT-20140115,without duplicates (rule 13),test R² Transformer+dropout [test trials with go cues],0.8470587485208924,"[0.823, 0.864] (30 trials; seeds [1, 2, 3])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Transformer+dropout [test trials with go cues],0.9102385719535055,"[0.898, 0.919]"
+ses-RT-20140115,without duplicates (rule 13),test R² Speed-profile template (iii) [test trials with go cues],-0.005167485079815015,"[-0.015, 0.000] (30 trials; seeds [0])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Speed-profile template (iii) [test trials with go cues],-0.0014807913601787015,"[-0.021, 0.003]"
+ses-RT-20140115,without duplicates (rule 13),test R² Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.6645347036885444,"[0.594, 0.729] (30 trials; seeds [0])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.8146083578030392,"[0.766, 0.857]"
+ses-RT-20140115,without duplicates (rule 13),test R² Zero (iv) [test trials with go cues],-6.389277148310946e-05,"[-0.006, -0.000] (30 trials; seeds [0])"
+ses-RT-20140115,without duplicates (rule 13),test R² > 10 cm/s Zero (iv) [test trials with go cues],-0.0001422034467776223,"[-0.016, -0.000]"
+ses-RT-20140115,without duplicates (rule 13),margin over task structure (iii) Wiener [test trials with go cues],0.8149652219853087,"[0.775, 0.842]"
+ses-RT-20140115,without duplicates (rule 13),beats task structure Wiener [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140115,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Wiener [test trials with go cues],0.14526303321694933,"[0.071, 0.222]"
+ses-RT-20140115,without duplicates (rule 13),margin over task structure (iii) Kalman [test trials with go cues],0.7503855096888025,"[0.730, 0.770]"
+ses-RT-20140115,without duplicates (rule 13),beats task structure Kalman [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140115,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Kalman [test trials with go cues],0.08068332092044306,"[0.015, 0.153]"
+ses-RT-20140115,without duplicates (rule 13),margin over task structure (iii) GRU [test trials with go cues],0.8713299656691866,"[0.851, 0.889]"
+ses-RT-20140115,without duplicates (rule 13),beats task structure GRU [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140115,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU [test trials with go cues],0.20162777690082723,"[0.131, 0.274]"
+ses-RT-20140115,without duplicates (rule 13),margin over task structure (iii) Transformer [test trials with go cues],0.8455197291742339,"[0.823, 0.865]"
+ses-RT-20140115,without duplicates (rule 13),beats task structure Transformer [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140115,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer [test trials with go cues],0.1758175404058745,"[0.105, 0.251]"
+ses-RT-20140115,without duplicates (rule 13),margin over task structure (iii) GRU+dropout [test trials with go cues],0.8455830386794858,"[0.819, 0.867]"
+ses-RT-20140115,without duplicates (rule 13),beats task structure GRU+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140115,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU+dropout [test trials with go cues],0.1758808499111264,"[0.108, 0.248]"
+ses-RT-20140115,without duplicates (rule 13),margin over task structure (iii) Transformer+dropout [test trials with go cues],0.8522262336007074,"[0.829, 0.873]"
+ses-RT-20140115,without duplicates (rule 13),beats task structure Transformer+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140115,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer+dropout [test trials with go cues],0.18252404483234796,"[0.114, 0.255]"
+ses-RT-20140115,without duplicates (rule 13),testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+ses-RT-20140115,without duplicates (rule 13),robustness kept fraction Wiener,0.6366674890750385,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140115,without duplicates (rule 13),robustness kept fraction Kalman,0.645834879877286,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140115,without duplicates (rule 13),robustness kept fraction GRU,0.5011648870249279,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140115,without duplicates (rule 13),robustness kept fraction Transformer,0.473217497871022,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140115,without duplicates (rule 13),robustness kept fraction GRU+dropout,0.8894799333545591,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140115,without duplicates (rule 13),robustness kept fraction Transformer+dropout,0.8881490505201793,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140115,without duplicates (rule 13),robustness clean R² GRU - Kalman,0.1262,2·SE 0.0065
+ses-RT-20140115,without duplicates (rule 13),robustness clean R² Transformer - Kalman,0.1006,2·SE 0.0120
+ses-RT-20140115,without duplicates (rule 13),robustness kept fraction GRU - Kalman,-0.1447,2·SE 0.0586
+ses-RT-20140115,without duplicates (rule 13),robustness kept fraction Transformer - Kalman,-0.1726,2·SE 0.0604
+ses-RT-20140115,without duplicates (rule 13),robustness kept fraction GRU+dropout - Kalman,0.2436,2·SE 0.0505
+ses-RT-20140115,without duplicates (rule 13),robustness kept fraction Transformer+dropout - Kalman,0.2423,2·SE 0.0544
+ses-RT-20140115,without duplicates (rule 13),robustness: H1's three parts (descriptive),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+ses-RT-20140115,without duplicates (rule 13),blocked CV fold 1 R²,,"{""GRU"": 0.8826, ""Kalman"": 0.7439, ""Transformer"": 0.8448, ""Wiener"": 0.8076}"
+ses-RT-20140115,without duplicates (rule 13),blocked CV fold 2 R²,,"{""GRU"": 0.8808, ""Kalman"": 0.7498, ""Transformer"": 0.8405, ""Wiener"": 0.8093}"
+ses-RT-20140115,without duplicates (rule 13),blocked CV fold 3 R²,,"{""GRU"": 0.867, ""Kalman"": 0.7417, ""Transformer"": 0.8231, ""Wiener"": 0.7808}"
+ses-RT-20140115,without duplicates (rule 13),blocked CV fold 4 R²,,"{""GRU"": 0.8661, ""Kalman"": 0.7578, ""Transformer"": 0.8261, ""Wiener"": 0.819}"
+ses-RT-20140115,without duplicates (rule 13),blocked CV fold 5 R²,,"{""GRU"": 0.86, ""Kalman"": 0.7387, ""Transformer"": 0.8284, ""Wiener"": 0.8013}"
+ses-RT-20140115,without duplicates (rule 13),ranking: deep > linear in every fold,True,5 folds
+ses-RT-20140116,all units,units,154,
+ses-RT-20140116,all units,selection Wiener,0.7688446640968323,"{""n_lags"": 40.0, ""alpha"": 100000.0}"
+ses-RT-20140116,all units,selection Kalman,0.6617917418479919,"{""lag"": 2.0, ""q_scale"": 0.1, ""r_shrink"": 0.5}"
+ses-RT-20140116,all units,selection GRU,512,"val R² {""128"": 0.85, ""256"": 0.8513, ""512"": 0.8679, ""1024"": 0.8638}"
+ses-RT-20140116,all units,selection Transformer,128,"val R² {""32"": 0.7957, ""64"": 0.7944, ""128"": 0.8341, ""256"": 0.8073}"
+ses-RT-20140116,all units,test trials,26,6 without go-cue times (templates predict 0 there)
+ses-RT-20140116,all units,template offsets,40,oracle offsets 40; training reaches 392
+ses-RT-20140116,all units,test R² Wiener [all test trials],0.8194089321382845,"[0.802, 0.836] (26 trials; seeds [0])"
+ses-RT-20140116,all units,test R² > 10 cm/s Wiener [all test trials],0.8696498394379434,"[0.849, 0.890]"
+ses-RT-20140116,all units,test R² Kalman [all test trials],0.7026444799588917,"[0.674, 0.732] (26 trials; seeds [0])"
+ses-RT-20140116,all units,test R² > 10 cm/s Kalman [all test trials],0.7386474838995636,"[0.703, 0.773]"
+ses-RT-20140116,all units,test R² GRU [all test trials],0.8620616902470231,"[0.840, 0.879] (26 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140116,all units,test R² > 10 cm/s GRU [all test trials],0.9052102256889014,"[0.886, 0.920]"
+ses-RT-20140116,all units,test R² Transformer [all test trials],0.8143216932451629,"[0.789, 0.837] (26 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140116,all units,test R² > 10 cm/s Transformer [all test trials],0.8734003971606332,"[0.848, 0.896]"
+ses-RT-20140116,all units,test R² GRU+dropout [all test trials],0.8408613870888882,"[0.815, 0.861] (26 trials; seeds [1, 2, 3])"
+ses-RT-20140116,all units,test R² > 10 cm/s GRU+dropout [all test trials],0.9006525808699567,"[0.882, 0.917]"
+ses-RT-20140116,all units,test R² Transformer+dropout [all test trials],0.8091420289735026,"[0.783, 0.832] (26 trials; seeds [1, 2, 3])"
+ses-RT-20140116,all units,test R² > 10 cm/s Transformer+dropout [all test trials],0.871911135782702,"[0.851, 0.891]"
+ses-RT-20140116,all units,test R² Speed-profile template (iii) [all test trials],-9.72757146803227e-05,"[-0.011, 0.006] (26 trials; seeds [0])"
+ses-RT-20140116,all units,test R² > 10 cm/s Speed-profile template (iii) [all test trials],0.001507415303304671,"[-0.020, 0.008]"
+ses-RT-20140116,all units,test R² Oracle-target template (i; uses the reach endpoint) [all test trials],0.5089809064365549,"[0.371, 0.651] (26 trials; seeds [0])"
+ses-RT-20140116,all units,test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [all test trials],0.6080884644137161,"[0.441, 0.770]"
+ses-RT-20140116,all units,test R² Zero (iv) [all test trials],-0.0002468338460699382,"[-0.008, -0.000] (26 trials; seeds [0])"
+ses-RT-20140116,all units,test R² > 10 cm/s Zero (iv) [all test trials],-0.0012503077177472566,"[-0.023, -0.000]"
+ses-RT-20140116,all units,margin over task structure (iii) Wiener [all test trials],0.8195062078529648,"[0.802, 0.838]"
+ses-RT-20140116,all units,beats task structure Wiener [all test trials],True,paired 95% CI above 0
+ses-RT-20140116,all units,oracle margin (i; uses the reach endpoint) Wiener [all test trials],0.31042802570172956,"[0.172, 0.439]"
+ses-RT-20140116,all units,margin over task structure (iii) Kalman [all test trials],0.702741755673572,"[0.675, 0.734]"
+ses-RT-20140116,all units,beats task structure Kalman [all test trials],True,paired 95% CI above 0
+ses-RT-20140116,all units,oracle margin (i; uses the reach endpoint) Kalman [all test trials],0.19366357352233676,"[0.048, 0.328]"
+ses-RT-20140116,all units,margin over task structure (iii) GRU [all test trials],0.8621589659617034,"[0.842, 0.883]"
+ses-RT-20140116,all units,beats task structure GRU [all test trials],True,paired 95% CI above 0
+ses-RT-20140116,all units,oracle margin (i; uses the reach endpoint) GRU [all test trials],0.35308078381046815,"[0.215, 0.482]"
+ses-RT-20140116,all units,margin over task structure (iii) Transformer [all test trials],0.8144189689598432,"[0.790, 0.840]"
+ses-RT-20140116,all units,beats task structure Transformer [all test trials],True,paired 95% CI above 0
+ses-RT-20140116,all units,oracle margin (i; uses the reach endpoint) Transformer [all test trials],0.305340786808608,"[0.171, 0.430]"
+ses-RT-20140116,all units,margin over task structure (iii) GRU+dropout [all test trials],0.8409586628035686,"[0.817, 0.864]"
+ses-RT-20140116,all units,beats task structure GRU+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140116,all units,oracle margin (i; uses the reach endpoint) GRU+dropout [all test trials],0.33188048065233333,"[0.194, 0.460]"
+ses-RT-20140116,all units,margin over task structure (iii) Transformer+dropout [all test trials],0.809239304688183,"[0.784, 0.836]"
+ses-RT-20140116,all units,beats task structure Transformer+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140116,all units,oracle margin (i; uses the reach endpoint) Transformer+dropout [all test trials],0.3001611225369477,"[0.166, 0.426]"
+ses-RT-20140116,all units,test R² Wiener [test trials with go cues],0.8316729691680818,"[0.813, 0.848] (20 trials; seeds [0])"
+ses-RT-20140116,all units,test R² > 10 cm/s Wiener [test trials with go cues],0.8840480956361666,"[0.863, 0.904]"
+ses-RT-20140116,all units,test R² Kalman [test trials with go cues],0.7090645097481004,"[0.670, 0.747] (20 trials; seeds [0])"
+ses-RT-20140116,all units,test R² > 10 cm/s Kalman [test trials with go cues],0.743989427809582,"[0.700, 0.788]"
+ses-RT-20140116,all units,test R² GRU [test trials with go cues],0.8758724256288902,"[0.858, 0.890] (20 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140116,all units,test R² > 10 cm/s GRU [test trials with go cues],0.9172913268428822,"[0.902, 0.929]"
+ses-RT-20140116,all units,test R² Transformer [test trials with go cues],0.833366467676434,"[0.811, 0.849] (20 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140116,all units,test R² > 10 cm/s Transformer [test trials with go cues],0.8935018799072975,"[0.876, 0.906]"
+ses-RT-20140116,all units,test R² GRU+dropout [test trials with go cues],0.8569432310629644,"[0.832, 0.875] (20 trials; seeds [1, 2, 3])"
+ses-RT-20140116,all units,test R² > 10 cm/s GRU+dropout [test trials with go cues],0.9147077738904051,"[0.897, 0.927]"
+ses-RT-20140116,all units,test R² Transformer+dropout [test trials with go cues],0.8305979871702945,"[0.805, 0.849] (20 trials; seeds [1, 2, 3])"
+ses-RT-20140116,all units,test R² > 10 cm/s Transformer+dropout [test trials with go cues],0.8898163279942932,"[0.870, 0.904]"
+ses-RT-20140116,all units,test R² Speed-profile template (iii) [test trials with go cues],-0.0007262037152666045,"[-0.015, 0.006] (20 trials; seeds [0])"
+ses-RT-20140116,all units,test R² > 10 cm/s Speed-profile template (iii) [test trials with go cues],-0.002118810217808742,"[-0.041, 0.008]"
+ses-RT-20140116,all units,test R² Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.6838389036704743,"[0.603, 0.766] (20 trials; seeds [0])"
+ses-RT-20140116,all units,test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.817745762940262,"[0.766, 0.867]"
+ses-RT-20140116,all units,test R² Zero (iv) [test trials with go cues],-0.0009310095133582275,"[-0.013, -0.000] (20 trials; seeds [0])"
+ses-RT-20140116,all units,test R² > 10 cm/s Zero (iv) [test trials with go cues],-0.005707059371141687,"[-0.046, -0.000]"
+ses-RT-20140116,all units,margin over task structure (iii) Wiener [test trials with go cues],0.8323991728833484,"[0.814, 0.853]"
+ses-RT-20140116,all units,beats task structure Wiener [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140116,all units,oracle margin (i; uses the reach endpoint) Wiener [test trials with go cues],0.14783406549760747,"[0.063, 0.231]"
+ses-RT-20140116,all units,margin over task structure (iii) Kalman [test trials with go cues],0.709790713463367,"[0.672, 0.750]"
+ses-RT-20140116,all units,beats task structure Kalman [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140116,all units,oracle margin (i; uses the reach endpoint) Kalman [test trials with go cues],0.02522560607762614,"[-0.066, 0.118]"
+ses-RT-20140116,all units,margin over task structure (iii) GRU [test trials with go cues],0.8765986293441568,"[0.858, 0.897]"
+ses-RT-20140116,all units,beats task structure GRU [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140116,all units,oracle margin (i; uses the reach endpoint) GRU [test trials with go cues],0.19203352195841594,"[0.107, 0.277]"
+ses-RT-20140116,all units,margin over task structure (iii) Transformer [test trials with go cues],0.8340926713917005,"[0.813, 0.855]"
+ses-RT-20140116,all units,beats task structure Transformer [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140116,all units,oracle margin (i; uses the reach endpoint) Transformer [test trials with go cues],0.14952756400595968,"[0.058, 0.238]"
+ses-RT-20140116,all units,margin over task structure (iii) GRU+dropout [test trials with go cues],0.857669434778231,"[0.834, 0.881]"
+ses-RT-20140116,all units,beats task structure GRU+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140116,all units,oracle margin (i; uses the reach endpoint) GRU+dropout [test trials with go cues],0.17310432739249015,"[0.083, 0.261]"
+ses-RT-20140116,all units,margin over task structure (iii) Transformer+dropout [test trials with go cues],0.8313241908855611,"[0.806, 0.856]"
+ses-RT-20140116,all units,beats task structure Transformer+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140116,all units,oracle margin (i; uses the reach endpoint) Transformer+dropout [test trials with go cues],0.14675908349982025,"[0.057, 0.232]"
+ses-RT-20140116,all units,testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+ses-RT-20140116,all units,robustness kept fraction Wiener,0.5012747795091681,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140116,all units,robustness kept fraction Kalman,0.498988477246517,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140116,all units,robustness kept fraction GRU,0.3537172264724495,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140116,all units,robustness kept fraction Transformer,0.2812979125567376,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140116,all units,robustness kept fraction GRU+dropout,0.9046635578669422,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140116,all units,robustness kept fraction Transformer+dropout,0.8422933135927888,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140116,all units,robustness clean R² GRU - Kalman,0.1588,2·SE 0.0031
+ses-RT-20140116,all units,robustness clean R² Transformer - Kalman,0.1086,2·SE 0.0038
+ses-RT-20140116,all units,robustness kept fraction GRU - Kalman,-0.1453,2·SE 0.0622
+ses-RT-20140116,all units,robustness kept fraction Transformer - Kalman,-0.2177,2·SE 0.0742
+ses-RT-20140116,all units,robustness kept fraction GRU+dropout - Kalman,0.4057,2·SE 0.0810
+ses-RT-20140116,all units,robustness kept fraction Transformer+dropout - Kalman,0.3433,2·SE 0.0998
+ses-RT-20140116,all units,robustness: H1's three parts (descriptive),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+ses-RT-20140116,all units,blocked CV fold 1 R²,,"{""GRU"": 0.7449, ""Kalman"": 0.625, ""Transformer"": 0.6859, ""Wiener"": 0.6605}"
+ses-RT-20140116,all units,blocked CV fold 2 R²,,"{""GRU"": 0.8617, ""Kalman"": 0.7279, ""Transformer"": 0.8087, ""Wiener"": 0.7848}"
+ses-RT-20140116,all units,blocked CV fold 3 R²,,"{""GRU"": 0.8604, ""Kalman"": 0.7113, ""Transformer"": 0.8098, ""Wiener"": 0.7967}"
+ses-RT-20140116,all units,blocked CV fold 4 R²,,"{""GRU"": 0.8629, ""Kalman"": 0.6957, ""Transformer"": 0.8072, ""Wiener"": 0.8038}"
+ses-RT-20140116,all units,blocked CV fold 5 R²,,"{""GRU"": 0.8482, ""Kalman"": 0.6659, ""Transformer"": 0.7952, ""Wiener"": 0.7827}"
+ses-RT-20140116,all units,ranking: deep > linear in every fold,True,5 folds
+ses-RT-20140116,without duplicates (rule 13),units,152,"dropped for rule 13: [113, 116]"
+ses-RT-20140116,without duplicates (rule 13),test trials,26,6 without go-cue times (templates predict 0 there)
+ses-RT-20140116,without duplicates (rule 13),template offsets,40,oracle offsets 40; training reaches 392
+ses-RT-20140116,without duplicates (rule 13),test R² Wiener [all test trials],0.8192903174875708,"[0.802, 0.835] (26 trials; seeds [0])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Wiener [all test trials],0.8695987996613928,"[0.849, 0.890]"
+ses-RT-20140116,without duplicates (rule 13),test R² Kalman [all test trials],0.7029148798073279,"[0.674, 0.732] (26 trials; seeds [0])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Kalman [all test trials],0.7383688154027108,"[0.704, 0.773]"
+ses-RT-20140116,without duplicates (rule 13),test R² GRU [all test trials],0.8628351706603835,"[0.842, 0.879] (26 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s GRU [all test trials],0.9074038449424664,"[0.890, 0.921]"
+ses-RT-20140116,without duplicates (rule 13),test R² Transformer [all test trials],0.8112174323907275,"[0.788, 0.831] (26 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Transformer [all test trials],0.8705094019568109,"[0.848, 0.890]"
+ses-RT-20140116,without duplicates (rule 13),test R² GRU+dropout [all test trials],0.8399798725214445,"[0.813, 0.861] (26 trials; seeds [1, 2, 3])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s GRU+dropout [all test trials],0.8961633634647846,"[0.877, 0.913]"
+ses-RT-20140116,without duplicates (rule 13),test R² Transformer+dropout [all test trials],0.8000550276905484,"[0.768, 0.826] (26 trials; seeds [1, 2, 3])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Transformer+dropout [all test trials],0.8749086779238197,"[0.851, 0.895]"
+ses-RT-20140116,without duplicates (rule 13),test R² Speed-profile template (iii) [all test trials],-9.72757146803227e-05,"[-0.011, 0.006] (26 trials; seeds [0])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Speed-profile template (iii) [all test trials],0.001507415303304671,"[-0.020, 0.008]"
+ses-RT-20140116,without duplicates (rule 13),test R² Oracle-target template (i; uses the reach endpoint) [all test trials],0.5089809064365549,"[0.371, 0.651] (26 trials; seeds [0])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [all test trials],0.6080884644137161,"[0.441, 0.770]"
+ses-RT-20140116,without duplicates (rule 13),test R² Zero (iv) [all test trials],-0.0002468338460699382,"[-0.008, -0.000] (26 trials; seeds [0])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Zero (iv) [all test trials],-0.0012503077177472566,"[-0.023, -0.000]"
+ses-RT-20140116,without duplicates (rule 13),margin over task structure (iii) Wiener [all test trials],0.8193875932022511,"[0.802, 0.838]"
+ses-RT-20140116,without duplicates (rule 13),beats task structure Wiener [all test trials],True,paired 95% CI above 0
+ses-RT-20140116,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Wiener [all test trials],0.31030941105101584,"[0.171, 0.439]"
+ses-RT-20140116,without duplicates (rule 13),margin over task structure (iii) Kalman [all test trials],0.7030121555220082,"[0.675, 0.734]"
+ses-RT-20140116,without duplicates (rule 13),beats task structure Kalman [all test trials],True,paired 95% CI above 0
+ses-RT-20140116,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Kalman [all test trials],0.193933973370773,"[0.048, 0.329]"
+ses-RT-20140116,without duplicates (rule 13),margin over task structure (iii) GRU [all test trials],0.8629324463750638,"[0.843, 0.883]"
+ses-RT-20140116,without duplicates (rule 13),beats task structure GRU [all test trials],True,paired 95% CI above 0
+ses-RT-20140116,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU [all test trials],0.3538542642238286,"[0.215, 0.486]"
+ses-RT-20140116,without duplicates (rule 13),margin over task structure (iii) Transformer [all test trials],0.8113147081054078,"[0.790, 0.834]"
+ses-RT-20140116,without duplicates (rule 13),beats task structure Transformer [all test trials],True,paired 95% CI above 0
+ses-RT-20140116,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer [all test trials],0.3022365259541726,"[0.165, 0.432]"
+ses-RT-20140116,without duplicates (rule 13),margin over task structure (iii) GRU+dropout [all test trials],0.8400771482361248,"[0.815, 0.865]"
+ses-RT-20140116,without duplicates (rule 13),beats task structure GRU+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140116,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU+dropout [all test trials],0.33099896608488955,"[0.194, 0.458]"
+ses-RT-20140116,without duplicates (rule 13),margin over task structure (iii) Transformer+dropout [all test trials],0.8001523034052287,"[0.769, 0.829]"
+ses-RT-20140116,without duplicates (rule 13),beats task structure Transformer+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140116,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer+dropout [all test trials],0.29107412125399346,"[0.157, 0.414]"
+ses-RT-20140116,without duplicates (rule 13),test R² Wiener [test trials with go cues],0.8310703191672673,"[0.813, 0.847] (20 trials; seeds [0])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Wiener [test trials with go cues],0.8832445711656407,"[0.861, 0.903]"
+ses-RT-20140116,without duplicates (rule 13),test R² Kalman [test trials with go cues],0.7092070584333486,"[0.670, 0.747] (20 trials; seeds [0])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Kalman [test trials with go cues],0.7433353203165746,"[0.699, 0.787]"
+ses-RT-20140116,without duplicates (rule 13),test R² GRU [test trials with go cues],0.8744255326908303,"[0.857, 0.888] (20 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s GRU [test trials with go cues],0.917271021166966,"[0.902, 0.929]"
+ses-RT-20140116,without duplicates (rule 13),test R² Transformer [test trials with go cues],0.8241982259243921,"[0.800, 0.842] (20 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Transformer [test trials with go cues],0.8839495964103916,"[0.864, 0.899]"
+ses-RT-20140116,without duplicates (rule 13),test R² GRU+dropout [test trials with go cues],0.857651248220863,"[0.833, 0.876] (20 trials; seeds [1, 2, 3])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s GRU+dropout [test trials with go cues],0.90955702960572,"[0.891, 0.922]"
+ses-RT-20140116,without duplicates (rule 13),test R² Transformer+dropout [test trials with go cues],0.8253328445249263,"[0.800, 0.844] (20 trials; seeds [1, 2, 3])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Transformer+dropout [test trials with go cues],0.8937637590896989,"[0.874, 0.908]"
+ses-RT-20140116,without duplicates (rule 13),test R² Speed-profile template (iii) [test trials with go cues],-0.0007262037152666045,"[-0.015, 0.006] (20 trials; seeds [0])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Speed-profile template (iii) [test trials with go cues],-0.002118810217808742,"[-0.041, 0.008]"
+ses-RT-20140116,without duplicates (rule 13),test R² Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.6838389036704743,"[0.603, 0.766] (20 trials; seeds [0])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.817745762940262,"[0.766, 0.867]"
+ses-RT-20140116,without duplicates (rule 13),test R² Zero (iv) [test trials with go cues],-0.0009310095133582275,"[-0.013, -0.000] (20 trials; seeds [0])"
+ses-RT-20140116,without duplicates (rule 13),test R² > 10 cm/s Zero (iv) [test trials with go cues],-0.005707059371141687,"[-0.046, -0.000]"
+ses-RT-20140116,without duplicates (rule 13),margin over task structure (iii) Wiener [test trials with go cues],0.8317965228825339,"[0.813, 0.853]"
+ses-RT-20140116,without duplicates (rule 13),beats task structure Wiener [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140116,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Wiener [test trials with go cues],0.14723141549679297,"[0.063, 0.231]"
+ses-RT-20140116,without duplicates (rule 13),margin over task structure (iii) Kalman [test trials with go cues],0.7099332621486152,"[0.672, 0.750]"
+ses-RT-20140116,without duplicates (rule 13),beats task structure Kalman [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140116,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Kalman [test trials with go cues],0.02536815476287435,"[-0.065, 0.117]"
+ses-RT-20140116,without duplicates (rule 13),margin over task structure (iii) GRU [test trials with go cues],0.875151736406097,"[0.857, 0.895]"
+ses-RT-20140116,without duplicates (rule 13),beats task structure GRU [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140116,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU [test trials with go cues],0.19058662902035606,"[0.105, 0.276]"
+ses-RT-20140116,without duplicates (rule 13),margin over task structure (iii) Transformer [test trials with go cues],0.8249244296396587,"[0.803, 0.847]"
+ses-RT-20140116,without duplicates (rule 13),beats task structure Transformer [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140116,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer [test trials with go cues],0.14035932225391778,"[0.051, 0.228]"
+ses-RT-20140116,without duplicates (rule 13),margin over task structure (iii) GRU+dropout [test trials with go cues],0.8583774519361296,"[0.835, 0.882]"
+ses-RT-20140116,without duplicates (rule 13),beats task structure GRU+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140116,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU+dropout [test trials with go cues],0.17381234455038874,"[0.084, 0.260]"
+ses-RT-20140116,without duplicates (rule 13),margin over task structure (iii) Transformer+dropout [test trials with go cues],0.8260590482401928,"[0.801, 0.850]"
+ses-RT-20140116,without duplicates (rule 13),beats task structure Transformer+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140116,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer+dropout [test trials with go cues],0.141493940854452,"[0.047, 0.230]"
+ses-RT-20140116,without duplicates (rule 13),testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+ses-RT-20140116,without duplicates (rule 13),robustness kept fraction Wiener,0.4990903289302143,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140116,without duplicates (rule 13),robustness kept fraction Kalman,0.4656471138514305,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140116,without duplicates (rule 13),robustness kept fraction GRU,0.3082125021287842,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140116,without duplicates (rule 13),robustness kept fraction Transformer,0.2418577888550669,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140116,without duplicates (rule 13),robustness kept fraction GRU+dropout,0.8888871057374246,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140116,without duplicates (rule 13),robustness kept fraction Transformer+dropout,0.8458824928191637,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140116,without duplicates (rule 13),robustness clean R² GRU - Kalman,0.1586,2·SE 0.0057
+ses-RT-20140116,without duplicates (rule 13),robustness clean R² Transformer - Kalman,0.1072,2·SE 0.0094
+ses-RT-20140116,without duplicates (rule 13),robustness kept fraction GRU - Kalman,-0.1574,2·SE 0.0597
+ses-RT-20140116,without duplicates (rule 13),robustness kept fraction Transformer - Kalman,-0.2238,2·SE 0.0371
+ses-RT-20140116,without duplicates (rule 13),robustness kept fraction GRU+dropout - Kalman,0.4232,2·SE 0.0931
+ses-RT-20140116,without duplicates (rule 13),robustness kept fraction Transformer+dropout - Kalman,0.3802,2·SE 0.0901
+ses-RT-20140116,without duplicates (rule 13),robustness: H1's three parts (descriptive),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+ses-RT-20140116,without duplicates (rule 13),blocked CV fold 1 R²,,"{""GRU"": 0.7463, ""Kalman"": 0.6268, ""Transformer"": 0.6871, ""Wiener"": 0.6619}"
+ses-RT-20140116,without duplicates (rule 13),blocked CV fold 2 R²,,"{""GRU"": 0.8612, ""Kalman"": 0.7288, ""Transformer"": 0.8148, ""Wiener"": 0.7859}"
+ses-RT-20140116,without duplicates (rule 13),blocked CV fold 3 R²,,"{""GRU"": 0.8618, ""Kalman"": 0.7114, ""Transformer"": 0.8114, ""Wiener"": 0.7965}"
+ses-RT-20140116,without duplicates (rule 13),blocked CV fold 4 R²,,"{""GRU"": 0.8624, ""Kalman"": 0.6961, ""Transformer"": 0.8103, ""Wiener"": 0.8047}"
+ses-RT-20140116,without duplicates (rule 13),blocked CV fold 5 R²,,"{""GRU"": 0.8483, ""Kalman"": 0.6671, ""Transformer"": 0.8016, ""Wiener"": 0.7835}"
+ses-RT-20140116,without duplicates (rule 13),ranking: deep > linear in every fold,True,5 folds
+ses-RT-20140214,all units,units,113,
+ses-RT-20140214,all units,selection Wiener,0.7225533127784729,"{""n_lags"": 30.0, ""alpha"": 10000.0}"
+ses-RT-20140214,all units,selection Kalman,0.5618317127227783,"{""lag"": 4.0, ""q_scale"": 1.0, ""r_shrink"": 0.0}"
+ses-RT-20140214,all units,selection GRU,256,"val R² {""128"": 0.8017, ""256"": 0.8196, ""512"": 0.8159}"
+ses-RT-20140214,all units,selection Transformer,128,"val R² {""32"": 0.7304, ""64"": 0.7413, ""128"": 0.7774, ""256"": 0.7479}"
+ses-RT-20140214,all units,test trials,26,5 without go-cue times (templates predict 0 there)
+ses-RT-20140214,all units,template offsets,43,oracle offsets 43; training reaches 461
+ses-RT-20140214,all units,test R² Wiener [all test trials],0.7183081530940896,"[0.674, 0.752] (26 trials; seeds [0])"
+ses-RT-20140214,all units,test R² > 10 cm/s Wiener [all test trials],0.8178732978875383,"[0.784, 0.842]"
+ses-RT-20140214,all units,test R² Kalman [all test trials],0.5230045956624718,"[0.442, 0.582] (26 trials; seeds [0])"
+ses-RT-20140214,all units,test R² > 10 cm/s Kalman [all test trials],0.7512424544090515,"[0.705, 0.782]"
+ses-RT-20140214,all units,test R² GRU [all test trials],0.8190458836212059,"[0.793, 0.840] (26 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140214,all units,test R² > 10 cm/s GRU [all test trials],0.8724468348070544,"[0.847, 0.892]"
+ses-RT-20140214,all units,test R² Transformer [all test trials],0.7745968303891898,"[0.753, 0.793] (26 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140214,all units,test R² > 10 cm/s Transformer [all test trials],0.838350168924204,"[0.813, 0.858]"
+ses-RT-20140214,all units,test R² GRU+dropout [all test trials],0.7799900459608929,"[0.754, 0.802] (26 trials; seeds [1, 2, 3])"
+ses-RT-20140214,all units,test R² > 10 cm/s GRU+dropout [all test trials],0.8480774572294422,"[0.819, 0.871]"
+ses-RT-20140214,all units,test R² Transformer+dropout [all test trials],0.7486466851625014,"[0.723, 0.771] (26 trials; seeds [1, 2, 3])"
+ses-RT-20140214,all units,test R² > 10 cm/s Transformer+dropout [all test trials],0.8142427320643648,"[0.787, 0.839]"
+ses-RT-20140214,all units,test R² Speed-profile template (iii) [all test trials],-0.002317760575248129,"[-0.009, 0.002] (26 trials; seeds [0])"
+ses-RT-20140214,all units,test R² > 10 cm/s Speed-profile template (iii) [all test trials],-0.016217163298217985,"[-0.050, -0.003]"
+ses-RT-20140214,all units,test R² Oracle-target template (i; uses the reach endpoint) [all test trials],0.46896062781716646,"[0.344, 0.592] (26 trials; seeds [0])"
+ses-RT-20140214,all units,test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [all test trials],0.5873388327121318,"[0.423, 0.735]"
+ses-RT-20140214,all units,test R² Zero (iv) [all test trials],-0.00019776658467696162,"[-0.005, -0.000] (26 trials; seeds [0])"
+ses-RT-20140214,all units,test R² > 10 cm/s Zero (iv) [all test trials],-0.011069957097677108,"[-0.042, -0.002]"
+ses-RT-20140214,all units,margin over task structure (iii) Wiener [all test trials],0.7206259136693377,"[0.678, 0.756]"
+ses-RT-20140214,all units,beats task structure Wiener [all test trials],True,paired 95% CI above 0
+ses-RT-20140214,all units,oracle margin (i; uses the reach endpoint) Wiener [all test trials],0.2493475252769231,"[0.139, 0.365]"
+ses-RT-20140214,all units,margin over task structure (iii) Kalman [all test trials],0.52532235623772,"[0.444, 0.586]"
+ses-RT-20140214,all units,beats task structure Kalman [all test trials],True,paired 95% CI above 0
+ses-RT-20140214,all units,oracle margin (i; uses the reach endpoint) Kalman [all test trials],0.05404396784530535,"[-0.080, 0.179]"
+ses-RT-20140214,all units,margin over task structure (iii) GRU [all test trials],0.821363644196454,"[0.797, 0.845]"
+ses-RT-20140214,all units,beats task structure GRU [all test trials],True,paired 95% CI above 0
+ses-RT-20140214,all units,oracle margin (i; uses the reach endpoint) GRU [all test trials],0.35008525580403943,"[0.232, 0.473]"
+ses-RT-20140214,all units,margin over task structure (iii) Transformer [all test trials],0.7769145909644379,"[0.755, 0.798]"
+ses-RT-20140214,all units,beats task structure Transformer [all test trials],True,paired 95% CI above 0
+ses-RT-20140214,all units,oracle margin (i; uses the reach endpoint) Transformer [all test trials],0.30563620257202334,"[0.179, 0.433]"
+ses-RT-20140214,all units,margin over task structure (iii) GRU+dropout [all test trials],0.7823078065361411,"[0.758, 0.805]"
+ses-RT-20140214,all units,beats task structure GRU+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140214,all units,oracle margin (i; uses the reach endpoint) GRU+dropout [all test trials],0.3110294181437265,"[0.189, 0.437]"
+ses-RT-20140214,all units,margin over task structure (iii) Transformer+dropout [all test trials],0.7509644457377496,"[0.726, 0.775]"
+ses-RT-20140214,all units,beats task structure Transformer+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140214,all units,oracle margin (i; uses the reach endpoint) Transformer+dropout [all test trials],0.27968605734533497,"[0.147, 0.418]"
+ses-RT-20140214,all units,test R² Wiener [test trials with go cues],0.7280843186516119,"[0.680, 0.767] (21 trials; seeds [0])"
+ses-RT-20140214,all units,test R² > 10 cm/s Wiener [test trials with go cues],0.8368859918898891,"[0.813, 0.855]"
+ses-RT-20140214,all units,test R² Kalman [test trials with go cues],0.5196314316797119,"[0.424, 0.588] (21 trials; seeds [0])"
+ses-RT-20140214,all units,test R² > 10 cm/s Kalman [test trials with go cues],0.7684591241797356,"[0.725, 0.800]"
+ses-RT-20140214,all units,test R² GRU [test trials with go cues],0.8199742508348924,"[0.788, 0.848] (21 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140214,all units,test R² > 10 cm/s GRU [test trials with go cues],0.8785883961779577,"[0.849, 0.901]"
+ses-RT-20140214,all units,test R² Transformer [test trials with go cues],0.773468806867094,"[0.748, 0.793] (21 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140214,all units,test R² > 10 cm/s Transformer [test trials with go cues],0.8420982223815944,"[0.817, 0.862]"
+ses-RT-20140214,all units,test R² GRU+dropout [test trials with go cues],0.7728442274069459,"[0.740, 0.801] (21 trials; seeds [1, 2, 3])"
+ses-RT-20140214,all units,test R² > 10 cm/s GRU+dropout [test trials with go cues],0.8432600780578202,"[0.807, 0.872]"
+ses-RT-20140214,all units,test R² Transformer+dropout [test trials with go cues],0.7349301170313175,"[0.708, 0.758] (21 trials; seeds [1, 2, 3])"
+ses-RT-20140214,all units,test R² > 10 cm/s Transformer+dropout [test trials with go cues],0.8042565584719541,"[0.773, 0.833]"
+ses-RT-20140214,all units,test R² Speed-profile template (iii) [test trials with go cues],-0.002907306259554765,"[-0.012, 0.002] (21 trials; seeds [0])"
+ses-RT-20140214,all units,test R² > 10 cm/s Speed-profile template (iii) [test trials with go cues],-0.01599715723864592,"[-0.051, -0.001]"
+ses-RT-20140214,all units,test R² Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.6096477619076783,"[0.514, 0.695] (21 trials; seeds [0])"
+ses-RT-20140214,all units,test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.7821680258161812,"[0.715, 0.843]"
+ses-RT-20140214,all units,test R² Zero (iv) [test trials with go cues],-0.00013467825629476238,"[-0.007, -0.000] (21 trials; seeds [0])"
+ses-RT-20140214,all units,test R² > 10 cm/s Zero (iv) [test trials with go cues],-0.009180907841358277,"[-0.039, -0.001]"
+ses-RT-20140214,all units,margin over task structure (iii) Wiener [test trials with go cues],0.7309916249111668,"[0.684, 0.771]"
+ses-RT-20140214,all units,beats task structure Wiener [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140214,all units,oracle margin (i; uses the reach endpoint) Wiener [test trials with go cues],0.11843655674393361,"[0.046, 0.193]"
+ses-RT-20140214,all units,margin over task structure (iii) Kalman [test trials with go cues],0.5225387379392668,"[0.428, 0.595]"
+ses-RT-20140214,all units,beats task structure Kalman [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140214,all units,oracle margin (i; uses the reach endpoint) Kalman [test trials with go cues],-0.0900163302279664,"[-0.179, -0.006]"
+ses-RT-20140214,all units,margin over task structure (iii) GRU [test trials with go cues],0.8228815570944472,"[0.792, 0.852]"
+ses-RT-20140214,all units,beats task structure GRU [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140214,all units,oracle margin (i; uses the reach endpoint) GRU [test trials with go cues],0.21032648892721406,"[0.129, 0.299]"
+ses-RT-20140214,all units,margin over task structure (iii) Transformer [test trials with go cues],0.7763761131266487,"[0.751, 0.799]"
+ses-RT-20140214,all units,beats task structure Transformer [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140214,all units,oracle margin (i; uses the reach endpoint) Transformer [test trials with go cues],0.16382104495941563,"[0.074, 0.262]"
+ses-RT-20140214,all units,margin over task structure (iii) GRU+dropout [test trials with go cues],0.7757515336665006,"[0.745, 0.805]"
+ses-RT-20140214,all units,beats task structure GRU+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140214,all units,oracle margin (i; uses the reach endpoint) GRU+dropout [test trials with go cues],0.16319646549926758,"[0.087, 0.247]"
+ses-RT-20140214,all units,margin over task structure (iii) Transformer+dropout [test trials with go cues],0.7378374232908722,"[0.713, 0.764]"
+ses-RT-20140214,all units,beats task structure Transformer+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140214,all units,oracle margin (i; uses the reach endpoint) Transformer+dropout [test trials with go cues],0.12528235512363917,"[0.037, 0.220]"
+ses-RT-20140214,all units,testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+ses-RT-20140214,all units,robustness kept fraction Wiener,0.5600038842559762,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140214,all units,robustness kept fraction Kalman,0.44342521477980446,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140214,all units,robustness kept fraction GRU,0.4910151718514086,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140214,all units,robustness kept fraction Transformer,0.4507791404169252,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140214,all units,robustness kept fraction GRU+dropout,0.8018125017636183,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140214,all units,robustness kept fraction Transformer+dropout,0.7665260526445867,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140214,all units,robustness clean R² GRU - Kalman,0.2972,2·SE 0.0074
+ses-RT-20140214,all units,robustness clean R² Transformer - Kalman,0.2479,2·SE 0.0109
+ses-RT-20140214,all units,robustness kept fraction GRU - Kalman,0.0476,2·SE 0.1210
+ses-RT-20140214,all units,robustness kept fraction Transformer - Kalman,0.0074,2·SE 0.1434
+ses-RT-20140214,all units,robustness kept fraction GRU+dropout - Kalman,0.3584,2·SE 0.1722
+ses-RT-20140214,all units,robustness kept fraction Transformer+dropout - Kalman,0.3231,2·SE 0.1775
+ses-RT-20140214,all units,robustness: H1's three parts (descriptive),False,"{""accuracy"": true, ""plain_more_fragile"": false, ""dropout_not_more_fragile"": true}"
+ses-RT-20140214,all units,blocked CV fold 1 R²,,"{""GRU"": 0.7767, ""Kalman"": 0.4641, ""Transformer"": 0.7177, ""Wiener"": 0.6376}"
+ses-RT-20140214,all units,blocked CV fold 2 R²,,"{""GRU"": 0.8287, ""Kalman"": 0.6363, ""Transformer"": 0.771, ""Wiener"": 0.739}"
+ses-RT-20140214,all units,blocked CV fold 3 R²,,"{""GRU"": 0.4998, ""Kalman"": 0.3404, ""Transformer"": 0.4825, ""Wiener"": 0.4459}"
+ses-RT-20140214,all units,blocked CV fold 4 R²,,"{""GRU"": 0.7923, ""Kalman"": 0.4797, ""Transformer"": 0.7332, ""Wiener"": 0.6591}"
+ses-RT-20140214,all units,blocked CV fold 5 R²,,"{""GRU"": 0.8033, ""Kalman"": 0.54, ""Transformer"": 0.758, ""Wiener"": 0.7136}"
+ses-RT-20140214,all units,ranking: deep > linear in every fold,True,5 folds
+ses-RT-20140214,without duplicates (rule 13),units,113,
+ses-RT-20140214,without duplicates (rule 13),test trials,26,5 without go-cue times (templates predict 0 there)
+ses-RT-20140214,without duplicates (rule 13),template offsets,43,oracle offsets 43; training reaches 461
+ses-RT-20140214,without duplicates (rule 13),test R² Wiener [all test trials],0.7183081530940896,"[0.674, 0.752] (26 trials; seeds [0])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Wiener [all test trials],0.8178732978875383,"[0.784, 0.842]"
+ses-RT-20140214,without duplicates (rule 13),test R² Kalman [all test trials],0.5230045956624718,"[0.442, 0.582] (26 trials; seeds [0])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Kalman [all test trials],0.7512424544090515,"[0.705, 0.782]"
+ses-RT-20140214,without duplicates (rule 13),test R² GRU [all test trials],0.8190458836212059,"[0.793, 0.840] (26 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s GRU [all test trials],0.8724468348070544,"[0.847, 0.892]"
+ses-RT-20140214,without duplicates (rule 13),test R² Transformer [all test trials],0.7745968303891898,"[0.753, 0.793] (26 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Transformer [all test trials],0.838350168924204,"[0.813, 0.858]"
+ses-RT-20140214,without duplicates (rule 13),test R² GRU+dropout [all test trials],0.7799900459608929,"[0.754, 0.802] (26 trials; seeds [1, 2, 3])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s GRU+dropout [all test trials],0.8480774572294422,"[0.819, 0.871]"
+ses-RT-20140214,without duplicates (rule 13),test R² Transformer+dropout [all test trials],0.7486466851625014,"[0.723, 0.771] (26 trials; seeds [1, 2, 3])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Transformer+dropout [all test trials],0.8142427320643648,"[0.787, 0.839]"
+ses-RT-20140214,without duplicates (rule 13),test R² Speed-profile template (iii) [all test trials],-0.002317760575248129,"[-0.009, 0.002] (26 trials; seeds [0])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Speed-profile template (iii) [all test trials],-0.016217163298217985,"[-0.050, -0.003]"
+ses-RT-20140214,without duplicates (rule 13),test R² Oracle-target template (i; uses the reach endpoint) [all test trials],0.46896062781716646,"[0.344, 0.592] (26 trials; seeds [0])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [all test trials],0.5873388327121318,"[0.423, 0.735]"
+ses-RT-20140214,without duplicates (rule 13),test R² Zero (iv) [all test trials],-0.00019776658467696162,"[-0.005, -0.000] (26 trials; seeds [0])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Zero (iv) [all test trials],-0.011069957097677108,"[-0.042, -0.002]"
+ses-RT-20140214,without duplicates (rule 13),margin over task structure (iii) Wiener [all test trials],0.7206259136693377,"[0.678, 0.756]"
+ses-RT-20140214,without duplicates (rule 13),beats task structure Wiener [all test trials],True,paired 95% CI above 0
+ses-RT-20140214,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Wiener [all test trials],0.2493475252769231,"[0.139, 0.365]"
+ses-RT-20140214,without duplicates (rule 13),margin over task structure (iii) Kalman [all test trials],0.52532235623772,"[0.444, 0.586]"
+ses-RT-20140214,without duplicates (rule 13),beats task structure Kalman [all test trials],True,paired 95% CI above 0
+ses-RT-20140214,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Kalman [all test trials],0.05404396784530535,"[-0.080, 0.179]"
+ses-RT-20140214,without duplicates (rule 13),margin over task structure (iii) GRU [all test trials],0.821363644196454,"[0.797, 0.845]"
+ses-RT-20140214,without duplicates (rule 13),beats task structure GRU [all test trials],True,paired 95% CI above 0
+ses-RT-20140214,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU [all test trials],0.35008525580403943,"[0.232, 0.473]"
+ses-RT-20140214,without duplicates (rule 13),margin over task structure (iii) Transformer [all test trials],0.7769145909644379,"[0.755, 0.798]"
+ses-RT-20140214,without duplicates (rule 13),beats task structure Transformer [all test trials],True,paired 95% CI above 0
+ses-RT-20140214,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer [all test trials],0.30563620257202334,"[0.179, 0.433]"
+ses-RT-20140214,without duplicates (rule 13),margin over task structure (iii) GRU+dropout [all test trials],0.7823078065361411,"[0.758, 0.805]"
+ses-RT-20140214,without duplicates (rule 13),beats task structure GRU+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140214,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU+dropout [all test trials],0.3110294181437265,"[0.189, 0.437]"
+ses-RT-20140214,without duplicates (rule 13),margin over task structure (iii) Transformer+dropout [all test trials],0.7509644457377496,"[0.726, 0.775]"
+ses-RT-20140214,without duplicates (rule 13),beats task structure Transformer+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140214,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer+dropout [all test trials],0.27968605734533497,"[0.147, 0.418]"
+ses-RT-20140214,without duplicates (rule 13),test R² Wiener [test trials with go cues],0.7280843186516119,"[0.680, 0.767] (21 trials; seeds [0])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Wiener [test trials with go cues],0.8368859918898891,"[0.813, 0.855]"
+ses-RT-20140214,without duplicates (rule 13),test R² Kalman [test trials with go cues],0.5196314316797119,"[0.424, 0.588] (21 trials; seeds [0])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Kalman [test trials with go cues],0.7684591241797356,"[0.725, 0.800]"
+ses-RT-20140214,without duplicates (rule 13),test R² GRU [test trials with go cues],0.8199742508348924,"[0.788, 0.848] (21 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s GRU [test trials with go cues],0.8785883961779577,"[0.849, 0.901]"
+ses-RT-20140214,without duplicates (rule 13),test R² Transformer [test trials with go cues],0.773468806867094,"[0.748, 0.793] (21 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Transformer [test trials with go cues],0.8420982223815944,"[0.817, 0.862]"
+ses-RT-20140214,without duplicates (rule 13),test R² GRU+dropout [test trials with go cues],0.7728442274069459,"[0.740, 0.801] (21 trials; seeds [1, 2, 3])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s GRU+dropout [test trials with go cues],0.8432600780578202,"[0.807, 0.872]"
+ses-RT-20140214,without duplicates (rule 13),test R² Transformer+dropout [test trials with go cues],0.7349301170313175,"[0.708, 0.758] (21 trials; seeds [1, 2, 3])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Transformer+dropout [test trials with go cues],0.8042565584719541,"[0.773, 0.833]"
+ses-RT-20140214,without duplicates (rule 13),test R² Speed-profile template (iii) [test trials with go cues],-0.002907306259554765,"[-0.012, 0.002] (21 trials; seeds [0])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Speed-profile template (iii) [test trials with go cues],-0.01599715723864592,"[-0.051, -0.001]"
+ses-RT-20140214,without duplicates (rule 13),test R² Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.6096477619076783,"[0.514, 0.695] (21 trials; seeds [0])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.7821680258161812,"[0.715, 0.843]"
+ses-RT-20140214,without duplicates (rule 13),test R² Zero (iv) [test trials with go cues],-0.00013467825629476238,"[-0.007, -0.000] (21 trials; seeds [0])"
+ses-RT-20140214,without duplicates (rule 13),test R² > 10 cm/s Zero (iv) [test trials with go cues],-0.009180907841358277,"[-0.039, -0.001]"
+ses-RT-20140214,without duplicates (rule 13),margin over task structure (iii) Wiener [test trials with go cues],0.7309916249111668,"[0.684, 0.771]"
+ses-RT-20140214,without duplicates (rule 13),beats task structure Wiener [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140214,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Wiener [test trials with go cues],0.11843655674393361,"[0.046, 0.193]"
+ses-RT-20140214,without duplicates (rule 13),margin over task structure (iii) Kalman [test trials with go cues],0.5225387379392668,"[0.428, 0.595]"
+ses-RT-20140214,without duplicates (rule 13),beats task structure Kalman [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140214,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Kalman [test trials with go cues],-0.0900163302279664,"[-0.179, -0.006]"
+ses-RT-20140214,without duplicates (rule 13),margin over task structure (iii) GRU [test trials with go cues],0.8228815570944472,"[0.792, 0.852]"
+ses-RT-20140214,without duplicates (rule 13),beats task structure GRU [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140214,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU [test trials with go cues],0.21032648892721406,"[0.129, 0.299]"
+ses-RT-20140214,without duplicates (rule 13),margin over task structure (iii) Transformer [test trials with go cues],0.7763761131266487,"[0.751, 0.799]"
+ses-RT-20140214,without duplicates (rule 13),beats task structure Transformer [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140214,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer [test trials with go cues],0.16382104495941563,"[0.074, 0.262]"
+ses-RT-20140214,without duplicates (rule 13),margin over task structure (iii) GRU+dropout [test trials with go cues],0.7757515336665006,"[0.745, 0.805]"
+ses-RT-20140214,without duplicates (rule 13),beats task structure GRU+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140214,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU+dropout [test trials with go cues],0.16319646549926758,"[0.087, 0.247]"
+ses-RT-20140214,without duplicates (rule 13),margin over task structure (iii) Transformer+dropout [test trials with go cues],0.7378374232908722,"[0.713, 0.764]"
+ses-RT-20140214,without duplicates (rule 13),beats task structure Transformer+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140214,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer+dropout [test trials with go cues],0.12528235512363917,"[0.037, 0.220]"
+ses-RT-20140214,without duplicates (rule 13),testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+ses-RT-20140214,without duplicates (rule 13),robustness kept fraction Wiener,0.5600038842559762,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140214,without duplicates (rule 13),robustness kept fraction Kalman,0.44342521477980446,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140214,without duplicates (rule 13),robustness kept fraction GRU,0.4910151718514086,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140214,without duplicates (rule 13),robustness kept fraction Transformer,0.4507791404169252,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140214,without duplicates (rule 13),robustness kept fraction GRU+dropout,0.8018125017636183,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140214,without duplicates (rule 13),robustness kept fraction Transformer+dropout,0.7665260526445867,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140214,without duplicates (rule 13),robustness clean R² GRU - Kalman,0.2972,2·SE 0.0074
+ses-RT-20140214,without duplicates (rule 13),robustness clean R² Transformer - Kalman,0.2479,2·SE 0.0109
+ses-RT-20140214,without duplicates (rule 13),robustness kept fraction GRU - Kalman,0.0476,2·SE 0.1210
+ses-RT-20140214,without duplicates (rule 13),robustness kept fraction Transformer - Kalman,0.0074,2·SE 0.1434
+ses-RT-20140214,without duplicates (rule 13),robustness kept fraction GRU+dropout - Kalman,0.3584,2·SE 0.1722
+ses-RT-20140214,without duplicates (rule 13),robustness kept fraction Transformer+dropout - Kalman,0.3231,2·SE 0.1775
+ses-RT-20140214,without duplicates (rule 13),robustness: H1's three parts (descriptive),False,"{""accuracy"": true, ""plain_more_fragile"": false, ""dropout_not_more_fragile"": true}"
+ses-RT-20140214,without duplicates (rule 13),blocked CV fold 1 R²,,"{""GRU"": 0.7767, ""Kalman"": 0.4641, ""Transformer"": 0.7177, ""Wiener"": 0.6376}"
+ses-RT-20140214,without duplicates (rule 13),blocked CV fold 2 R²,,"{""GRU"": 0.8287, ""Kalman"": 0.6363, ""Transformer"": 0.771, ""Wiener"": 0.739}"
+ses-RT-20140214,without duplicates (rule 13),blocked CV fold 3 R²,,"{""GRU"": 0.4998, ""Kalman"": 0.3404, ""Transformer"": 0.4825, ""Wiener"": 0.4459}"
+ses-RT-20140214,without duplicates (rule 13),blocked CV fold 4 R²,,"{""GRU"": 0.7923, ""Kalman"": 0.4797, ""Transformer"": 0.7332, ""Wiener"": 0.6591}"
+ses-RT-20140214,without duplicates (rule 13),blocked CV fold 5 R²,,"{""GRU"": 0.8033, ""Kalman"": 0.54, ""Transformer"": 0.758, ""Wiener"": 0.7136}"
+ses-RT-20140214,without duplicates (rule 13),ranking: deep > linear in every fold,True,5 folds
+ses-RT-20140221,all units,units,119,
+ses-RT-20140221,all units,selection Wiener,0.7408425211906433,"{""n_lags"": 40.0, ""alpha"": 100000.0}"
+ses-RT-20140221,all units,selection Kalman,0.5250685811042786,"{""lag"": 6.0, ""q_scale"": 1.0, ""r_shrink"": 0.0}"
+ses-RT-20140221,all units,selection GRU,512,"val R² {""128"": 0.7798, ""256"": 0.8064, ""512"": 0.8145, ""1024"": 0.8077}"
+ses-RT-20140221,all units,selection Transformer,64,"val R² {""32"": 0.775, ""64"": 0.8004, ""128"": 0.7929}"
+ses-RT-20140221,all units,test trials,28,3 without go-cue times (templates predict 0 there)
+ses-RT-20140221,all units,template offsets,37,oracle offsets 37; training reaches 464
+ses-RT-20140221,all units,test R² Wiener [all test trials],0.7666957443913198,"[0.750, 0.781] (28 trials; seeds [0])"
+ses-RT-20140221,all units,test R² > 10 cm/s Wiener [all test trials],0.8126549607164126,"[0.793, 0.832]"
+ses-RT-20140221,all units,test R² Kalman [all test trials],0.5605173442765763,"[0.509, 0.608] (28 trials; seeds [0])"
+ses-RT-20140221,all units,test R² > 10 cm/s Kalman [all test trials],0.681658563184203,"[0.639, 0.719]"
+ses-RT-20140221,all units,test R² GRU [all test trials],0.8244067922573735,"[0.805, 0.840] (28 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140221,all units,test R² > 10 cm/s GRU [all test trials],0.8768121042299795,"[0.856, 0.891]"
+ses-RT-20140221,all units,test R² Transformer [all test trials],0.7694728807708768,"[0.746, 0.788] (28 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140221,all units,test R² > 10 cm/s Transformer [all test trials],0.8320561363672538,"[0.807, 0.852]"
+ses-RT-20140221,all units,test R² GRU+dropout [all test trials],0.8244291639407678,"[0.801, 0.842] (28 trials; seeds [1, 2, 3])"
+ses-RT-20140221,all units,test R² > 10 cm/s GRU+dropout [all test trials],0.8813738508413587,"[0.862, 0.895]"
+ses-RT-20140221,all units,test R² Transformer+dropout [all test trials],0.7810142691593308,"[0.755, 0.803] (28 trials; seeds [1, 2, 3])"
+ses-RT-20140221,all units,test R² > 10 cm/s Transformer+dropout [all test trials],0.84368441150725,"[0.817, 0.866]"
+ses-RT-20140221,all units,test R² Speed-profile template (iii) [all test trials],-0.0010164412479262697,"[-0.009, 0.004] (28 trials; seeds [0])"
+ses-RT-20140221,all units,test R² > 10 cm/s Speed-profile template (iii) [all test trials],0.0025303359173886597,"[-0.012, 0.009]"
+ses-RT-20140221,all units,test R² Oracle-target template (i; uses the reach endpoint) [all test trials],0.609856129490602,"[0.473, 0.738] (28 trials; seeds [0])"
+ses-RT-20140221,all units,test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [all test trials],0.6963791836482146,"[0.528, 0.851]"
+ses-RT-20140221,all units,test R² Zero (iv) [all test trials],-0.00025386779632396994,"[-0.005, -0.000] (28 trials; seeds [0])"
+ses-RT-20140221,all units,test R² > 10 cm/s Zero (iv) [all test trials],-0.000779838667266719,"[-0.013, -0.000]"
+ses-RT-20140221,all units,margin over task structure (iii) Wiener [all test trials],0.7677121856392461,"[0.751, 0.784]"
+ses-RT-20140221,all units,beats task structure Wiener [all test trials],True,paired 95% CI above 0
+ses-RT-20140221,all units,oracle margin (i; uses the reach endpoint) Wiener [all test trials],0.15683961490071785,"[0.024, 0.299]"
+ses-RT-20140221,all units,margin over task structure (iii) Kalman [all test trials],0.5615337855245026,"[0.509, 0.610]"
+ses-RT-20140221,all units,beats task structure Kalman [all test trials],True,paired 95% CI above 0
+ses-RT-20140221,all units,oracle margin (i; uses the reach endpoint) Kalman [all test trials],-0.04933878521402568,"[-0.196, 0.122]"
+ses-RT-20140221,all units,margin over task structure (iii) GRU [all test trials],0.8254232335052998,"[0.807, 0.842]"
+ses-RT-20140221,all units,beats task structure GRU [all test trials],True,paired 95% CI above 0
+ses-RT-20140221,all units,oracle margin (i; uses the reach endpoint) GRU [all test trials],0.21455066276677148,"[0.086, 0.356]"
+ses-RT-20140221,all units,margin over task structure (iii) Transformer [all test trials],0.7704893220188032,"[0.746, 0.792]"
+ses-RT-20140221,all units,beats task structure Transformer [all test trials],True,paired 95% CI above 0
+ses-RT-20140221,all units,oracle margin (i; uses the reach endpoint) Transformer [all test trials],0.15961675128027486,"[0.029, 0.302]"
+ses-RT-20140221,all units,margin over task structure (iii) GRU+dropout [all test trials],0.825445605188694,"[0.805, 0.844]"
+ses-RT-20140221,all units,beats task structure GRU+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140221,all units,oracle margin (i; uses the reach endpoint) GRU+dropout [all test trials],0.21457303445016584,"[0.080, 0.362]"
+ses-RT-20140221,all units,margin over task structure (iii) Transformer+dropout [all test trials],0.782030710407257,"[0.756, 0.807]"
+ses-RT-20140221,all units,beats task structure Transformer+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140221,all units,oracle margin (i; uses the reach endpoint) Transformer+dropout [all test trials],0.17115813966872884,"[0.042, 0.310]"
+ses-RT-20140221,all units,test R² Wiener [test trials with go cues],0.7623115748972273,"[0.745, 0.779] (25 trials; seeds [0])"
+ses-RT-20140221,all units,test R² > 10 cm/s Wiener [test trials with go cues],0.8144003608618966,"[0.793, 0.836]"
+ses-RT-20140221,all units,test R² Kalman [test trials with go cues],0.5426565634069851,"[0.494, 0.577] (25 trials; seeds [0])"
+ses-RT-20140221,all units,test R² > 10 cm/s Kalman [test trials with go cues],0.6741512435834928,"[0.637, 0.707]"
+ses-RT-20140221,all units,test R² GRU [test trials with go cues],0.8239561578471702,"[0.805, 0.838] (25 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140221,all units,test R² > 10 cm/s GRU [test trials with go cues],0.8809694325052877,"[0.864, 0.893]"
+ses-RT-20140221,all units,test R² Transformer [test trials with go cues],0.7663930149015062,"[0.739, 0.787] (25 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140221,all units,test R² > 10 cm/s Transformer [test trials with go cues],0.8349984456549928,"[0.810, 0.857]"
+ses-RT-20140221,all units,test R² GRU+dropout [test trials with go cues],0.8180219964346674,"[0.793, 0.835] (25 trials; seeds [1, 2, 3])"
+ses-RT-20140221,all units,test R² > 10 cm/s GRU+dropout [test trials with go cues],0.8803013289334869,"[0.860, 0.895]"
+ses-RT-20140221,all units,test R² Transformer+dropout [test trials with go cues],0.781481187361971,"[0.748, 0.807] (25 trials; seeds [1, 2, 3])"
+ses-RT-20140221,all units,test R² > 10 cm/s Transformer+dropout [test trials with go cues],0.8503191042863522,"[0.819, 0.873]"
+ses-RT-20140221,all units,test R² Speed-profile template (iii) [test trials with go cues],-0.0012738631123970778,"[-0.013, 0.004] (25 trials; seeds [0])"
+ses-RT-20140221,all units,test R² > 10 cm/s Speed-profile template (iii) [test trials with go cues],0.0030036820106316697,"[-0.015, 0.011]"
+ses-RT-20140221,all units,test R² Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.7373462997638731,"[0.691, 0.776] (25 trials; seeds [0])"
+ses-RT-20140221,all units,test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.8547466838704398,"[0.830, 0.879]"
+ses-RT-20140221,all units,test R² Zero (iv) [test trials with go cues],-0.0003534797272105594,"[-0.007, -0.000] (25 trials; seeds [0])"
+ses-RT-20140221,all units,test R² > 10 cm/s Zero (iv) [test trials with go cues],-0.0010707313064808321,"[-0.015, -0.000]"
+ses-RT-20140221,all units,margin over task structure (iii) Wiener [test trials with go cues],0.7635854380096244,"[0.747, 0.783]"
+ses-RT-20140221,all units,beats task structure Wiener [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140221,all units,oracle margin (i; uses the reach endpoint) Wiener [test trials with go cues],0.024965275133354226,"[-0.013, 0.070]"
+ses-RT-20140221,all units,margin over task structure (iii) Kalman [test trials with go cues],0.5439304265193822,"[0.495, 0.580]"
+ses-RT-20140221,all units,beats task structure Kalman [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140221,all units,oracle margin (i; uses the reach endpoint) Kalman [test trials with go cues],-0.19468973635688802,"[-0.243, -0.147]"
+ses-RT-20140221,all units,margin over task structure (iii) GRU [test trials with go cues],0.8252300209595673,"[0.807, 0.843]"
+ses-RT-20140221,all units,beats task structure GRU [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140221,all units,oracle margin (i; uses the reach endpoint) GRU [test trials with go cues],0.08660985808329713,"[0.048, 0.128]"
+ses-RT-20140221,all units,margin over task structure (iii) Transformer [test trials with go cues],0.7676668780139033,"[0.741, 0.793]"
+ses-RT-20140221,all units,beats task structure Transformer [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140221,all units,oracle margin (i; uses the reach endpoint) Transformer [test trials with go cues],0.029046715137633128,"[-0.009, 0.073]"
+ses-RT-20140221,all units,margin over task structure (iii) GRU+dropout [test trials with go cues],0.8192958595470645,"[0.797, 0.839]"
+ses-RT-20140221,all units,beats task structure GRU+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140221,all units,oracle margin (i; uses the reach endpoint) GRU+dropout [test trials with go cues],0.08067569667079433,"[0.038, 0.125]"
+ses-RT-20140221,all units,margin over task structure (iii) Transformer+dropout [test trials with go cues],0.7827550504743681,"[0.750, 0.812]"
+ses-RT-20140221,all units,beats task structure Transformer+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140221,all units,oracle margin (i; uses the reach endpoint) Transformer+dropout [test trials with go cues],0.044134887598097916,"[0.002, 0.092]"
+ses-RT-20140221,all units,testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+ses-RT-20140221,all units,robustness kept fraction Wiener,0.5998217409009301,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140221,all units,robustness kept fraction Kalman,0.5843575803952311,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140221,all units,robustness kept fraction GRU,0.45486137641708674,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140221,all units,robustness kept fraction Transformer,0.42830651291850425,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140221,all units,robustness kept fraction GRU+dropout,0.870602601877143,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140221,all units,robustness kept fraction Transformer+dropout,0.8502217182587839,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140221,all units,robustness clean R² GRU - Kalman,0.2655,2·SE 0.0046
+ses-RT-20140221,all units,robustness clean R² Transformer - Kalman,0.2026,2·SE 0.0044
+ses-RT-20140221,all units,robustness kept fraction GRU - Kalman,-0.1295,2·SE 0.0880
+ses-RT-20140221,all units,robustness kept fraction Transformer - Kalman,-0.1561,2·SE 0.0782
+ses-RT-20140221,all units,robustness kept fraction GRU+dropout - Kalman,0.2862,2·SE 0.0967
+ses-RT-20140221,all units,robustness kept fraction Transformer+dropout - Kalman,0.2659,2·SE 0.0979
+ses-RT-20140221,all units,robustness: H1's three parts (descriptive),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+ses-RT-20140221,all units,blocked CV fold 1 R²,,"{""GRU"": 0.7866, ""Kalman"": 0.5139, ""Transformer"": 0.7397, ""Wiener"": 0.6927}"
+ses-RT-20140221,all units,blocked CV fold 2 R²,,"{""GRU"": 0.642, ""Kalman"": 0.4686, ""Transformer"": 0.6054, ""Wiener"": 0.5867}"
+ses-RT-20140221,all units,blocked CV fold 3 R²,,"{""GRU"": 0.2816, ""Kalman"": 0.2046, ""Transformer"": 0.2661, ""Wiener"": 0.2434}"
+ses-RT-20140221,all units,blocked CV fold 4 R²,,"{""GRU"": 0.826, ""Kalman"": 0.5496, ""Transformer"": 0.7789, ""Wiener"": 0.746}"
+ses-RT-20140221,all units,blocked CV fold 5 R²,,"{""GRU"": 0.8201, ""Kalman"": 0.5581, ""Transformer"": 0.7802, ""Wiener"": 0.7542}"
+ses-RT-20140221,all units,ranking: deep > linear in every fold,True,5 folds
+ses-RT-20140221,without duplicates (rule 13),units,117,"dropped for rule 13: [59, 62]"
+ses-RT-20140221,without duplicates (rule 13),test trials,28,3 without go-cue times (templates predict 0 there)
+ses-RT-20140221,without duplicates (rule 13),template offsets,37,oracle offsets 37; training reaches 464
+ses-RT-20140221,without duplicates (rule 13),test R² Wiener [all test trials],0.7665804666096079,"[0.749, 0.781] (28 trials; seeds [0])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Wiener [all test trials],0.8126506256796525,"[0.793, 0.832]"
+ses-RT-20140221,without duplicates (rule 13),test R² Kalman [all test trials],0.5612620113594664,"[0.510, 0.608] (28 trials; seeds [0])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Kalman [all test trials],0.6825806515113263,"[0.639, 0.720]"
+ses-RT-20140221,without duplicates (rule 13),test R² GRU [all test trials],0.8258200959423367,"[0.808, 0.841] (28 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s GRU [all test trials],0.8756404138649121,"[0.857, 0.889]"
+ses-RT-20140221,without duplicates (rule 13),test R² Transformer [all test trials],0.7775180758494866,"[0.758, 0.794] (28 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Transformer [all test trials],0.8366276176584208,"[0.814, 0.856]"
+ses-RT-20140221,without duplicates (rule 13),test R² GRU+dropout [all test trials],0.8147299888839724,"[0.791, 0.834] (28 trials; seeds [1, 2, 3])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s GRU+dropout [all test trials],0.8735342897921502,"[0.855, 0.888]"
+ses-RT-20140221,without duplicates (rule 13),test R² Transformer+dropout [all test trials],0.7923082373108953,"[0.769, 0.811] (28 trials; seeds [1, 2, 3])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Transformer+dropout [all test trials],0.8528137510298693,"[0.830, 0.870]"
+ses-RT-20140221,without duplicates (rule 13),test R² Speed-profile template (iii) [all test trials],-0.0010164412479262697,"[-0.009, 0.004] (28 trials; seeds [0])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Speed-profile template (iii) [all test trials],0.0025303359173886597,"[-0.012, 0.009]"
+ses-RT-20140221,without duplicates (rule 13),test R² Oracle-target template (i; uses the reach endpoint) [all test trials],0.609856129490602,"[0.473, 0.738] (28 trials; seeds [0])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [all test trials],0.6963791836482146,"[0.528, 0.851]"
+ses-RT-20140221,without duplicates (rule 13),test R² Zero (iv) [all test trials],-0.00025386779632396994,"[-0.005, -0.000] (28 trials; seeds [0])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Zero (iv) [all test trials],-0.000779838667266719,"[-0.013, -0.000]"
+ses-RT-20140221,without duplicates (rule 13),margin over task structure (iii) Wiener [all test trials],0.7675969078575342,"[0.751, 0.784]"
+ses-RT-20140221,without duplicates (rule 13),beats task structure Wiener [all test trials],True,paired 95% CI above 0
+ses-RT-20140221,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Wiener [all test trials],0.1567243371190059,"[0.023, 0.299]"
+ses-RT-20140221,without duplicates (rule 13),margin over task structure (iii) Kalman [all test trials],0.5622784526073927,"[0.510, 0.610]"
+ses-RT-20140221,without duplicates (rule 13),beats task structure Kalman [all test trials],True,paired 95% CI above 0
+ses-RT-20140221,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Kalman [all test trials],-0.048594118131135566,"[-0.196, 0.123]"
+ses-RT-20140221,without duplicates (rule 13),margin over task structure (iii) GRU [all test trials],0.8268365371902631,"[0.810, 0.843]"
+ses-RT-20140221,without duplicates (rule 13),beats task structure GRU [all test trials],True,paired 95% CI above 0
+ses-RT-20140221,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU [all test trials],0.21596396645173477,"[0.085, 0.359]"
+ses-RT-20140221,without duplicates (rule 13),margin over task structure (iii) Transformer [all test trials],0.778534517097413,"[0.758, 0.797]"
+ses-RT-20140221,without duplicates (rule 13),beats task structure Transformer [all test trials],True,paired 95% CI above 0
+ses-RT-20140221,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer [all test trials],0.16766194635888465,"[0.038, 0.307]"
+ses-RT-20140221,without duplicates (rule 13),margin over task structure (iii) GRU+dropout [all test trials],0.8157464301318986,"[0.794, 0.836]"
+ses-RT-20140221,without duplicates (rule 13),beats task structure GRU+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140221,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU+dropout [all test trials],0.20487385939337044,"[0.070, 0.348]"
+ses-RT-20140221,without duplicates (rule 13),margin over task structure (iii) Transformer+dropout [all test trials],0.7933246785588215,"[0.770, 0.814]"
+ses-RT-20140221,without duplicates (rule 13),beats task structure Transformer+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140221,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer+dropout [all test trials],0.1824521078202933,"[0.049, 0.325]"
+ses-RT-20140221,without duplicates (rule 13),test R² Wiener [test trials with go cues],0.7621355012766555,"[0.745, 0.778] (25 trials; seeds [0])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Wiener [test trials with go cues],0.8143214678006104,"[0.792, 0.836]"
+ses-RT-20140221,without duplicates (rule 13),test R² Kalman [test trials with go cues],0.5437689319312509,"[0.495, 0.578] (25 trials; seeds [0])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Kalman [test trials with go cues],0.6754283203415552,"[0.638, 0.708]"
+ses-RT-20140221,without duplicates (rule 13),test R² GRU [test trials with go cues],0.8243395973622845,"[0.807, 0.837] (25 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s GRU [test trials with go cues],0.8784952467464808,"[0.863, 0.890]"
+ses-RT-20140221,without duplicates (rule 13),test R² Transformer [test trials with go cues],0.7775944620738369,"[0.756, 0.795] (25 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Transformer [test trials with go cues],0.8422959712824539,"[0.820, 0.862]"
+ses-RT-20140221,without duplicates (rule 13),test R² GRU+dropout [test trials with go cues],0.8103521321302555,"[0.783, 0.830] (25 trials; seeds [1, 2, 3])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s GRU+dropout [test trials with go cues],0.875801511329672,"[0.854, 0.891]"
+ses-RT-20140221,without duplicates (rule 13),test R² Transformer+dropout [test trials with go cues],0.7894643143338804,"[0.762, 0.810] (25 trials; seeds [1, 2, 3])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Transformer+dropout [test trials with go cues],0.8563427357490334,"[0.832, 0.875]"
+ses-RT-20140221,without duplicates (rule 13),test R² Speed-profile template (iii) [test trials with go cues],-0.0012738631123970778,"[-0.013, 0.004] (25 trials; seeds [0])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Speed-profile template (iii) [test trials with go cues],0.0030036820106316697,"[-0.015, 0.011]"
+ses-RT-20140221,without duplicates (rule 13),test R² Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.7373462997638731,"[0.691, 0.776] (25 trials; seeds [0])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.8547466838704398,"[0.830, 0.879]"
+ses-RT-20140221,without duplicates (rule 13),test R² Zero (iv) [test trials with go cues],-0.0003534797272105594,"[-0.007, -0.000] (25 trials; seeds [0])"
+ses-RT-20140221,without duplicates (rule 13),test R² > 10 cm/s Zero (iv) [test trials with go cues],-0.0010707313064808321,"[-0.015, -0.000]"
+ses-RT-20140221,without duplicates (rule 13),margin over task structure (iii) Wiener [test trials with go cues],0.7634093643890526,"[0.746, 0.783]"
+ses-RT-20140221,without duplicates (rule 13),beats task structure Wiener [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140221,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Wiener [test trials with go cues],0.02478920151278241,"[-0.013, 0.070]"
+ses-RT-20140221,without duplicates (rule 13),margin over task structure (iii) Kalman [test trials with go cues],0.5450427950436479,"[0.497, 0.581]"
+ses-RT-20140221,without duplicates (rule 13),beats task structure Kalman [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140221,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Kalman [test trials with go cues],-0.19357736783262225,"[-0.242, -0.145]"
+ses-RT-20140221,without duplicates (rule 13),margin over task structure (iii) GRU [test trials with go cues],0.8256134604746815,"[0.808, 0.842]"
+ses-RT-20140221,without duplicates (rule 13),beats task structure GRU [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140221,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU [test trials with go cues],0.08699329759841135,"[0.049, 0.130]"
+ses-RT-20140221,without duplicates (rule 13),margin over task structure (iii) Transformer [test trials with go cues],0.778868325186234,"[0.758, 0.801]"
+ses-RT-20140221,without duplicates (rule 13),beats task structure Transformer [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140221,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer [test trials with go cues],0.04024816230996375,"[0.002, 0.085]"
+ses-RT-20140221,without duplicates (rule 13),margin over task structure (iii) GRU+dropout [test trials with go cues],0.8116259952426526,"[0.786, 0.834]"
+ses-RT-20140221,without duplicates (rule 13),beats task structure GRU+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140221,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU+dropout [test trials with go cues],0.07300583236638236,"[0.029, 0.117]"
+ses-RT-20140221,without duplicates (rule 13),margin over task structure (iii) Transformer+dropout [test trials with go cues],0.7907381774462775,"[0.764, 0.814]"
+ses-RT-20140221,without duplicates (rule 13),beats task structure Transformer+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140221,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer+dropout [test trials with go cues],0.05211801457000731,"[0.009, 0.101]"
+ses-RT-20140221,without duplicates (rule 13),testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+ses-RT-20140221,without duplicates (rule 13),robustness kept fraction Wiener,0.6066163098630296,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140221,without duplicates (rule 13),robustness kept fraction Kalman,0.6391158081555004,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140221,without duplicates (rule 13),robustness kept fraction GRU,0.47871355721289804,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140221,without duplicates (rule 13),robustness kept fraction Transformer,0.39622758007326325,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140221,without duplicates (rule 13),robustness kept fraction GRU+dropout,0.8603565335178353,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140221,without duplicates (rule 13),robustness kept fraction Transformer+dropout,0.8412803240329411,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140221,without duplicates (rule 13),robustness clean R² GRU - Kalman,0.2611,2·SE 0.0058
+ses-RT-20140221,without duplicates (rule 13),robustness clean R² Transformer - Kalman,0.2127,2·SE 0.0170
+ses-RT-20140221,without duplicates (rule 13),robustness kept fraction GRU - Kalman,-0.1604,2·SE 0.0679
+ses-RT-20140221,without duplicates (rule 13),robustness kept fraction Transformer - Kalman,-0.2429,2·SE 0.0697
+ses-RT-20140221,without duplicates (rule 13),robustness kept fraction GRU+dropout - Kalman,0.2212,2·SE 0.0987
+ses-RT-20140221,without duplicates (rule 13),robustness kept fraction Transformer+dropout - Kalman,0.2022,2·SE 0.0834
+ses-RT-20140221,without duplicates (rule 13),robustness: H1's three parts (descriptive),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+ses-RT-20140221,without duplicates (rule 13),blocked CV fold 1 R²,,"{""GRU"": 0.7867, ""Kalman"": 0.5141, ""Transformer"": 0.7455, ""Wiener"": 0.6929}"
+ses-RT-20140221,without duplicates (rule 13),blocked CV fold 2 R²,,"{""GRU"": 0.6396, ""Kalman"": 0.4695, ""Transformer"": 0.61, ""Wiener"": 0.5868}"
+ses-RT-20140221,without duplicates (rule 13),blocked CV fold 3 R²,,"{""GRU"": 0.2817, ""Kalman"": 0.2046, ""Transformer"": 0.2669, ""Wiener"": 0.2436}"
+ses-RT-20140221,without duplicates (rule 13),blocked CV fold 4 R²,,"{""GRU"": 0.8244, ""Kalman"": 0.55, ""Transformer"": 0.7781, ""Wiener"": 0.7463}"
+ses-RT-20140221,without duplicates (rule 13),blocked CV fold 5 R²,,"{""GRU"": 0.8221, ""Kalman"": 0.559, ""Transformer"": 0.7786, ""Wiener"": 0.754}"
+ses-RT-20140221,without duplicates (rule 13),ranking: deep > linear in every fold,True,5 folds
+ses-RT-20140224,all units,units,115,
+ses-RT-20140224,all units,selection Wiener,0.8190547823905945,"{""n_lags"": 40.0, ""alpha"": 10000.0}"
+ses-RT-20140224,all units,selection Kalman,0.7756977081298828,"{""lag"": 2.0, ""q_scale"": 1.0, ""r_shrink"": 0.0}"
+ses-RT-20140224,all units,selection GRU,512,"val R² {""128"": 0.854, ""256"": 0.8615, ""512"": 0.8726, ""1024"": 0.8707}"
+ses-RT-20140224,all units,selection Transformer,64,"val R² {""32"": 0.8308, ""64"": 0.8401, ""128"": 0.8277}"
+ses-RT-20140224,all units,test trials,25,0 without go-cue times (templates predict 0 there)
+ses-RT-20140224,all units,template offsets,36,oracle offsets 36; training reaches 400
+ses-RT-20140224,all units,test R² Wiener [all test trials],0.7846452949955784,"[0.719, 0.830] (25 trials; seeds [0])"
+ses-RT-20140224,all units,test R² > 10 cm/s Wiener [all test trials],0.879207394353911,"[0.860, 0.896]"
+ses-RT-20140224,all units,test R² Kalman [all test trials],0.75586828932255,"[0.683, 0.809] (25 trials; seeds [0])"
+ses-RT-20140224,all units,test R² > 10 cm/s Kalman [all test trials],0.8946516087711991,"[0.878, 0.909]"
+ses-RT-20140224,all units,test R² GRU [all test trials],0.8599316988896748,"[0.830, 0.881] (25 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140224,all units,test R² > 10 cm/s GRU [all test trials],0.9081576333706523,"[0.894, 0.918]"
+ses-RT-20140224,all units,test R² Transformer [all test trials],0.8101151206206678,"[0.781, 0.835] (25 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140224,all units,test R² > 10 cm/s Transformer [all test trials],0.8664803177428102,"[0.845, 0.882]"
+ses-RT-20140224,all units,test R² GRU+dropout [all test trials],0.8565948846407204,"[0.836, 0.873] (25 trials; seeds [1, 2, 3])"
+ses-RT-20140224,all units,test R² > 10 cm/s GRU+dropout [all test trials],0.9002042637687439,"[0.884, 0.912]"
+ses-RT-20140224,all units,test R² Transformer+dropout [all test trials],0.7735511866016677,"[0.743, 0.798] (25 trials; seeds [1, 2, 3])"
+ses-RT-20140224,all units,test R² > 10 cm/s Transformer+dropout [all test trials],0.8465355649894106,"[0.821, 0.865]"
+ses-RT-20140224,all units,test R² Speed-profile template (iii) [all test trials],0.0025921960806498667,"[-0.007, 0.007] (25 trials; seeds [0])"
+ses-RT-20140224,all units,test R² > 10 cm/s Speed-profile template (iii) [all test trials],0.0027213599574313907,"[-0.011, 0.008]"
+ses-RT-20140224,all units,test R² Oracle-target template (i; uses the reach endpoint) [all test trials],0.7393254859333553,"[0.687, 0.781] (25 trials; seeds [0])"
+ses-RT-20140224,all units,test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [all test trials],0.8550750609492896,"[0.820, 0.883]"
+ses-RT-20140224,all units,test R² Zero (iv) [all test trials],-0.00030492296537154573,"[-0.007, -0.000] (25 trials; seeds [0])"
+ses-RT-20140224,all units,test R² > 10 cm/s Zero (iv) [all test trials],-0.00031512717661996703,"[-0.012, -0.000]"
+ses-RT-20140224,all units,margin over task structure (iii) Wiener [all test trials],0.7820530989149286,"[0.718, 0.829]"
+ses-RT-20140224,all units,beats task structure Wiener [all test trials],True,paired 95% CI above 0
+ses-RT-20140224,all units,oracle margin (i; uses the reach endpoint) Wiener [all test trials],0.045319809062223104,"[-0.018, 0.106]"
+ses-RT-20140224,all units,margin over task structure (iii) Kalman [all test trials],0.7532760932419001,"[0.683, 0.810]"
+ses-RT-20140224,all units,beats task structure Kalman [all test trials],True,paired 95% CI above 0
+ses-RT-20140224,all units,oracle margin (i; uses the reach endpoint) Kalman [all test trials],0.01654280338919467,"[-0.047, 0.073]"
+ses-RT-20140224,all units,margin over task structure (iii) GRU [all test trials],0.8573395028090249,"[0.828, 0.880]"
+ses-RT-20140224,all units,beats task structure GRU [all test trials],True,paired 95% CI above 0
+ses-RT-20140224,all units,oracle margin (i; uses the reach endpoint) GRU [all test trials],0.12060621295631946,"[0.078, 0.170]"
+ses-RT-20140224,all units,margin over task structure (iii) Transformer [all test trials],0.807522924540018,"[0.780, 0.834]"
+ses-RT-20140224,all units,beats task structure Transformer [all test trials],True,paired 95% CI above 0
+ses-RT-20140224,all units,oracle margin (i; uses the reach endpoint) Transformer [all test trials],0.07078963468731247,"[0.031, 0.115]"
+ses-RT-20140224,all units,margin over task structure (iii) GRU+dropout [all test trials],0.8540026885600706,"[0.836, 0.872]"
+ses-RT-20140224,all units,beats task structure GRU+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140224,all units,oracle margin (i; uses the reach endpoint) GRU+dropout [all test trials],0.11726939870736508,"[0.076, 0.164]"
+ses-RT-20140224,all units,margin over task structure (iii) Transformer+dropout [all test trials],0.7709589905210178,"[0.744, 0.798]"
+ses-RT-20140224,all units,beats task structure Transformer+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140224,all units,oracle margin (i; uses the reach endpoint) Transformer+dropout [all test trials],0.03422570066831232,"[-0.009, 0.080]"
+ses-RT-20140224,all units,test R² Wiener [test trials with go cues],0.7846452949955784,"[0.719, 0.830] (25 trials; seeds [0])"
+ses-RT-20140224,all units,test R² > 10 cm/s Wiener [test trials with go cues],0.879207394353911,"[0.860, 0.896]"
+ses-RT-20140224,all units,test R² Kalman [test trials with go cues],0.75586828932255,"[0.683, 0.809] (25 trials; seeds [0])"
+ses-RT-20140224,all units,test R² > 10 cm/s Kalman [test trials with go cues],0.8946516087711991,"[0.878, 0.909]"
+ses-RT-20140224,all units,test R² GRU [test trials with go cues],0.8599316988896748,"[0.830, 0.881] (25 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140224,all units,test R² > 10 cm/s GRU [test trials with go cues],0.9081576333706523,"[0.894, 0.918]"
+ses-RT-20140224,all units,test R² Transformer [test trials with go cues],0.8101151206206678,"[0.781, 0.835] (25 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140224,all units,test R² > 10 cm/s Transformer [test trials with go cues],0.8664803177428102,"[0.845, 0.882]"
+ses-RT-20140224,all units,test R² GRU+dropout [test trials with go cues],0.8565948846407204,"[0.836, 0.873] (25 trials; seeds [1, 2, 3])"
+ses-RT-20140224,all units,test R² > 10 cm/s GRU+dropout [test trials with go cues],0.9002042637687439,"[0.884, 0.912]"
+ses-RT-20140224,all units,test R² Transformer+dropout [test trials with go cues],0.7735511866016677,"[0.743, 0.798] (25 trials; seeds [1, 2, 3])"
+ses-RT-20140224,all units,test R² > 10 cm/s Transformer+dropout [test trials with go cues],0.8465355649894106,"[0.821, 0.865]"
+ses-RT-20140224,all units,test R² Speed-profile template (iii) [test trials with go cues],0.0025921960806498667,"[-0.007, 0.007] (25 trials; seeds [0])"
+ses-RT-20140224,all units,test R² > 10 cm/s Speed-profile template (iii) [test trials with go cues],0.0027213599574313907,"[-0.011, 0.008]"
+ses-RT-20140224,all units,test R² Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.7393254859333553,"[0.687, 0.781] (25 trials; seeds [0])"
+ses-RT-20140224,all units,test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.8550750609492896,"[0.820, 0.883]"
+ses-RT-20140224,all units,test R² Zero (iv) [test trials with go cues],-0.00030492296537154573,"[-0.007, -0.000] (25 trials; seeds [0])"
+ses-RT-20140224,all units,test R² > 10 cm/s Zero (iv) [test trials with go cues],-0.00031512717661996703,"[-0.012, -0.000]"
+ses-RT-20140224,all units,margin over task structure (iii) Wiener [test trials with go cues],0.7820530989149286,"[0.718, 0.829]"
+ses-RT-20140224,all units,beats task structure Wiener [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140224,all units,oracle margin (i; uses the reach endpoint) Wiener [test trials with go cues],0.045319809062223104,"[-0.018, 0.106]"
+ses-RT-20140224,all units,margin over task structure (iii) Kalman [test trials with go cues],0.7532760932419001,"[0.683, 0.810]"
+ses-RT-20140224,all units,beats task structure Kalman [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140224,all units,oracle margin (i; uses the reach endpoint) Kalman [test trials with go cues],0.01654280338919467,"[-0.047, 0.073]"
+ses-RT-20140224,all units,margin over task structure (iii) GRU [test trials with go cues],0.8573395028090249,"[0.828, 0.880]"
+ses-RT-20140224,all units,beats task structure GRU [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140224,all units,oracle margin (i; uses the reach endpoint) GRU [test trials with go cues],0.12060621295631946,"[0.078, 0.170]"
+ses-RT-20140224,all units,margin over task structure (iii) Transformer [test trials with go cues],0.807522924540018,"[0.780, 0.834]"
+ses-RT-20140224,all units,beats task structure Transformer [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140224,all units,oracle margin (i; uses the reach endpoint) Transformer [test trials with go cues],0.07078963468731247,"[0.031, 0.115]"
+ses-RT-20140224,all units,margin over task structure (iii) GRU+dropout [test trials with go cues],0.8540026885600706,"[0.836, 0.872]"
+ses-RT-20140224,all units,beats task structure GRU+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140224,all units,oracle margin (i; uses the reach endpoint) GRU+dropout [test trials with go cues],0.11726939870736508,"[0.076, 0.164]"
+ses-RT-20140224,all units,margin over task structure (iii) Transformer+dropout [test trials with go cues],0.7709589905210178,"[0.744, 0.798]"
+ses-RT-20140224,all units,beats task structure Transformer+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140224,all units,oracle margin (i; uses the reach endpoint) Transformer+dropout [test trials with go cues],0.03422570066831232,"[-0.009, 0.080]"
+ses-RT-20140224,all units,testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+ses-RT-20140224,all units,robustness kept fraction Wiener,0.5718583268941346,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140224,all units,robustness kept fraction Kalman,0.6013918577036014,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140224,all units,robustness kept fraction GRU,0.42869057916844394,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140224,all units,robustness kept fraction Transformer,0.3440432694837527,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140224,all units,robustness kept fraction GRU+dropout,0.8252941346684447,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140224,all units,robustness kept fraction Transformer+dropout,0.7255874821345851,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140224,all units,robustness clean R² GRU - Kalman,0.1051,2·SE 0.0049
+ses-RT-20140224,all units,robustness clean R² Transformer - Kalman,0.0581,2·SE 0.0247
+ses-RT-20140224,all units,robustness kept fraction GRU - Kalman,-0.1727,2·SE 0.0507
+ses-RT-20140224,all units,robustness kept fraction Transformer - Kalman,-0.2573,2·SE 0.0671
+ses-RT-20140224,all units,robustness kept fraction GRU+dropout - Kalman,0.2239,2·SE 0.1072
+ses-RT-20140224,all units,robustness kept fraction Transformer+dropout - Kalman,0.1242,2·SE 0.0997
+ses-RT-20140224,all units,robustness: H1's three parts (descriptive),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+ses-RT-20140224,all units,blocked CV fold 1 R²,,"{""GRU"": 0.8176, ""Kalman"": 0.7058, ""Transformer"": 0.7675, ""Wiener"": 0.7507}"
+ses-RT-20140224,all units,blocked CV fold 2 R²,,"{""GRU"": 0.8624, ""Kalman"": 0.7789, ""Transformer"": 0.8164, ""Wiener"": 0.8065}"
+ses-RT-20140224,all units,blocked CV fold 3 R²,,"{""GRU"": 0.8659, ""Kalman"": 0.7167, ""Transformer"": 0.8197, ""Wiener"": 0.7763}"
+ses-RT-20140224,all units,blocked CV fold 4 R²,,"{""GRU"": 0.8692, ""Kalman"": 0.768, ""Transformer"": 0.828, ""Wiener"": 0.8172}"
+ses-RT-20140224,all units,blocked CV fold 5 R²,,"{""GRU"": 0.8566, ""Kalman"": 0.7582, ""Transformer"": 0.7998, ""Wiener"": 0.7861}"
+ses-RT-20140224,all units,ranking: deep > linear in every fold,True,5 folds
+ses-RT-20140224,without duplicates (rule 13),units,115,
+ses-RT-20140224,without duplicates (rule 13),test trials,25,0 without go-cue times (templates predict 0 there)
+ses-RT-20140224,without duplicates (rule 13),template offsets,36,oracle offsets 36; training reaches 400
+ses-RT-20140224,without duplicates (rule 13),test R² Wiener [all test trials],0.7846452949955784,"[0.719, 0.830] (25 trials; seeds [0])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Wiener [all test trials],0.879207394353911,"[0.860, 0.896]"
+ses-RT-20140224,without duplicates (rule 13),test R² Kalman [all test trials],0.75586828932255,"[0.683, 0.809] (25 trials; seeds [0])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Kalman [all test trials],0.8946516087711991,"[0.878, 0.909]"
+ses-RT-20140224,without duplicates (rule 13),test R² GRU [all test trials],0.8599316988896748,"[0.830, 0.881] (25 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s GRU [all test trials],0.9081576333706523,"[0.894, 0.918]"
+ses-RT-20140224,without duplicates (rule 13),test R² Transformer [all test trials],0.8101151206206678,"[0.781, 0.835] (25 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Transformer [all test trials],0.8664803177428102,"[0.845, 0.882]"
+ses-RT-20140224,without duplicates (rule 13),test R² GRU+dropout [all test trials],0.8565948846407204,"[0.836, 0.873] (25 trials; seeds [1, 2, 3])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s GRU+dropout [all test trials],0.9002042637687439,"[0.884, 0.912]"
+ses-RT-20140224,without duplicates (rule 13),test R² Transformer+dropout [all test trials],0.7735511866016677,"[0.743, 0.798] (25 trials; seeds [1, 2, 3])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Transformer+dropout [all test trials],0.8465355649894106,"[0.821, 0.865]"
+ses-RT-20140224,without duplicates (rule 13),test R² Speed-profile template (iii) [all test trials],0.0025921960806498667,"[-0.007, 0.007] (25 trials; seeds [0])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Speed-profile template (iii) [all test trials],0.0027213599574313907,"[-0.011, 0.008]"
+ses-RT-20140224,without duplicates (rule 13),test R² Oracle-target template (i; uses the reach endpoint) [all test trials],0.7393254859333553,"[0.687, 0.781] (25 trials; seeds [0])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [all test trials],0.8550750609492896,"[0.820, 0.883]"
+ses-RT-20140224,without duplicates (rule 13),test R² Zero (iv) [all test trials],-0.00030492296537154573,"[-0.007, -0.000] (25 trials; seeds [0])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Zero (iv) [all test trials],-0.00031512717661996703,"[-0.012, -0.000]"
+ses-RT-20140224,without duplicates (rule 13),margin over task structure (iii) Wiener [all test trials],0.7820530989149286,"[0.718, 0.829]"
+ses-RT-20140224,without duplicates (rule 13),beats task structure Wiener [all test trials],True,paired 95% CI above 0
+ses-RT-20140224,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Wiener [all test trials],0.045319809062223104,"[-0.018, 0.106]"
+ses-RT-20140224,without duplicates (rule 13),margin over task structure (iii) Kalman [all test trials],0.7532760932419001,"[0.683, 0.810]"
+ses-RT-20140224,without duplicates (rule 13),beats task structure Kalman [all test trials],True,paired 95% CI above 0
+ses-RT-20140224,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Kalman [all test trials],0.01654280338919467,"[-0.047, 0.073]"
+ses-RT-20140224,without duplicates (rule 13),margin over task structure (iii) GRU [all test trials],0.8573395028090249,"[0.828, 0.880]"
+ses-RT-20140224,without duplicates (rule 13),beats task structure GRU [all test trials],True,paired 95% CI above 0
+ses-RT-20140224,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU [all test trials],0.12060621295631946,"[0.078, 0.170]"
+ses-RT-20140224,without duplicates (rule 13),margin over task structure (iii) Transformer [all test trials],0.807522924540018,"[0.780, 0.834]"
+ses-RT-20140224,without duplicates (rule 13),beats task structure Transformer [all test trials],True,paired 95% CI above 0
+ses-RT-20140224,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer [all test trials],0.07078963468731247,"[0.031, 0.115]"
+ses-RT-20140224,without duplicates (rule 13),margin over task structure (iii) GRU+dropout [all test trials],0.8540026885600706,"[0.836, 0.872]"
+ses-RT-20140224,without duplicates (rule 13),beats task structure GRU+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140224,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU+dropout [all test trials],0.11726939870736508,"[0.076, 0.164]"
+ses-RT-20140224,without duplicates (rule 13),margin over task structure (iii) Transformer+dropout [all test trials],0.7709589905210178,"[0.744, 0.798]"
+ses-RT-20140224,without duplicates (rule 13),beats task structure Transformer+dropout [all test trials],True,paired 95% CI above 0
+ses-RT-20140224,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer+dropout [all test trials],0.03422570066831232,"[-0.009, 0.080]"
+ses-RT-20140224,without duplicates (rule 13),test R² Wiener [test trials with go cues],0.7846452949955784,"[0.719, 0.830] (25 trials; seeds [0])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Wiener [test trials with go cues],0.879207394353911,"[0.860, 0.896]"
+ses-RT-20140224,without duplicates (rule 13),test R² Kalman [test trials with go cues],0.75586828932255,"[0.683, 0.809] (25 trials; seeds [0])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Kalman [test trials with go cues],0.8946516087711991,"[0.878, 0.909]"
+ses-RT-20140224,without duplicates (rule 13),test R² GRU [test trials with go cues],0.8599316988896748,"[0.830, 0.881] (25 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s GRU [test trials with go cues],0.9081576333706523,"[0.894, 0.918]"
+ses-RT-20140224,without duplicates (rule 13),test R² Transformer [test trials with go cues],0.8101151206206678,"[0.781, 0.835] (25 trials; seeds [1, 2, 3, 4, 5])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Transformer [test trials with go cues],0.8664803177428102,"[0.845, 0.882]"
+ses-RT-20140224,without duplicates (rule 13),test R² GRU+dropout [test trials with go cues],0.8565948846407204,"[0.836, 0.873] (25 trials; seeds [1, 2, 3])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s GRU+dropout [test trials with go cues],0.9002042637687439,"[0.884, 0.912]"
+ses-RT-20140224,without duplicates (rule 13),test R² Transformer+dropout [test trials with go cues],0.7735511866016677,"[0.743, 0.798] (25 trials; seeds [1, 2, 3])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Transformer+dropout [test trials with go cues],0.8465355649894106,"[0.821, 0.865]"
+ses-RT-20140224,without duplicates (rule 13),test R² Speed-profile template (iii) [test trials with go cues],0.0025921960806498667,"[-0.007, 0.007] (25 trials; seeds [0])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Speed-profile template (iii) [test trials with go cues],0.0027213599574313907,"[-0.011, 0.008]"
+ses-RT-20140224,without duplicates (rule 13),test R² Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.7393254859333553,"[0.687, 0.781] (25 trials; seeds [0])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Oracle-target template (i; uses the reach endpoint) [test trials with go cues],0.8550750609492896,"[0.820, 0.883]"
+ses-RT-20140224,without duplicates (rule 13),test R² Zero (iv) [test trials with go cues],-0.00030492296537154573,"[-0.007, -0.000] (25 trials; seeds [0])"
+ses-RT-20140224,without duplicates (rule 13),test R² > 10 cm/s Zero (iv) [test trials with go cues],-0.00031512717661996703,"[-0.012, -0.000]"
+ses-RT-20140224,without duplicates (rule 13),margin over task structure (iii) Wiener [test trials with go cues],0.7820530989149286,"[0.718, 0.829]"
+ses-RT-20140224,without duplicates (rule 13),beats task structure Wiener [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140224,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Wiener [test trials with go cues],0.045319809062223104,"[-0.018, 0.106]"
+ses-RT-20140224,without duplicates (rule 13),margin over task structure (iii) Kalman [test trials with go cues],0.7532760932419001,"[0.683, 0.810]"
+ses-RT-20140224,without duplicates (rule 13),beats task structure Kalman [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140224,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Kalman [test trials with go cues],0.01654280338919467,"[-0.047, 0.073]"
+ses-RT-20140224,without duplicates (rule 13),margin over task structure (iii) GRU [test trials with go cues],0.8573395028090249,"[0.828, 0.880]"
+ses-RT-20140224,without duplicates (rule 13),beats task structure GRU [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140224,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU [test trials with go cues],0.12060621295631946,"[0.078, 0.170]"
+ses-RT-20140224,without duplicates (rule 13),margin over task structure (iii) Transformer [test trials with go cues],0.807522924540018,"[0.780, 0.834]"
+ses-RT-20140224,without duplicates (rule 13),beats task structure Transformer [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140224,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer [test trials with go cues],0.07078963468731247,"[0.031, 0.115]"
+ses-RT-20140224,without duplicates (rule 13),margin over task structure (iii) GRU+dropout [test trials with go cues],0.8540026885600706,"[0.836, 0.872]"
+ses-RT-20140224,without duplicates (rule 13),beats task structure GRU+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140224,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) GRU+dropout [test trials with go cues],0.11726939870736508,"[0.076, 0.164]"
+ses-RT-20140224,without duplicates (rule 13),margin over task structure (iii) Transformer+dropout [test trials with go cues],0.7709589905210178,"[0.744, 0.798]"
+ses-RT-20140224,without duplicates (rule 13),beats task structure Transformer+dropout [test trials with go cues],True,paired 95% CI above 0
+ses-RT-20140224,without duplicates (rule 13),oracle margin (i; uses the reach endpoint) Transformer+dropout [test trials with go cues],0.03422570066831232,"[-0.009, 0.080]"
+ses-RT-20140224,without duplicates (rule 13),testability floor,True,linear >= 0.20 and every deep >= 0.30 clean test R² (seed mean)
+ses-RT-20140224,without duplicates (rule 13),robustness kept fraction Wiener,0.5718583268941346,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140224,without duplicates (rule 13),robustness kept fraction Kalman,0.6013918577036014,"seeds [0], 10 draws, 50% zeroed"
+ses-RT-20140224,without duplicates (rule 13),robustness kept fraction GRU,0.42869057916844394,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140224,without duplicates (rule 13),robustness kept fraction Transformer,0.3440432694837527,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140224,without duplicates (rule 13),robustness kept fraction GRU+dropout,0.8252941346684447,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140224,without duplicates (rule 13),robustness kept fraction Transformer+dropout,0.7255874821345851,"seeds [1, 2, 3], 10 draws, 50% zeroed"
+ses-RT-20140224,without duplicates (rule 13),robustness clean R² GRU - Kalman,0.1051,2·SE 0.0049
+ses-RT-20140224,without duplicates (rule 13),robustness clean R² Transformer - Kalman,0.0581,2·SE 0.0247
+ses-RT-20140224,without duplicates (rule 13),robustness kept fraction GRU - Kalman,-0.1727,2·SE 0.0507
+ses-RT-20140224,without duplicates (rule 13),robustness kept fraction Transformer - Kalman,-0.2573,2·SE 0.0671
+ses-RT-20140224,without duplicates (rule 13),robustness kept fraction GRU+dropout - Kalman,0.2239,2·SE 0.1072
+ses-RT-20140224,without duplicates (rule 13),robustness kept fraction Transformer+dropout - Kalman,0.1242,2·SE 0.0997
+ses-RT-20140224,without duplicates (rule 13),robustness: H1's three parts (descriptive),True,"{""accuracy"": true, ""plain_more_fragile"": true, ""dropout_not_more_fragile"": true}"
+ses-RT-20140224,without duplicates (rule 13),blocked CV fold 1 R²,,"{""GRU"": 0.8176, ""Kalman"": 0.7058, ""Transformer"": 0.7675, ""Wiener"": 0.7507}"
+ses-RT-20140224,without duplicates (rule 13),blocked CV fold 2 R²,,"{""GRU"": 0.8624, ""Kalman"": 0.7789, ""Transformer"": 0.8164, ""Wiener"": 0.8065}"
+ses-RT-20140224,without duplicates (rule 13),blocked CV fold 3 R²,,"{""GRU"": 0.8659, ""Kalman"": 0.7167, ""Transformer"": 0.8197, ""Wiener"": 0.7763}"
+ses-RT-20140224,without duplicates (rule 13),blocked CV fold 4 R²,,"{""GRU"": 0.8692, ""Kalman"": 0.768, ""Transformer"": 0.828, ""Wiener"": 0.8172}"
+ses-RT-20140224,without duplicates (rule 13),blocked CV fold 5 R²,,"{""GRU"": 0.8566, ""Kalman"": 0.7582, ""Transformer"": 0.7998, ""Wiener"": 0.7861}"
+ses-RT-20140224,without duplicates (rule 13),ranking: deep > linear in every fold,True,5 folds
