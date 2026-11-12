@@ -883,3 +883,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** A check that can pass by checking nothing is not a check; stating the expected count turns "nothing checked" into a failure. `tests/test_verify_checksums.py` covers empty, blank-only, single-space and name-first manifests, count mismatches, missing, changed and duplicate files, and the CLI exit code; a mutant that skips malformed lines fails 7 of its 13 tests and one without the count check fails 2.
 - **Reference:** None — process rule (Willa, 2026-11-12).
 - **Revisit if:** a verification needs a variable count (then its expected count is computed from an independent source and stated before the check runs).
+
+## 2026-11-12 — FALCON M2 (P-F1) frozen
+- **Decision:** P-F1 is tested as `docs/specs/falcon-m2-v1.md` (sha256 204f36f59e6a) defines it, frozen with Willa's decisions: all six draft choices at their defaults, each step (b − a, c − b) must be ≥ 0.01 held-out R² on the test leaderboard for "supported", and a secondary local ordering on simulated held-out days with paired bootstrap CIs per step. P-F1 is added to the README as a dated amendment. No FALCON GRU had been trained, no image built and nothing submitted.
+- **Alternatives:** A per-run fine-tune, a 5-seed ensemble submission and a selected online-normalization rate are rejected (Willa, defaults). A later stretch or extra test submission is rejected by design: it would be chosen knowing arms a–c's test results.
+- **Rationale:** With hidden labels and one submission per arm there is no interval on test, so a minimum gap of 0.01 keeps a tiny positive step from counting as support; the local paired bootstrap gives the ordering an uncertainty estimate the leaderboard cannot.
+- **Reference:** Karpowicz et al. FALCON benchmark (bioRxiv, doi 10.1101/2024.09.15.613126); DANDI 000953; github.com/snel-repo/falcon-challenge 1.0.2 (770c9b9); Willa, 2026-11-12.
+- **Revisit if:** the EvalAI rules, read at submission time, contradict the spec's packaging, platform or submission assumptions, or the minival submission does not match local.

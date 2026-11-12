@@ -1,18 +1,26 @@
-# FALCON M2: drift arms on the benchmark (P-F1) — v1 (DRAFT, not frozen)
+# FALCON M2: drift arms on the benchmark (P-F1) — v1 (FROZEN 2026-11-12)
 
-- **Status:** draft for Willa's review, 2026-11-12. Nothing in it is decided until Willa freezes it. No model has been trained, no image built and nothing submitted.
+- **Status:** drafted 2026-11-12 (4a79685) and frozen 2026-11-12 with Willa's decisions. At freeze no FALCON GRU had been trained, no image built and nothing submitted.
+- **Willa's decisions at freeze:**
+  - all six draft choices take their defaults (marked **[CHOICE n, decided]** below);
+  - the local seed spread of each arm is reported on the leave-one-day-out CV (seeds 1–5, local only);
+  - P-F1's "supported" needs each step to be at least 0.01 held-out R²;
+  - a secondary, local version of the ordering runs on the simulated held-out days, with paired bootstrap CIs per step;
+  - no extra test submission exists, by design;
+  - P-F1 goes into the README as a dated amendment.
 - **What exists:** the M2 data (20 DANDI 000953 files, sha256 checked 20 of 20 with `checks/verify_checksums.py --expected 20`) and the sample ridge decoder's official local minival, Held In R² 0.092 ± 0.036 (setup baseline, 33c2db7).
 - **Slug:** `falcon_m2`.
-- **Open choices for Willa** are marked **[CHOICE n]**, each with the conservative default this draft uses.
 
 ## Question and prediction (written before any GRU is trained)
 - **Question:** do Experiment E's three ways of handling drift order the same way on a public benchmark, scored by someone else on labels we cannot see?
 - **P-F1 (prediction):** on the FALCON M2 held-out sessions, the official held-out R² orders **(a) < (b) < (c)**: static GRU < GRU with causal online normalization < GRU fine-tuned on each held-out day's calibration data. This mirrors E's order (naive < re-normalized < full recalibration; report 2026-11-11c).
-- **Verdict rule:**
-  - **Supported:** R²_a < R²_b and R²_b < R²_c, both on the leaderboard's held-out mean.
-  - **Not supported:** either inequality fails.
+- **Verdict rule (primary, test leaderboard; Willa 2026-11-12):** the steps are b − a = R²_b − R²_a and c − b = R²_c − R²_b, on the leaderboard's held-out mean R².
+  - **Supported:** both steps are ≥ 0.01 held-out R².
+  - **Same order, below the meaningful gap:** both steps are > 0, and at least one is < 0.01. This is reported in those words. It is not "supported".
+  - **Not supported:** either step is ≤ 0.
   - **No intervals:** the test labels are hidden and each arm gets one submission, so no CI is possible. The leaderboard's across-session SD is reported next to each mean. If EvalAI returns per-session values, the number of the 6 held-out sessions in which the ordering holds is also reported (descriptive).
-- **Scope:** P-F1 is not one of the README's H1–H8. **[CHOICE 1]** Default: record it as a README amendment at freeze, labelled as a benchmark replication of E's arm ordering, outside frozen rule 2's literal scope.
+- **Secondary (local, not deciding):** the same ordering on the simulated held-out days, with paired bootstrap CIs per step (section "Secondary: simulated held-out days"). If its reading differs from the primary verdict, the report says so in its first paragraph.
+- **Scope:** P-F1 is not one of the README's H1–H8. **[CHOICE 1, decided]** It is recorded as a dated README amendment (2026-11-12), labelled as a benchmark replication of E's arm ordering, outside frozen rule 2's literal scope.
 
 ## FALCON rules this design relies on (quoted)
 - **Unsupervised test-time adaptation (arm b) is allowed:**
@@ -45,7 +53,7 @@
   - A channel with SD 0 in the statistics' source gets z-score 0.
 - **Training data:** all 7 held-in calibration files. Defaults otherwise as in `decoders/rnn.py`: 100-bin chunks, burn-in 10, early stopping on a validation block.
 - **Validation block** *(proposed)*: the last 15% of bins of each training file, in time order.
-- **Inference:** batch size 1, one bin at a time, hidden state carried forward within a file and reset to zero at each `reset()` (file start). **[CHOICE 2]** Default: `on_done()` (trial end) does not reset the state, because training chunks span trial boundaries. The alternative resets it at every trial end.
+- **Inference:** batch size 1, one bin at a time, hidden state carried forward within a file and reset to zero at each `reset()` (file start). **[CHOICE 2, decided]** `on_done()` (trial end) does not reset the state, because training chunks span trial boundaries. The alternative resets it at every trial end.
 
 ## The three arms
 | Arm | Weights | Normalization statistics | Uses held-out data | E counterpart |
@@ -61,11 +69,11 @@
 - **n0 = 250 bins (5 s), fixed in advance, not selected.**
   - Why fixed: held-in data cannot tell us the right adaptation rate for drift, and choosing it on held-out data is not allowed.
   - Held-in CV and minival report arm (b) at n0 = 250 only, as a check that online normalization does not hurt without drift.
-  - **[CHOICE 3]** The alternative is a pre-stated grid {50, 250, 1,250} chosen by held-in CV. Default: fixed, since held-in CV would favour the largest n0 (no adaptation) for reasons unrelated to drift.
+  - **[CHOICE 3, decided]** n0 is fixed. The rejected alternative was a pre-stated grid {50, 250, 1,250} chosen by held-in CV, which would favour the largest n0 (no adaptation) for reasons unrelated to drift.
 - **SD floor:** SD below 1e-3 counts as 0 (z-score 0).
 
 ### Arm (c): per-day few-shot fine-tuning
-- **Unit of fine-tuning:** a held-out day. Both runs' calibration files are pooled where a day has two (10-30 and 11-24). That gives 4 day models, and 6 tags map to them. **[CHOICE 4]** The alternative is one model per tag (6 models). Default per day, as Willa's wording ("each held-out day").
+- **Unit of fine-tuning:** a held-out day. Both runs' calibration files are pooled where a day has two (10-30 and 11-24). That gives 4 day models, and 6 tags map to them. **[CHOICE 4, decided]** One model per day, as Willa's wording ("each held-out day"). The rejected alternative was one model per tag (6 models).
 - **Fine-tuning setup:**
   - Warm start from arm (a)'s weights (a warm-start subclass in `experiments/`, as E planned for its fine-tuning add-on), using the same loss.
   - The day's calibration bins are split by time: the first 80% for training and the last 20% for early stopping.
@@ -95,7 +103,35 @@
   - Each arm's final model (seed 1) is scored with the official local minival (`Evaluator(... phase='minival')`).
   - Seeds 1–5 are reported to show seed spread.
   - **Stop rule:** if an arm's local minival held-in R² is below the sample ridge's 0.092, stop and report to Willa before any test submission.
-- **Seeds:** final models are trained at seeds 1–5 on all 7 held-in files. **Seed 1 is the one submitted** (fixed now). Seeds 2–5 are reported on minival only. **[CHOICE 5]** The alternative is to submit a 5-seed average as each arm's model. Default seed 1: simpler, and it matches a single deployed decoder.
+- **Seeds:** final models are trained at seeds 1–5 on all 7 held-in files. **Seed 1 is the one submitted.** Seeds 2–5 are reported on minival only. **[CHOICE 5, decided]** Seed 1 alone: simpler, and it matches a single deployed decoder. The rejected alternative was a 5-seed average as each arm's model.
+- **Seed spread on CV (Willa 2026-11-12; local only, descriptive):**
+  - Each arm is also run at seeds 1–5 in the 4 leave-one-day-out folds, at the selected settings:
+    - (a) the fold's base GRU at seed s;
+    - (b) the same model with online normalization;
+    - (c) that model fine-tuned at seed s.
+  - Reported per arm: the mean over seeds of the fold-mean R², with the seed SD and range.
+  - These runs choose nothing. They are the models the secondary analysis below uses.
+
+## Secondary: simulated held-out days (local, not deciding; Willa 2026-11-12)
+- **Design:** each of the 4 leave-one-day-out folds treats its left-out held-in day as a held-out day.
+  - The first 10% of bins of each of that day's files is the adaptation part. The remaining 90% is the evaluation part.
+  - The base GRU is trained on the other 3 days (seeds 1–5, settings as selected).
+- **Arms, as on test:**
+  - **(a):** the base GRU with the training days' statistics, scored on the evaluation part.
+  - **(b):** the same model with causal online normalization over the evaluation part only. Its running statistics are seeded at the start of the evaluation part with the training days' statistics (n0 = 250). It does not read the adaptation part, just as on test it never reads calibration files.
+  - **(c):** the base GRU fine-tuned on the adaptation part (selected lr; the adaptation part's first 80% for training and last 20% for early stopping), with the adaptation part's statistics, scored on the evaluation part.
+- **Score:** FALCON's variance-weighted R² over the evaluation parts of all 4 days. Bins are pooled within each day, and the day R²s are averaged with equal weight. Deep seeds are averaged within each resample.
+- **Paired bootstrap per step (b − a and c − b):**
+  - 2,000 resamples. Within each day, contiguous 50-bin blocks (1 s) of the evaluation part are resampled with replacement.
+  - The same drawn blocks score all three arms, so each step is paired.
+  - The 4 days are fixed, not resampled (too few).
+  - The CI is the 2.5th to 97.5th percentile of the step. Bootstrap seed 0.
+- **Reading, reported in these words, never a verdict:**
+  - "same order, both steps ≥ 0.01 with CI lower bounds > 0";
+  - "same order, below the meaningful gap or CI includes 0";
+  - "different order".
+- **Rule 13:** the without-duplicates line (below) is given for this analysis too.
+- **Limit:** each simulated day lies 1 to 9 days from its training days, inside the training period. This is less drift than the test's 2 to 27 days past it, so the secondary analysis tests the method, not the test-time drift.
 
 ## Submissions (pre-stated order; every one reported)
 1. **Minival, one trivial submission:** the repo's sample ridge decoder (`local_data/sklearn_FalconTask.m2.pkl`, sha256 9e77c328e844, local minival 0.092 ± 0.036, latency 0.079).
@@ -106,6 +142,7 @@
 4. **Test, arm (c)**, one submission.
 
 - **No other submissions:** none of any arm to minival or test, no resubmission after a failure that produced a score, and no submissions of other variants.
+- **No stretch or extra test submission exists, by design.** Any entry made after (a)–(c) are scored would be chosen knowing their test results, so it would be adaptive to the test set. That includes a tuned arm, an ensemble, a without-duplicates variant or a "best of" entry. Later ideas are scored locally only, labelled post hoc, and never on the test phase under this spec.
 - **Rejected submissions:** if a test submission errors before producing a score (build, runtime or time limit), it may be resubmitted once after a fix that changes no model or setting. The failure is reported.
 - **Visibility:** all submissions are private unless Willa decides otherwise.
 - **Reported for every submission:**
@@ -138,7 +175,7 @@
 - **Proposed check:** run `checks/unit_synchrony.py`'s method on the 96 channels of the held-in calibration files before training, and report the pairs.
 - **If pairs are found:**
   - Drop one channel per cluster (item 15's rule) and repeat held-in CV and minival for arms (a) and (b). This is the without-duplicates line next to each local headline.
-  - It cannot be repeated on test without breaking one submission per arm. **[CHOICE 6]** Default: no extra test submission; the test headline carries the line "without duplicates: not scored on test (one submission per arm); held-in CV and minival lines given".
+  - It cannot be repeated on test without breaking one submission per arm. **[CHOICE 6, decided]** No extra test submission; the test headline carries the line "without duplicates: not scored on test (one submission per arm); held-in CV and minival lines given".
 - **If no pairs are found,** the line says "no duplicate channel pairs (check name, thresholds)".
 
 ## Known issue in the scorer
@@ -163,8 +200,9 @@
   - selection: 3 sizes × 4 folds = 12 GRUs, plus edge extensions;
   - fine-tune selection: 3 lr × 4 folds = 12 short fine-tunes;
   - finals: 5 seeds;
-  - arm (c): 4 day fine-tunes (seed 1) and, for the report, seeds 2–5's fine-tunes, scored only on held-in CV.
-  - Data are small (7 files), so likely under 2 h on this machine.
+  - arm (c): 4 day fine-tunes (seed 1);
+  - CV seed spread and the secondary analysis: 5 seeds × 4 folds = 20 base GRUs and 20 fine-tunes.
+  - Data are small (7 files), so likely 2–4 h on this machine.
 - **Builds:** 3 amd64 images of a few GB each. Free space is about 18 GiB.
 - **Submissions:** 4 (1 minival, 3 test).
 

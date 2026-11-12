@@ -66,6 +66,10 @@ Each hypothesis is reported as supported, not supported or inconclusive, with th
 
 *Amendment 2026-11-09 (H8, set before any CCA is computed).* "> 0.8" cannot stand alone: in-sample CCA between a 256-dimensional GRU state and 20 factors is inflated by dimensionality, and a randomly initialized GRU driven by the same spikes also tracks population activity. H8 is supported only if cross-validated (held-out trials, blocked folds) leading canonical correlations exceed 0.8 AND exceed an untrained-GRU control by more than 2·SE over seeds; a PCA-of-smoothed-rates reference is reported alongside. Full definition: `docs/specs/h8-gru-latents-v1.md`. Primary scoring is on the 28 Experiment A test trials, which neither the trained GRUs nor the LFADS factors saw (both were fit on Experiment A training trials); the blocked-fold version is secondary. The rotational clause is reported descriptively, without a verdict.
 
+*Added 2026-11-12, before any FALCON GRU is trained (amendment; a benchmark replication of Experiment E's arm ordering, outside frozen rule 2's literal scope):*
+
+P-F1. **E's drift-arm ordering holds on the FALCON M2 benchmark:** on the held-out sessions, the official held-out R² orders a static GRU trained on held-in data < the same GRU with causal online per-channel normalization < the GRU fine-tuned on each held-out day's calibration data. Supported only if each step (b − a, c − b) on the test leaderboard is ≥ 0.01 held-out R²; a smaller positive step is reported as "same order, below the meaningful gap". One test submission per arm, all reported, in the order a, b, c; no extra test submission. Full definition: `docs/specs/falcon-m2-v1.md`.
+
 ## Fixed analysis choices
 
 - 20 ms bins. Linear decoders get spikes smoothed with a 50 ms Gaussian; deep decoders get raw bins.
