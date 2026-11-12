@@ -869,3 +869,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The conservative option changes the least and keeps the machine usable; the 3-file metric (R² mean 0.190) is a plumbing check on the scorer's own function, not a FALCON result.
 - **Reference:** None — setup choice. github.com/snel-repo/falcon-challenge at 770c9b9 (README; falcon_challenge/evaluator.py); DANDI 000953.
 - **Revisit if:** Willa approves the 8.71 GB download (or the external SSD is available), or a FALCON spec is frozen that needs a scored minival run.
+
+## 2026-11-12 — FALCON M2: held-in calibration downloaded, official local minival scored
+- **Decision:** With Willa's approval, the 4 missing held-in calibration files were downloaded (sha256 equal to DANDI's), the 4 set-aside minival files restored, the sample ridge decoder refit with the repo's `--mode all` command, and the official local minival run: Held In R² Mean 0.092 (Std 0.036), normalized latency 0.079. This supersedes the earlier entry's deferral; no other training was run.
+- **Alternatives:** Keeping the 2026-11-07 model is rejected: it cannot reset on the 4 restored sessions. Changing the sample's settings (history, smoothing) is rejected: the task was the sample decoder as shipped.
+- **Rationale:** The official scorer needs all 7 held-in minival files, and the sample's per-file normalization needs each session's calibration data; this is a setup baseline for FALCON, not a project result.
+- **Reference:** None — setup choice. github.com/snel-repo/falcon-challenge at 770c9b9 (release 1.0.2); DANDI 000953.
+- **Revisit if:** a FALCON spec is frozen (any scored submission needs one), or upstream changes the evaluator.
