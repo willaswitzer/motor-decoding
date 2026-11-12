@@ -820,3 +820,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The first scoring run stopped on 2014-09-29 with a singular Rd, because on the calibration bins 12 of the 13 sessions from 2014-09-29 on have fewer than 10 of day 0's 27 M1 channels active; Gallego et al. (2020) fit each day's PCA on that day's own neurons. The stopped run's 427 partial `results.csv` rows (7 sessions, v2 formula) were never read and were moved out of the repo, and it printed no cross-day number. H4 does not use the aligned arm.
 - **Reference:** Pre-scoring rank and own-channel diagnostics (no decoding); Willa, 2026-11-11.
 - **Revisit if:** a monkey C session has reduced k in its late group (then the sensitivity line is no longer vacuous and is reported first if it differs).
+
+## 2026-11-11 — Experiment E: per-session scores saved before the summary; --summary-only mode
+- **Decision:** `experiments/drift.py` now saves each session's per-trial statistics and info record to `scratch/drift_cache/<commit>/<variant>/` as soon as that session is scored, scores both variants before any summary step, and gains `--summary-only COMMIT`, which rebuilds both output CSVs from those files alone (Willa). A synthetic test shows the rebuilt rows and summary are bit-identical to the in-memory path, and loading refuses a folder with any session missing. No rule, measure or verdict logic changes.
+- **Alternatives:** `results/drift_cache/` is rejected because about 15 MB of binary statistics would have to be committed, and untracked files there would dirty the tree that item 28's launcher requires to be clean.
+- **Rationale:** The per-trial statistics the bootstrap needs were held only in memory, so a crash in the summary step would have forced a full rescore; the first v3 scoring run was stopped before any session was scored to make this change.
+- **Reference:** `tests/test_drift_summary_only.py`; Willa, 2026-11-11.
+- **Revisit if:** the saved scores are needed by a later report, in which case they are archived with the commit they came from.

@@ -35,6 +35,7 @@ Two phases, so the cache gate runs before any cross-day number is read:
   python experiments/drift.py --train-only   # every model the spec needs (rule 12 runs the suite)
   python experiments/drift.py                # score; every model must be cached
   python experiments/drift.py --quick        # plumbing check: 2 later sessions, 1 seed, tiny models, scratch/quick
+  python experiments/drift.py --summary-only COMMIT   # rebuild the outputs from scratch/drift_cache/COMMIT alone
 """
 import argparse
 import csv
@@ -55,12 +56,17 @@ import drift_day0 as prep
 import model_cache
 import per_area
 import replication
+import common
 from common import QUICK_DIR, ROOT, log_result, metrics, quick_path, split_trials, start_run, verdict_prefix
 from decoders import KalmanDecoder, WienerDecoder, active_units, causal_gaussian_smooth
 
 SELECTION_JSON = ROOT / "results" / "drift_selection.json"
 SESSIONS_CSV = ROOT / "results" / "drift_sessions.csv"
 SUMMARY_CSV = ROOT / "results" / "drift_summary.csv"
+# Per-session scores, saved as each session is scored, so the summary can be rebuilt without rescoring
+# (Willa). Under scratch/ (gitignored): <commit>/<variant tag>/{day0,<session>}.{json,npz}.
+SCORE_CACHE = ROOT / "scratch" / "drift_cache"
+VARIANT_TAGS = {"all units": "all_units", "without duplicates (rule 13)": "rule13"}
 SYNC_DAY0 = ROOT / "checks" / "unit_synchrony.json"
 SYNC_LATER = ROOT / "checks" / "unit_synchrony_e.json"
 DAY0 = prep.DAY0
@@ -740,10 +746,15 @@ def run(train_only, quick):
     for record in excluded:
         print(f"excluded (spec v2): {record['session']} (+{record['day']}, {record['group']}): {record['reason']}; "
               f"electrodes {record['electrodes']}", flush=True)
-    rows, summary = [], []
     t0 = time.time()
+    commit = common._git_commit()
+    expected = []
+    for day, path in sessions:
+        expected.append(path.name.split("_")[1])
+    per_variant = []
     for variant in VARIANTS:
-        day0 = Day0(variant, labels0, ARRAYS0, selection, allow_train, quick, rows)
+        day0_rows = []
+        day0 = Day0(variant, labels0, ARRAYS0, selection, allow_train, quick, day0_rows)
         if variant == "all units" and (train_only or quick):
             selection["excluded_sessions"] = excluded
             out = output_path(SELECTION_JSON, quick)
@@ -756,6 +767,8 @@ def run(train_only, quick):
             bins0 = test_bins(day0.d)
             for (name, seed), model in day0.models.items():
                 stats0.setdefault(name, {})[seed] = bootstrap.trial_stats(day0.d["y"], model.predict(day0.inputs(name)), bins0)
+            folder = score_dir(commit, variant, quick)
+            save_day0_scores(folder, variant, day0.dims, len(bins0), stats0, day0_rows, expected, excluded)
         stats = {}
         n_trials = {}
         infos = {}
@@ -780,29 +793,32 @@ def run(train_only, quick):
             infos[session_name] = (day, info)
             bins = test_bins(d)
             n_trials[session_name] = len(bins)
+            session_stats = {}
             for key, by_seed in preds.items():
                 for seed, prediction in by_seed.items():
-                    stats.setdefault(key, {}).setdefault(session_name, {})[seed] = bootstrap.trial_stats(d["y"], prediction, bins)
+                    session_stats.setdefault(key, {})[seed] = bootstrap.trial_stats(d["y"], prediction, bins)
+                    stats.setdefault(key, {}).setdefault(session_name, {})[seed] = session_stats[key][seed]
                     m = metrics(d["y"][d["test"]], prediction[d["test"]])
                     log_result({"experiment": "drift", "session": d["session"]["session"], "decoder": key[0],
                                 "condition": f"{key[1]} [{variant}]", "seed": seed, "split": "test", **m,
                                 "params": json.dumps({"day": day, "variant": variant})})
+            save_session_scores(folder, session_name, day, info, len(bins), session_stats)
             print(f"  [{variant}] {session_name} (+{day}) scored ({time.time() - t0:.0f} s)", flush=True)
         if train_only:
             continue
-        for record in excluded:
-            summary.append({"variant": variant, "quantity": "excluded session (spec v2)", "decoder": "",
-                            "value": record["session"], "ci_low": "", "ci_high": "",
-                            "note": f"+{record['day']}, {record['group']} group: {record['reason']}; "
-                                    f"electrodes {record['electrodes']}"})
-        summarize(variant, day0, stats0, stats, n_trials, infos, rows, summary, quick)
+        per_variant.append({"variant": variant, "dims0": day0.dims, "n_test0": len(bins0), "stats0": stats0,
+                            "stats": stats, "n_trials": n_trials, "infos": infos, "day0_rows": day0_rows,
+                            "excluded": excluded})
     if train_only:
         print(f"train-only done ({time.time() - t0:.0f} s)")
         return
+    # Every session of both variants is scored and saved before any summary step runs.
+    print(f"scores saved under {output_path(SCORE_CACHE, quick) / commit}", flush=True)
+    rows, summary = build_outputs(per_variant, quick)
     write_outputs(rows, summary, quick)
 
 
-def summarize(variant, day0, stats0, stats, n_trials, infos, rows, summary, quick):
+def summarize(variant, dims0, n_test0, stats0, stats, n_trials, infos, rows, summary, quick):
     names = list(infos)
     days = {}
     for name in names:
@@ -816,8 +832,8 @@ def summarize(variant, day0, stats0, stats, n_trials, infos, rows, summary, quic
     n_resamples = bootstrap.N_RESAMPLES
     if quick:
         n_resamples = 200
-    boot = Bootstrap(groups, n_trials, len(test_bins(day0.d)), n_resamples)
-    once0 = np.ones((1, len(test_bins(day0.d))))
+    boot = Bootstrap(groups, n_trials, n_test0, n_resamples)
+    once0 = np.ones((1, n_test0))
 
     def add_summary(quantity, decoder, value, low="", high="", note=""):
         summary.append({"variant": variant, "quantity": quantity, "decoder": decoder, "value": value,
@@ -1043,15 +1059,112 @@ def summarize(variant, day0, stats0, stats, n_trials, infos, rows, summary, quic
     for session_name in reduced:
         notes.append(f"{session_name} {infos[session_name][1]['aligned_dims']}")
     add_summary("late sessions aligned at reduced k (spec v3)", "", len(reduced),
-                note=f"of {len(late_all)}; day 0 k {dict(zip(K_PCS, day0.dims))}; {notes}")
+                note=f"of {len(late_all)}; day 0 k {dict(zip(K_PCS, dims0))}; {notes}")
     h5_family(late_all, boot, "", "deciding: ")
     if reduced and full_k:
         n_resamples = bootstrap.N_RESAMPLES
         if quick:
             n_resamples = 200
-        boot_sens = Bootstrap({"late": full_k}, n_trials, len(test_bins(day0.d)), n_resamples)
+        boot_sens = Bootstrap({"late": full_k}, n_trials, n_test0, n_resamples)
         h5_family(full_k, boot_sens, " (sensitivity: reduced-k late sessions excluded)",
                   "sensitivity, not deciding: ")
+
+
+
+def score_dir(commit, variant, quick):
+    return output_path(SCORE_CACHE, quick) / commit / VARIANT_TAGS[variant]
+
+
+def save_stats(path_stem, entries, record):
+    """entries: [(key list, array)]; writes <stem>.npz (arrays a0, a1, ... in order) and <stem>.json (record
+    plus the keys in the same order)."""
+    arrays = {}
+    keys = []
+    for index, (key, array) in enumerate(entries):
+        arrays[f"a{index}"] = array
+        keys.append(key)
+    record = dict(record)
+    record["keys"] = keys
+    np.savez(path_stem.with_suffix(".npz"), **arrays)
+    path_stem.with_suffix(".json").write_text(json.dumps(record) + "\n")
+
+
+def load_stats(path_stem):
+    record = json.loads(path_stem.with_suffix(".json").read_text())
+    entries = []
+    with np.load(path_stem.with_suffix(".npz")) as arrays:
+        for index, key in enumerate(record["keys"]):
+            entries.append((key, arrays[f"a{index}"]))
+    return record, entries
+
+
+def save_day0_scores(folder, variant, dims0, n_test0, stats0, day0_rows, expected, excluded):
+    folder.mkdir(parents=True, exist_ok=True)
+    entries = []
+    for name, by_seed in stats0.items():
+        for seed, array in by_seed.items():
+            entries.append(([name, seed], array))
+    save_stats(folder / "day0", entries, {"variant": variant, "dims0": dims0, "n_test0": n_test0,
+                                          "day0_rows": day0_rows, "expected_sessions": expected,
+                                          "excluded": excluded, "commit": common._git_commit()})
+
+
+def save_session_scores(folder, session_name, day, info, n_test, session_stats):
+    entries = []
+    for (name, condition), by_seed in session_stats.items():
+        for seed, array in by_seed.items():
+            entries.append(([name, condition, seed], array))
+    save_stats(folder / session_name, entries, {"session": session_name, "day": day, "n_trials": n_test,
+                                                "info": info, "commit": common._git_commit()})
+
+
+def load_variant_scores(folder):
+    """One variant's summary inputs from its saved files; refuses if any expected session is missing."""
+    record0, entries0 = load_stats(folder / "day0")
+    stats0 = {}
+    for (name, seed), array in entries0:
+        stats0.setdefault(name, {})[seed] = array
+    stats, n_trials, infos = {}, {}, {}
+    missing = []
+    for session_name in record0["expected_sessions"]:
+        if not (folder / f"{session_name}.json").exists():
+            missing.append(session_name)
+    if missing:
+        raise RuntimeError(f"{folder}: no saved scores for {missing}; scoring did not finish")
+    for session_name in record0["expected_sessions"]:
+        record, entries = load_stats(folder / session_name)
+        infos[session_name] = (record["day"], record["info"])
+        n_trials[session_name] = record["n_trials"]
+        for (name, condition, seed), array in entries:
+            stats.setdefault((name, condition), {}).setdefault(session_name, {})[seed] = array
+    return {"variant": record0["variant"], "dims0": record0["dims0"], "n_test0": record0["n_test0"],
+            "stats0": stats0, "stats": stats, "n_trials": n_trials, "infos": infos,
+            "day0_rows": record0["day0_rows"], "excluded": record0["excluded"]}
+
+
+def build_outputs(per_variant, quick):
+    """(rows, summary) from each variant's scores, in VARIANTS order (the in-memory and --summary-only paths)."""
+    rows, summary = [], []
+    for scores in per_variant:
+        variant = scores["variant"]
+        rows.extend(scores["day0_rows"])
+        for record in scores["excluded"]:
+            summary.append({"variant": variant, "quantity": "excluded session (spec v2)", "decoder": "",
+                            "value": record["session"], "ci_low": "", "ci_high": "",
+                            "note": f"+{record['day']}, {record['group']} group: {record['reason']}; "
+                                    f"electrodes {record['electrodes']}"})
+        summarize(variant, scores["dims0"], scores["n_test0"], scores["stats0"], scores["stats"],
+                  scores["n_trials"], scores["infos"], rows, summary, quick)
+    return rows, summary
+
+
+def summary_only(commit, quick):
+    per_variant = []
+    for variant in VARIANTS:
+        per_variant.append(load_variant_scores(score_dir(commit, variant, quick)))
+    print(f"summary-only: rebuilt from {output_path(SCORE_CACHE, quick) / commit}", flush=True)
+    rows, summary = build_outputs(per_variant, quick)
+    write_outputs(rows, summary, quick)
 
 
 def write_outputs(rows, summary, quick):
@@ -1073,10 +1186,14 @@ if __name__ == "__main__":
     parser.add_argument("--train-only", action="store_true")
     parser.add_argument("--quick", action="store_true", help="plumbing check: 2 later sessions, 1 seed, scratch/quick")
     parser.add_argument("--allow-dirty", action="store_true", help="run on a dirty tree (quick checks only)")
+    parser.add_argument("--summary-only", metavar="COMMIT", help="rebuild the outputs from scratch/drift_cache/COMMIT")
     args = parser.parse_args()
     if args.train_only:
         outputs = [str(SELECTION_JSON.relative_to(ROOT))]
     else:
         outputs = [str(SESSIONS_CSV.relative_to(ROOT)), str(SUMMARY_CSV.relative_to(ROOT))]
     start_run(outputs, allow_dirty=args.allow_dirty, quick=args.quick)
-    run(args.train_only, args.quick)
+    if args.summary_only:
+        summary_only(args.summary_only, args.quick)
+    else:
+        run(args.train_only, args.quick)
