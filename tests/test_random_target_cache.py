@@ -1,4 +1,4 @@
-"""Cache gate for item 28 (experiments/random_target.py; spec docs/specs/item28-random-target-v2.md):
+"""Cache gate for item 28 (experiments/random_target.py; spec docs/specs/item28-random-target-v3.md):
 the models in models/ses-RT-<day> for monkey M's 6 random-target sessions.
 
 Requests are rebuilt here, independently of random_target.py and replication.py: the kept units
@@ -9,7 +9,7 @@ results/random_target.csv. Checked both ways:
   - every cached model in those directories is one item 28 requests (key, path, and it loads);
   - every model the spec needs is cached: seed-0 selection models at each scored size (all units),
     and per run (all units, without duplicates) GRU and Transformer seeds 1-5, GRU+dropout and
-    Transformer+dropout seeds 1-3, plus GRU and Transformer seeds 1-3 (spec v2) in each of the 5 blocked-CV
+    Transformer+dropout seeds 1-3, plus GRU and Transformer seeds 1-5 (spec v3) in each of the 5 blocked-CV
     folds, for every session that passed the testability floor in that run;
   - each logged selection validation R² equals its seed-0 model's stored val_r2.
 Read-only: nothing is written to models/.
@@ -43,7 +43,7 @@ VARIANTS = ["all units", "without duplicates (rule 13)"]
 SEEDS = {"GRU": [1, 2, 3, 4, 5], "Transformer": [1, 2, 3, 4, 5], "GRU+dropout": [1, 2, 3],
          "Transformer+dropout": [1, 2, 3]}
 
-CV_SEEDS = [1, 2, 3]
+CV_SEEDS = [1, 2, 3, 4, 5]
 
 pytestmark = pytest.mark.skipif(not RESULTS.exists(), reason="item 28 has not been run")
 

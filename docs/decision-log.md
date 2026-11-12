@@ -827,3 +827,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The per-trial statistics the bootstrap needs were held only in memory, so a crash in the summary step would have forced a full rescore; the first v3 scoring run was stopped before any session was scored to make this change.
 - **Reference:** `tests/test_drift_summary_only.py`; Willa, 2026-11-11.
 - **Revisit if:** the saved scores are needed by a later report, in which case they are archived with the commit they came from.
+
+## 2026-11-11 — Item 28 spec v3: blocked-CV seeds back to 1–5 (v2 reverted, before any result)
+- **Decision:** Item 28 now follows `docs/specs/item28-random-target-v3.md` (sha256 4f7915417063), which replaces v2 (sha256 240683a0ee35, unchanged) and reverts its amendment: the blocked-CV ranking uses GRU and Transformer seeds 1–5 per fold, matching monkey M's protocol (item 9) and item 15. RT robustness stays on seeds 1–3, as chosen at the v1 freeze; the rest is v1's text.
+- **Alternatives:** Keeping v2's seeds 1–3 is rejected (Willa): a per-fold seed mean over 3 seeds would make the RT ranking differ in procedure from the CO ranking it is compared with.
+- **Rationale:** No item 28 result exists (the only run was stopped before scoring and discarded unread), so restoring the original protocol costs only runtime.
+- **Reference:** Willa, 2026-11-11 ("use seeds 1–5 for the blocked-CV models after all").
+- **Revisit if:** the overnight run cannot finish before the next working session (reported; not amended again without Willa).
