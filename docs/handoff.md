@@ -1,6 +1,51 @@
-# Handoff — 2026-11-11
+# Handoff — 2026-11-12
 
-## Status
+Read first, every session: this file, `CLAUDE.md` (standing rules), `docs/research-manifest.md` (frozen rules 1–13), the latest `docs/lab-notebook.md` entry, and the latest reports listed below. HEAD at handoff: see the commit that added this file (after 8543a77). The tree was clean.
+
+## Current state (2026-11-12)
+- **Experiment E (H4, H5; monkey M; spec `docs/specs/experiment-e-drift-v3.md`, frozen) is done, including its post hoc checks.** Report: `docs/overnight-report-2026-11-11c.md` (limits first; post hoc section dated 2026-11-12).
+  - **H4 supported** (4 of 4 deciding decoders; without duplicates 4 of 4). **H5 inconclusive:** CCA recovery R = 0.61 [0.47, 0.73] straddles the 0.5 bar (without duplicates 0.59 [0.46, 0.72]).
+  - **Post hoc (descriptive):** re-centering alone recovers R = 0.50 [0.35, 0.63]; CCA − re-centering +0.10 [−0.002, +0.22], an upper bound on alignment's own contribution. H4 holds with medians and without 2015-05-12. log10(days) and channel survival correlate at r = −0.90, so channel loss and encoding drift cannot be separated.
+  - **Commits:** training outputs 567aa3e; spec v3 d6f4271; scoring code ad81f9a; outputs f50e028; report 3276336; post hoc code 0857dc4, outputs e01f331, report update fe2874d. Per-session scores: `scratch/drift_cache/ad81f9a/` (gitignored; `experiments/drift.py --summary-only ad81f9a` rebuilds the outputs from them).
+  - **Not run:** monkey C (53 CO sessions) as the replication; the fine-tuning add-on (below).
+- **Item 28 (random-target sessions; spec `docs/specs/item28-random-target-v3.md`, frozen c35940c) is done.** Descriptive only. Outputs 4e398f3; report `docs/overnight-report-2026-11-12a.md` (81fdcef).
+  - **Never cite "beats task structure (iii)" on RT sessions:** the speed-profile template scores R² ≈ 0 (−0.005 to +0.003), so it reduces to R² > 0. Recorded as a spec shortfall.
+  - **Informative:** deep > linear in every blocked-CV fold in 6 of 6 sessions; oracle-template margins (GRU 6 of 6, Kalman below the oracle in 3 of 6 on go-cue trials); RT robustness, H1's three parts in 5 of 6.
+- **Claims v19 FROZEN** (`docs/specs/phase1-claims-wording-v19.md`, sha256 2e0629b7152f; commit e89d611; ledger rebuilt in 8543a77; decision log 2026-11-12, "Claims wording v19 frozen"). It replaces v18 (unchanged) and adds the item 28, H4 and H5 bullets and an updated Everything bullet. H4 and H5 keep "pre-registered (README wording)": the README text dates from 35571e7 (2026-11-07), unchanged, before any cross-day read for E (first: 9f32f30 / 463c5b2, 2026-11-11).
+- **Last full suite:** 329 passed, 0 failing (`scratch/suite-logs/suite-20261112-112240.log`, HEAD 3fe1bad plus the post hoc code, before its commit). No models were added after it.
+- **Gap:** the lab notebook has no entries yet for E's scoring, its post hoc checks, or item 28. Write them from the two reports before anything else is cited from the notebook.
+
+## Standing rules (summary; `CLAUDE.md` is authoritative)
+- **Wait for Willa's OK before:** freezing or changing a spec (including a claims version); changing a recorded verdict; modifying `data.py` or decoder code that cached models depend on; deleting anything.
+- **Runs:** commit the script, then run from a clean tree, then commit the outputs. No repo writes during a run (training, scoring, checks, full suites); stage drafts and docs in the session scratchpad.
+- **Cache gate** before reading any new model's numbers; **full suite** after any run that adds models (rule 12), cited by its `scratch/suite-logs/` file with failing tests named.
+- **Rule 13:** a without-duplicates line next to every headline. **Reports** lead with verdicts and limits. Descriptive and post hoc work is labelled as such and never re-decides a verdict.
+- **Before every commit:** `git status`, and HEAD equal to the last commit seen. Never `--no-verify`. Plain control flow in new code (no conditional expressions or comprehensions).
+- **Added 2026-11-11/12 (Willa):**
+  - When Willa is away: ask nothing; take the conservative option (changes the least, reads no results it doesn't need), log it in the scratchpad and the decision log, and send scheduled go-signals.
+  - Progress checks on a running job filter the log to progress lines only (session, pass, step done), with an allowlist, never result lines (decision log 2026-11-12, after a filter let item 28 result lines through).
+  - The claims ledger is generated (`checks/build_claims_ledger.py`); adding a claim means a new claims version, which needs Willa's OK to freeze.
+
+## Next tasks, in order
+1. **Lebedev et al. 2019 library note and quote check.** The PDF is now local: `~/os/knowledge/library/motor-decoding/lebedev-2019-rotation-dynamics-pitfalls.pdf`. `docs/library.md` row L14 marks it **inaccessible** (text never read; cited for nothing; decision log line 520), as a candidate counterpoint on jPCA rotations (Experiment B, `docs/specs/experiment-b-dynamics-v1.md`). Read it, add a verbatim supporting passage with its section, set the verdict, and add the shelf file, as for L10–L13. Check every place Experiment B or the claims cite rotational dynamics against what the paper actually says; report any wording that needs a change (a claims change needs a new version and Willa's OK).
+2. **FALCON M2 setup.** Plan: `docs/plan.md` (benchmark table, "The leaderboard is FALCON, not NLB"); README Experiment E row ("FALCON M2 submission of the best Experiment D method"); manifest group G (`falcon`). Data DANDI 000953 and siblings; codepack https://github.com/snel-repo/falcon-challenge; EvalAI challenge 2319. Setup only: download, a read-only loader check, and the evaluation protocol from the FALCON paper (Karpowicz et al.). No scored submission without a frozen spec.
+3. **Fine-tuning add-on (Experiment E), still unreviewed by Willa; nothing run.** The draft is in `scratch/ft_stage_2026-11-12/` (gitignored; copied unchanged from the 2026-11-11 session scratchpad): `docs/specs/experiment-e-finetune-v1.md`, `experiments/finetune.py`, `tests/test_finetune.py`. Before showing it to Willa:
+   - the spec still cites `experiment-e-drift-v1.md`; E is now under v3, so update the references;
+   - the spec says the gates "all pass", but `test_real_day0_model_reproduced_with_zero_steps` (the real cached day-0 GRU) has not been confirmed to have run; run the draft's tests outside the repo first and report;
+   - it needs Willa's review and freeze before any run.
+
+Carried over, status unchanged since 2026-11-11:
+- Batch C readability (audit L6) across 11 phase-2 scripts: schedule or drop (Willa).
+- Deleting `figures/fig4_robustness_draft.png`: waiting for Willa.
+- Phase 3: foundation-model comparison, NDT3 on a GPU (Colab); plan only.
+
+Later / backlog:
+- **Experiment E replication on monkey C** (53 CO sessions, 2013-10 to 2016-10): not started; needs its own spec (monkey M is done).
+- Optional: trial CIs for H1's accuracy part (all three monkeys); not needed for v15.
+- Not started: item 35 (provenance table), item 37 (decoder gain), the timing/shape split (post hoc), the GRU fold-1 validation carry-over note for the CV write-up, the rest of Experiment B.
+- **Figures 1–4** accepted (`experiments/paper_figures.py`, shared style `experiments/figure_style.py`); `figures/interpretability.png` from `experiments/interpretability.py --figure`.
+
+## Earlier status (through 2026-11-11, unchanged)
 - **Phase 1 and Experiments B, C, H8 and item 15 are done.** Verdicts: H1 supported (monkey M; replicates in 2 of 2 additional monkeys, C and T, pre-registered there); H2 not supported; H3 supported (confounded by movement-period firing rate); H6 supported (Part 2 only at equal rate); H7 supported with both qualifiers; H8 not supported. Ranking (both deep > both linear in every blocked-CV fold) holds on M, C and T.
 - **Claims:** v16 supersedes v15 (see the robustness entries below). v15 was FROZEN (`docs/specs/phase1-claims-wording-v15.md`, sha256 9bb603a32d1d; decision log 2026-11-09, "Claims wording v15 frozen"): Experiment F (descriptive) and monkey M's trial CIs; "resolved at the trial level in all three monkeys" covers H1's fragility parts only. The ledger is regenerated from v15.
 - **Experiment F specs:** v1 (`docs/specs/experiment-f-interpretability-v1.md`) for F1 and F3; v2 (`-v2.md`) for F2, after v1's unconstrained search was recorded as a spec defect. Descriptive; no verdicts beyond H8.
@@ -26,20 +71,5 @@
 
 - **Overnight 2026-11-11 (c)** (`docs/morning-report-2026-11-11c.md`): audit fixes done except L6 (suite 282/282, `suite-20261111-052421.log`); E prep, blind, day 0 only (DESCRIPTIVE; 48885ad): electrode-pooled (75 channels) day-0 test R² Wiener 0.540, Kalman 0.406, GRU 0.754, Transformer 0.669, all above the testability floor; 18 models cached. Item 28 NOT run (no confirmed choices reached the session).
 
-## Next steps, in order
-1. **Waiting for Willa:**
-   - **Item 28:** resend the 4 choices (morning report 11c, section 2); then freeze, run, cache gate, suite.
-   - **Experiment E:** approve or change the H4/H5 rules, choices A–I and the README amendment (report 11c, section 4); then freeze and run the cross-day part on monkey M (day-0 models are cached). Monkey C after M's results.
-   - **Batch C (audit L6)** readability across 11 phase-2 scripts: schedule or drop.
-   - **Deleting** `figures/fig4_robustness_draft.png`.
-2. **Phase 3:** foundation-model comparison, NDT3 on a GPU (Colab); plan only.
-
-Later / backlog:
-- **Experiment E (plan later):** primary on monkey M, as H4/H5 are worded; monkey C's 53 CO sessions (2013-10 to 2016-10) as the replication afterwards.
-- Optional: trial CIs for H1's accuracy part (all three monkeys); not needed for v15.
-- Not started: item 35 (provenance table), item 37 (decoder gain), the timing/shape split (post hoc), the GRU fold-1 validation carry-over note for the CV write-up, the rest of Experiment B.
-- **Figures 1–4** accepted (`experiments/paper_figures.py`, shared style `experiments/figure_style.py`); `figures/interpretability.png` from `experiments/interpretability.py --figure`.
-
 ## Open decisions (Willa)
-- **Claims v16 FROZEN** (`docs/specs/phase1-claims-wording-v16.md`, sha256 0ec073466b62; decision log 2026-11-10): the robustness group (retraining, items 16, 17, 12) added, all descriptive. The ledger is regenerated from v16.
 - C/T task template per fold is not computed (Figure 1c–d says so); compute it only if wanted.
