@@ -1,0 +1,201 @@
+"""Unit tests for FALCON M2 (experiments/falcon_m2_lib.py, falcon/decode_m2.py; spec docs/specs/falcon-m2-v1.md).
+
+  - arm (b)'s RunningNorm equals the closed-form running statistics with the prior, and is causal;
+  - the streaming decoder (what the evaluator drives) equals the offline prediction, for arms (a) and (b);
+  - FineTunedGRU starts from the base weights and records its base in params();
+  - the score equals sklearn's variance-weighted R²; the bootstrap's block statistics reproduce it;
+  - the selection rule: tie within 0.01 to the smaller value, frozen rule 10 at the edges;
+  - splits are in time order and stacks keep chunks inside one file;
+  - arm (c)'s tag map needs exactly 6 tags on 4 days; the data, if present, have 7/6/7 files.
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+import torch
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "experiments"))
+sys.path.insert(0, str(REPO / "falcon"))
+sys.path.insert(0, str(REPO))
+import falcon_m2_lib as lib                  # noqa: E402
+from decoders import causal_gaussian_smooth  # noqa: E402
+from decoders.rnn import GRUDecoder, chunk_starts  # noqa: E402
+
+HAVE_DATA = lib.M2_ROOT.exists()
+
+
+def tiny_model(seed=0, n_in=96):
+    rng = np.random.default_rng(seed)
+    counts = rng.poisson(0.3, size=(600, n_in)).astype(np.float32)
+    X = causal_gaussian_smooth(counts, lib.SMOOTH_SD_BINS)
+    y = rng.normal(size=(600, 2)).astype(np.float32)
+    train = np.zeros(600, dtype=bool)
+    train[:450] = True
+    val = ~train
+    return GRUDecoder(hidden=8, seed=seed, max_epochs=1, patience=1).fit(X, y, train, val), counts
+
+
+def test_running_norm_matches_closed_form_with_prior():
+    rng = np.random.default_rng(1)
+    X = rng.normal(2.0, 3.0, size=(300, 5))
+    mu0, var0, n0 = rng.normal(size=5), rng.uniform(0.5, 2, size=5), 250
+    norm = lib.RunningNorm(mu0, var0, n0)
+    for t in range(300):
+        norm.update(X[t])
+        n = n0 + t + 1
+        mean = (n0 * mu0 + X[: t + 1].sum(0)) / n
+        second = (n0 * (var0 + mu0 ** 2) + (X[: t + 1] ** 2).sum(0)) / n
+        assert np.allclose(norm.mean, mean, atol=1e-10)
+        assert np.allclose(norm.sd() ** 2, second - mean ** 2, atol=1e-9)
+
+
+def test_running_norm_floor_gives_zero():
+    norm = lib.RunningNorm(np.zeros(2), np.array([0.0, 1.0]), 10)
+    norm.update(np.array([0.0, 1.0]))
+    z = norm.zscore(np.array([0.0, 1.0]))
+    assert z[0] == 0.0 and z[1] != 0.0
+
+
+def test_online_normalization_is_causal():
+    model, counts = tiny_model()
+    X = causal_gaussian_smooth(counts, lib.SMOOTH_SD_BINS)
+    changed = X.copy()
+    changed[400:] = changed[400:] * 5 + 1
+    a = lib.online_normalized(X, model)
+    b = lib.online_normalized(changed, model)
+    assert np.array_equal(a[:400], b[:400])
+    assert not np.array_equal(a[400:], b[400:])
+
+
+def test_online_normalized_inputs_reach_the_net_as_the_running_zscores():
+    model, counts = tiny_model()
+    X = causal_gaussian_smooth(counts, lib.SMOOTH_SD_BINS)
+    Xp = lib.online_normalized(X, model)
+    norm = lib.RunningNorm(model.x_mu, model.x_sd.astype(np.float64) ** 2, lib.N0)
+    for t in range(50):
+        norm.update(X[t])
+        z = (Xp[t] - model.x_mu) / model.x_sd
+        assert np.allclose(z, norm.zscore(X[t]), atol=1e-4)
+
+
+class FakeConfig:
+    def hash_dataset(self, stem):
+        return stem
+
+
+@pytest.mark.parametrize("arm", ["a", "b"])
+def test_streaming_decoder_equals_offline_prediction(arm):
+    pytest.importorskip("falcon_challenge")
+    import decode_m2
+    model, counts = tiny_model()
+    decoder = decode_m2.M2Decoder(FakeConfig(), arm, model)
+    decoder.reset(["Run1_20201019"])
+    stream = []
+    for t in range(len(counts)):
+        stream.append(decoder.predict(counts[t:t + 1])[0])
+    stream = np.asarray(stream)
+    X = causal_gaussian_smooth(counts, lib.SMOOTH_SD_BINS)
+    if arm == "b":
+        X = lib.online_normalized(X, model)
+    offline = model.predict(X)
+    assert np.allclose(stream, offline, atol=1e-4), np.abs(stream - offline).max()
+    decoder.reset(["Run2_20201019"])                # reset restarts history and state
+    assert np.allclose(decoder.predict(counts[:1])[0], offline[0], atol=1e-4)
+
+
+def test_streaming_smoothing_is_exactly_the_offline_smoothing():
+    pytest.importorskip("falcon_challenge")
+    import decode_m2
+    model, counts = tiny_model()
+    decoder = decode_m2.M2Decoder(FakeConfig(), "a", model)
+    decoder.reset(["x"])
+    X = causal_gaussian_smooth(counts, lib.SMOOTH_SD_BINS)
+    for t in range(40):
+        assert np.array_equal(decoder.smooth_step(counts[t]), X[t])
+
+
+def test_arm_c_tag_map_counts():
+    pytest.importorskip("falcon_challenge")
+    import decode_m2
+    model, _ = tiny_model()
+    tags = ["Run1_20201030", "Run2_20201030", "Run1_20201118", "Run1_20201119", "Run1_20201124", "Run2_20201124"]
+    days = {"20201030": model, "20201118": model, "20201119": model, "20201124": model}
+    decode_m2.check_tag_map(tags, days)
+    with pytest.raises(ValueError):
+        decode_m2.check_tag_map(tags[:5], days)
+    three = dict(days)
+    del three["20201124"]
+    with pytest.raises(ValueError):
+        decode_m2.check_tag_map(tags, three)
+    decoder = decode_m2.M2Decoder(FakeConfig(), "c", model, days, ["Run1_20201019"], tags)
+    with pytest.raises(KeyError):
+        decoder.model_for("Run1_20991231")
+
+
+def test_fine_tuned_gru_starts_from_the_base_weights():
+    base, _ = tiny_model()
+    ft = lib.FineTunedGRU(base, "abc123", lr=1e-4, seed=1)
+    net = ft._build_net(96)
+    for name, value in base.net.state_dict().items():
+        assert torch.equal(net.state_dict()[name], value)
+    assert ft.params()["warm_start_from"] == "abc123"
+    assert ft.params()["lr"] == 1e-4 and ft.max_epochs == lib.FT_MAX_EPOCHS and ft.patience == lib.FT_PATIENCE
+
+
+def test_score_is_sklearn_variance_weighted_and_block_stats_reproduce_it():
+    from sklearn.metrics import r2_score
+    rng = np.random.default_rng(3)
+    y = rng.normal(size=(523, 2)) * np.array([1.0, 4.0])
+    p = y + rng.normal(size=(523, 2))
+    expected = r2_score(y, p, multioutput="variance_weighted")
+    assert abs(lib.r2_vw(y, p) - expected) < 1e-12
+    stats = lib.block_stats(y, p, lib.BOOT_BLOCK)
+    assert stats.shape[0] == 11                       # 523 bins in 50-bin blocks, last one partial
+    assert abs(lib.r2_from_stats(stats.sum(0)) - expected) < 1e-9
+
+
+def test_selection_tie_goes_to_smaller_and_rule10_extends():
+    calls = []
+
+    def score(v):
+        calls.append(v)
+        table = {64: 0.505, 128: 0.50, 256: 0.505, 512: 0.40}
+        return table[v]
+    choice, scored = lib.select(score, [128, 256, 512], lib.larger_size, lib.smaller_size)
+    assert choice == 128 and 64 in scored             # 64 gains < 0.01: not taken
+    table = {128: 0.40, 256: 0.45, 512: 0.50, 1024: 0.52, 2048: 0.525}
+    choice, scored = lib.select(lambda v: table[v], [128, 256, 512], lib.larger_size, lib.smaller_size)
+    assert choice == 1024 and 2048 in scored
+    lrs = {1e-4: 0.30, 3e-4: 0.31, 1e-3: 0.35, 3e-3: 0.355}
+    choice, _ = lib.select(lambda v: lrs[v], lib.LR_GRID, lib.larger_lr, lib.smaller_lr)
+    assert choice == 1e-3
+
+
+def test_splits_are_in_time_order_and_stacks_keep_chunks_in_one_file():
+    rec = {"tag": "t", "day": "d", "path": Path("x"), "counts": np.arange(1000 * 96, dtype=np.float32).reshape(1000, 96) % 5,
+           "y": np.zeros((1000, 2), dtype=np.float32), "eval_mask": np.ones(1000, dtype=bool)}
+    rec["X"] = causal_gaussian_smooth(rec["counts"], lib.SMOOTH_SD_BINS)
+    first, rest = lib.split_at(rec, 0.1)
+    assert first["span"] == [0, 100] and rest["span"] == [100, 1000]
+    assert np.array_equal(rest["X"], causal_gaussian_smooth(rec["counts"][100:], lib.SMOOTH_SD_BINS))
+    segs = lib.train_val_segments([rec, rec], lib.BASE_TRAIN_FRAC)
+    assert segs[0]["train"][:850].all() and not segs[0]["train"][850:].any() and segs[0]["val"][850:].all()
+    X, y, train, val, excluded, bounds = lib.stack(segs, np.arange(96))
+    assert bounds == [(0, 1000), (1001, 2001)] and excluded[1000] and excluded.sum() == 1
+    starts = chunk_starts(train, 100, 10, excluded)
+    for s in starts:
+        assert not (s < 1000 and s + 100 > 1000)
+
+
+@pytest.mark.skipif(not HAVE_DATA, reason="FALCON M2 data not on this machine")
+def test_data_has_the_expected_files_and_days():
+    counts = {}
+    for split in lib.EXPECTED_FILES:
+        counts[split] = len(lib.list_files(split))
+    assert counts == {"held_in_calib": 7, "held_out_calib": 6, "minival": 7}
+    days = set()
+    for path in lib.list_files("held_out_calib"):
+        days.add(lib.day_of(lib.tag_of(path)))
+    assert sorted(days) == lib.HELD_OUT_DAYS
