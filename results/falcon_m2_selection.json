@@ -1,0 +1,19 @@
+{
+  "hidden": {
+    "choice": 128,
+    "commit": "7897ee7",
+    "grid": [
+      128,
+      256,
+      512
+    ],
+    "rule": "best mean CV R2; tie within 0.01 to the smaller; frozen rule 10 at edges",
+    "scores": {
+      "128": 0.1565927192568779,
+      "256": 0.13982230727560818,
+      "512": 0.13948678225278854,
+      "64": 0.06075396854430437
+    },
+    "seed": 0
+  }
+}
