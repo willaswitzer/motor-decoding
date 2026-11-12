@@ -949,7 +949,10 @@ def summarize(variant, dims0, n_test0, stats0, stats, n_trials, infos, rows, sum
         xs_surv.append(survival[session_name])
     r_days_survival = float(np.corrcoef(xs_log, xs_surv)[0, 1])
     collinear = abs(r_days_survival) >= COLLINEAR_R
-    note = f"VIF {1 / (1 - r_days_survival ** 2):.2f}; {len(names)} sessions"
+    vif = "inf"
+    if abs(r_days_survival) < 1:
+        vif = f"{1 / (1 - r_days_survival ** 2):.2f}"
+    note = f"VIF {vif}; {len(names)} sessions"
     if collinear:
         note += ("; |r| >= 0.7: the days and survival effects cannot be separated well with these sessions, so a "
                  "wide coefficient interval is not evidence of no effect")
@@ -985,10 +988,15 @@ def summarize(variant, dims0, n_test0, stats0, stats, n_trials, infos, rows, sum
             if np.linalg.matrix_rank(db) == 3:
                 boot_coef.append(np.linalg.lstsq(db, bk[b], rcond=None)[0])
         boot_coef = np.array(boot_coef)
+        days_ci, survival_ci = (float("nan"), float("nan")), (float("nan"), float("nan"))
+        if len(boot_coef) > 0:
+            days_ci = bootstrap.percentile_ci(boot_coef[:, 1])
+            survival_ci = bootstrap.percentile_ci(boot_coef[:, 2])
+        fit_note = f"{len(boot_coef)} of {bk.shape[0]} resamples of full rank"
         add_summary("K ~ log10(days) + survival: log10(days) coefficient (descriptive)", name, float(coef[1]),
-                    *bootstrap.percentile_ci(boot_coef[:, 1]), note="slope with channel survival held fixed")
+                    *days_ci, note=f"slope with channel survival held fixed; {fit_note}")
         add_summary("K ~ log10(days) + survival: survival coefficient (descriptive)", name, float(coef[2]),
-                    *bootstrap.percentile_ci(boot_coef[:, 2]), note="K per unit of channel survival")
+                    *survival_ci, note=f"K per unit of channel survival; {fit_note}")
     verdict = decide_h4(holds, testable)
     hold_names, fail_names = [], []
     for name in H4_DECODERS:
