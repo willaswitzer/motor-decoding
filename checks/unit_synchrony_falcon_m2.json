@@ -1,0 +1,479 @@
+{
+  "files": 7,
+  "pairs_checked": 8743,
+  "thresholds": {
+    "window_s": 0.001,
+    "shifts_s": [
+      -0.01,
+      0.01,
+      -0.02,
+      0.02,
+      -0.03,
+      0.03,
+      -0.04,
+      0.04,
+      -0.05,
+      0.05,
+      -0.06,
+      0.06,
+      -0.07,
+      0.07,
+      -0.08,
+      0.08,
+      -0.09,
+      0.09,
+      -0.1,
+      0.1
+    ],
+    "duplicate_index": 0.2,
+    "elevated_index": 0.05,
+    "min_z": 10.0,
+    "min_rate_hz": 0.5
+  },
+  "rule": "union over files of pairs flagged duplicate; per cluster keep the highest overall rate",
+  "duplicate_pairs": [
+    [
+      4,
+      24
+    ],
+    [
+      31,
+      76
+    ]
+  ],
+  "clusters": [
+    {
+      "channels": [
+        4,
+        24
+      ],
+      "kept": 4
+    },
+    {
+      "channels": [
+        31,
+        76
+      ],
+      "kept": 76
+    }
+  ],
+  "dropped_channels": [
+    24,
+    31
+  ],
+  "per_file": [
+    {
+      "tag": "Run1_20201019",
+      "n_active": 44,
+      "n_pairs": 946,
+      "counts": {
+        "none": 945,
+        "elevated": 1
+      },
+      "flagged": [
+        {
+          "channels": [
+            82,
+            83
+          ],
+          "index": 0.13314651721377102,
+          "z": 16.01706244680531,
+          "flag": "elevated"
+        }
+      ]
+    },
+    {
+      "tag": "Run2_20201019",
+      "n_active": 45,
+      "n_pairs": 990,
+      "counts": {
+        "none": 986,
+        "elevated": 4
+      },
+      "flagged": [
+        {
+          "channels": [
+            0,
+            8
+          ],
+          "index": 0.0546875,
+          "z": 12.25,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            2,
+            9
+          ],
+          "index": 0.05804878048780488,
+          "z": 11.109525625922446,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            8,
+            9
+          ],
+          "index": 0.06560975609756098,
+          "z": 13.45,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            82,
+            83
+          ],
+          "index": 0.12695473251028808,
+          "z": 10.954974444234658,
+          "flag": "elevated"
+        }
+      ]
+    },
+    {
+      "tag": "Run1_20201020",
+      "n_active": 52,
+      "n_pairs": 1326,
+      "counts": {
+        "none": 1317,
+        "elevated": 8,
+        "duplicate": 1
+      },
+      "flagged": [
+        {
+          "channels": [
+            4,
+            8
+          ],
+          "index": 0.05064102564102564,
+          "z": 10.877319310750538,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            4,
+            24
+          ],
+          "index": 0.24932432432432433,
+          "z": 53.221671811067374,
+          "flag": "duplicate"
+        },
+        {
+          "channels": [
+            5,
+            8
+          ],
+          "index": 0.0740546218487395,
+          "z": 12.007297399485642,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            8,
+            24
+          ],
+          "index": 0.059459459459459456,
+          "z": 13.2,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            8,
+            31
+          ],
+          "index": 0.051541850220264314,
+          "z": 10.36704489402408,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            11,
+            76
+          ],
+          "index": 0.14619047619047618,
+          "z": 30.7,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            31,
+            76
+          ],
+          "index": 0.05462555066079295,
+          "z": 12.4,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            70,
+            71
+          ],
+          "index": 0.05544025790852307,
+          "z": 10.0958658410548,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            71,
+            73
+          ],
+          "index": 0.11526822558459422,
+          "z": 10.185129763247984,
+          "flag": "elevated"
+        }
+      ]
+    },
+    {
+      "tag": "Run2_20201020",
+      "n_active": 52,
+      "n_pairs": 1326,
+      "counts": {
+        "none": 1311,
+        "elevated": 14,
+        "duplicate": 1
+      },
+      "flagged": [
+        {
+          "channels": [
+            1,
+            26
+          ],
+          "index": 0.059308510638297875,
+          "z": 11.15,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            4,
+            24
+          ],
+          "index": 0.2735135135135135,
+          "z": 50.6,
+          "flag": "duplicate"
+        },
+        {
+          "channels": [
+            4,
+            26
+          ],
+          "index": 0.05611702127659575,
+          "z": 10.55,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            5,
+            8
+          ],
+          "index": 0.06797235023041474,
+          "z": 11.234743684163647,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            8,
+            18
+          ],
+          "index": 0.06717791411042945,
+          "z": 10.95,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            8,
+            24
+          ],
+          "index": 0.08567567567567567,
+          "z": 14.548988276404732,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            8,
+            26
+          ],
+          "index": 0.08164893617021277,
+          "z": 15.35,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            11,
+            31
+          ],
+          "index": 0.08596491228070174,
+          "z": 14.7,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            11,
+            76
+          ],
+          "index": 0.17309941520467836,
+          "z": 29.6,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            16,
+            26
+          ],
+          "index": 0.057180851063829786,
+          "z": 10.75,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            24,
+            26
+          ],
+          "index": 0.062162162162162166,
+          "z": 11.5,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            31,
+            76
+          ],
+          "index": 0.08009049773755655,
+          "z": 17.7,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            64,
+            66
+          ],
+          "index": 0.05896510228640193,
+          "z": 10.899517382281966,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            70,
+            71
+          ],
+          "index": 0.059928372463191416,
+          "z": 10.925218379645246,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            81,
+            89
+          ],
+          "index": 0.051332639250390416,
+          "z": 12.215654489348143,
+          "flag": "elevated"
+        }
+      ]
+    },
+    {
+      "tag": "Run1_20201027",
+      "n_active": 49,
+      "n_pairs": 1176,
+      "counts": {
+        "none": 1171,
+        "elevated": 5
+      },
+      "flagged": [
+        {
+          "channels": [
+            2,
+            8
+          ],
+          "index": 0.06794258373205742,
+          "z": 10.742270967638484,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            5,
+            8
+          ],
+          "index": 0.07320574162679426,
+          "z": 15.3,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            11,
+            31
+          ],
+          "index": 0.11433823529411766,
+          "z": 15.55,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            11,
+            76
+          ],
+          "index": 0.14537037037037037,
+          "z": 23.55,
+          "flag": "elevated"
+        },
+        {
+          "channels": [
+            31,
+            76
+          ],
+          "index": 0.14448529411764705,
+          "z": 19.65,
+          "flag": "elevated"
+        }
+      ]
+    },
+    {
+      "tag": "Run2_20201027",
+      "n_active": 52,
+      "n_pairs": 1326,
+      "counts": {
+        "none": 1324,
+        "duplicate": 1,
+        "elevated": 1
+      },
+      "flagged": [
+        {
+          "channels": [
+            31,
+            76
+          ],
+          "index": 0.32251655629139075,
+          "z": 48.7,
+          "flag": "duplicate"
+        },
+        {
+          "channels": [
+            76,
+            95
+          ],
+          "index": 0.0660377358490566,
+          "z": 10.5,
+          "flag": "elevated"
+        }
+      ]
+    },
+    {
+      "tag": "Run1_20201028",
+      "n_active": 58,
+      "n_pairs": 1653,
+      "counts": {
+        "none": 1652,
+        "duplicate": 1
+      },
+      "flagged": [
+        {
+          "channels": [
+            31,
+            76
+          ],
+          "index": 0.5625850340136055,
+          "z": 165.4,
+          "flag": "duplicate"
+        }
+      ]
+    }
+  ]
+}
