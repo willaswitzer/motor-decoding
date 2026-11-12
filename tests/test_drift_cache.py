@@ -1,4 +1,4 @@
-"""Cache gate for Experiment E (experiments/drift.py; spec docs/specs/experiment-e-drift-v2.md): every
+"""Cache gate for Experiment E (experiments/drift.py; spec docs/specs/experiment-e-drift-v3.md): every
 model the script trains. Its input spec carries "experiment": "drift". The prep's day-0 models are
 gated by tests/test_drift_day0_cache.py.
 

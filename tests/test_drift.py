@@ -1,5 +1,5 @@
 """Known-answer tests for Experiment E's alignment, normalization, bootstrap and decision code
-(experiments/drift.py; spec docs/specs/experiment-e-drift-v1.md)."""
+(experiments/drift.py; spec docs/specs/experiment-e-drift-v3.md)."""
 import sys
 from pathlib import Path
 
@@ -27,6 +27,91 @@ def test_cca_map_recovers_an_invertible_linear_change_of_basis():
     np.testing.assert_allclose(apply(Ld), L0, atol=1e-8)
     fresh = latents(seed=5)
     np.testing.assert_allclose(apply(fresh @ A + shift), fresh, atol=1e-8)   # the map, not just the pairs
+
+
+def test_cca_map_with_fewer_day_d_dimensions_recovers_the_shared_subspace():
+    """Spec v3: kd < k0. Day d sees only 2 of day 0's 4 latent directions, in another basis; the map
+    puts them back in day 0's space and holds the canonical variables with no day-d partner at their mean."""
+    rng = np.random.default_rng(7)
+    shared = rng.normal(size=(600, 2))
+    private = rng.normal(size=(600, 2))
+    mix = rng.normal(size=(4, 4)) + 3 * np.eye(4)
+    L0 = np.concatenate([shared, private], 1) @ mix + 2.0
+    A = rng.normal(size=(2, 2)) + 3 * np.eye(2)
+    Ld = shared @ A - 1.0
+    mapped = drift.cca_map(L0, Ld)(Ld)
+    assert mapped.shape == (600, 4)
+    # With the shared directions perfectly correlated, the map is the least-squares projection of day 0's
+    # centred latents onto day d's span (the canonical variables with no partner are held at 0).
+    L0c, Ldc = L0 - L0.mean(0), Ld - Ld.mean(0)
+    coef, *_ = np.linalg.lstsq(Ldc, L0c, rcond=None)
+    np.testing.assert_allclose(mapped, Ldc @ coef + L0.mean(0), atol=1e-8)
+    fresh = rng.normal(size=(50, 2))
+    np.testing.assert_allclose(drift.cca_map(L0, Ld)(fresh @ A - 1.0), (fresh @ A - 1.0 - Ld.mean(0)) @ coef + L0.mean(0),
+                               atol=1e-8)
+
+
+def test_cca_map_with_equal_dimensions_is_the_frozen_formula_bit_for_bit():
+    L0 = latents()
+    rng = np.random.default_rng(1)
+    Ld = L0 @ (rng.normal(size=(4, 4)) + 3 * np.eye(4)) + rng.normal(size=4)
+    mean0, meand = L0.mean(0), Ld.mean(0)
+    q0, r0 = np.linalg.qr(L0 - mean0)
+    qd, rd = np.linalg.qr(Ld - meand)
+    u, _, vt = np.linalg.svd(q0.T @ qd)
+    frozen = np.linalg.solve(rd, vt.T) @ np.linalg.inv(np.linalg.solve(r0, u))
+    z = latents(seed=9)
+    assert np.array_equal(drift.cca_map(L0, Ld)(z), (z - meand) @ frozen + mean0)
+    q, _ = np.linalg.qr(rng.normal(size=(4, 4)))
+    Lp = L0 @ q + 1.5
+    u, _, vt = np.linalg.svd((Lp - Lp.mean(0)).T @ (L0 - mean0))
+    assert np.array_equal(drift.procrustes_map(L0, Lp)(z), (z - Lp.mean(0)) @ (u @ vt) + mean0)
+
+
+def test_maps_refuse_more_day_d_dimensions_than_day_0():
+    L0 = latents(k=2)
+    Ld = latents(k=3, seed=4)[:, :3]
+    with pytest.raises(ValueError):
+        drift.cca_map(L0, Ld)
+    with pytest.raises(ValueError):
+        drift.procrustes_map(L0, Ld)
+
+
+def test_procrustes_map_with_fewer_day_d_dimensions_is_semi_orthogonal():
+    L0 = latents()
+    Ld = L0[:, :2] * 1.0 + 3.0
+    apply = drift.procrustes_map(L0, Ld)
+    assert apply(Ld).shape == (600, 4)
+    np.testing.assert_allclose(apply(Ld).mean(0), L0.mean(0), atol=1e-8)
+
+
+def test_own_channel_pca_uses_day_d_channels_on_the_calibration_bins_and_caps_k_at_rank():
+    """Spec v3: own channels pass 0.5 Hz on the calibration bins only; k_d = min(k0, channels, rank)."""
+    rng = np.random.default_rng(0)
+    T, bin_size = 400, 0.02
+    arrays = np.array(["M1"] * 6 + ["PMd"] * 20)
+    pooled = np.zeros((T, 26), np.float32)
+    cal = np.zeros(T, bool)
+    cal[:200] = True
+    for c in [0, 1, 2]:                                  # 3 M1 channels active on the calibration bins
+        pooled[:, c] = rng.poisson(0.2, size=T)
+    pooled[200:, 3] = rng.poisson(0.5, size=200)        # active only outside the calibration bins
+    for c in range(6, 26):
+        pooled[:, c] = rng.poisson(0.3, size=T)
+    pooled[:, 25] = pooled[:, 24]                        # a duplicate column: rank 19 on PMd
+    saved = drift.ARRAYS0
+    drift.ARRAYS0 = arrays
+    try:
+        d = {"pooled": pooled, "session": {"bin_size": bin_size}}
+        X_own, pca, own, report = drift.own_channel_pca(d, cal, [10, 15])
+    finally:
+        drift.ARRAYS0 = saved
+    assert list(np.flatnonzero(own[:6])) == [0, 1, 2]
+    assert report["M1"] == (3, 3)
+    assert report["PMd"] == (20, 15)
+    assert drift.pc_dims(pca) == [3, 15]
+    Z = drift.pc_scores(X_own, pca)
+    np.testing.assert_allclose(Z[cal].mean(0), 0, atol=1e-4)
 
 
 def test_procrustes_map_recovers_a_rotation_but_not_a_shear():

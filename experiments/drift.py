@@ -1,6 +1,7 @@
 """Experiment E: drift across days on monkey M (H4, H5). Spec (frozen 2026-11-11):
-docs/specs/experiment-e-drift-v2.md (v2: sessions missing an
-entire array that day 0 records are excluded, reported with the reason).
+docs/specs/experiment-e-drift-v3.md (v2: sessions missing an
+entire array that day 0 records are excluded, reported with the reason; v3: the aligned arm's day-d PCA
+uses day d's own channels, with reduced k where day d's rank is short, and an H5 sensitivity line).
 
 Input space: electrode-pooled channels (each electrode's sorted units summed; electrodes matched by
 label), day 0's 0.5 Hz channel set read on every day, causal smoothing (SD 2.5 bins).
@@ -9,14 +10,16 @@ label), day 0's 0.5 Hz channel set read on every day, causal smoothing (SD 2.5 b
   - H5 family: day 0's per-array PCA (10 M1 + 15 PMd PCs) and Wiener (deciding) and GRU (reported) on the PCs.
 Per later session d (its own Experiment A split; test block scored, all bins):
   naive (nothing fitted on day d); re-normalized (per-channel moment matching on the calibration bins;
-  descriptive); aligned (day d's per-array PCA and CCA / Procrustes on the first n_cal = floor(0.1 n_train)
-  training trials, paired with day 0's condition averages over the go-cue window); full recalibration
+  descriptive); aligned (day d's per-array PCA on day d's own channels passing 0.5 Hz on the calibration
+  bins, k_d = min(day 0's k, channels, rank), and CCA / Procrustes on the first n_cal = floor(0.1 n_train)
+  training trials, paired with day 0's condition averages over the go-cue window; spec v3); full recalibration
   (descriptive; seeds 1-3).
 Decisions (session-level bootstrap):
   H4: per decoder, mean K(late) - mean K(early) CI below 0; supported if >= 3 of 4 decoders.
   H5: late group, R = mean(aligned - naive) / mean(day 0 - naive) on the PC Wiener with CCA; inconclusive
       gates first (feasibility; drop CI lower bound <= 0.05), then CI low >= 0.5 supported, CI high < 0.5
-      not supported, else inconclusive.
+      not supported, else inconclusive. Sensitivity (spec v3, reported, not deciding): the same rule
+      with the late sessions aligned at reduced k excluded.
 Rule 13: H4 and H5 repeated with duplicate units dropped before pooling (item 15's cluster rule; day 0
 from checks/unit_synchrony.json, later days from checks/unit_synchrony_e.json), own day-0 models.
 
@@ -243,15 +246,48 @@ def pc_scores(X, pca):
     return np.concatenate(parts, axis=1).astype(np.float32)
 
 
+def own_channel_pca(d, cal_mask, dims0):
+    """Spec v3: the aligned arm's day-d PCA. Day d's own pooled channels passing the 0.5 Hz filter on the
+    calibration bins, per array; k_d = min(day 0's k for that array, channels, numerical rank of the
+    centred calibration block). Returns (smoothed own-channel inputs [T, c], pca, own channel mask [192],
+    {array: (channels, k_d)})."""
+    own = active_units(d["pooled"], cal_mask, d["session"]["bin_size"], h1.MIN_RATE_HZ)
+    X_own = smooth(d["pooled"], own)
+    arrays = ARRAYS0[own]
+    pca = []
+    report = {}
+    position = 0
+    for array in K_PCS:
+        idx = np.flatnonzero(arrays == array)
+        k0 = dims0[position]
+        position += 1
+        if len(idx) == 0:
+            raise ValueError(f"no own channels on {array} in the calibration bins")
+        block = X_own[cal_mask][:, idx].astype(np.float64)
+        mean = block.mean(0)
+        rank = int(np.linalg.matrix_rank(block - mean))
+        k = min(k0, len(idx), rank)
+        _, _, vt = np.linalg.svd(block - mean, full_matrices=False)
+        pca.append((idx, mean, vt[:k].T))
+        report[array] = (int(len(idx)), int(k))
+    return X_own, pca, own, report
+
+
 def cca_map(L0, Ld):
-    """Gallego et al.'s CCA alignment: a function z_d -> z_0-space, from paired rows L0, Ld [n, k]."""
+    """Gallego et al.'s CCA alignment: a function z_d -> z_0-space, from paired rows L0 [n, k0] and
+    Ld [n, kd], kd <= k0 (spec v3). With kd = k0 this is the frozen formula, (z_d - mean_d) Md M0^-1 + mean_0.
+    With kd < k0 the day-d canonical variables fill day 0's first kd canonical directions and the other
+    k0 - kd canonical variables are held at 0, their mean: (z_d - mean_d) Md [M0^-1 rows 1..kd] + mean_0."""
+    kd = Ld.shape[1]
+    if kd > L0.shape[1]:
+        raise ValueError("day d has more aligned dimensions than day 0")
     mean0, meand = L0.mean(0), Ld.mean(0)
     q0, r0 = np.linalg.qr(L0 - mean0)
     qd, rd = np.linalg.qr(Ld - meand)
     u, _, vt = np.linalg.svd(q0.T @ qd)
     m0 = np.linalg.solve(r0, u)
     md = np.linalg.solve(rd, vt.T)
-    transform = md @ np.linalg.inv(m0)
+    transform = md @ np.linalg.inv(m0)[:kd]
 
     def apply(z):
         return (z - meand) @ transform + mean0
@@ -259,10 +295,14 @@ def cca_map(L0, Ld):
 
 
 def procrustes_map(L0, Ld):
-    """Orthogonal Procrustes: z_d -> z_0-space, R = U V^T from svd(Ld_c^T L0_c)."""
+    """Orthogonal Procrustes: z_d -> z_0-space, R = U V^T from svd(Ld_c^T L0_c). With kd < k0 (spec v3), R is
+    the kd x k0 semi-orthogonal U V^T (V's first kd rows); with kd = k0 it is the frozen formula."""
+    kd = Ld.shape[1]
+    if kd > L0.shape[1]:
+        raise ValueError("day d has more aligned dimensions than day 0")
     mean0, meand = L0.mean(0), Ld.mean(0)
     u, _, vt = np.linalg.svd((Ld - meand).T @ (L0 - mean0))
-    rotation = u @ vt
+    rotation = u @ vt[:kd]
 
     def apply(z):
         return (z - meand) @ rotation + mean0
@@ -290,9 +330,9 @@ def condition_averages(Z, go, trial_ids):
     return averages
 
 
-def aligned_scores(Zd, d, cal_ids, day0_averages, dims, method):
-    """Day d's PC scores Zd [T, sum k] mapped into day 0's PC space, array by array, from the calibration
-    trials paired with day 0's condition averages. Returns (aligned [T, sum k], targets used)."""
+def aligned_scores(Zd, d, cal_ids, day0_averages, dims0, dims_d, method):
+    """Day d's PC scores Zd [T, sum k_d] mapped into day 0's PC space [T, sum k0], array by array, from the
+    calibration trials paired with day 0's condition averages. Returns (aligned [T, sum k0], targets used)."""
     L0_rows, Ld_rows = [], []
     targets = set()
     for trial_id in cal_ids:
@@ -307,16 +347,18 @@ def aligned_scores(Zd, d, cal_ids, day0_averages, dims, method):
         targets.add(target)
     L0 = np.concatenate(L0_rows).astype(np.float64)
     Ld = np.concatenate(Ld_rows).astype(np.float64)
-    out = np.zeros_like(Zd, dtype=np.float64)
-    start = 0
-    for k in dims:
-        cols = slice(start, start + k)
+    out = np.zeros((len(Zd), sum(dims0)), dtype=np.float64)
+    start0, start_d = 0, 0
+    for k0, kd in zip(dims0, dims_d):
+        cols0 = slice(start0, start0 + k0)
+        cols_d = slice(start_d, start_d + kd)
         if method == "CCA":
-            apply = cca_map(L0[:, cols], Ld[:, cols])
+            apply = cca_map(L0[:, cols0], Ld[:, cols_d])
         else:
-            apply = procrustes_map(L0[:, cols], Ld[:, cols])
-        out[:, cols] = apply(Zd[:, cols].astype(np.float64))
-        start += k
+            apply = procrustes_map(L0[:, cols0], Ld[:, cols_d])
+        out[:, cols0] = apply(Zd[:, cols_d].astype(np.float64))
+        start0 += k0
+        start_d += kd
     return out.astype(np.float32), sorted(targets)
 
 
@@ -522,11 +564,20 @@ def session_predictions(day0, d, selection, allow_train, quick, info):
         preds.setdefault((name, condition), {})[seed] = prediction
     renorm = moment_match(X, cal_mask, day0.mu0, day0.sd0)
     Z_naive = pc_scores(X, day0.pca)
-    pca_d = fit_pca(X, cal_mask, day0.channel_arrays)
-    Zd = pc_scores(X, pca_d)
+    X_own, pca_d, own, own_report = own_channel_pca(d, cal_mask, day0.dims)
+    Zd = pc_scores(X_own, pca_d)
+    dims_d = pc_dims(pca_d)
     aligned = {}
     for method in ["CCA", "Procrustes"]:
-        aligned[method], targets = aligned_scores(Zd, d, cal_ids, day0.averages, day0.dims, method)
+        aligned[method], targets = aligned_scores(Zd, d, cal_ids, day0.averages, day0.dims, dims_d, method)
+    own_counts, own_dims = {}, {}
+    for array in own_report:
+        own_counts[array] = own_report[array][0]
+        own_dims[array] = own_report[array][1]
+    info["aligned_own_channels"] = own_counts
+    info["aligned_dims"] = own_dims
+    info["aligned_own_channels_not_day0"] = int((own & ~day0.channels).sum())
+    info["aligned_reduced_k"] = bool(dims_d != day0.dims)
     info["n_cal"] = len(cal_ids)
     info["n_train_trials"] = n_train
     info["targets_in_calibration"] = len(targets)
@@ -931,53 +982,76 @@ def summarize(variant, day0, stats0, stats, n_trials, infos, rows, summary, quic
             fail_names.append(name)
     add_summary("H4 verdict", "", verdict, note=f"holds: {hold_names}; does not hold: {fail_names}")
 
-    # H5 (late group). Deciding: PC Wiener, CCA.
-    late = groups["late"]
-    n = len(late)
-    below = 0
-    for session_name in late:
-        if infos[session_name][1]["targets_in_calibration"] < MIN_TARGETS:
-            below += 1
-    add_summary("late sessions with calibration covering < 6 targets", "", below, note=f"of {n}")
-    for name in PC_DECODERS:
-        seeds = sorted(stats0[name])
-        r2_0 = r2_rows(by_seeds(stats0[name], seeds), boot.counts0).mean(0)          # [B]
-        point_0 = float(r2_rows(by_seeds(stats0[name], seeds), once0).mean())
-        for method in ["CCA", "Procrustes"]:
-            gains, drops, gains_b, drops_b, full_gap = [], [], [], [], []
-            for session_name in late:
-                once = np.ones((1, n_trials[session_name]))
-                naive = stats[(name, "naive")][session_name]
-                aligned = stats[(name, f"aligned ({method})")][session_name]
-                r_naive = r2_rows(by_seeds(naive, seeds), once).mean()
-                r_aligned = r2_rows(by_seeds(aligned, seeds), once).mean()
-                gains.append(r_aligned - r_naive)
-                drops.append(point_0 - r_naive)
-                rn = r2_rows(by_seeds(naive, seeds), boot.counts[session_name]).mean(0)
-                ra = r2_rows(by_seeds(aligned, seeds), boot.counts[session_name]).mean(0)
-                gains_b.append(ra - rn)
-                drops_b.append(np.repeat(r2_0, n) - rn)
-                if (name, "full recalibration") in stats:
-                    full = stats[(name, "full recalibration")][session_name]
-                    full_gap.append(r2_rows(by_seeds(full, sorted(full)), once).mean() - r_naive)
-            g = gather(gains_b, boot.draws["late"]).mean(1)
-            dr = gather(drops_b, boot.draws["late"]).mean(1)
-            recovery = float(np.mean(gains) / np.mean(drops))
-            r_ci = bootstrap.percentile_ci(g / dr)
-            drop_ci = bootstrap.percentile_ci(dr)
-            add_summary(f"H5 late-group drop (day 0 - naive) [{method}]", name, float(np.mean(drops)), *drop_ci)
-            add_summary(f"H5 late-group gain (aligned - naive) [{method}]", name, float(np.mean(gains)),
-                        *bootstrap.percentile_ci(g))
-            n_cals = []
-            for session_name in late:
-                n_cals.append(infos[session_name][1]["n_cal"])
-            add_summary(f"H5 recovery R [{method}]", name, recovery, *r_ci, note=f"n_cal per session: {n_cals}")
-            if full_gap:
-                add_summary(f"recovery over the full-recalibration gap (secondary) [{method}]", name,
-                            float(np.mean(gains) / np.mean(full_gap)))
-            if name == "PC Wiener" and method == "CCA":
-                add_summary("H5 verdict", "", decide_h5(r_ci, drop_ci, below, n),
-                            note="deciding: PC Wiener, CCA; gates (feasibility, drop) checked first")
+    # H5 (late group). Deciding: PC Wiener, CCA, all late sessions.
+    # Sensitivity (spec v3, reported, never deciding): the same rule without the late sessions aligned at
+    # reduced k (k_d below day 0's k on some array), with its own session bootstrap over the remaining sessions.
+    def h5_family(late, boot_h5, tag, role):
+        n = len(late)
+        below = 0
+        for session_name in late:
+            if infos[session_name][1]["targets_in_calibration"] < MIN_TARGETS:
+                below += 1
+        add_summary(f"late sessions with calibration covering < 6 targets{tag}", "", below, note=f"of {n}")
+        for name in PC_DECODERS:
+            seeds = sorted(stats0[name])
+            r2_0 = r2_rows(by_seeds(stats0[name], seeds), boot_h5.counts0).mean(0)          # [B]
+            point_0 = float(r2_rows(by_seeds(stats0[name], seeds), once0).mean())
+            for method in ["CCA", "Procrustes"]:
+                gains, drops, gains_b, drops_b, full_gap = [], [], [], [], []
+                for session_name in late:
+                    once = np.ones((1, n_trials[session_name]))
+                    naive = stats[(name, "naive")][session_name]
+                    aligned = stats[(name, f"aligned ({method})")][session_name]
+                    r_naive = r2_rows(by_seeds(naive, seeds), once).mean()
+                    r_aligned = r2_rows(by_seeds(aligned, seeds), once).mean()
+                    gains.append(r_aligned - r_naive)
+                    drops.append(point_0 - r_naive)
+                    rn = r2_rows(by_seeds(naive, seeds), boot_h5.counts[session_name]).mean(0)
+                    ra = r2_rows(by_seeds(aligned, seeds), boot_h5.counts[session_name]).mean(0)
+                    gains_b.append(ra - rn)
+                    drops_b.append(np.repeat(r2_0, n) - rn)
+                    if (name, "full recalibration") in stats:
+                        full = stats[(name, "full recalibration")][session_name]
+                        full_gap.append(r2_rows(by_seeds(full, sorted(full)), once).mean() - r_naive)
+                g = gather(gains_b, boot_h5.draws["late"]).mean(1)
+                dr = gather(drops_b, boot_h5.draws["late"]).mean(1)
+                recovery = float(np.mean(gains) / np.mean(drops))
+                r_ci = bootstrap.percentile_ci(g / dr)
+                drop_ci = bootstrap.percentile_ci(dr)
+                add_summary(f"H5 late-group drop (day 0 - naive) [{method}]{tag}", name, float(np.mean(drops)), *drop_ci)
+                add_summary(f"H5 late-group gain (aligned - naive) [{method}]{tag}", name, float(np.mean(gains)),
+                            *bootstrap.percentile_ci(g))
+                n_cals = []
+                for session_name in late:
+                    n_cals.append(infos[session_name][1]["n_cal"])
+                add_summary(f"H5 recovery R [{method}]{tag}", name, recovery, *r_ci, note=f"n_cal per session: {n_cals}")
+                if full_gap:
+                    add_summary(f"recovery over the full-recalibration gap (secondary) [{method}]{tag}", name,
+                                float(np.mean(gains) / np.mean(full_gap)))
+                if name == "PC Wiener" and method == "CCA":
+                    add_summary(f"H5 verdict{tag}", "", decide_h5(r_ci, drop_ci, below, n),
+                                note=f"{role}PC Wiener, CCA; gates (feasibility, drop) checked first; late sessions: {late}")
+
+    late_all = groups["late"]
+    reduced, full_k = [], []
+    for session_name in late_all:
+        if infos[session_name][1]["aligned_reduced_k"]:
+            reduced.append(session_name)
+        else:
+            full_k.append(session_name)
+    notes = []
+    for session_name in reduced:
+        notes.append(f"{session_name} {infos[session_name][1]['aligned_dims']}")
+    add_summary("late sessions aligned at reduced k (spec v3)", "", len(reduced),
+                note=f"of {len(late_all)}; day 0 k {dict(zip(K_PCS, day0.dims))}; {notes}")
+    h5_family(late_all, boot, "", "deciding: ")
+    if reduced and full_k:
+        n_resamples = bootstrap.N_RESAMPLES
+        if quick:
+            n_resamples = 200
+        boot_sens = Bootstrap({"late": full_k}, n_trials, len(test_bins(day0.d)), n_resamples)
+        h5_family(full_k, boot_sens, " (sensitivity: reduced-k late sessions excluded)",
+                  "sensitivity, not deciding: ")
 
 
 def write_outputs(rows, summary, quick):
