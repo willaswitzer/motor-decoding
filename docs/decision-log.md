@@ -834,3 +834,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** No item 28 result exists (the only run was stopped before scoring and discarded unread), so restoring the original protocol costs only runtime.
 - **Reference:** Willa, 2026-11-11 ("use seeds 1–5 for the blocked-CV models after all").
 - **Revisit if:** the overnight run cannot finish before the next working session (reported; not amended again without Willa).
+
+## 2026-11-12 — Item 28: result lines seen during a progress check (disclosure; no decision affected)
+- **Decision:** Record that a progress check during item 28's run read result lines: the log filter let through the robustness-part true/false values and "ranking True" for 20140114, 20140214 and 20140221. No other item 28 result was read. Future progress checks filter the run log to progress lines only (session name, pass name and "done"), never result lines (Willa).
+- **Alternatives:** Not recording it is rejected: any result seen before the outputs are committed is disclosed.
+- **Rationale:** Item 28's analysis rules were frozen in spec v3 (c35940c) before the run started, so these lines could not affect any rule or decision.
+- **Reference:** Item 28 run log (scratchpad, `item28_run.log`); Willa, 2026-11-12.
+- **Revisit if:** a progress check shows a result line again (tighten the filter before the next check).
