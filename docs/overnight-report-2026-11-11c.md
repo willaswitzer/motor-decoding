@@ -10,6 +10,7 @@ Spec `docs/specs/experiment-e-drift-v3.md` (frozen; sha256 bd73afe781e7). Traini
 
 ## Limits first
 - **Days and channel loss cannot be separated.** Pearson r of log10(days) with channel survival is −0.90 (VIF 5.2) across the 19 sessions; without duplicates, −0.92 (VIF 6.2). That is above the pre-set |r| ≥ 0.7 flag. The covariate fit's wide survival intervals are **not evidence of no survival effect**. H4 says K falls with time; it does not say whether lost channels or changed encoding cause the fall (see "Channel loss vs encoding drift", descriptive).
+- **Channel survival undercounts turnover** (added 2026-11-12). It counts active channels, not unit identity: a channel that now records a different neuron counts as surviving. So survival underestimates turnover, which is part of why days and survival cannot be separated.
 - **Small session bootstrap.** 6 early and 11 late sessions; its coverage is untested at these sizes. H5's interval is wide (0.47 to 0.73) and misses the threshold by 0.03 at its lower end.
 - **Late naive R² is near or below zero.** The group-mean late naive K is below 0 for every decoder, so "fraction kept" has no literal meaning there: K < 0 means worse than predicting the mean, and very negative values (down to −3.48) weigh heavily in group means.
 - **Small calibration budget.** H5's calibration uses 12–13 trials in 9 of the 11 late sessions (31 and 37 in 2015-05-11 and 05-12). Aligning against day 0's condition averages makes this feasible; that design is ours, not Gallego et al.'s.
@@ -83,8 +84,39 @@ K(d) = R²_naive(d) / R²_day0, seed-matched. 95% CIs from the seed-and-session 
 | 2015-05-12 | +463 | 21 / 14 (plus 4 elevated) | −3.48 → −3.12 | −0.34 → −0.25 | −0.38 → −0.77 | −0.75 → −0.70 | −3.05 → −2.79 |
 | 2015-06-25 | +507 | 3 / 3 | −1.32 → −1.32 | −0.10 → −0.12 | −0.41 → −0.53 | −0.26 → −0.40 | −0.58 → −0.56 |
 
-(Per-session K from one seed, as written in `results/drift_sessions.csv` notes; the group means above average all seeds.) No headline changes sign or verdict without duplicates.
+(Per-session K is the spec's seed-matched K(d), R²_d / R²_0 for each seed averaged over all seeds, as written in `results/drift_sessions.csv` notes (`experiments/drift.py:861-865`). Corrected 2026-11-12: the first version of this note said one seed.) No headline changes sign or verdict without duplicates.
 
 ## Next
 - **Fine-tuning add-on:** drafted in the scratchpad (`ft_stage/`), **not run**, and its real-day-0 test has not run. It waits for Willa's review.
 - **Item 28 v3** starts overnight after this report (launcher in the scratchpad); its outputs are left uncommitted for the morning.
+
+## Post hoc checks (2026-11-12)
+Descriptive, post hoc, added after the verdicts at Willa's request; **H4 and H5 stay as frozen.** Code 0857dc4 (`experiments/drift_posthoc.py`); outputs e01f331 (`results/drift_posthoc.csv`); decision log, 2026-11-12. Before computing anything new, the script reproduced, to within 1e-9, the frozen H4 differences and the H5 R values for CCA and Procrustes with their CIs, plus the cached naive PC Wiener scores for all 11 late sessions in both variants. Cache gate before the run: 13 passed. No models were added.
+
+**1. Re-centering control for H5** (PC Wiener, late group, 11 sessions; frozen resamples).
+The control moment-matches day d's channels to day 0's on day d's calibration bins (the re-normalized arm's step, the same 12–37 trials), then applies day 0's PCA and decoder, with no CCA or Procrustes.
+
+| Arm | Recovery R | Without duplicates |
+|---|---|---|
+| CCA (deciding arm, frozen) | 0.61 [0.47, 0.73] | 0.59 [0.46, 0.72] |
+| **Re-centered, no alignment map** | **0.50 [0.35, 0.63]** | **0.49 [0.34, 0.62]** |
+| Procrustes (frozen) | 0.14 [−0.47, 0.67] | 0.03 [−0.82, 0.66] |
+| **CCA − re-centered (paired)** | **+0.10 [−0.002, +0.22]** | **+0.10 [−0.005, +0.22]** |
+| Procrustes − re-centered (paired) | −0.36 [−1.07, +0.18] | −0.46 [−1.39, +0.18] |
+
+- **Reading:** re-centering alone recovers R = 0.50, about five sixths of CCA's 0.61. CCA's extra +0.10 is not resolved from 0 (CI −0.002 to +0.22), so most of CCA's recovery in this design is re-centering.
+- **Caveat: the paired difference is an upper bound on alignment's own contribution.** CCA uses day d's own channels, including channels absent on day 0, while the control uses only day 0's channel set. CCA − re-centered therefore combines alignment with access to new channels. The output file's note on the Procrustes − re-centered rows names CCA; Procrustes also uses day d's own channels, so the same caveat applies there.
+- **Silent channels:** 578 of the 825 late-session inputs (70%; day 0's 75 channels × 11 sessions) have zero SD on day d's calibration bins. They are set to day 0's mean (`experiments/drift.py:378-381`). Without duplicates: 557 of 792 (70%). No input is spike-silent with SD > 0 from smoothing leakage (0 of 825; 0 of 792), so the pre-declared sensitivity line equals the control exactly.
+
+**2. H4 robustness** (late − early K, the four deciding decoders).
+
+| Decoder | Frozen: mean | Median (same resamples) | Mean, 2015-05-12 excluded (own bootstrap) | Without duplicates: median / mean excluding 05-12 |
+|---|---|---|---|---|
+| Wiener | −1.42 [−2.26, −0.68] | −1.39 [−2.08, −0.50] | −1.18 [−1.79, −0.52] | −1.28 [−2.03, −0.51] / −1.15 [−1.75, −0.51] |
+| Kalman | −0.81 [−1.05, −0.56] | −0.87 [−1.07, −0.55] | −0.77 [−1.01, −0.54] | −0.86 [−1.05, −0.57] / −0.77 [−1.00, −0.56] |
+| GRU | −0.71 [−1.04, −0.42] | −0.61 [−0.91, −0.34] | −0.70 [−1.07, −0.41] | −0.62 [−1.08, −0.44] / −0.76 [−1.09, −0.51] |
+| Transformer | −0.57 [−0.91, −0.28] | −0.38 [−0.71, −0.15] | −0.52 [−0.88, −0.25] | −0.41 [−0.82, −0.22] / −0.49 [−0.69, −0.28] |
+
+- **Reading:** every CI is entirely below 0, in both variants (4 of 4 decoders each time). H4's late − early contrast does not depend on using means rather than medians, or on 2015-05-12.
+
+**3. Limit added:** channel survival counts active channels, not unit identity (see Limits first).
