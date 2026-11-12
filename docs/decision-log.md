@@ -876,3 +876,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The official scorer needs all 7 held-in minival files, and the sample's per-file normalization needs each session's calibration data; this is a setup baseline for FALCON, not a project result.
 - **Reference:** None — setup choice. github.com/snel-repo/falcon-challenge at 770c9b9 (release 1.0.2); DANDI 000953.
 - **Revisit if:** a FALCON spec is frozen (any scored submission needs one), or upstream changes the evaluator.
+
+## 2026-11-12 — Standing rule: verification steps count what they checked
+- **Decision:** Every verification step (checksums, hash checks, file-count checks, test selections) asserts how many items it checked and fails if that number is zero or differs from the expected count, stated in advance (Willa; CLAUDE.md). Sha256 manifests are checked with `checks/verify_checksums.py MANIFEST ROOT --expected N`, which rejects empty or misformatted manifests, missing, changed or duplicate entries, and any count other than N.
+- **Alternatives:** Relying on `shasum -c` alone is rejected: on 2026-11-12 a manifest with one space between hash and name made it check nothing, and a pipe through `sed` hid the failure, so 4 FALCON minival files were moved before being verified (all 4 were then verified by hand and match DANDI).
+- **Rationale:** A check that can pass by checking nothing is not a check; stating the expected count turns "nothing checked" into a failure. `tests/test_verify_checksums.py` covers empty, blank-only, single-space and name-first manifests, count mismatches, missing, changed and duplicate files, and the CLI exit code; a mutant that skips malformed lines fails 7 of its 13 tests and one without the count check fails 2.
+- **Reference:** None — process rule (Willa, 2026-11-12).
+- **Revisit if:** a verification needs a variable count (then its expected count is computed from an independent source and stated before the check runs).

@@ -25,6 +25,8 @@ Read first, every session: `docs/handoff.md` (current state), `docs/research-man
 
 **Suite logs:** every full-suite run writes `scratch/suite-logs/suite-<timestamp>.log` automatically (repo-root `conftest.py` → `checks/suite_log.py`: HEAD, dirty paths, counts, and every failing test's name and report). Every notebook or report line about a suite run cites its log file and names any failing tests (Willa, 2026-11-10).
 
+**Verification steps count what they checked (Willa, 2026-11-12):** every verification step (checksums, hash checks, file-count checks, test selections) asserts the number of items it checked and fails if that number is zero or differs from the expected count, stated in advance. Never let a pipe or `|| true` hide its exit code. For sha256 manifests use `checks/verify_checksums.py MANIFEST ROOT --expected N` (tested in `tests/test_verify_checksums.py`). For test selections, check the collected count (e.g. `-k` or a file list that collects 0 tests is a failure, not a pass).
+
 **Before every commit:** check `git status` and that HEAD matches the last commit you saw. If HEAD moved, stop and tell Willa: another session may be writing to the repo.
 
 **Pre-commit hook:** `.githooks/pre-commit` runs the decision-log lint on the staged log, the claims-ledger and lint tests, and a compile check of staged `.py` files, and blocks the commit on any failure (install per clone: `git config core.hooksPath .githooks`). Never bypass it with `--no-verify`.
