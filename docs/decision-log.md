@@ -1016,3 +1016,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Both checks were Willa's conditions before freezing v20; neither changes the draft's text (`docs/specs/phase1-claims-wording-v20.md`, unchanged since c7a3803).
 - **Reference:** None — claims wording. Willa, 2026-11-13.
 - **Revisit if:** Willa makes any submission public (then v20's rank line needs a new version).
+
+## 2026-11-13 — Claims wording v20 frozen (FALCON M2: P-F1 and arm (d))
+- **Decision:** `docs/specs/phase1-claims-wording-v20.md` (sha256 83154478b686) is frozen with Willa's OK, replacing v19 (frozen, sha256 2e0629b7152f, unchanged): it adds the FALCON M2 P-F1 bullet (supported under the frozen rule; a 0.037 < b 0.244 < c 0.324, steps +0.207 and +0.080; no intervals; local paired check agrees), the arm (d) bullet (0.442, descriptive) and one Everything sentence. Only the title and the header's first sentence changed from the reviewed draft (c7a3803); every bullet is identical (checked by diff).
+- **Alternatives:** None open: the subject (monkey N) was verified and every FALCON submission stays private, so the rank line is unchanged.
+- **Rationale:** Willa reviewed the diff against v19 and approved it as shown.
+- **Reference:** None — claims wording. Willa, 2026-11-13.
+- **Revisit if:** any FALCON submission is made public, or EvalAI or the organizers report a scoring problem.
