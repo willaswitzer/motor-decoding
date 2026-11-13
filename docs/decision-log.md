@@ -946,3 +946,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** This makes "remote = local on minival" a check of the exact image submitted to test. It extends the frozen specs' minival use (v2: the sample plus packaging-only resubmissions; v3: arm (d)) to arms (a)-(c) by Willa's instruction; the spec text needs a v4 amendment saying so (to be drafted for Willa; not frozen tonight).
 - **Reference:** None — packaging. Willa, 2026-11-13; `falcon/run_m2.py`, `falcon/Dockerfile.m2`; tests in `tests/test_falcon_m2.py`.
 - **Revisit if:** a minival run's stdout shows an `eval/` folder, or EvalAI documents a phase variable.
+
+## 2026-11-13 — FALCON M2 minival step 1 passed (attempt 2, submission 589688)
+- **Decision:** Spec v2's step 1 is passed: the sample ridge image rebuilt under v2 (numpy 1.26.4, ridge refit under numpy 1.26.4, sha256 629222fb5330; image f0332a1ec505) scored remote Held In R² 0.09218829 (SD 0.03552336) against the native local 0.09218831 (SD 0.03552337), equal to 3 decimals (difference 1.9e-8). Remote normalized latency 0.106 (local 0.043). The submission was public after pushing with `--private`, was set private, and read back private.
+- **Alternatives:** None; attempt 1 (589635) failed before scoring on numpy 2 pickles and is reported as such.
+- **Rationale:** Local equals remote on minival with the packaging every arm image uses (numpy 1.26.4, slim CPU base), so the remaining arm checks test the arms' own code and exports.
+- **Reference:** None — packaging. EvalAI submissions 589635 (attempt 1) and 589688 (attempt 2), challenge 2319, phase 4598.
+- **Revisit if:** an arm image's minival score differs from its native one.
