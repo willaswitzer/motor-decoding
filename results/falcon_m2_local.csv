@@ -172,3 +172,9 @@ timestamp,commit,stage,variant,arm,hidden,lr,seed,scope,day,r2,n_bins,epochs,val
 2026-11-12T19:25:52,6e2db8d,final,nodup,b,128,0.0003,4,official local minival (Held In R2 Mean),,0.43535085767507553,1011,16,0.5387335419654846,8873c50e5911
 2026-11-12T19:26:18,6e2db8d,final,nodup,a,128,0.0003,5,official local minival (Held In R2 Mean),,0.6040736734867096,1011,17,0.5410112738609314,4799a411de3a
 2026-11-12T19:26:18,6e2db8d,final,nodup,b,128,0.0003,5,official local minival (Held In R2 Mean),,0.5825649499893188,1011,17,0.5410112738609314,4799a411de3a
+2026-11-12T22:59:49,5732888,ladder,all,d,128,0.0003,,ladder step: ensemble (gain; kept True),,0.05300566869304424,,,,
+2026-11-12T22:59:49,5732888,ladder,all,d,128,0.0003,,ladder step: seeded normalization (gain; kept True),,0.023105546837797974,,,,
+2026-11-12T22:59:49,5732888,ladder,all,d,128,0.0003,,ladder step: joint base (gain; kept True),,0.034267023197703195,,,,
+2026-11-12T23:14:40,5732888,ladder,nodup,d,128,0.0003,,ladder step: ensemble (gain; kept True),,0.04424807179832718,,,,
+2026-11-12T23:14:40,5732888,ladder,nodup,d,128,0.0003,,ladder step: seeded normalization (gain; kept True),,0.020761938845983985,,,,
+2026-11-12T23:14:40,5732888,ladder,nodup,d,128,0.0003,,ladder step: joint base (gain; kept True),,0.031184473674777835,,,,

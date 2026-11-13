@@ -1,0 +1,229 @@
+{
+  "arm_d": {
+    "ensemble": true,
+    "joint_base": true,
+    "n0": 1250
+  },
+  "commit": "5732888",
+  "hidden": 128,
+  "lr": 0.0003,
+  "spec": "docs/specs/falcon-m2-v3.md (sha256 15237b73b670)",
+  "variants": {
+    "all": {
+      "fallback_used": false,
+      "final_score": 0.45556670839883073,
+      "final_state": {
+        "ensemble": true,
+        "joint_base": true,
+        "n0": 1250
+      },
+      "models_trained": {
+        "base": [],
+        "fine_tune": [],
+        "joint_base": [],
+        "joint_fine_tune": []
+      },
+      "n_channels": 96,
+      "start_score": 0.3451765596866608,
+      "steps": [
+        {
+          "candidate": {
+            "ensemble": true,
+            "joint_base": false,
+            "n0": "no update"
+          },
+          "ci_high": 0.0566663078710994,
+          "ci_low": 0.049585903288137834,
+          "gain": 0.05300566869304424,
+          "kept": true,
+          "score_before": 0.3451765596866608,
+          "score_candidate": 0.3981941383633259,
+          "step": "ensemble"
+        },
+        {
+          "candidate": {
+            "ensemble": true,
+            "joint_base": false,
+            "n0": 1250
+          },
+          "chosen_n0": 1250,
+          "chosen_n0_raw": 1250,
+          "ci_high": 0.029280496943995513,
+          "ci_low": 0.017008845129362554,
+          "gain": 0.023105546837797974,
+          "kept": true,
+          "n0_scores": {
+            "1250": 0.42129968520112765,
+            "250": 0.4199196801184744,
+            "no update": 0.3981941383633259
+          },
+          "step": "seeded normalization"
+        },
+        {
+          "candidate": {
+            "ensemble": true,
+            "joint_base": true,
+            "n0": 1250
+          },
+          "ci_high": 0.04154780054304146,
+          "ci_low": 0.027721923239616322,
+          "gain": 0.034267023197703195,
+          "kept": true,
+          "score_before": 0.42129968520112765,
+          "score_candidate": 0.45556670839883073,
+          "step": "joint base"
+        }
+      ],
+      "variant": "all"
+    },
+    "nodup": {
+      "fallback_used": false,
+      "final_score": 0.45300340252535515,
+      "final_state": {
+        "ensemble": true,
+        "joint_base": true,
+        "n0": 1250
+      },
+      "models_trained": {
+        "base": [],
+        "fine_tune": [],
+        "joint_base": [
+          "62afa070ef33",
+          "ba787af5de52",
+          "dc5499fd7c37",
+          "518981f1a14b",
+          "f2b1d8ca22f2",
+          "356122844a44",
+          "1111878b69d9",
+          "7f7684ded821",
+          "6142192e6c5e",
+          "4b3c73e42320",
+          "d35bb1a91c6c",
+          "a09906111bb7",
+          "459dfa1eb493",
+          "a27a904a8159",
+          "2112e5f819a2",
+          "c67cbc56302b",
+          "44c997ad4e82",
+          "4e7fe2ae77b7",
+          "418941277898",
+          "1c203cfd78a8",
+          "7ba1fb3e4c4e",
+          "4e5f224fb9e0",
+          "4220d0f49f3e",
+          "2e6e51516269",
+          "c436907f0f1e",
+          "49af1cd4b392",
+          "ca2bdab67a48",
+          "927586199ae6",
+          "be5419bc5fb6",
+          "618d779c133b",
+          "041da2d64dad",
+          "676f3697afc0",
+          "e262aeca1826",
+          "cea672c2c408",
+          "8eada051812c",
+          "6c79abbbf05c",
+          "645a3d14c570",
+          "211dffdfec95",
+          "275e7ac093b7",
+          "70d0d7fb20ea"
+        ],
+        "joint_fine_tune": [
+          "2adde971115e",
+          "403d2bfba7c2",
+          "4bdb1e519647",
+          "308cab76b2bb",
+          "8b49fdfcd95b",
+          "671992090478",
+          "142fa4453c0e",
+          "abd01dd97547",
+          "f283d5abdbb3",
+          "b6784d1b246c",
+          "7b48cf560ee4",
+          "8b2f9a64373d",
+          "97b53d8c1657",
+          "0f3d2793ef7a",
+          "bada37ea68ec",
+          "67db5fe5ab7a",
+          "4bfa8ed6706a",
+          "025a2d940e18",
+          "a10e89252a6a",
+          "46ee999333a2",
+          "d047ee70df6d",
+          "7fc2ff0d122f",
+          "2343438d7ab7",
+          "a8ce73bfc36e",
+          "91068de2e652",
+          "e29e2ea9891c",
+          "4b31df31dcc4",
+          "98247a2ebb21",
+          "90f1810e7da9",
+          "f88d31a05578",
+          "ba16797538d4",
+          "8055554aa057",
+          "95c59b49f63d",
+          "2c2f4d3299b3",
+          "47ea123eb3e5",
+          "fbf48630d922",
+          "21a83cc2b7de",
+          "42b8d4a24c2e",
+          "2a8a3ce7514c",
+          "e5ccd20ee763"
+        ]
+      },
+      "n_channels": 94,
+      "start_score": 0.35679720193147657,
+      "steps": [
+        {
+          "candidate": {
+            "ensemble": true,
+            "joint_base": false,
+            "n0": "no update"
+          },
+          "ci_high": 0.047263251530121786,
+          "ci_low": 0.04131965760161365,
+          "gain": 0.04424807179832718,
+          "kept": true,
+          "score_before": 0.35679720193147657,
+          "score_candidate": 0.4010569900045943,
+          "step": "ensemble"
+        },
+        {
+          "candidate": {
+            "ensemble": true,
+            "joint_base": false,
+            "n0": 1250
+          },
+          "chosen_n0": 1250,
+          "chosen_n0_raw": 1250,
+          "ci_high": 0.026943656018751833,
+          "ci_low": 0.015032457361467457,
+          "gain": 0.020761938845983985,
+          "kept": true,
+          "n0_scores": {
+            "1250": 0.42181892885057826,
+            "250": 0.4202437505022248,
+            "no update": 0.4010569900045943
+          },
+          "step": "seeded normalization"
+        },
+        {
+          "candidate": {
+            "ensemble": true,
+            "joint_base": true,
+            "n0": 1250
+          },
+          "ci_high": 0.03802577034337915,
+          "ci_low": 0.025059609345463994,
+          "gain": 0.031184473674777835,
+          "kept": true,
+          "score_before": 0.42181892885057826,
+          "score_candidate": 0.45300340252535515,
+          "step": "joint base"
+        }
+      ],
+      "variant": "nodup"
+    }
+  }
+}
