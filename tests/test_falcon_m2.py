@@ -370,3 +370,13 @@ def test_pf1_reads_the_one_split_of_an_evalai_result():
     assert pv.split_metrics([{"test_split_m2": m}]) == ("test_split_m2", m)
     with pytest.raises(ValueError):
         pv.split_metrics({"x": m, "y": m})
+
+
+def test_pf1_is_not_evaluable_without_a_score_for_a_pf1_arm():
+    import pf1_verdict as pv
+    def arm(r2):
+        return {"held_out_r2_mean": r2}
+    assert pv.pf1({"a": arm(0.1), "b": arm(0.2), "c": arm(None), "d": arm(0.5)})[0].startswith("not evaluable")
+    assert pv.pf1({"a": arm(0.1), "b": arm(0.2), "c": arm(0.3), "d": arm(None)})[0] == "supported"   # d never decides
+    rec = {"submission": 1, "status": "failed", "result": None}
+    assert pv.metrics_row(rec)["held_out_r2_mean"] is None

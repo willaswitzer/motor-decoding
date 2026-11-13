@@ -31,6 +31,14 @@ EARLY_MINIVAL = [
 ]
 
 
+# test submissions that failed before a score (decision log 2026-11-13); each was resubmitted once at most
+FAILED_TEST = [
+    {"submission": 589774, "arm": "c", "status": "failed",
+     "digest": "sha256:6af78681884f978eb99b42ccf6d76aa3660093cee7ad84c1707b60f9323510ab",
+     "note": "EvalAI scorer returned an empty result, no traceback; predictions complete (13 files)"},
+]
+
+
 def verdict(r2):
     """r2: {"a": held-out R2 mean, "b": ..., "c": ...}. Returns (verdict string, step b-a, step c-b)."""
     step_ba = r2["b"] - r2["a"]
@@ -54,24 +62,51 @@ def split_metrics(result):
         return key, result[key]
 
 
+def metrics_row(rec):
+    """One arm's test record -> its reported numbers (all None when it has no score)."""
+    row = {"submission": rec["submission"], "status": rec["status"], "split": None, "held_out_r2_mean": None,
+           "held_out_r2_std": None, "held_in_r2_mean": None, "held_in_r2_std": None, "normalized_latency": None,
+           "all_metrics": None}
+    if rec["result"] is None:
+        return row
+    split, m = split_metrics(rec["result"])
+    row["split"] = split
+    row["held_out_r2_mean"] = m["Held Out R2 Mean"]
+    row["held_out_r2_std"] = m["Held Out R2 Std."]
+    row["held_in_r2_mean"] = m.get("Held In R2 Mean")
+    row["held_in_r2_std"] = m.get("Held In R2 Std.")
+    row["normalized_latency"] = m.get("Normalized Latency")
+    row["all_metrics"] = m
+    return row
+
+
+def pf1(arms):
+    """The verdict, or "not evaluable" when a P-F1 arm has no score (Willa, 2026-11-13: after (c)'s one allowed
+    resubmission, no further attempts)."""
+    missing = []
+    for arm in PF1_ARMS:
+        if arms[arm]["held_out_r2_mean"] is None:
+            missing.append(arm)
+    if missing:
+        return f"not evaluable (no test score for arm {', '.join(missing)})", None, None
+    r2 = {}
+    for arm in PF1_ARMS:
+        r2[arm] = arms[arm]["held_out_r2_mean"]
+    return verdict(r2)
+
+
 def main():
     tests = json.loads(Path("results/falcon_m2_test.json").read_text())
     arms = {}
     for arm in ["a", "b", "c", "d"]:
-        if arm not in tests or tests[arm]["result"] is None:
-            raise SystemExit(f"arm {arm}: no test result")
-        split, m = split_metrics(tests[arm]["result"])
-        arms[arm] = {"submission": tests[arm]["submission"], "split": split,
-                     "held_out_r2_mean": m["Held Out R2 Mean"], "held_out_r2_std": m["Held Out R2 Std."],
-                     "held_in_r2_mean": m.get("Held In R2 Mean"), "held_in_r2_std": m.get("Held In R2 Std."),
-                     "normalized_latency": m.get("Normalized Latency"), "all_metrics": m}
-    r2 = {}
-    for arm in PF1_ARMS:
-        r2[arm] = arms[arm]["held_out_r2_mean"]
-    v, step_ba, step_cb = verdict(r2)
+        if arm not in tests:
+            raise SystemExit(f"arm {arm}: no test submission recorded")
+        arms[arm] = metrics_row(tests[arm])
+    v, step_ba, step_cb = pf1(arms)
     out = {"rule": "v1: supported if b-a >= 0.01 and c-b >= 0.01; same order below the gap if both > 0; "
                    "not supported if either <= 0", "verdict": v, "step_b_minus_a": step_ba,
            "step_c_minus_b": step_cb, "arms": arms, "arm_d_descriptive": True,
+           "failed_test_attempts": FAILED_TEST,
            "rule13": "without duplicates: not scored on test (one submission per arm); held-in CV and minival lines given"}
     Path("results/falcon_m2_pf1.json").write_text(json.dumps(out, indent=1, sort_keys=True) + "\n")
 
@@ -85,12 +120,16 @@ def main():
                      "held_in_r2_mean": x["remote"]["Held In R2 Mean"], "held_in_r2_std": x["remote"]["Held In R2 Std."],
                      "normalized_latency": x["remote"]["Normalized Latency"], "digest": x["pushed_digest"],
                      "note": "v4 minival tag; remote = native to 3 dp"})
+    for e in FAILED_TEST:
+        rows.append({"phase": "test", **e})
     for arm in ["a", "b", "c", "d"]:
         x = arms[arm]
         note = "P-F1 arm"
+        if arm == "c":
+            note = "P-F1 arm; the one allowed resubmission after 589774 failed before a score"
         if arm == "d":
             note = "stretch arm, descriptive (v3)"
-        rows.append({"phase": "test", "submission": x["submission"], "arm": arm, "status": tests[arm]["status"],
+        rows.append({"phase": "test", "submission": x["submission"], "arm": arm, "status": x["status"],
                      "held_in_r2_mean": x["held_in_r2_mean"], "held_in_r2_std": x["held_in_r2_std"],
                      "held_out_r2_mean": x["held_out_r2_mean"], "held_out_r2_std": x["held_out_r2_std"],
                      "normalized_latency": x["normalized_latency"], "digest": tests[arm]["pushed_digest"],
@@ -102,9 +141,9 @@ def main():
         w.writeheader()
         for row in rows:
             w.writerow(row)
-    print(f"P-F1: {v} (b - a {step_ba:+.4f}, c - b {step_cb:+.4f}); {len(rows)} submission rows written")
-    if len(rows) != 14:
-        print(f"expected 14 submission rows, wrote {len(rows)}")
+    print(f"P-F1: {v} (b - a {step_ba}, c - b {step_cb}); {len(rows)} submission rows written")
+    if len(rows) != 15:
+        print(f"expected 15 submission rows, wrote {len(rows)}")
         sys.exit(1)
 
 
