@@ -242,3 +242,54 @@ def test_state_score_is_the_mean_over_sets_of_the_mean_over_days():
         direct.append(np.mean(days))
     ones = {"a": np.ones(3), "b": np.ones(3)}
     assert abs(lib.state_r2_from_stats(sets, ones) - np.mean(direct)) < 1e-9
+
+
+# ---------------------------------------------------------------- arm (d) streaming decoder (spec falcon-m2-v3)
+def _plan(models, mu, sd, n0, n_tags=13):
+    tags = {}
+    for i in range(n_tags):
+        tags[f"Run1_2020{i:04d}"] = {"models": models, "mu": mu, "sd": sd, "day": f"d{i}"}
+    return {"tags": tags, "n0": n0, "keep": np.arange(96)}
+
+
+@pytest.mark.parametrize("zscore,n0", [(False, None), (True, None), (True, 250), (False, 1250)])
+def test_ensemble_decoder_streaming_equals_the_offline_ensemble(zscore, n0):
+    pytest.importorskip("falcon_challenge")
+    import decode_m2
+    m1, counts = tiny_model(seed=0)
+    m2, _ = tiny_model(seed=1)
+    X = causal_gaussian_smooth(counts, lib.SMOOTH_SD_BINS)
+    mu, sd = None, None
+    Xin = X
+    if zscore:
+        mu, sd = X.mean(0).astype(np.float64), X.std(0).astype(np.float64)
+        rec = {"X": X, "eval_mask": np.ones(len(X), bool)}
+        Xin = lib.per_day_zscored(rec, np.arange(96), mu, sd)["X"]
+    plan = _plan([m1, m2], mu, sd, n0)
+    dec = decode_m2.M2EnsembleDecoder(FakeConfig(), plan)
+    dec.reset([next(iter(plan["tags"]))])
+    stream = []
+    for t in range(len(counts)):
+        stream.append(dec.predict(counts[t:t + 1])[0])
+    total = None
+    for m in (m1, m2):
+        Xi = Xin
+        if n0 is not None:
+            Xi = lib.online_normalized(Xin, m, n0)
+        p = m.predict(Xi).astype(np.float64)
+        if total is None:
+            total = p
+        else:
+            total = total + p
+    assert np.allclose(np.asarray(stream), total / 2, atol=1e-4)
+
+
+def test_ensemble_decoder_counts_tags_and_refuses_unknown_ones():
+    pytest.importorskip("falcon_challenge")
+    import decode_m2
+    m1, _ = tiny_model(seed=0)
+    with pytest.raises(ValueError, match="13"):
+        decode_m2.M2EnsembleDecoder(FakeConfig(), _plan([m1], None, None, None, n_tags=12))
+    dec = decode_m2.M2EnsembleDecoder(FakeConfig(), _plan([m1], None, None, None))
+    with pytest.raises(KeyError):
+        dec.reset(["Run9_99999999"])

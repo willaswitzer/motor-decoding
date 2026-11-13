@@ -128,3 +128,79 @@ def check_tag_map(held_out_tags, day_models):
     for day in days:
         if day not in day_models:
             raise ValueError(f"arm (c): no model for held-out day {day}")
+
+
+class M2EnsembleDecoder(BCIDecoder):
+    """Arm (d) (spec falcon-m2-v3): per file tag, a list of member models whose velocity outputs are averaged.
+
+    plan = {"tags": {tag: {"models": [model, ...], "mu": array or None, "sd": array or None}},
+            "n0": None or int, "keep": channel indices}
+    Each step: the bin is smoothed (as M2Decoder); with "mu"/"sd" (joint base kept: per-day z-scoring) it is
+    z-scored with the day's statistics (SD below the floor: centred only); then each member runs as in the ladder:
+    with n0, its own RunningNorm seeded from the member's statistics at weight n0, updated then applied; without
+    n0, static. The members' outputs (float64 sum / count) are the prediction. Unknown tags raise."""
+
+    def __init__(self, task_config, plan, batch_size=1):
+        super().__init__(task_config=task_config, batch_size=batch_size)
+        self.plan = plan
+        self.keep = np.asarray(plan["keep"])
+        self.k = kernel()
+        self.tags_seen = []
+        n_tags = len(plan["tags"])
+        if n_tags != 13:
+            raise ValueError(f"arm (d) plan has {n_tags} tags, expected 13 (7 held-in, 6 held-out)")
+
+    def reset(self, dataset_tags=[""]):
+        if len(dataset_tags) != 1:
+            raise ValueError(f"batch size 1 only, got {len(dataset_tags)} files")
+        tag = self._task_config.hash_dataset(Path(dataset_tags[0]).stem)
+        if tag not in self.plan["tags"]:
+            raise KeyError(f"arm (d): unknown tag {tag}")
+        self.tags_seen.append(tag)
+        self.entry = self.plan["tags"][tag]
+        self.buffer = np.zeros((len(self.k), 96), dtype=np.float32)
+        self.h = []
+        self.norms = []
+        for model in self.entry["models"]:
+            model.net.eval()
+            self.h.append(None)
+            if self.plan["n0"] is None:
+                self.norms.append(None)
+            else:
+                self.norms.append(lib.RunningNorm(model.x_mu, model.x_sd.astype(np.float64) ** 2, self.plan["n0"]))
+
+    def smooth_step(self, counts):
+        self.buffer = np.roll(self.buffer, 1, axis=0)
+        self.buffer[0] = counts
+        out = np.zeros(96, dtype=np.float32)
+        for lag in range(len(self.k)):
+            out += self.k[lag] * self.buffer[lag]
+        return out[self.keep]
+
+    @torch.no_grad()
+    def predict(self, neural_observations):
+        obs = np.asarray(neural_observations, dtype=np.float32)
+        if obs.shape[0] != 1:
+            raise ValueError(f"batch size 1 only, got {obs.shape}")
+        x = self.smooth_step(obs[0])
+        if self.entry["mu"] is not None:
+            sd = np.where(self.entry["sd"] < lib.SD_FLOOR, 1.0, self.entry["sd"])
+            x = ((x - self.entry["mu"]) / sd).astype(np.float32)
+        total = np.zeros(2, dtype=np.float64)
+        for i in range(len(self.entry["models"])):
+            model = self.entry["models"][i]
+            xi = x
+            if self.norms[i] is not None:
+                self.norms[i].update(x)
+                xi = lib.to_model_input(self.norms[i].zscore(x), model)
+            z = ((xi - model.x_mu) / model.x_sd).astype(np.float32)
+            out, self.h[i] = model.net(torch.from_numpy(z)[None, None], self.h[i])
+            pred = out[0, 0].numpy() * model.y_sd + model.y_mu
+            total = total + pred.astype(np.float32)
+        return (total / len(self.entry["models"])).astype(np.float32)[None]
+
+    def observe(self, neural_observations):
+        self.predict(neural_observations)
+
+    def on_done(self, dones):
+        pass

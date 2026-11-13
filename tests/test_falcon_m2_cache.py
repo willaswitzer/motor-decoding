@@ -32,6 +32,7 @@ SELECTION = REPO / "results" / "falcon_m2_selection.json"
 CV = REPO / "results" / "falcon_m2_cv.json"
 MINIVAL = REPO / "results" / "falcon_m2_minival.json"
 LADDER = REPO / "results" / "falcon_m2_ladder.json"
+ARM_D = REPO / "results" / "falcon_m2_arm_d.json"
 SYNC = REPO / "checks" / "unit_synchrony_falcon_m2.json"
 HELD_IN_DAYS = ["20201019", "20201020", "20201027", "20201028"]
 HELD_OUT_DAYS = ["20201030", "20201118", "20201119", "20201124"]
@@ -134,6 +135,41 @@ class Requests:
                                           keep(variant), train, val, excluded=excluded)
         self.items.append((f"GRUjointft_h{hidden}", config))
 
+    def joint_full(self, held_in, held_out, hidden, lr, seed):
+        """Arm (d) final (spec v3): joint base on the 13 calibration files (per-day z-scored, days in order,
+        held-in days first), then its fine-tune per held-out day on that day's files."""
+        import falcon_m2_lib
+        recs = by_day_order(held_in) + by_day_order(held_out)
+        train, val, excluded = masks(recs, 0.85)
+        base_config = model_cache.cache_config(GRUDecoder(hidden=hidden, seed=seed), spec(recs, "all", "joint-base"), TARGET,
+                                               "falcon_m2-heldin-heldout-joint", keep("all"), train, val, excluded=excluded)
+        self.items.append((f"GRUjoint_h{hidden}", base_config))
+        base = model_cache.load_model(model_cache.model_path(MODELS, f"GRUjoint_h{hidden}", base_config), base_config)
+        for day in HELD_OUT_DAYS:
+            day_recs = []
+            for rec in held_out:
+                if rec["day"] == day:
+                    day_recs.append(rec)
+            decoder = falcon_m2_lib.FineTunedGRU(base, model_cache.cache_key(base_config), lr, seed)
+            train, val, excluded = masks(day_recs, 0.8)
+            config = model_cache.cache_config(decoder, spec(day_recs, "all", "joint-fine-tune"), TARGET, f"falcon_m2-day-{day}",
+                                              keep("all"), train, val, excluded=excluded)
+            self.items.append((f"GRUjointft_h{hidden}", config))
+
+
+def by_day_order(recs):
+    """Records grouped by day in sorted day order, file order kept within a day."""
+    days = []
+    for rec in recs:
+        if rec["day"] not in days:
+            days.append(rec["day"])
+    out = []
+    for day in sorted(days):
+        for rec in recs:
+            if rec["day"] == day:
+                out.append(rec)
+    return out
+
 
 def variants():
     out = ["all"]
@@ -199,6 +235,23 @@ def requests():
                 for day in HELD_IN_DAYS:
                     train, adapt = fold(day)
                     req.joint(train, adapt, hidden, lr, seed, variant, f"cv-out-{day}")
+    if ARM_D.exists():
+        lr = selection["lr"]["choice"]
+        state = json.loads(ARM_D.read_text())["state"]
+        members = [1]
+        if state["ensemble"]:
+            members = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        for seed in members:
+            if state["joint_base"]:
+                req.joint_full(held_in, held_out, hidden, lr, seed)
+            else:
+                base = req.base(held_in, hidden, seed, "all", "heldin-all")
+                for day in HELD_OUT_DAYS:
+                    recs = []
+                    for rec in held_out:
+                        if rec["day"] == day:
+                            recs.append(rec)
+                    req.fine_tune(base, recs, hidden, lr, seed, "all", f"day-{day}")
     if MINIVAL.exists():
         lr = selection["lr"]["choice"]
         for variant in variants():

@@ -1,0 +1,24 @@
+# FALCON M2 sample ridge decoder, minival (spec falcon-m2-v2, step 1; attempt 1 = submission 589635 failed on numpy 2).
+# Build context: falcon/build_sample_context.sh. numpy 1.26.4; slim CPU base; the ridge refit under numpy 1.26.4.
+FROM python:3.12.1-slim
+RUN pip install --no-cache-dir torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+COPY requirements.txt /opt/requirements.txt
+RUN pip install --no-cache-dir -r /opt/requirements.txt && python -c "import numpy; assert numpy.__version__ == '1.26.4', numpy.__version__"
+COPY falcon_pkg /opt/falcon
+RUN pip install --no-cache-dir --no-deps /opt/falcon
+WORKDIR /workspace
+ENV PREDICTION_PATH="/submission/submission.csv"
+ENV PREDICTION_PATH_LOCAL="/tmp/submission.pkl"
+ENV GT_PATH="/tmp/ground_truth.pkl"
+ENV EVALUATION_LOC=remote
+COPY decoder.pkl data/decoder.pkl
+COPY decoder_demos/ decoder_demos/
+COPY decoder_demos/filtering.py filtering.py
+COPY decoder_demos/sklearn_sample.py decode.py
+ENV SPLIT="m2"
+ENV PHASE="minival"
+ENV BATCH_SIZE=1
+ENV EVAL_DATA_PATH="/dataset/evaluation_data"
+ENV PYTHONUNBUFFERED=1
+CMD ["/bin/bash", "-c", \
+    "python decode.py --evaluation $EVALUATION_LOC --model-path data/decoder.pkl --split $SPLIT --phase $PHASE --batch-size $BATCH_SIZE"]
