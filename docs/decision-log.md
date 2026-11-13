@@ -918,3 +918,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The failure is in packaging (pickle format), not in the decoder or the scorer's metric, and it would hit the arm images the same way, so the fix belongs in a spec amendment before any image for the arms is built.
 - **Reference:** None — packaging. EvalAI submission 589635 (challenge 2319, phase 4598) stderr; `docs/specs/falcon-m2-v1.md`, "Submissions" step 1.
 - **Revisit if:** Willa approves a numpy < 2 rebuild and a second minival submission, or EvalAI's worker moves to numpy 2.
+
+## 2026-11-12 — FALCON M2 spec v2 frozen (packaging only); minival submission 589635 set private
+- **Decision:** FALCON M2 follows `docs/specs/falcon-m2-v2.md` (sha256 c21bd9eef0bb), frozen with Willa's approval; it replaces `docs/specs/falcon-m2-v1.md` (sha256 204f36f59e6a, unchanged) in packaging only: numpy < 2 in every image, the sample ridge refit under numpy 1.x, GRU arms shipped as state-dict/JSON exports gated against the cached models to 1e-6, a slim CPU base, a minival resubmission allowed after a packaging-only failure with every attempt reported (589635 is attempt 1), and visibility read back after each push. Submission 589635 was set private (Willa), read back `is_public` False.
+- **Alternatives:** Keeping v1's CUDA base is rejected (does not fit the disk); patching EvalAI's side is not possible; resubmitting under v1 would fail the same way.
+- **Rationale:** 589635 failed at EvalAI's scorer on a numpy 2 pickle, before any score; nothing in v2 touches a model, a selection, a prediction or P-F1's rule. Rebuild and the second minival submission: 2026-11-13 afternoon, after the simulator's freeze and practice (Willa); the power rerun has the CPU tonight and the latency gate needs a quiet machine in the morning.
+- **Reference:** None — packaging. EvalAI submission 589635 stderr; decision log 17d148c and 0aa03e6.
+- **Revisit if:** the numpy 1.x refit's local minival differs from 0.092 at 3 decimals, or the export gate fails.

@@ -73,3 +73,8 @@ Later / backlog:
 
 ## Open decisions (Willa)
 - C/T task template per fold is not computed (Figure 1c–d says so); compute it only if wanted.
+
+## Update 2026-11-12 (late evening)
+- **FALCON M2:** local stages done (report docs/overnight-report-2026-11-12b.md). Minival submission 589635 failed at EvalAI's scorer (numpy 2 pickle), no score; set private. Spec **v2** frozen (packaging only, `docs/specs/falcon-m2-v2.md`, sha256 c21bd9eef0bb). Next (2026-11-13 afternoon, after the simulator freeze and practice; not before, the machine must be quiet in the morning): rebuild under v2 (numpy 1.26.4, ridge refit, `falcon/export_m2.py` + export gate), second minival submission, visibility read back. **v3 (arm (d), Design 1)**: drafted 2026-11-12 in `scratch/falcon_m2/falcon-m2-v3-draft.md`, not frozen; must be frozen and arm (d)'s image built (digest recorded) before arm (a)'s test submission.
+- **Fine-tuning add-on:** reviewed (scratch/ft_stage_2026-11-12, updated to E v3 and claims v19; real-day-0 gate passes when run against the cache; the test now fails instead of skipping). Deferred until after the simulator sessions or an overnight slot Willa approves; citing results needs claims v20.
+- **Figures:** figures/drift_k_by_day.png, figures/drift_h5_recovery.png, figures/random_target.png (080377a).
