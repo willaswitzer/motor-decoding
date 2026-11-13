@@ -293,3 +293,26 @@ def test_ensemble_decoder_counts_tags_and_refuses_unknown_ones():
     dec = decode_m2.M2EnsembleDecoder(FakeConfig(), _plan([m1], None, None, None))
     with pytest.raises(KeyError):
         dec.reset(["Run9_99999999"])
+
+
+# ---------------------------------------------------------------- one image for both phases (Willa 2026-11-13)
+def test_phase_auto_reads_the_phase_from_the_mounted_data(tmp_path):
+    import run_m2
+    (tmp_path / "m2" / "minival").mkdir(parents=True)
+    assert run_m2.detect_phase(tmp_path) == "minival"
+    (tmp_path / "m2" / "eval").mkdir()
+    assert run_m2.detect_phase(tmp_path) == "test"                 # eval/ is the test phase's folder
+    other = tmp_path / "x"
+    (other / "m2" / "sub-held-in-minival").mkdir(parents=True)
+    assert run_m2.detect_phase(other) == "minival"
+    empty = tmp_path / "y"
+    (empty / "m2").mkdir(parents=True)
+    with pytest.raises(SystemExit):
+        run_m2.detect_phase(empty)
+    listing = run_m2.data_listing(tmp_path)
+    assert listing[0].startswith("eval/") and listing[1].startswith("minival/")
+
+
+def test_arm_images_default_to_phase_auto():
+    text = (REPO / "falcon" / "Dockerfile.m2").read_text()
+    assert 'ENV PHASE="auto"' in text and "--phase $PHASE" in text
