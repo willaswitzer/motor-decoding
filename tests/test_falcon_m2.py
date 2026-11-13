@@ -295,24 +295,56 @@ def test_ensemble_decoder_counts_tags_and_refuses_unknown_ones():
         dec.reset(["Run9_99999999"])
 
 
-# ---------------------------------------------------------------- one image for both phases (Willa 2026-11-13)
-def test_phase_auto_reads_the_phase_from_the_mounted_data(tmp_path):
+# ---------------------------------------------------------------- phase tags with shared layers (spec v4)
+def test_run_m2_takes_minival_or_test_only_and_lists_the_data(tmp_path):
     import run_m2
+    assert not hasattr(run_m2, "detect_phase")
     (tmp_path / "m2" / "minival").mkdir(parents=True)
-    assert run_m2.detect_phase(tmp_path) == "minival"
     (tmp_path / "m2" / "eval").mkdir()
-    assert run_m2.detect_phase(tmp_path) == "test"                 # eval/ is the test phase's folder
-    other = tmp_path / "x"
-    (other / "m2" / "sub-held-in-minival").mkdir(parents=True)
-    assert run_m2.detect_phase(other) == "minival"
-    empty = tmp_path / "y"
-    (empty / "m2").mkdir(parents=True)
-    with pytest.raises(SystemExit):
-        run_m2.detect_phase(empty)
     listing = run_m2.data_listing(tmp_path)
+    assert len(listing) == 2
     assert listing[0].startswith("eval/") and listing[1].startswith("minival/")
+    sys.argv = ["run_m2.py", "--arm", "a", "--exports", "x", "--evaluation", "local", "--phase", "auto"]
+    with pytest.raises(SystemExit):
+        run_m2.main()
 
 
-def test_arm_images_default_to_phase_auto():
+def test_arm_dockerfile_has_a_phaseless_arm_stage_and_two_phase_stages():
     text = (REPO / "falcon" / "Dockerfile.m2").read_text()
-    assert 'ENV PHASE="auto"' in text and "--phase $PHASE" in text
+    stages = text.split("\nFROM ")[1:]                               # [0] is the header comment
+    assert len(stages) == 3
+    assert "AS arm" in stages[0] and "PHASE=" not in stages[0]
+    assert "${PHASE:?" in stages[0]                                  # an unset PHASE fails at start
+    assert stages[1].strip().splitlines() == ["arm AS minival", "ENV PHASE=minival"]
+    assert stages[2].strip().splitlines() == ["arm AS test", "ENV PHASE=test"]
+
+
+def _inspect(phase=None, layers=None):
+    env = ["PATH=/usr/bin", "ARM=a"]
+    if phase is not None:
+        env.append(f"PHASE={phase}")
+    if layers is None:
+        layers = ["sha256:1", "sha256:2"]
+    return {"Id": f"sha256:{phase}", "Os": "linux", "Architecture": "amd64", "RootFS": {"Layers": list(layers)},
+            "Config": {"Env": env, "Cmd": ["/bin/bash", "-c", "run"], "WorkingDir": "/workspace"}}
+
+
+def test_phase_tag_check_passes_only_when_phase_is_the_only_difference():
+    import check_phase_tags as ct
+    problems, n_layers, n_fields = ct.compare(_inspect(), _inspect("minival"), _inspect("test"))
+    assert problems == [] and n_layers == 2 and n_fields == 2
+    bad = _inspect("test", layers=["sha256:1", "sha256:3"])                       # a file layer differs
+    assert len(ct.compare(_inspect(), _inspect("minival"), bad)[0]) == 1
+    bad = _inspect("test")
+    bad["Config"]["Cmd"] = ["other"]                                              # another config field
+    assert len(ct.compare(_inspect(), _inspect("minival"), bad)[0]) == 1
+    bad = _inspect("test")
+    bad["Config"]["Env"].append("EXTRA=1")                                        # another variable
+    assert len(ct.compare(_inspect(), _inspect("minival"), bad)[0]) == 1
+    assert len(ct.compare(_inspect(), _inspect("minival"), _inspect("minival"))[0]) == 1   # wrong phase
+    assert len(ct.compare(_inspect("test"), _inspect("minival"), _inspect("test"))[0]) >= 1  # arm sets PHASE
+    empty = ct.compare(_inspect(layers=[]), _inspect("minival", []), _inspect("test", []))
+    assert empty[1] == 0 and len(empty[0]) == 1                                   # zero layers fails
+    bad = _inspect("test")
+    bad["Architecture"] = "arm64"
+    assert len(ct.compare(_inspect(), _inspect("minival"), bad)[0]) == 1
