@@ -1002,3 +1002,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The claims ledger is rebuilt from the draft (the builder marks it DRAFT), with both new bullets classified in `checks/build_claims_ledger.py`; every number in the new bullets was checked against `results/falcon_m2_pf1.json` and `results/falcon_m2_cv.json`.
 - **Reference:** None — claims wording. Willa, 2026-11-13.
 - **Revisit if:** Willa edits or freezes v20.
+
+## 2026-11-13 — Scope: five items deferred until after 2026-11-24 (Willa)
+- **Decision:** The fine-tuning add-on (Experiment E; draft in `scratch/ft_stage_2026-11-12/`, unfrozen), Experiment E's replication on monkey C (53 center-out sessions; needs its own spec), latent imputation, 6-output decoding and NDT3 (phase 3 foundation-model comparison) are deferred until after 2026-11-24, when they become the next steps. Nothing about them is run, frozen or claimed before then.
+- **Alternatives:** Dropping any of them is not decided; the order after 2026-11-24 is Willa's to set. Claims v20 (draft) goes ahead without the fine-tuning add-on, which v3 of the FALCON spec had planned to enter v20 with arm (d).
+- **Rationale:** Scope set by Willa after FALCON M2's test step; the deferral is recorded in `docs/backlog-status.md` and `docs/handoff.md`.
+- **Reference:** None — scope. Willa, 2026-11-13.
+- **Revisit if:** Willa reorders or drops any of the five, or brings one forward.

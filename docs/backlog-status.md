@@ -96,3 +96,14 @@ Built 2026-11-09 from the request record (the session transcript: Willa's messag
 | mid | Labels: is cursor_pos hand or cursor; recorded display latency? | done (wording change waits for Willa: frozen specs) | cursor_label_check | `checks/cursor_label_check.json:72` |
 | mid | Schedule a fresh-context /ml-engineer audit at the phase 2→3 boundary | logged (scheduled) | 05a8cf4 | `docs/lab-notebook.md:102` |
 | mid | docs/backlog-status.md (this file) | done | this commit | this file |
+
+## Deferred until after 2026-11-24 (Willa, 2026-11-13; decision log 2026-11-13, "Scope: five items deferred")
+These become the next steps after 2026-11-24; nothing is run, frozen or claimed for them before then, and their order is Willa's to set.
+
+| Msg | Request | Status | Commit | Evidence |
+|---|---|---|---|---|
+| 2026-11-13 | Fine-tuning add-on (Experiment E; draft unfrozen, `scratch/ft_stage_2026-11-12/`) | deferred (after 2026-11-24) | this commit | `docs/decision-log.md` (2026-11-13, scope) |
+| 2026-11-13 | Experiment E replication on monkey C (53 CO sessions; needs its own spec) | deferred (after 2026-11-24) | this commit | `docs/decision-log.md` (2026-11-13, scope) |
+| 2026-11-13 | Latent imputation | deferred (after 2026-11-24) | this commit | `docs/decision-log.md` (2026-11-13, scope) |
+| 2026-11-13 | 6-output decoding | deferred (after 2026-11-24) | this commit | `docs/decision-log.md` (2026-11-13, scope) |
+| 2026-11-13 | NDT3 (phase 3 foundation-model comparison) | deferred (after 2026-11-24) | this commit | `docs/decision-log.md` (2026-11-13, scope) |
