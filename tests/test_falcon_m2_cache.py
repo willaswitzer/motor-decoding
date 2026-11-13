@@ -31,6 +31,7 @@ MODELS = REPO / "models"
 SELECTION = REPO / "results" / "falcon_m2_selection.json"
 CV = REPO / "results" / "falcon_m2_cv.json"
 MINIVAL = REPO / "results" / "falcon_m2_minival.json"
+LADDER = REPO / "results" / "falcon_m2_ladder.json"
 SYNC = REPO / "checks" / "unit_synchrony_falcon_m2.json"
 HELD_IN_DAYS = ["20201019", "20201020", "20201027", "20201028"]
 HELD_OUT_DAYS = ["20201030", "20201118", "20201119", "20201124"]
@@ -91,8 +92,11 @@ def spec(recs, variant, role):
     names = []
     for rec in recs:
         names.append(rec["name"])
-    return {"experiment": "falcon_m2", "smooth_sd_bins": 2.5, "files": names, "variant": variant, "role": role,
-            "eval_mask_bins": True}
+    out = {"experiment": "falcon_m2", "smooth_sd_bins": 2.5, "files": names, "variant": variant, "role": role,
+           "eval_mask_bins": True}
+    if role.startswith("joint"):
+        out["per_day_zscore"] = True          # arm (d) ladder (spec v3)
+    return out
 
 
 class Requests:
@@ -115,6 +119,20 @@ class Requests:
         config = model_cache.cache_config(decoder, spec(recs, variant, "fine-tune"), TARGET, f"falcon_m2-{scope}",
                                           keep(variant), train, val, excluded=excluded)
         self.items.append((f"GRUft_h{hidden}", config))
+
+    def joint(self, recs, adapt, hidden, lr, seed, variant, scope):
+        """Arm (d) ladder (spec v3): joint base on recs + adapt (per-day z-scored), then its fine-tune on adapt."""
+        import falcon_m2_lib
+        train, val, excluded = masks(recs + adapt, 0.85)
+        base_config = model_cache.cache_config(GRUDecoder(hidden=hidden, seed=seed), spec(recs + adapt, variant, "joint-base"),
+                                               TARGET, f"falcon_m2-{scope}", keep(variant), train, val, excluded=excluded)
+        self.items.append((f"GRUjoint_h{hidden}", base_config))
+        base = model_cache.load_model(model_cache.model_path(MODELS, f"GRUjoint_h{hidden}", base_config), base_config)
+        decoder = falcon_m2_lib.FineTunedGRU(base, model_cache.cache_key(base_config), lr, seed)
+        train, val, excluded = masks(adapt, 0.8)
+        config = model_cache.cache_config(decoder, spec(adapt, variant, "joint-fine-tune"), TARGET, f"falcon_m2-{scope}",
+                                          keep(variant), train, val, excluded=excluded)
+        self.items.append((f"GRUjointft_h{hidden}", config))
 
 
 def variants():
@@ -163,6 +181,24 @@ def requests():
                     train, adapt = fold(day)
                     base = req.base(train, hidden, seed, variant, f"cv-out-{day}")
                     req.fine_tune(base, adapt, hidden, lr, seed, variant, f"cv-out-{day}")
+    if LADDER.exists():
+        lr = selection["lr"]["choice"]
+        ladder = json.loads(LADDER.read_text())
+        steps = ladder["variants"]["all"]["steps"]
+        ensemble_kept = steps[0]["kept"]
+        joint_seeds = [1, 2, 3, 4, 5]
+        if ensemble_kept:
+            joint_seeds = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+        for variant in variants():
+            for seed in [6, 7, 8, 9, 10]:                  # step 1 (ensemble) needs arm (c) at seeds 6-10
+                for day in HELD_IN_DAYS:
+                    train, adapt = fold(day)
+                    base = req.base(train, hidden, seed, variant, f"cv-out-{day}")
+                    req.fine_tune(base, adapt, hidden, lr, seed, variant, f"cv-out-{day}")
+            for seed in joint_seeds:                       # step 3 (joint base), tried on the current state
+                for day in HELD_IN_DAYS:
+                    train, adapt = fold(day)
+                    req.joint(train, adapt, hidden, lr, seed, variant, f"cv-out-{day}")
     if MINIVAL.exists():
         lr = selection["lr"]["choice"]
         for variant in variants():

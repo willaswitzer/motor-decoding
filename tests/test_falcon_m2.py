@@ -199,3 +199,46 @@ def test_data_has_the_expected_files_and_days():
     for path in lib.list_files("held_out_calib"):
         days.add(lib.day_of(lib.tag_of(path)))
     assert sorted(days) == lib.HELD_OUT_DAYS
+
+
+# ---------------------------------------------------------------- arm (d) ladder (spec falcon-m2-v3)
+def test_ladder_keeps_a_piece_only_at_gain_001_and_lower_bound_above_0():
+    assert lib.keep_piece(0.010, 0.001)
+    assert not lib.keep_piece(0.009, 0.005)                 # gain below 0.01
+    assert not lib.keep_piece(0.05, 0.0)                    # lower bound not above 0
+    assert not lib.keep_piece(0.05, -0.01)
+
+
+def test_n0_ties_go_to_less_adaptation():
+    assert lib.choose_n0({250: 0.40, 1250: 0.395, None: 0.30}) == 1250     # 1250 ties 250 within 0.01
+    assert lib.choose_n0({250: 0.40, 1250: 0.35, None: 0.395}) is None      # no update ties the best
+    assert lib.choose_n0({250: 0.42, 1250: 0.40, None: 0.30}) == 250        # a clear win for 250
+
+
+def test_per_day_zscore_uses_the_days_statistics_and_kept_channels():
+    rng = np.random.default_rng(0)
+    X = rng.normal(3.0, 2.0, size=(500, 5)).astype(np.float32)
+    X[:, 4] = 1.0                                          # a constant channel: centred only
+    rec = {"X": X, "eval_mask": np.ones(500, bool), "tag": "t", "y": np.zeros((500, 2), np.float32)}
+    keep = np.array([0, 2, 4])
+    mu, sd = lib.day_stats([rec], keep)
+    out = lib.per_day_zscored(rec, keep, mu, sd)
+    assert out["X"].shape == (500, 3) and rec["X"].shape == (500, 5)
+    assert np.allclose(out["X"][:, :2].mean(0), 0, atol=1e-5) and np.allclose(out["X"][:, :2].std(0), 1, atol=1e-4)
+    assert np.allclose(out["X"][:, 2], 0)
+
+
+def test_state_score_is_the_mean_over_sets_of_the_mean_over_days():
+    rng = np.random.default_rng(1)
+    sets, direct = [], []
+    for s in range(3):
+        per, days = {}, []
+        for day in ("a", "b"):
+            y = rng.normal(size=(120, 2))
+            p = y + rng.normal(scale=0.5 + s, size=(120, 2))
+            per[day] = lib.block_stats(y, p, 50)
+            days.append(lib.r2_vw(y, p))
+        sets.append(per)
+        direct.append(np.mean(days))
+    ones = {"a": np.ones(3), "b": np.ones(3)}
+    assert abs(lib.state_r2_from_stats(sets, ones) - np.mean(direct)) < 1e-9

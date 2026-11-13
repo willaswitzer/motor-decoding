@@ -342,3 +342,60 @@ def r2_from_stats(stats):
     count = stats[0]
     sst = stats[2] - stats[1] ** 2 / count
     return float(1.0 - stats[3].sum() / sst.sum())
+
+
+# ------------------------------------------------------------------ arm (d) ladder (spec falcon-m2-v3)
+LADDER_GAIN = 0.01             # a piece stays only if it gains at least this much ...
+N0_GRID = [250, 1250, None]    # ... seeded normalization; None = no update (static day statistics)
+N0_LESS_ADAPTATION = [None, 1250, 250]   # tie order: less adaptation first
+ENSEMBLE_SEEDS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+
+def day_stats(records, keep):
+    """Per-channel mean and SD of one day's smoothed inputs over its records' eval-mask bins."""
+    parts = []
+    for rec in records:
+        parts.append(rec["X"][rec["eval_mask"]][:, keep])
+    X = np.concatenate(parts).astype(np.float64)
+    return X.mean(0), X.std(0)
+
+
+def per_day_zscored(rec, keep, mu, sd):
+    """A copy of a record whose inputs are its kept channels z-scored with a day's statistics (SD below
+    SD_FLOOR: centred only). The copy's X has len(keep) columns; downstream code uses all of them."""
+    out = dict(rec)
+    safe = np.where(sd < SD_FLOOR, 1.0, sd)
+    out["X"] = ((rec["X"][:, keep] - mu) / safe).astype(np.float32)
+    return out
+
+
+def keep_piece(gain, ci_low, threshold=LADDER_GAIN):
+    """The ladder's rule: a piece stays iff it gains >= 0.01 and the paired-bootstrap lower bound is > 0."""
+    return gain >= threshold and ci_low > 0
+
+
+def choose_n0(scores, margin=TIE_MARGIN):
+    """scores: {n0: mean R²} over N0_GRID (None = no update). The best; a tie within `margin` goes to less
+    adaptation (None, then 1250, then 250)."""
+    best = None
+    for n0 in scores:
+        if best is None or scores[n0] > scores[best]:
+            best = n0
+    for n0 in N0_LESS_ADAPTATION:
+        if n0 in scores and scores[n0] >= scores[best] - margin:
+            return n0
+    return best
+
+
+def state_r2_from_stats(stat_sets, counts):
+    """A state's score for one bootstrap draw. stat_sets: list over prediction sets (one per seed, or the one
+    ensemble) of {day: block stats [n_blocks, 4, 2]}; counts: {day: block weights}. Each set's mean over days
+    of the day R², then the mean over sets."""
+    per_set = []
+    for stats in stat_sets:
+        per_day = []
+        for day in sorted(stats):
+            summed = np.tensordot(counts[day], stats[day], axes=(0, 0))
+            per_day.append(r2_from_stats(summed))
+        per_set.append(np.mean(per_day))
+    return float(np.mean(per_set))
