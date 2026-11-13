@@ -1009,3 +1009,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Scope set by Willa after FALCON M2's test step; the deferral is recorded in `docs/backlog-status.md` and `docs/handoff.md`.
 - **Reference:** None — scope. Willa, 2026-11-13.
 - **Revisit if:** Willa reorders or drops any of the five, or brings one forward.
+
+## 2026-11-13 — Claims v20 pre-freeze checks: subject is monkey N; all FALCON submissions stay private
+- **Decision:** The FALCON M2 subject is confirmed as monkey N from the NWB subject metadata of 20 of 20 local M2 files (DANDI 000953: `subject_id` "MonkeyN-<split>", description "MonkeyN, Chestek Lab", rhesus macaque, male, 8 years), so v20's "monkey N" stands. Willa keeps every FALCON submission private, so v20's arm (d) line "never cite a leaderboard rank" stands unchanged and no EvalAI setting was touched.
+- **Alternatives:** Making only 589776 public (with a dated-snapshot rank allowed in v20) was offered and not chosen.
+- **Rationale:** Both checks were Willa's conditions before freezing v20; neither changes the draft's text (`docs/specs/phase1-claims-wording-v20.md`, unchanged since c7a3803).
+- **Reference:** None — claims wording. Willa, 2026-11-13.
+- **Revisit if:** Willa makes any submission public (then v20's rank line needs a new version).
