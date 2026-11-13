@@ -348,3 +348,25 @@ def test_phase_tag_check_passes_only_when_phase_is_the_only_difference():
     bad = _inspect("test")
     bad["Architecture"] = "arm64"
     assert len(ct.compare(_inspect(), _inspect("minival"), bad)[0]) == 1
+
+
+# ---------------------------------------------------------------- P-F1 verdict (spec v1 rule, written before any test score)
+def test_pf1_verdict_follows_the_frozen_rule():
+    import pf1_verdict as pv
+    assert pv.verdict({"a": 0.30, "b": 0.32, "c": 0.40})[0] == "supported"
+    assert pv.verdict({"a": 0.30, "b": 0.3125, "c": 0.3250})[0] == "supported"                   # both steps 0.0125
+    assert pv.verdict({"a": 0.30, "b": 0.305, "c": 0.40})[0] == "same order, below the meaningful gap"
+    assert pv.verdict({"a": 0.30, "b": 0.40, "c": 0.405})[0] == "same order, below the meaningful gap"
+    assert pv.verdict({"a": 0.30, "b": 0.30, "c": 0.40})[0] == "not supported"                   # a step of 0
+    assert pv.verdict({"a": 0.30, "b": 0.40, "c": 0.35})[0] == "not supported"
+    v, ba, cb = pv.verdict({"a": 0.25, "b": 0.5, "c": 1.0})
+    assert v == "supported" and ba == 0.25 and cb == 0.5
+
+
+def test_pf1_reads_the_one_split_of_an_evalai_result():
+    import pf1_verdict as pv
+    m = {"Held Out R2 Mean": 0.4, "Held Out R2 Std.": 0.1}
+    assert pv.split_metrics({"test_split_m2": m}) == ("test_split_m2", m)
+    assert pv.split_metrics([{"test_split_m2": m}]) == ("test_split_m2", m)
+    with pytest.raises(ValueError):
+        pv.split_metrics({"x": m, "y": m})
