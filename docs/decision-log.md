@@ -995,3 +995,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The secondary local reading agrees ("same order, both steps >= 0.01 with CI lower bounds > 0" on the simulated held-out days: b − a +0.204 [+0.188, +0.219], c − b +0.041 [+0.030, +0.051]; without duplicates +0.213 [+0.196, +0.229] and +0.045 [+0.035, +0.056]). Rule 13 on test: without duplicates not scored on test (one submission per arm); held-in CV and minival lines given.
 - **Reference:** EvalAI challenge 2319, test phase 4599: 589772–589776; `results/falcon_m2_pf1.json`, `results/falcon_m2_test.json`, `results/falcon_m2_cv.json`.
 - **Revisit if:** EvalAI or the organizers report a scoring problem with these submissions, or Willa decides 589774 rather than 589775 is the counted (c) entry (same numbers).
+
+## 2026-11-13 — FALCON M2: 589775 confirmed as arm (c)'s counted test entry; claims v20 drafted (not frozen)
+- **Decision:** Willa confirms 589775 (the one allowed resubmission) as arm (c)'s counted test entry; 589774 stays reported as failed, then rescored by EvalAI with identical numbers. Claims v20 is drafted, not frozen (`docs/specs/phase1-claims-wording-v20.md`, header marked DRAFT): v19 plus a P-F1 bullet (supported under the frozen rule; one submission per arm, no intervals; the local paired check agrees), an arm (d) bullet (descriptive, registered in spec v3 before any test score; leaderboard context only), and one sentence in the Everything bullet; limits lead each new bullet, with "never" lines for a test CI, a significance claim and counting (d) in P-F1.
+- **Alternatives:** No bug report to the FALCON organizers for now (Willa). The fine-tuning add-on, planned for v20, is deferred (entry below).
+- **Rationale:** The claims ledger is rebuilt from the draft (the builder marks it DRAFT), with both new bullets classified in `checks/build_claims_ledger.py`; every number in the new bullets was checked against `results/falcon_m2_pf1.json` and `results/falcon_m2_cv.json`.
+- **Reference:** None — claims wording. Willa, 2026-11-13.
+- **Revisit if:** Willa edits or freezes v20.

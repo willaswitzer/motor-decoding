@@ -67,6 +67,8 @@ STATUS = {
     "H4 (Experiment E)": ("pre-registered (README wording); decision rule frozen before any cross-day result (spec v3 corrected the aligned arm before scoring); medians and the 2015-05-12 exclusion post hoc", "experiment-e-drift", "H4"),
     "H5 (Experiment E)": ("pre-registered (README wording); decision rule frozen before any cross-day result (spec v3 corrected the aligned arm before scoring); re-centering control post hoc", "experiment-e-drift", "H5"),
     "Published results, for context (scope)": ("scope (literature comparison)", None, None),
+    "FALCON M2 P-F1 (benchmark; drift arms)": ("pre-registered prediction (spec frozen before training; outside H1–H8, dated README amendment); test verdict by the frozen rule, no intervals; local paired check pre-specified", "falcon-m2", None),
+    "FALCON M2 arm (d), stretch arm (descriptive; not part of P-F1)": ("descriptive (pre-registered in spec v3 before any test score; ladder on held-in data only); leaderboard context only", "falcon-m2", None),
     "MLP control: nonlinearity vs recurrence (item 10, descriptive)": ("descriptive comparison with a reading fixed before training", "mlp-control", None),
     "H7 (Experiment C)": ("pre-registered (README 2026-11-09) with qualifiers fixed before any neural analysis; descriptive facts and post hoc paired comparisons stated with it", "h7-area2", "H7"),
 }
