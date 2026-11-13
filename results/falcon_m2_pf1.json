@@ -1,0 +1,92 @@
+{
+ "arm_d_descriptive": true,
+ "arms": {
+  "a": {
+   "all_metrics": {
+    "Held In R2 Mean": 0.507540265885908,
+    "Held In R2 Std.": 0.03864617928701997,
+    "Held Out R2 Mean": 0.03670936044486925,
+    "Held Out R2 Std.": 0.19755971981186118,
+    "Normalized Latency": 0.0114387920252944
+   },
+   "held_in_r2_mean": 0.507540265885908,
+   "held_in_r2_std": 0.03864617928701997,
+   "held_out_r2_mean": 0.03670936044486925,
+   "held_out_r2_std": 0.19755971981186118,
+   "normalized_latency": 0.0114387920252944,
+   "split": "test_split_m2",
+   "status": "finished",
+   "submission": 589772
+  },
+  "b": {
+   "all_metrics": {
+    "Held In R2 Mean": 0.46453720590777925,
+    "Held In R2 Std.": 0.03742766935195688,
+    "Held Out R2 Mean": 0.24389539433218807,
+    "Held Out R2 Std.": 0.11589818026345457,
+    "Normalized Latency": 0.013523158101634652
+   },
+   "held_in_r2_mean": 0.46453720590777925,
+   "held_in_r2_std": 0.03742766935195688,
+   "held_out_r2_mean": 0.24389539433218807,
+   "held_out_r2_std": 0.11589818026345457,
+   "normalized_latency": 0.013523158101634652,
+   "split": "test_split_m2",
+   "status": "finished",
+   "submission": 589773
+  },
+  "c": {
+   "all_metrics": {
+    "Held In R2 Mean": 0.507540265885908,
+    "Held In R2 Std.": 0.03864617928701997,
+    "Held Out R2 Mean": 0.32426431380821086,
+    "Held Out R2 Std.": 0.08125647171846621,
+    "Normalized Latency": 0.011681340347419373
+   },
+   "held_in_r2_mean": 0.507540265885908,
+   "held_in_r2_std": 0.03864617928701997,
+   "held_out_r2_mean": 0.32426431380821086,
+   "held_out_r2_std": 0.08125647171846621,
+   "normalized_latency": 0.011681340347419373,
+   "split": "test_split_m2",
+   "status": "finished",
+   "submission": 589775
+  },
+  "d": {
+   "all_metrics": {
+    "Held In R2 Mean": 0.5509415100833751,
+    "Held In R2 Std.": 0.04140139497115854,
+    "Held Out R2 Mean": 0.44151352574052344,
+    "Held Out R2 Std.": 0.07122717214263559,
+    "Normalized Latency": 0.0981239898459265
+   },
+   "held_in_r2_mean": 0.5509415100833751,
+   "held_in_r2_std": 0.04140139497115854,
+   "held_out_r2_mean": 0.44151352574052344,
+   "held_out_r2_std": 0.07122717214263559,
+   "normalized_latency": 0.0981239898459265,
+   "split": "test_split_m2",
+   "status": "finished",
+   "submission": 589776
+  }
+ },
+ "failed_test_attempts": [
+  {
+   "arm": "c",
+   "digest": "sha256:6af78681884f978eb99b42ccf6d76aa3660093cee7ad84c1707b60f9323510ab",
+   "held_in_r2_mean": 0.507540265885908,
+   "held_in_r2_std": 0.03864617928701997,
+   "held_out_r2_mean": 0.32426431380821086,
+   "held_out_r2_std": 0.08125647171846621,
+   "normalized_latency": 0.011601683961914147,
+   "note": "marked failed with an empty result (22:50Z), re-run by EvalAI and scored (23:01Z) after the resubmission was decided; predictions identical to 589775 on 13 of 13 files; not the counted entry",
+   "status": "failed, later rescored by EvalAI",
+   "submission": 589774
+  }
+ ],
+ "rule": "v1: supported if b-a >= 0.01 and c-b >= 0.01; same order below the gap if both > 0; not supported if either <= 0",
+ "rule13": "without duplicates: not scored on test (one submission per arm); held-in CV and minival lines given",
+ "step_b_minus_a": 0.20718603388731882,
+ "step_c_minus_b": 0.08036891947602279,
+ "verdict": "supported"
+}
