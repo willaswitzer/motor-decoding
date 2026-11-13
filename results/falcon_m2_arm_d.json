@@ -1,0 +1,22 @@
+{
+  "commit": "e14f538",
+  "export": {
+    "dir": "scratch/falcon_m2/exports/arm_d",
+    "manifest_sha256": "75545099e8355030a3bf8cc58780d4dccdd8b7d804593639d3300cc1071462f4"
+  },
+  "members_per_tag": 10,
+  "minival": {
+    "held_in_r2_mean": 0.564647451043129,
+    "held_in_r2_std": 0.050883640888439566,
+    "normalized_latency": 0.023570978087322413,
+    "offline_r2_mean": 0.5646474172770023
+  },
+  "spec": "docs/specs/falcon-m2-v3.md (sha256 15237b73b670)",
+  "state": {
+    "ensemble": true,
+    "joint_base": true,
+    "n0": 1250
+  },
+  "stream_files_checked": 13,
+  "stream_vs_offline_max_abs": 8.56816768923796e-09
+}

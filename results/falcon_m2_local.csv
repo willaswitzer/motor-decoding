@@ -178,3 +178,4 @@ timestamp,commit,stage,variant,arm,hidden,lr,seed,scope,day,r2,n_bins,epochs,val
 2026-11-12T23:14:40,5732888,ladder,nodup,d,128,0.0003,,ladder step: ensemble (gain; kept True),,0.04424807179832718,,,,
 2026-11-12T23:14:40,5732888,ladder,nodup,d,128,0.0003,,ladder step: seeded normalization (gain; kept True),,0.020761938845983985,,,,
 2026-11-12T23:14:40,5732888,ladder,nodup,d,128,0.0003,,ladder step: joint base (gain; kept True),,0.031184473674777835,,,,
+2026-11-13T00:06:35,e14f538,arm_d,all,d,128,0.0003,,official local minival (Held In R2 Mean),,0.564647451043129,,,,
