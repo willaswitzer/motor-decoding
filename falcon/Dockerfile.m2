@@ -19,7 +19,8 @@ ENV PREDICTION_PATH="/submission/submission.csv"
 ENV PREDICTION_PATH_LOCAL="/tmp/submission.pkl"
 ENV GT_PATH="/tmp/ground_truth.pkl"
 ENV EVALUATION_LOC=remote
-ENV PHASE="auto"                  # one image for both phases: run_m2.py reads the phase from the mounted data
+# one image for both phases: run_m2.py reads the phase from the mounted data
+ENV PHASE="auto"
 ENV EVAL_DATA_PATH="/dataset/evaluation_data"
 ENV PYTHONUNBUFFERED=1
 CMD ["/bin/bash", "-c", "python falcon/run_m2.py --arm $ARM --exports exports --evaluation $EVALUATION_LOC --phase $PHASE"]
