@@ -31,11 +31,15 @@ EARLY_MINIVAL = [
 ]
 
 
-# test submissions that failed before a score (decision log 2026-11-13); each was resubmitted once at most
+# test submissions besides the counted one per arm (decision log 2026-11-13)
 FAILED_TEST = [
-    {"submission": 589774, "arm": "c", "status": "failed",
+    {"submission": 589774, "arm": "c", "status": "failed, later rescored by EvalAI",
      "digest": "sha256:6af78681884f978eb99b42ccf6d76aa3660093cee7ad84c1707b60f9323510ab",
-     "note": "EvalAI scorer returned an empty result, no traceback; predictions complete (13 files)"},
+     "held_in_r2_mean": 0.507540265885908, "held_in_r2_std": 0.03864617928701997,
+     "held_out_r2_mean": 0.32426431380821086, "held_out_r2_std": 0.08125647171846621,
+     "normalized_latency": 0.011601683961914147,
+     "note": "marked failed with an empty result (22:50Z), re-run by EvalAI and scored (23:01Z) after the "
+             "resubmission was decided; predictions identical to 589775 on 13 of 13 files; not the counted entry"},
 ]
 
 

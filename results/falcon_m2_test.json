@@ -37,16 +37,74 @@
   "submission": 589773,
   "submitted_at": "2026-11-13T22:31:55.577623Z"
  },
- "c_attempt1": {
+ "c": {
   "digest_matches": true,
   "is_public": false,
   "phase": 4599,
   "pushed_digest": "sha256:6af78681884f978eb99b42ccf6d76aa3660093cee7ad84c1707b60f9323510ab",
   "recorded_test_id": "sha256:6af78681884f978eb99b42ccf6d76aa3660093cee7ad84c1707b60f9323510ab",
-  "result": null,
-  "status": "failed",
-  "stderr_tail": "2.31s/it]\r 83%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u008e | 5/6 [00:11<00:02,  2.28s/it]\r100%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088| 6/6 [00:13<00:00,  2.17s/it]\r100%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088| 6/6 [00:13<00:00,  2.28s/it]\n\r  0%|          | 0/7 [00:00<?, ?it/s]\r 14%|\u00e2\u0096\u0088\u00e2\u0096\u008d        | 1/7 [00:03<00:18,  3.05s/it]\r 29%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u008a       | 2/7 [00:05<00:13,  2.61s/it]\r 43%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u008e     | 3/7 [00:07<00:09,  2.27s/it]\r 57%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u008b    | 4/7 [00:09<00:07,  2.43s/it]\r 71%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u008f  | 5/7 [00:12<00:05,  2.63s/it]\r 86%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u008c | 6/7 [00:15<00:02,  2.52s/it]\r100%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088| 7/7 [00:17<00:00,  2.45s/it]\r100%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088| 7/7 [00:17<00:00,  2.50s/it]\nSleeping before exiting for remote eval - feel free to interrupt for local eval.\n",
+  "result": {
+   "test_split_m2": {
+    "Held In R2 Mean": 0.507540265885908,
+    "Held In R2 Std.": 0.03864617928701997,
+    "Held Out R2 Mean": 0.32426431380821086,
+    "Held Out R2 Std.": 0.08125647171846621,
+    "Normalized Latency": 0.011681340347419373
+   }
+  },
+  "status": "finished",
+  "submission": 589775,
+  "submitted_at": "2026-11-13T22:59:14.949269Z"
+ },
+ "c_attempt1": {
+  "digest_matches": true,
+  "first_record": {
+   "digest_matches": true,
+   "is_public": false,
+   "phase": 4599,
+   "pushed_digest": "sha256:6af78681884f978eb99b42ccf6d76aa3660093cee7ad84c1707b60f9323510ab",
+   "recorded_test_id": "sha256:6af78681884f978eb99b42ccf6d76aa3660093cee7ad84c1707b60f9323510ab",
+   "result": null,
+   "status": "failed",
+   "stderr_tail": "2.31s/it]\r 83%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u008e | 5/6 [00:11<00:02,  2.28s/it]\r100%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088| 6/6 [00:13<00:00,  2.17s/it]\r100%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088| 6/6 [00:13<00:00,  2.28s/it]\n\r  0%|          | 0/7 [00:00<?, ?it/s]\r 14%|\u00e2\u0096\u0088\u00e2\u0096\u008d        | 1/7 [00:03<00:18,  3.05s/it]\r 29%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u008a       | 2/7 [00:05<00:13,  2.61s/it]\r 43%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u008e     | 3/7 [00:07<00:09,  2.27s/it]\r 57%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u008b    | 4/7 [00:09<00:07,  2.43s/it]\r 71%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u008f  | 5/7 [00:12<00:05,  2.63s/it]\r 86%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u008c | 6/7 [00:15<00:02,  2.52s/it]\r100%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088| 7/7 [00:17<00:00,  2.45s/it]\r100%|\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088\u00e2\u0096\u0088| 7/7 [00:17<00:00,  2.50s/it]\nSleeping before exiting for remote eval - feel free to interrupt for local eval.\n",
+   "submission": 589774,
+   "submitted_at": "2026-11-13T22:31:58.958965Z"
+  },
+  "is_public": false,
+  "note": "marked failed (empty result, 22:50Z), later re-run by EvalAI and scored (23:01Z); first record kept as first_record",
+  "phase": 4599,
+  "pushed_digest": "sha256:6af78681884f978eb99b42ccf6d76aa3660093cee7ad84c1707b60f9323510ab",
+  "recorded_test_id": "sha256:6af78681884f978eb99b42ccf6d76aa3660093cee7ad84c1707b60f9323510ab",
+  "result": {
+   "test_split_m2": {
+    "Held In R2 Mean": 0.507540265885908,
+    "Held In R2 Std.": 0.03864617928701997,
+    "Held Out R2 Mean": 0.32426431380821086,
+    "Held Out R2 Std.": 0.08125647171846621,
+    "Normalized Latency": 0.011601683961914147
+   }
+  },
+  "status": "finished",
   "submission": 589774,
   "submitted_at": "2026-11-13T22:31:58.958965Z"
+ },
+ "d": {
+  "digest_matches": true,
+  "is_public": false,
+  "phase": 4599,
+  "pushed_digest": "sha256:ad9099370b79b9be7da49737ff0870920c999fd9e2b9584f27b714f827ce9718",
+  "recorded_test_id": "sha256:ad9099370b79b9be7da49737ff0870920c999fd9e2b9584f27b714f827ce9718",
+  "result": {
+   "test_split_m2": {
+    "Held In R2 Mean": 0.5509415100833751,
+    "Held In R2 Std.": 0.04140139497115854,
+    "Held Out R2 Mean": 0.44151352574052344,
+    "Held Out R2 Std.": 0.07122717214263559,
+    "Normalized Latency": 0.0981239898459265
+   }
+  },
+  "status": "finished",
+  "submission": 589776,
+  "submitted_at": "2026-11-13T23:09:33.110281Z"
  }
 }
