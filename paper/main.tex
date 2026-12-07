@@ -331,7 +331,7 @@ No sensitivity analysis was run for any of these. The full list of 15 deviations
 \end{itemize}
 
 \section*{Data and code availability}
-Monkey M: DANDI 000688, version 0.250122.1735 \citep{dandi000688}. Monkey N: FALCON M2 (DANDI 000953) \citep{karpowicz2024}. Code, frozen specs and claims are in \href{https://github.com/willaswitzer/motor-decoding}{\texttt{github.com/willaswitzer/motor-decoding}} and \href{https://github.com/willaswitzer/closed-loop-sim}{\texttt{github.com/willaswitzer/closed-loop-sim}} (public on release); reproduction steps are in Supplement~\ref{sec:supp-repro}.
+Monkey M: DANDI 000688, version 0.250122.1735 \citep{dandi000688}. Monkey N: FALCON M2 (DANDI 000953) \citep{karpowicz2024}. Code, frozen specs and claims are in \href{https://github.com/willaswitzer/motor-decoding}{\texttt{github.com/willaswitzer/motor-decoding}} and \href{https://github.com/willaswitzer/closed-loop-sim}{\texttt{github.com/willaswitzer/closed-loop-sim}}; reproduction steps are in Supplement~\ref{sec:supp-repro}.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
@@ -521,7 +521,7 @@ These results come from the same project, use unit-level decoders on one session
 \section{Reproduction}
 \label{sec:supp-repro}
 \begingroup\sloppy
-Repositories: \href{https://github.com/willaswitzer/motor-decoding}{\texttt{github.com/willaswitzer/motor-decoding}} and \href{https://github.com/willaswitzer/closed-loop-sim}{\texttt{github.com/willaswitzer/closed-loop-sim}} (public on release). Commits are those of \texttt{motor-decoding} unless marked \texttt{cls} (\texttt{closed-loop-sim}).
+Repositories: \href{https://github.com/willaswitzer/motor-decoding}{\texttt{github.com/willaswitzer/motor-decoding}} and \href{https://github.com/willaswitzer/closed-loop-sim}{\texttt{github.com/willaswitzer/closed-loop-sim}}. Commits are those of \texttt{motor-decoding} unless marked \texttt{cls} (\texttt{closed-loop-sim}).
 \begin{itemize}
   \item \textbf{Data.} DANDI 000688 version 0.250122.1735 (sub-M center-out sessions) and DANDI 000953 (FALCON M2; 20 files, sha256 checked with \texttt{checks/verify\_checksums.py --expected 20}).
   \item \textbf{Experiment E.} Spec \texttt{docs/specs/experiment-e-drift-v3.md} (bd73afe781e7); scoring code ad81f9a, outputs f50e028 (\texttt{results/drift\_summary.csv}, \texttt{results/drift\_sessions.csv}). Rebuild the outputs from the per-session cache with \texttt{experiments/drift.py --summary-only ad81f9a}. Post hoc (\posthoc{}): \texttt{experiments/drift\_posthoc.py ad81f9a} (code 0857dc4, outputs e01f331, \texttt{results/drift\_posthoc.csv}). Cache gate: \texttt{tests/test\_drift\_cache.py}, \texttt{tests/test\_cache\_wiring.py}, \texttt{tests/test\_model\_cache.py}.
