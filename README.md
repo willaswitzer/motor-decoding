@@ -3,6 +3,26 @@
 Decoders for 2D hand velocity from monkey motor cortex, and a measurement of how they fail when recording channels drop out within a day and when the recording drifts across days. The project tests which cheap fixes recover the loss without a full recalibration, and submits one method to the FALCON benchmark.
 *Amendment 2026-11-09:* "hand velocity" above means the recorded velocity of the on-screen cursor; the NWB files record no hand series, hand-to-cursor gain or display latency (`checks/cursor_label_check.json`). The analyses are unchanged.
 
+## Status and results (2026-12-07)
+
+**Where the claims live.** Every result is worded in the frozen claims files; quote them, not this README. The current version is **claims v21**, which carries v19's Experiment E bullets and v20's FALCON M2 bullets unchanged and adds Experiment J:
+
+| File | sha256 | Commit |
+|---|---|---|
+| `docs/specs/phase1-claims-wording-v19.md` (Experiment E) | `2e0629b7152fe9d15e43ea36fd5a177f98ce981dc8a3c218310ec3d0ea3ced9a` | e89d611 |
+| `docs/specs/phase1-claims-wording-v20.md` (FALCON M2) | `83154478b686f0bfb630b54f70187db5492b3b0645a131cd58b8953959ba4266` | 6636813 |
+| `docs/specs/phase1-claims-wording-v21.md` (Experiment J; current) | `2c6ecbba624d37c7aaaf7221aeafc8537aa16d55f3cdfc2a758d536813ace260` | b3943e5 |
+
+`docs/claims-ledger.md` lists every claim with its status. The paper draft is in [`paper/`](paper/) (`main.tex`, `main.pdf`, `claims-check.md`).
+
+**Drift results in brief** (quoted from claims v21; each claim's limits are in the file and apply in full):
+- **H4 (Experiment E; offline, monkey M):** "H4 is supported under the frozen rule (4 of 4 decoders): without recalibration, a day-0 decoder keeps less of its R² at days 462–508 than at days 14–32"
+- **H5 (Experiment E):** "H5 is inconclusive under the frozen rule: CCA alignment on the leading PCs recovers 0.61 [0.47, 0.73] of the late group's drop (PC Wiener), an interval that straddles the 0.5 bar (without duplicates 0.59 [0.46, 0.72])."
+- **P-F1 (FALCON M2; monkey N):** "P-F1 is supported under the frozen rule: on FALCON M2's held-out sessions, held-out R² orders a static GRU (a) 0.037 < the same GRU with causal online normalization (b) 0.244 < the GRU fine-tuned on each held-out day's calibration data (c) 0.324, steps +0.207 and +0.080, each at least the 0.01 required (one submission per arm; no intervals)."
+- **H11a and H11b (Experiment J; estimation only, no verdict):** the neural activity in Experiment J is **simulated** (an encoding model fit to monkey M), and there is one participant, who is also the experimenter. The J results and their limits are in claims v21 and in the separate `closed-loop-sim` repository.
+
+The Phase 1 summary below is kept as written on 2026-11-08; its wording is superseded by the claims files above.
+
 **Status (2026-11-08):** Phase 1 (Experiment A baselines, Experiment D channel loss) done on day 0, with strictly causal labels (kinematics at bin ends). Next: bootstrap CIs and blocked CV (items 9/11/34), then phase B.
 
 **Phase 1 results (offline; day 0 only; wording fixed in `docs/specs/phase1-claims-wording-v5.md` until trial-level CIs exist; every absolute test R² is on the final 15% of the session):**
@@ -110,6 +130,14 @@ pip install dandi pynwb
 cd data && dandi download "https://dandiarchive.org/dandiset/000688/0.250122.1735/files?location=sub-M" && cd ..
 python data.py     # session summary + ridge sanity check
 ```
+
+**Data.**
+- **Monkey M (and C, T):** DANDI 000688, version `0.250122.1735`, downloaded with the command above into `data/` (sub-C, sub-T likewise with `location=sub-C` / `sub-T`). `data/` is not tracked.
+- **FALCON M2:** DANDI 000953 (draft; no published version), 20 files: 7 held-in calibration, 7 held-in minival, 6 held-out calibration; held-out evaluation data exist only on EvalAI. Clone github.com/snel-repo/falcon-challenge at 770c9b9 (release 1.0.2) to `~/falcon-challenge`, download with `dandi download DANDI:000953/draft`, and arrange the files as its README describes (`data/m2/held_in_calib/`, `data/m2/held_out_calib/`, `data/m2/minival/`). `checks/falcon_m2.sha256` holds the 20 checksums.
+
+**Models are a cache.** `models/` is not tracked: it is a local cache of trained decoders. Reproducing any result means retraining with the experiment's committed script; run the cache tests (`tests/test_model_cache.py`, `tests/test_cache_wiring.py`) before reading new numbers.
+
+**License:** MIT (`LICENSE`).
 
 ## Out of scope for now
 
