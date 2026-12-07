@@ -27,6 +27,8 @@ def main():
     overrides = {"model": dataset, "datamodule": dataset, "seed": seed}
     if len(sys.argv) > 3:
         overrides["trainer.max_epochs"] = int(sys.argv[3])
+    # the datamodule configs read the data path from MOTOR_DECODING_ROOT (no hard-coded home path)
+    os.environ.setdefault("MOTOR_DECODING_ROOT", str(REPO))
     os.chdir(run_dir)
     run_model_module.run_model(overrides=overrides, config_path=relative)
     print(f"done: {run_dir}")

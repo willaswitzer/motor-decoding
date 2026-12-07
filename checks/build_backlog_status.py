@@ -5,8 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = Path("/Users/willaswitzer/motor-decoding")
-OS_README = Path("/Users/willaswitzer/os/projects/motor-decoding/README.md")
+REPO = Path(__file__).resolve().parents[1]
+OS_README = Path.home() / "os/projects/motor-decoding/README.md"
 
 # (msg, request, status, commit(s), evidence file, phrase to locate)
 ROWS = [
@@ -107,7 +107,7 @@ def locate(path, phrase):
         return f"FLAG: {path} missing"
     for n, line in enumerate(p.read_text(errors="replace").splitlines(), 1):
         if phrase in line:
-            shown = path if path.startswith("/") is False else path.replace("/Users/willaswitzer/", "~/")
+            shown = path if path.startswith("/") is False else path.replace(str(Path.home()) + "/", "~/")
             return f"`{shown}:{n}`"
     return f"FLAG: phrase not found in {path}"
 
