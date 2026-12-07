@@ -19,6 +19,7 @@ REPO = Path(__file__).resolve().parents[1]
 SIM = Path.home() / "closed-loop-sim"
 
 SOURCES = [
+    ("claims v22", REPO / "docs/specs/phase1-claims-wording-v22.md"),
     ("claims v21", REPO / "docs/specs/phase1-claims-wording-v21.md"),
     ("claims ledger", REPO / "docs/claims-ledger.md"),
     ("spec E v3", REPO / "docs/specs/experiment-e-drift-v3.md"),
