@@ -1,6 +1,19 @@
 # Morning report: drift-thread preprint draft (overnight 2026-12-07)
 
-**The full draft is written and committed, but no PDF exists: no TeX is installed** (no pdflatex, tectonic or latexmk). The claims check found 9 sentences stronger than their claims, and all 9 are fixed in the paper; no claims file was changed. All 6 citations are verified, with no [VERIFY] left. There are 5 open items for you below. I did not push, did not make anything public, did not touch EvalAI or the token, did not edit any frozen spec or claims file, and deleted nothing committed. The tree is clean. `~/closed-loop-sim` was only read; it was clean at 613073a at the start and the end.
+## Update, 2026-12-07 afternoon: Willa's paper fixes
+
+**Compiled: `paper/main.pdf`, 23 pages** (main text and references pp. 1–16, supplement pp. 17–23). It was compiled with Tectonic 0.17.0, installed with Homebrew, from 7eb19de on a clean tree, and committed in db394dc. Every figure (1–6) and table (1, S1–S5) is present, all 6 references resolve (0 undefined), and there are 0 overfull boxes. The main text is longer than the ~10 pages aimed for, partly because each figure sits on its own float page.
+
+- **Encoding-model terms.** The position term (day 0) and the acceleration and position terms (day 508) came from a validation selection that Willa added on 2026-11-11 (J-19 option (c), closed-loop-sim decision log; code 014aec6). The models were built that day (53130e1, 3e2a0a5), before the freeze (c980ef2, 2026-11-13) and before any human session (first: the smoke test, 2026-11-12). This is not a deviation and needs no abstract clause. H11a's day contrast does confound model structure (terms, lead τ 6 vs 4 bins, latent factors k 10 vs 4) with recording day; this is now stated in the J limitations, Discussion and Methods. Nuance: day 508's selection outcome is recorded in commit 3e2a0a5 and the gate json, not in a decision-log entry.
+- **Abstract:** both replacements made. 1827 plain-text characters; `paper/abstract-arxiv.txt` (ASCII, no macros).
+- **Discussion:** arm order replicates E; the step sizes are not comparable and not a contradiction; +0.207 and +0.080 with the no-interval caveat; "accounts for most of the gain" removed. The re-check also found "offline R² separated the decoders" (F10) and fixed it.
+- **Author:** "Willa Switzer, Independent researcher", no email. DANDI keeps the four-author field. Title unchanged.
+- **Trace:** 1062 of 1062 tokens (main.tex and the arXiv abstract), 2 untraced roundings as before (7eb19de). `claims-check.md` has the re-check and an erratum for 0c3c37a's commit message (history not rewritten).
+
+The sections below are the overnight report, with resolved items marked.
+
+
+**(Overnight; superseded by the update above.) The full draft is written and committed, but no PDF exists: no TeX is installed** (no pdflatex, tectonic or latexmk). The claims check found 9 sentences stronger than their claims, and all 9 are fixed in the paper; no claims file was changed. All 6 citations are verified, with no [VERIFY] left. There are 5 open items for you below. I did not push, did not make anything public, did not touch EvalAI or the token, did not edit any frozen spec or claims file, and deleted nothing committed. The tree is clean. `~/closed-loop-sim` was only read; it was clean at 613073a at the start and the end.
 
 ## What was made (all under `paper/`, committed as I went)
 
@@ -57,12 +70,12 @@ The supplement names jPCA, TME surrogates and LFADS without citing them, because
 ## Decisions for Willa
 
 1. **Scope:** drift thread only (E, FALCON M2, J), with A–D, F and item 28 as a short supplement (your default, applied). Table S1 also lists H1–H3 and H6–H8 and the two pre-specified predictions, so the table holds every pre-registered claim.
-2. **Author line:** sole author "Willa Switzer". Affiliation and contact are a placeholder; no email address was put in the file. Do you want an advisor or anyone acknowledged? There is no Acknowledgements section yet.
+2. **Author line** *(resolved 2026-12-07: "Independent researcher", no email)*: sole author "Willa Switzer". Affiliation and contact are a placeholder; no email address was put in the file. Do you want an advisor or anyone acknowledged? There is no Acknowledgements section yet.
 3. **Making things public:** both repos and all FALCON submissions are private, and the paper says so. Nothing was changed.
    - The Data/code availability statement and the reproduction section will need updating if you make the repos public.
 4. **arXiv endorser:** a first-time arXiv submitter may need an endorser for the chosen category (e.g. q-bio.NC). I did not check the current rule or look into who could endorse; both are yours.
 5. **AI-assistance disclosure:** the draft says Claude Code wrote and ran much of the code. It has to say so, because deviation 8 (the key exposure) involves the assistant. Please check the wording against the policy of wherever you submit.
-6. **The "most of FALCON's gain" sentence:** kept as you framed it, with point-estimate and no-interval caveats. v20 has no "most" sentence, so cut it if you want the paper strictly inside the claims wording.
+6. **The "most of FALCON's gain" sentence** *(resolved 2026-12-07: removed)*: kept as you framed it, with point-estimate and no-interval caveats. v20 has no "most" sentence, so cut it if you want the paper strictly inside the claims wording.
 7. **No leaderboard numbers at all** (v20 would allow them as context). I left them out under your "no FALCON rank" line.
 8. **Fig 4 shows the across-session SD as text, not error bars,** so it cannot be read as a CI.
 9. **Rule 13 for J:** the frozen J claims have no without-duplicates line. The paper says so and does not supply one. Adding one would need a new J analysis and a claims version.
@@ -82,8 +95,8 @@ Defaulted without asking:
   - J `figures.md` (all supplement tables).
   
   All are committed outputs, but you may want them in the claims, or out of the paper.
-- **J encoding model description.** The spec's design says a GLM on velocity and speed. The committed models list position (and, for day 508, acceleration) terms. I describe both; please check that this matches what was actually fit.
+- **J encoding model description** *(resolved 2026-12-07; see the update)*. The spec's design says a GLM on velocity and speed. The committed models list position (and, for day 508, acceleration) terms. I describe both; please check that this matches what was actually fit.
 - **Housekeeping slips:**
   - Commit 0c3c37a's message says the day-508 G4 range is "unrounded". It is rounded to 3 decimals. The paper and `claims-check.md` are correct; the message was not amended.
   - Before the final trace run I removed `paper/trace_numbers.csv` from my first run. It was uncommitted, stale and my own output, and was then regenerated and committed at 257b3bd. No committed file was deleted.
-- **Not verified by compiling:** layout, float placement and page count.
+- ~~**Not verified by compiling:** layout, float placement and page count.~~ Compiled 2026-12-07 (see the update).

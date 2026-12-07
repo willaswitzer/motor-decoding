@@ -1,6 +1,6 @@
 # Claims check: paper/main.tex (drift-thread preprint draft)
 
-Checked 2026-12-07 against `main.tex` at 0c3c37a. Sources of truth:
+First checked 2026-12-07 against `main.tex` at 0c3c37a; the text Willa's fixes changed was re-checked against `main.tex` at d633192 (section "Re-check after Willa's fixes", at the end). Sources of truth:
 - claims v21 (`docs/specs/phase1-claims-wording-v21.md`, sha256 2c6ecbba624d), which carries v19's E bullets (2e0629b7152f) and v20's FALCON bullets (83154478b686) unchanged;
 - the claims ledger (`docs/claims-ledger.md`, generated from v21);
 - the specs (E v3 bd73afe781e7, FALCON M2 v1 204f36f59e6a and v3 15237b73b670, J v1 85f8bdac2aa6);
@@ -13,7 +13,7 @@ No claims file or spec was edited. Every fix below was made in the paper.
 
 - **Numbers: 1007 of 1007 numeric tokens checked; 1005 occur as exact strings in a source, 2 are roundings.** The automated pass is `paper/trace_numbers.py --expected 1007`; its output, with the source matched per token, is `paper/trace_numbers.csv` (committed 257b3bd).
   - The 2 roundings are the day-508 G4 range "0.594–1.195". They are rounded to 3 decimals from `closed-loop-sim/checks/encoding_known_answer_day508.json` (ratios 0.5939…, 1.1952…).
-  - Correction: the commit message of 0c3c37a says "unrounded". That is wrong; the values are 3-decimal roundings.
+  - **Erratum, commit message 0c3c37a:** it says the day-508 G4 range is "quoted unrounded from the check file". That is wrong: 0.594 and 1.195 are 3-decimal roundings of the check file's values, and the paper marks them as such (Table 1, †). History is not rewritten; this note is the correction.
 - The automated pass only shows that each number occurs somewhere in a source. Small numbers such as 0.59 or 2 match by coincidence, so **the manual pass below is the actual check**. It maps each claim sentence and its numbers to the claims line, or other source, where they appear in the same sense.
 - **Claim sentences: every result sentence maps to a claims v21 bullet** (ledger rows 38–44 for the drift thread, the other rows for the supplement), or to a spec, decision-log entry, deviation or committed output, as listed below.
 - **Stronger than the claims: 9 found, all fixed in the paper** (section "Found and fixed"). **1 interpretive sentence remains, flagged for Willa** (section "Left for Willa").
@@ -72,7 +72,7 @@ No claims file or spec was edited. Every fix below was made in the paper.
 
 F1–F5, F8 and F9 were fixed before the draft was first committed (382d7e5). F6 and F7 were fixed in 0c3c37a.
 
-- **F1 Abstract.** The draft said "The simulator failed … its fidelity gates, so J is estimation only". That is wrong for H11b, which is estimation only because its power was below 0.80 (J spec). Now each part gives its own reason.
+- **F1 Abstract.** The draft said "The simulator failed … its fidelity gates, so J is estimation only". That is wrong for H11b, which is estimation only because its power was below 0.80 (J spec). Now each part gave its own reason. (2026-12-07: the reasons were cut from the abstract to meet the 1,900-character limit; it now says only that both are estimation only with no verdict, and Methods gives each reason.)
 - **F2 Abstract.** The draft said "Offline R² separated the three decoders". That is stronger than v21: GRU − Kalman is resolved only by the bootstrap. Now: "differed … (two of the three differences resolved by both intervals)".
 - **F3 Introduction.** The draft said "closed-loop human simulators driven by a user's own movements have been proposed (Cunningham 2011)". Only the bibliographic record was read, and the content is NOT YET VERIFIED in v21's Kalman bullet. Now the sentence states only what the title says.
 - **F4 Discussion.** The draft called FALCON vs E "a parallel, not a replication". That contradicts v20 ("a benchmark replication of Experiment E's arm order"). Now P-F1 is called a replication of the arm order, and only the side-by-side step sizes are called a parallel.
@@ -80,11 +80,11 @@ F1–F5, F8 and F9 were fixed before the draft was first committed (382d7e5). F6
 - **F6 Introduction.** The draft said "latent population dynamics during a fixed reaching task … stable … aligned with CCA". It is now limited to the verified title and the E spec's statements about Gallego et al.
 - **F7 Methods, H5.** The gate sentence was garbled ("must cover at least 6 of 8 targets (or more than a third … fail)"). It is now restated as the frozen rule.
 - **F8 Supplement B.** "Lebedev et al. show that such rotations can arise from …" was stronger than library L14's verified quote. It now reports what they observed and says the alternative was not tested here.
-- **F9 Discussion heading.** The draft said "Most of the measured gain from cheap fixes came from renormalizing the inputs". That generalizes beyond the claims (E's claim is about CCA versus re-centering; FALCON has no "most"). Now "Normalization gave the larger measured gain", with the point-estimate and no-interval caveat.
+- **F9 Discussion heading.** The draft said "Most of the measured gain from cheap fixes came from renormalizing the inputs". That generalizes beyond the claims (E's claim is about CCA versus re-centering; FALCON has no "most"). Now "Normalization gave the larger measured gain", with the point-estimate and no-interval caveat. (2026-12-07, Willa: heading now "The two drift-arm settings"; see the re-check.)
 
 ## Left for Willa (not stronger than a claim, but not a claims sentence)
 
-1. **Discussion: "so on these point estimates normalization accounts for most of the gain from (a) to (c)".** This is inferred from two claims numbers (+0.207 > +0.080), and no new number is stated. It is the framing you asked for ("normalization gets most of FALCON's gain"). v20 has no "most" sentence, so cut it if you want the paper to stay inside the claims wording.
+1. ~~**Discussion: "so on these point estimates normalization accounts for most of the gain from (a) to (c)".**~~ Resolved 2026-12-07: removed at Willa's request (see the re-check).
 2. **E post hoc without-duplicates lines** (0.49 [0.34, 0.62]; +0.10 [−0.005, +0.22]). They come from the notebook and E report, not the claims, which give no without-duplicates line for the post hoc control. They are kept because rule 13 asks for them.
 3. **"Both gates passed" (H5)** comes from the E report, not the claims.
 4. **Rule 13 gap for J.** The frozen J claims carry no without-duplicates line for H11a or H11b. The J spec §8.4 plans an offline rule-13 line for H11b's offline R². The paper says the line is missing and does not supply one.
@@ -104,3 +104,21 @@ Each line was checked against the full text of main.tex.
 - "beats task structure" on random-target sessions is not cited.
 - GRU > transformer is not claimed. The ordering in the Absolute R² line is stated only as numbers.
 - Post hoc results are labelled \posthoc{} in the text, captions and supplement.
+
+## Re-check after Willa's fixes (2026-12-07; main.tex at d633192)
+
+**Numbers.** `paper/trace_numbers.py --expected 1062` (count stated before the run; the script now also reads `paper/abstract-arxiv.txt`) checked 1062 of 1062 tokens: 1028 in main.tex, 34 in the plain-text abstract. 2 are untraced as exact strings, the same two roundings as before (0.594, 1.195). Output: `paper/trace_numbers.csv` (7eb19de).
+
+**Changed sentences, traced by hand:**
+- **Abstract.** "rules fixed in advance, with every later change dated and disclosed" and "is shown to generalize": Willa's wording. All numbers are unchanged from the checked draft; "(two of three differences resolved by both intervals)" is v21 (F2). The estimation-only reasons were cut (see F1). `abstract-arxiv.txt` has the same text in ASCII (R^2, log10, hyphens): 1827 characters (limit 1900).
+- **Methods, encoding model.** "optional hand-acceleration and position terms … selected per recording day on validation likelihood jointly with the kinematic lead τ and history length": closed-loop-sim decision log, 2026-11-11 "J-19 option (c), one round (Willa)" ("selected on validation Poisson likelihood jointly with τ and L"); code 014aec6 (2026-11-11 16:01), after the first gate run e305c43 (15:41). Day 0, position only, τ 6 bins, k 10: decision log "J-19 re-check" ("validation selected the position term (not acceleration), L = 20, τ = 6 bins … k = 10"), model 53130e1, `checks/encoding_known_answer.json` (terms ["pos"], tau 6, k 10). Day 508, acceleration and position, τ 4, k 4: model commit 3e2a0a5 ("terms acc+pos, L=20, tau=4, k=4"), `checks/encoding_known_answer_day508.json` (terms ["acc","pos"], tau 4, k 4). k is the number of shared AR(1) latents (`sim/encoding.py` docstring).
+- **"before the freeze or any human session".** Freeze c980ef2 is 2026-11-13 00:02. The first recorded session with a person was the smoke test on 2026-11-12 (b9f7009, record 5292b9f), then pilot P1 the same day; both day-0 and day-508 models were built on 2026-11-11 (53130e1 19:48, 3e2a0a5 23:27). The 2026-11-11 lab-notebook entry describes only simulated-user dry runs.
+- **J limitation, structure confound.** The model differences are the ones above. "the freeze commit (c980ef2) makes the decision log up to the freeze part of the spec": c980ef2's commit message ("the decision log up to this commit is part of the spec"). The spec text itself does not say this, so the sentence cites the commit. The confound statement is an inference from the design (H11a contrasts day 0 with day 508 only), not a claims sentence; it weakens, never strengthens, the J results.
+- **Not a deviation, no abstract clause.** The terms were not added after the freeze, and the procedure that added them is logged (decision log, 2026-11-11). Willa's conditions for an abstract clause or a deviation 16 are not met. One nuance: the day-508 *outcome* of the selection (that acceleration was chosen) is recorded in the model commit message 3e2a0a5 and the gate json, not in a decision-log entry; the decision log mentions only day 0's selection.
+- **Known-limit bullet.** The J spec's "driven by velocity and speed only" (spec, J-3) does not mention the position and acceleration terms; the paper now says so in a parenthesis.
+- **Discussion, FALCON.** "+0.207" and "+0.080": v20. "Each is a difference between single submissions with no interval": v20's one-submission-per-arm wording. "P-F1 replicates E's arm order": v20 ("a benchmark replication of Experiment E's arm order"). "The step sizes are not comparable … not a contradiction": Willa's wording; no claim compares step sizes. "accounts for most of the gain" removed.
+- **Discussion, H11b.** "offline R² separated the decoders" was stronger than v21 (GRU − Kalman is resolved only by the bootstrap): F10, fixed to "differed … (two of the three differences resolved by both intervals)".
+- **Author line.** "Willa Switzer, Independent researcher", no email.
+
+**Stronger than the claims, found in the re-check: 1 (F10 above), fixed in the paper.** No claims file or spec was edited.
+
