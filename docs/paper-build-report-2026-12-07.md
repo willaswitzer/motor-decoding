@@ -24,7 +24,7 @@ The sections below are the overnight report, with resolved items marked.
 | `main.tex`, `refs.bib` | The draft: abstract, Introduction, Methods, Results, Discussion, Limitations, data availability, then the Supplement. The Supplement holds Table S1 (every pre-registered claim), the guard breakdown, usability, H11a session means, all 15 deviations, A–D/F/item 28 in brief, and reproduction. | 382d7e5, 0c3c37a |
 | `trace_numbers.py`, `trace_numbers.csv` | The claims-check helper: every number in main.tex looked up in the sources, with the count asserted. Run on a clean tree: checked 1007 of 1007. | 0e46b92, 0c3c37a (script); 257b3bd (output) |
 | `claims-check.md` | Sentence-level trace, the fixes, and the items left for you. | this commit |
-| `REPORT.md` | This report. | this commit |
+| `REPORT.md` (moved to `docs/paper-build-report-2026-12-07.md` on 2026-12-07) | This report. | this commit |
 
 **PDF: not compiled, because no TeX is installed.** In its place I ran a structural lint:
 - braces balance;
