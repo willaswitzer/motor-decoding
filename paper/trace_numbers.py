@@ -1,4 +1,4 @@
-"""Trace every number in paper/main.tex to a source document (claims-check helper).
+"""Trace every number in paper/main.tex and paper/abstract-arxiv.txt to a source document (claims-check helper).
 
     .venv/bin/python paper/trace_numbers.py --expected N
 
@@ -51,12 +51,14 @@ def strip_comments(line):
     return "".join(out)
 
 
-def tokens_of_tex(path):
+def tokens_of_tex(path, is_tex=True):
     found = []
     number = 0
     for raw in path.read_text(encoding="utf-8").splitlines():
         number = number + 1
-        line = strip_comments(raw)
+        line = raw
+        if is_tex:
+            line = strip_comments(raw)
         # drop LaTeX length/arguments that are layout, not content
         line = re.sub(r"\\(includegraphics|usepackage|documentclass|captionsetup|setcounter)(\[[^\]]*\])?\{[^}]*\}", " ", line)
         line = re.sub(r"\[width=[^\]]*\]", " ", line)
@@ -89,20 +91,22 @@ def main():
     parser.add_argument("--expected", type=int, required=True)
     args = parser.parse_args()
     texts = load_sources()
-    tokens = tokens_of_tex(REPO / "paper/main.tex")
+    # the plain-text abstract has no LaTeX comments: '%' there is a percent sign
+    files = [("main.tex", True), ("abstract-arxiv.txt", False)]
     rows = []
     untraced = 0
-    for line, token in tokens:
-        source = find(token, texts)
-        if source == "UNTRACED":
-            untraced = untraced + 1
-        rows.append((line, token, source))
+    for name, is_tex in files:
+        for line, token in tokens_of_tex(REPO / "paper" / name, is_tex):
+            source = find(token, texts)
+            if source == "UNTRACED":
+                untraced = untraced + 1
+            rows.append((name, line, token, source))
     with open(REPO / "paper/trace_numbers.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["line", "token", "source"])
+        writer.writerow(["file", "line", "token", "source"])
         for row in rows:
             writer.writerow(row)
-    print(f"checked {len(rows)} numeric tokens in main.tex against {len(texts)} sources; untraced {untraced}")
+    print(f"checked {len(rows)} numeric tokens in main.tex and abstract-arxiv.txt against {len(texts)} sources; untraced {untraced}")
     if len(rows) == 0 or len(rows) != args.expected:
         print(f"FAIL: expected {args.expected} tokens, checked {len(rows)}")
         sys.exit(1)

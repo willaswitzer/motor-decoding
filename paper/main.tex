@@ -18,6 +18,8 @@
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
 \graphicspath{{figures/}}
+\usepackage[section]{placeins}
+\emergencystretch=3em
 
 \newcommand{\ci}[2]{[#1,\,#2]}
 \newcommand{\posthoc}{\textsc{post hoc}}
@@ -307,7 +309,7 @@ Each limitation below is stated in the frozen claims; none is trimmed.
 \end{enumerate}
 No sensitivity analysis was run for any of these. The full list of 15 deviations is in Supplement~\ref{sec:supp-dev}.
 
-\textbf{Model structure is confounded with recording day in H11a} (stated here, not in the frozen limitations). The day-0 encoding model has a position term; the day-508 model has acceleration and position terms, a different kinematic lead ($\tau$ 6 vs 4 bins) and fewer shared latent factors ($k$ 10 vs 4). These came from a validation selection added before the freeze and before any human session (Methods), and the frozen spec includes the decision log up to the freeze, so this is not a deviation. But H11a contrasts only day 0 with day 508, so any change in acquisition time between them mixes the change in the recording with the change in model structure, and the design cannot separate the two. The fixed $-$ adaptive difference cancels an effect of model structure common to both decoders, but not one that differs between them, and each slope on its own carries the confound in full.
+\textbf{Model structure is confounded with recording day in H11a} (stated here, not in the frozen limitations). The day-0 encoding model has a position term; the day-508 model has acceleration and position terms, a different kinematic lead ($\tau$ 6 vs 4 bins) and fewer shared latent factors ($k$ 10 vs 4). These came from a validation selection added before the freeze and before any human session (Methods), and the freeze commit (c980ef2) makes the decision log up to the freeze part of the spec, so this is not a deviation. But H11a contrasts only day 0 with day 508, so any change in acquisition time between them mixes the change in the recording with the change in model structure, and the design cannot separate the two. The fixed $-$ adaptive difference cancels an effect of model structure common to both decoders, but not one that differs between them, and each slope on its own carries the confound in full.
 
 \textbf{Further known limits stated in the J spec.}
 \begin{itemize}
@@ -441,7 +443,7 @@ Copied from \texttt{closed-loop-sim/results/figures/figures.md} (a0bc4ce). Every
 \centering
 \scriptsize
 \caption{\textbf{Per-session usability.}}
-\begin{tabular}{@{}lrrrrrrrrr@{}}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
 Session & Block attempts & Analysed & Reruns & Trials & Excluded & Max block excl. & Excl. in replaced & Missed ticks & Timing-flagged \\
 \midrule
@@ -457,7 +459,7 @@ S6 & 4 & 4 & 0 & 96 & 8 & 12\% & 0 & 0 & 0 \\
 S7 & 4 & 4 & 0 & 96 & 0 & 0\% & 0 & 0 & 0 \\
 S8 & 4 & 4 & 0 & 96 & 3 & 4\% & 0 & 0 & 0 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}
 
 \begin{table}[ht]
@@ -518,6 +520,7 @@ These results come from the same project, use unit-level decoders on one session
 
 \section{Reproduction}
 \label{sec:supp-repro}
+\begingroup\sloppy
 Both repositories are private at the time of writing. Commits are those of \texttt{motor-decoding} unless marked \texttt{cls} (\texttt{closed-loop-sim}).
 \begin{itemize}
   \item \textbf{Data.} DANDI 000688 version 0.250122.1735 (sub-M center-out sessions) and DANDI 000953 (FALCON M2; 20 files, sha256 checked with \texttt{checks/verify\_checksums.py --expected 20}).
@@ -526,5 +529,6 @@ Both repositories are private at the time of writing. Commits are those of \text
   \item \textbf{Experiment J} (\texttt{cls}). Spec \texttt{docs/specs/experiment-j-v1.md} (freeze c980ef2). Analysis: \texttt{python -m analysis.final --unblind} at fe0201c (clean tree), giving \texttt{results/analysis.json} (sha256 9315218c8654\ldots; committed f85f489). Figures: \texttt{python -m analysis.figures} (a0bc4ce). Deviations: \texttt{docs/deviations-j.md} (613073a). The human sessions themselves cannot be re-run; their logs are in \texttt{sessions/}.
   \item \textbf{This paper.} \texttt{.venv/bin/python paper/figures/make\_figures.py} (code 0f1401c; outputs a6e46a7) draws Figures 1 and 4 and copies Figures 2, 3, 5 and 6 unchanged. Verify the copies with \texttt{checks/verify\_checksums.py paper/figures/SOURCES.sha256 paper/figures --expected 4}. Compile with \texttt{pdflatex main \&\& bibtex main \&\& pdflatex main \&\& pdflatex main} in \texttt{paper/}.
 \end{itemize}
+\endgroup
 
 \end{document}
