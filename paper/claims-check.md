@@ -1,0 +1,106 @@
+# Claims check: paper/main.tex (drift-thread preprint draft)
+
+Checked 2026-12-07 against `main.tex` at 0c3c37a. Sources of truth:
+- claims v21 (`docs/specs/phase1-claims-wording-v21.md`, sha256 2c6ecbba624d), which carries v19's E bullets (2e0629b7152f) and v20's FALCON bullets (83154478b686) unchanged;
+- the claims ledger (`docs/claims-ledger.md`, generated from v21);
+- the specs (E v3 bd73afe781e7, FALCON M2 v1 204f36f59e6a and v3 15237b73b670, J v1 85f8bdac2aa6);
+- both decision logs;
+- `closed-loop-sim/docs/deviations-j.md` (613073a, 294153e36be2…).
+
+No claims file or spec was edited. Every fix below was made in the paper.
+
+## Result
+
+- **Numbers: 1007 of 1007 numeric tokens checked; 1005 occur as exact strings in a source, 2 are roundings.** The automated pass is `paper/trace_numbers.py --expected 1007`; its output, with the source matched per token, is `paper/trace_numbers.csv` (committed 257b3bd).
+  - The 2 roundings are the day-508 G4 range "0.594–1.195". They are rounded to 3 decimals from `closed-loop-sim/checks/encoding_known_answer_day508.json` (ratios 0.5939…, 1.1952…).
+  - Correction: the commit message of 0c3c37a says "unrounded". That is wrong; the values are 3-decimal roundings.
+- The automated pass only shows that each number occurs somewhere in a source. Small numbers such as 0.59 or 2 match by coincidence, so **the manual pass below is the actual check**. It maps each claim sentence and its numbers to the claims line, or other source, where they appear in the same sense.
+- **Claim sentences: every result sentence maps to a claims v21 bullet** (ledger rows 38–44 for the drift thread, the other rows for the supplement), or to a spec, decision-log entry, deviation or committed output, as listed below.
+- **Stronger than the claims: 9 found, all fixed in the paper** (section "Found and fixed"). **1 interpretive sentence remains, flagged for Willa** (section "Left for Willa").
+
+## Manual trace, by section
+
+| main.tex location | What it says | Source (same sense) | Status |
+|---|---|---|---|
+| Abstract, E | H4 supported, 4 of 4, same without duplicates; H5 CCA 0.61 [0.47, 0.73] straddles 0.5, inconclusive; without duplicates 0.59 [0.46, 0.72]; re-centering 0.50 [0.35, 0.63], post hoc; "most of CCA's recovery here is re-centering" | v21 H4 and H5 bullets (ledger 38, 39) | exact |
+| Abstract, FALCON | a 0.037 < b 0.244 < c 0.324; P-F1 supported; one submission per arm, no interval | v21 P-F1 bullet (ledger 40) | exact |
+| Abstract, J | simulated activity; one participant who is the author; gates failed; H11a estimation only (no late-day model qualified); H11b estimation only (power < 0.80); fixed 0.503 [0.461, 0.543]; adaptive 0.354 [0.276, 0.432]; "adaptive stable" not met; offline differences (two of three resolved by both intervals); no closed-loop difference resolved | v21 H11a, H11b and limitations bullets (ledger 42–44); H11b's reason from J spec "Frozen values", Modes line | exact; H11b reason fixed (see F1) |
+| Abstract, last sentence | no generalization beyond animal, participant, simulator | v21 J never lines; Everything bullet | exact |
+| Introduction | Gallego: long-term stability (title); CCA alignment on each day's own neurons | refs.bib record; E spec v3 header ("Gallego et al. (2020) fit each day's PCA on that day's own neurons"; "CCA (Gallego et al.)") | fixed (F6); content per the E spec, the paper not re-read this session |
+| Introduction | Degenhart: stabilized a BCI by aligning low-dimensional spaces | refs.bib record (title) | title only |
+| Introduction | FALCON scores few-shot / test-time-adaptive decoders on held-out days with hidden labels | FALCON spec v1, quoted rules; v21 P-F1 bullet ("hidden labels") | exact |
+| Introduction | Cunningham built a closed-loop human simulator for investigating feedback control in BMIs | refs.bib record (title) | fixed (F3); title only |
+| Methods, Process | H4 and H5 README wording 2026-11-07 written before any cross-day read; P-F1 registered before training, dated README amendment, outside H1–H8; J spec frozen before first session; claims hashes | v19 header; v20 header and P-F1 bullet; J spec header; `shasum` of the claims files (2e0629b7152f, 83154478b686, 2c6ecbba624d) | exact |
+| Methods, Process | AI coding assistant (Claude Code) wrote and ran much of the code | deviation 8 ("Claude saw the key"); decision logs | factual; **wording for Willa** (see "Left for Willa") |
+| Methods, Data | DANDI 000688 v0.250122.1735; day 0 2014-02-03; 70/15/15 split in time order; 20 ms; cursor velocity (no hand series); electrode pooling; 75 channels at ≥ 0.5 Hz; distinct decoder family | manifest rules 2–8; E spec v3 "Input space"; v21 Offline-only and Everything bullets | exact |
+| Methods, Data, N | 96 threshold-crossing channels; 2 finger velocities; 7 held-in files on 4 days; 6 held-out on 4 days; 2 to 27 days | FALCON spec v1 "Data"; v21 P-F1 bullet | exact |
+| Methods, E | 19 later sessions, days +14 to +508; 2 excluded (no PMd array, spec v2); early 6 (14–32), late 11 (462–508); K(d); H4 rule (CI below 0; ≥ 3 of 4) | E spec v3 Sessions and Decision rules; v21 H4 bullet | exact |
+| Methods, E, H5 | 10 M1 + 15 PMd PCs; PC Wiener decides; n_cal = floor(0.1 n_train); day-d PCA on own channels (v3 correction); −200 to +800 ms pairing; CCA decides, Procrustes reported; R = mean gain / mean drop; gates; bounds ≥ 0.5 / < 0.5 | E spec v3 H5 sections | exact; gate sentence fixed (F7) |
+| Methods, E, intervals | 2,000 resamples; sessions within group, then trials; day 0 once per resample; seeds averaged | E spec v3 "Intervals" | exact |
+| Methods, E, duplicates | highest-rate unit kept per cluster, dropped before pooling | E spec v3 "Rule 13" | exact |
+| Methods, FALCON | hidden 128 (CV, selection seed 0), seed 1 submitted; n0 = 250 fixed; lr 3e-4 | FALCON spec v1; `results/falcon_m2_selection.json` (hidden choice 128; lr choice 0.0003) | exact (selection json is a committed result file) |
+| Methods, FALCON rule | ≥ 0.01 both steps; "same order, below the meaningful gap"; not supported if either ≤ 0; one submission per arm; (c) resubmission | FALCON spec v1 verdict rule; v21 P-F1 bullet | exact |
+| Methods, arm (d) | registered before any test score (v3); 10-seed ensemble; n0 = 1250 seeded from each day's calibration statistics; joint base | v21 arm (d) bullet | exact |
+| Methods, J | simulated; webcam ≈ 30 fps; MediaPipe, landmark 5 (index MCP), one-euro; GLM on velocity and speed + AR(1) latent by FA; position term (and acceleration on day 508); recording days not calendar days; guard (speed clip; 1.5× monkey max); 8 targets, 1.5 cm radius, 0.5 s hold, 10 s timeout; one participant, the author; ethics | J spec §2, Frozen values, header; terms from the committed gate json files (`terms`: day 0 ['pos'], day 508 ['acc','pos']) | exact; position/acceleration terms added from the gate files (the spec design lists velocity and speed only) |
+| Methods, J gates | G1–G5 definitions; first run failed 4 of 5; G1 and G3 revised before the freeze; test block used a second time; one round; no late-day model qualified (508 fails G5; 463 fails G2, G3); H11a estimation only before any human session; H11b power best 0.478, 32 per block | J spec §8.1, Known limits, Frozen values; J decision log lines 32, 43–45, 239–250, 322–337 | exact |
+| Methods, J designs | S1 first; S2–S7 three day-0 and three day-508, random order; S8 learning check; 3-minute calibration; fixed and adaptive velocity Kalman; 4 blocks × 24, ABBA/BAAB; mean log T, failures at 10 s; slope on log10(1+day); δ = log(1.15)/log10(509) ≈ 0.0516; "adaptive stable" = bootstrap 90% upper bound < δ; H11b C1–C3, ABCCBA, 32 per block; offline R² on last 25% of calibration; score −mean log T | J spec Frozen values, §4, §5; J decision log 2026-11-11 entries (lines 103–120); v21 H11a and H11b bullets | exact |
+| Methods, J intervals | runs of 4, sessions resampled, 10,000 resamples, percentile; t intervals df 5 and df 2; H11b conditional on C1–C3 | J spec Frozen values; v21 H11a and H11b bullets | exact |
+| Methods, J blinding | codes; key written at schedule time, sha256 committed, sealed; imperfect; broken once | J spec J-15 (§5); v21 limitations (4); deviation 8 | exact |
+| Table 1 (gates) | per-day values and pass/fail | Day 0 first run: J DL line 32. Day 0 re-check: J DL lines 239–246 and J spec Known limits. Day 463: J DL line 330. Day 508 G1 and G5: v21 limitations. Day 508 G2, G3, G4 values: day-508 gate json (status in J DL line 322) | exact, except day-508 G2/G3/G4 values (3-decimal roundings of the json; marked † in the table) |
+| Results, E | H4 numbers; late K below 0; r = −0.90; survival underestimates turnover; H5 numbers; Procrustes 0.14 [−0.47, 0.67]; budget 12–13 trials in 9 of 11; our design | v21 H4 and H5 bullets | exact |
+| Results, E | "Both gates passed" | E report `docs/overnight-report-2026-11-11c.md` line 7 (feasibility 0 of 11; drop lower bound 0.64 > 0.05) | exact; source is the E report, not the claims |
+| Fig 2, Fig 3 captions | descriptions of committed figures | figure footers (`experiments/paper_figures.py` outputs); v21 H4/H5 | exact |
+| Results, FALCON | P-F1 numbers, steps, SDs; local check with and without duplicates; test without duplicates not scored; arm (d) 0.442, SD 0.071, latency 0.098; no rank | v21 P-F1 and arm (d) bullets; `results/falcon_m2_submissions.csv` | exact |
+| Results, H11a | all slopes, CIs, ×3.90, ×2.61; δ; "adaptive stable" not met; learning check | v21 H11a bullet | exact |
+| Results, H11b | all differences and CIs; Spearman 0.50; swap not established; "opposite order" flag (deviation 15); no ranking | v21 H11b bullet | exact |
+| Fig 5, Fig 6 captions | panel descriptions; sign flip on the right panel of Fig 6 | J figures.md (a); figures.md (b) note "signs flipped for display" | exact |
+| Post hoc, E | re-centering 0.50 [0.35, 0.63], without duplicates 0.49 [0.34, 0.62]; CCA − re-centering +0.10 [−0.002, +0.22], without duplicates +0.10 [−0.005, +0.22]; upper bound; H4 robustness | v21 H5 and H4 bullets (main values); without-duplicates values from the motor-decoding lab notebook entry "Experiment E post hoc checks", which repeats the E report's post hoc section | main values exact; **without-duplicates values are from the notebook and report, not the claims** (v21 gives no without-duplicates line for the post hoc control) |
+| Post hoc, J | guard 10.6–27.7% vs 1.2–2.9%; GRU 12.0% (Wiener 6.1, Kalman 3.0); fixed 16.7%, adaptive 11.9%; corrective-movement sentence | v21 J limitations (1) | exact |
+| Discussion, P1 | b − a +0.207 > c − b +0.080; local check numbers; re-centering vs CCA numbers; "re-centering does most of CCA's work"; P-F1 replicates E's arm order | v21 P-F1 and H5 bullets ("most of CCA's recovery here is re-centering"; "a benchmark replication of Experiment E's arm order") | numbers exact; "normalization accounts for most of the gain from (a) to (c)" **interpretive** (see "Left for Willa") |
+| Discussion, P2 | adaptive 0.354, lower bounds above δ; difference 0.149; saturation caveat; "does not show that refitting cannot stabilize a real BCI" | v21 H11a bullet and J limitations (0), (1) | exact; sentence removed (F5) |
+| Discussion, P3 | offline separated, closed loop not; swap not established; no ranking | v21 H11b bullet | exact |
+| Discussion, settle | monkey C 53 CO sessions, pre-registered before any C cross-day number; 7 and 3 sessions; df 2; a simulator that passes its gates | E spec v3 "Monkey C"; v21 J bullets | exact (proposals, not claims) |
+| Limitations, E / FALCON / J | every item | v21 H4, H5, P-F1, arm (d), J limitations bullets; E spec v3 Known limits (behaviour drift; fine-tuning not run); J spec Known limits and §10 (no hold or planning structure; J Kalman R² 0.12 vs 0.41; task rules; position term; normalization; kinematics; blinding) | exact; nothing trimmed (all of v21 limitations (0)–(7) are present) |
+| Limitations, "no without-duplicates line for J" | J's frozen claims carry none | v21 J bullets (none given) | factual; **rule-13 gap for Willa** |
+| Table S1 (claims) | every pre-registered claim, status, outcome, hashes | ledger rows 1, 3, 14, 15, 22, 23, 33, 34, 38–43; spec hashes from the ledger and `shasum` | exact |
+| Supplement S1 (guard), S2 (usability, session means) | all table values | J `results/figures/figures.md` (a0bc4ce), sections (a), (c), (d) | exact |
+| Supplement S3 (15 deviations) | paraphrase of each item | deviations-j.md items 1–15 | faithful paraphrase; commit/decision-log citations omitted (the file holds them) |
+| Supplement S4 (A–D, F, item 28) | every number and sentence | v21 Ranking, Absolute R², H1, Replication, H2, H3, Duplicate units, H6, Experiment B, H8, H7, Retraining, Electrode-level loss, Channel corruptions, Experiment F, item 28 bullets; Lebedev from docs/library.md row L14 | exact; Lebedev sentence fixed (F8) |
+| Supplement S5 (reproduction) | commits, scripts, flags | handoff (E commits); argparse of `experiments/drift.py`, `experiments/drift_posthoc.py`, `experiments/falcon_m2.py`, `falcon/pf1_verdict.py` docstring; J `analysis/final.py` and `analysis/figures.py` argparse; J commit messages f85f489, a0bc4ce | exact |
+
+## Found and fixed (paper changed; claims unchanged)
+
+F1–F5, F8 and F9 were fixed before the draft was first committed (382d7e5). F6 and F7 were fixed in 0c3c37a.
+
+- **F1 Abstract.** The draft said "The simulator failed … its fidelity gates, so J is estimation only". That is wrong for H11b, which is estimation only because its power was below 0.80 (J spec). Now each part gives its own reason.
+- **F2 Abstract.** The draft said "Offline R² separated the three decoders". That is stronger than v21: GRU − Kalman is resolved only by the bootstrap. Now: "differed … (two of the three differences resolved by both intervals)".
+- **F3 Introduction.** The draft said "closed-loop human simulators driven by a user's own movements have been proposed (Cunningham 2011)". Only the bibliographic record was read, and the content is NOT YET VERIFIED in v21's Kalman bullet. Now the sentence states only what the title says.
+- **F4 Discussion.** The draft called FALCON vs E "a parallel, not a replication". That contradicts v20 ("a benchmark replication of Experiment E's arm order"). Now P-F1 is called a replication of the arm order, and only the side-by-side step sizes are called a parallel.
+- **F5 Discussion.** Removed an unsupported sentence linking H11a's slowdown to day 508's G5 failure ("consistent with … less decodable signal"). No claim supports the link.
+- **F6 Introduction.** The draft said "latent population dynamics during a fixed reaching task … stable … aligned with CCA". It is now limited to the verified title and the E spec's statements about Gallego et al.
+- **F7 Methods, H5.** The gate sentence was garbled ("must cover at least 6 of 8 targets (or more than a third … fail)"). It is now restated as the frozen rule.
+- **F8 Supplement B.** "Lebedev et al. show that such rotations can arise from …" was stronger than library L14's verified quote. It now reports what they observed and says the alternative was not tested here.
+- **F9 Discussion heading.** The draft said "Most of the measured gain from cheap fixes came from renormalizing the inputs". That generalizes beyond the claims (E's claim is about CCA versus re-centering; FALCON has no "most"). Now "Normalization gave the larger measured gain", with the point-estimate and no-interval caveat.
+
+## Left for Willa (not stronger than a claim, but not a claims sentence)
+
+1. **Discussion: "so on these point estimates normalization accounts for most of the gain from (a) to (c)".** This is inferred from two claims numbers (+0.207 > +0.080), and no new number is stated. It is the framing you asked for ("normalization gets most of FALCON's gain"). v20 has no "most" sentence, so cut it if you want the paper to stay inside the claims wording.
+2. **E post hoc without-duplicates lines** (0.49 [0.34, 0.62]; +0.10 [−0.005, +0.22]). They come from the notebook and E report, not the claims, which give no without-duplicates line for the post hoc control. They are kept because rule 13 asks for them.
+3. **"Both gates passed" (H5)** comes from the E report, not the claims.
+4. **Rule 13 gap for J.** The frozen J claims carry no without-duplicates line for H11a or H11b. The J spec §8.4 plans an offline rule-13 line for H11b's offline R². The paper says the line is missing and does not supply one.
+5. **AI-assistance sentence** in Methods (Process) and limitation (4). The wording is mine; arXiv and journal policies on disclosure vary.
+
+## "Never" lines: checked
+
+Each line was checked against the full text of main.tex.
+- No verdict on H11a or H11b. They are described as "estimation only", "neither supported nor not supported".
+- No "adaptive is stable". It is stated three times that the description was not met.
+- No closed-loop decoder ranking. H11b says so explicitly, and the Fig 6 caption says the plot's positions are not a ranking.
+- No FALCON rank or leaderboard comparison. The leaderboard numbers allowed in v20 as context (FSS 0.595, NDT2 0.585) are left out on purpose.
+- No CI or significance claim for FALCON test scores. The across-session SDs are labelled as not uncertainty.
+- No "alignment recovers most of the drift".
+- No cause named for the E drop.
+- No generalization beyond the simulator, this participant or one animal.
+- "beats task structure" on random-target sessions is not cited.
+- GRU > transformer is not claimed. The ordering in the Absolute R² line is stated only as numbers.
+- Post hoc results are labelled \posthoc{} in the text, captions and supplement.
