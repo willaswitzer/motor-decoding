@@ -71,6 +71,10 @@ STATUS = {
     "FALCON M2 arm (d), stretch arm (descriptive; not part of P-F1)": ("descriptive (pre-registered in spec v3 before any test score; ladder on held-in data only); leaderboard context only", "falcon-m2", None),
     "MLP control: nonlinearity vs recurrence (item 10, descriptive)": ("descriptive comparison with a reading fixed before training", "mlp-control", None),
     "H7 (Experiment C)": ("pre-registered (README 2026-11-09) with qualifiers fixed before any neural analysis; descriptive facts and post hoc paired comparisons stated with it", "h7-area2", "H7"),
+    # Experiment J's spec lives in closed-loop-sim (docs/specs/experiment-j-v1.md, frozen c980ef2), not here, so no family.
+    "Experiment J, H11a (drift in closed loop; estimation only, no verdict)": ("estimation only, no verdict (no late-day encoding model qualified under the pre-registered rule, decided before any human session); simulated neural activity", None, None),
+    "Experiment J, H11b (offline R² vs closed loop; estimation only, no verdict)": ("estimation only, no verdict; simulated neural activity", None, None),
+    "Experiment J, limitations (read with both J bullets)": ("scope", None, None),
 }
 
 

@@ -1023,3 +1023,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Willa reviewed the diff against v19 and approved it as shown.
 - **Reference:** None — claims wording. Willa, 2026-11-13.
 - **Revisit if:** any FALCON submission is made public, or EvalAI or the organizers report a scoring problem.
+
+## 2026-12-07 — Claims wording v21 frozen (Experiment J: H11a, H11b, limitations)
+- **Decision:** `docs/specs/phase1-claims-wording-v21.md` (sha256 2c6ecbba624d) is frozen with Willa's OK, replacing v20 (frozen, sha256 83154478b686, unchanged): it adds three Experiment J bullets from `closed-loop-sim` (H11a and H11b, both estimation only with no verdicts, and their shared limitations; J results at closed-loop-sim f85f489, `results/analysis.json` sha256 9315218c8654…; spec `experiment-j-v1.md` frozen c980ef2). The file was copied from `closed-loop-sim/docs/specs/` and matched the reviewed draft's sha256 (c4061d3367ae) before editing; exactly two lines then changed, as Willa specified: header line 3 ("Draft 2026-12-07, not frozen (for Willa's review)" → "Frozen 2026-12-07") and the H11a bullet's never line ("never generalize beyond this participant or this simulator, or to recorded neural activity"; checked by diff). `checks/build_claims_ledger.py` gains STATUS entries for the three J headings (classified from each bullet's own label; no protocol family because the J spec lives in `closed-loop-sim`).
+- **Alternatives:** Freezing the earlier draft (9cd6a126fd6a): rejected by Willa (pre-revision).
+- **Rationale:** Willa reviewed the revised draft (c4061d3367ae) and approved it with the two edits above.
+- **Reference:** None — claims wording. Willa, 2026-12-07.
+- **Revisit if:** Experiment J's results or deviations change (closed-loop-sim after f85f489), or a late-day encoding model is qualified (H11a would then need a verdict-bearing version).
