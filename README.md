@@ -93,6 +93,26 @@ P-F1. **E's drift-arm ordering holds on the FALCON M2 benchmark:** on the held-o
 
 ## Experiments
 
+The experiments as run. Status is the ledger's (`docs/claims-ledger.md`, generated from claims v22); outcomes are worded only in the claims file. "Ledger" gives the row numbers.
+
+| | Experiment | Spec | Ledger status |
+|---|---|---|---|
+| A | Decoder baselines on day 0 (Wiener, Kalman, GRU, transformer), blocked CV and test-trial uncertainty | [`uncertainty-and-blocked-cv-v1.md`](docs/specs/uncertainty-and-blocked-cv-v1.md) | Ranking (2): pre-specified (blocked-CV rule frozen before item 9; on C and T before their results). Absolute R² (8): pre-specified |
+| B | Population dynamics and the delay-period target (H6) | [`experiment-b-dynamics-v1.md`](docs/specs/experiment-b-dynamics-v1.md), [`h6-delay-target-v2.md`](docs/specs/h6-delay-target-v2.md) | H6 (15): pre-registered (README 2026-11-08); amended v1→v2 before results. Dynamics, latent model, target decoding over time (19–21): descriptive (20: check corrected for an invalid baseline) |
+| C | Sensed vs self-generated movement, somatosensory area 2, monkey Han (H7) | [`h7-area2-v1.md`](docs/specs/h7-area2-v1.md) | H7 (23): pre-registered (README 2026-11-09) with qualifiers fixed before any neural analysis; descriptive facts and post hoc paired comparisons stated with it |
+| D | Channel loss within day 0 (H1, H2), with the replication on monkeys C and T (item 15) and the robustness group | [`item15-replication-v1.md`](docs/specs/item15-replication-v1.md); H2: README amendment 2026-11-07; robustness: [`channel-loss-retrain-v1.md`](docs/specs/channel-loss-retrain-v1.md), [`electrode-loss-v1.md`](docs/specs/electrode-loss-v1.md), [`channel-corruption-v1.md`](docs/specs/channel-corruption-v1.md), [`dropout-sweep-v1.md`](docs/specs/dropout-sweep-v1.md), [`replication-retrain-v1.md`](docs/specs/replication-retrain-v1.md) | H1 (1): pre-registered hypothesis; on monkey M the rule was fixed after seeds 0–4 were seen; on C and T a pre-registered test (item 15). H2 (3): pre-registered; rule amended before any same-array result. Robustness group (28–32): descriptive |
+| E | Drift across days on electrode-pooled channels (H4, H5) | [`experiment-e-drift-v3.md`](docs/specs/experiment-e-drift-v3.md) | H4, H5 (38, 39): pre-registered (README wording); decision rule frozen before any cross-day result (spec v3 corrected the aligned arm before scoring); H4's medians and the 2015-05-12 exclusion and H5's re-centering control post hoc |
+| F | What the decoders learned, with H8 | [`experiment-f-interpretability-v2.md`](docs/specs/experiment-f-interpretability-v2.md), [`h8-gru-latents-v1.md`](docs/specs/h8-gru-latents-v1.md) | F (25): descriptive (F1, F3 under spec v1; F2 under spec v2 after a spec defect). H8 (22): pre-registered (README 2026-11-09); rule amended before any CCA |
+| Item 28 | Random-target sessions | [`item28-random-target-v3.md`](docs/specs/item28-random-target-v3.md) | (37): descriptive; 'beats task structure (iii)' uninformative there (spec shortfall: the fair template is empty) |
+| FALCON M2 | Drift arms on the FALCON M2 benchmark (P-F1); arm (d) descriptive, no leaderboard rank | [`falcon-m2-v1.md`](docs/specs/falcon-m2-v1.md) (rule) to [`falcon-m2-v4.md`](docs/specs/falcon-m2-v4.md) | P-F1 (40): pre-registered prediction (spec frozen before training; outside H1–H8, dated README amendment); test verdict by the frozen rule, no intervals; local paired check pre-specified. Arm (d) (41): descriptive (pre-registered in spec v3 before any test score; ladder on held-in data only); leaderboard context only |
+| J | Closed-loop simulator (H11a, H11b), in the separate `closed-loop-sim` repository; simulated neural activity, one participant who is also the experimenter | `closed-loop-sim/docs/specs/experiment-j-v1.md` (frozen c980ef2) | H11a (42): estimation only, no verdict (no late-day encoding model qualified under the pre-registered rule, decided before any human session); simulated neural activity. H11b (43): estimation only, no verdict; simulated neural activity |
+
+Also run, outside the lettered experiments: H3, per-area information (item 13; [`h3-per-area-protocol-v2.md`](docs/specs/h3-per-area-protocol-v2.md); ledger 14: pre-registered; protocol amended v1→v2 before results; interpretation rule recorded before results), and four descriptive analyses with their own specs: impulse response ([`impulse-response-v1.md`](docs/specs/impulse-response-v1.md); 33), dropout mechanism ([`dropout-mechanism-v1.md`](docs/specs/dropout-mechanism-v1.md); 34), output lag, hold jitter and gain ([`output-behavior-v1.md`](docs/specs/output-behavior-v1.md); 35) and the MLP control ([`mlp-control-v1.md`](docs/specs/mlp-control-v1.md); 36).
+
+### Original plan (2026-11-07, superseded)
+
+Kept as written. **Superseded:** its letters differ from the experiments as run (for example, its C is channel loss and its E is the FALCON submission); see [`docs/plan.md`](docs/plan.md) for the original plan.
+
 | | Experiment | Output |
 |---|---|---|
 | A | Decoder baselines on day 0: Wiener (ridge on lagged bins), steady-state Kalman, GRU, small causal transformer | Test R² and CPU inference time per 20 ms bin |
@@ -104,13 +124,25 @@ P-F1. **E's drift-arm ordering holds on the FALCON M2 benchmark:** on the held-o
 ## Repo layout
 
 ```
-data.py            # NWB -> (spikes[T, N], velocity[T, 2], trial_ids[T]); caches to data/cache/
+.githooks/         # pre-commit hook: decision-log lint, claims-ledger tests, compile check of staged .py files
+checks/            # verification scripts and their JSON outputs (checksums, known answers, claims-ledger builder, decision-log lint)
+decoders/          # decoder implementations: linear (Wiener, Kalman), RNN (GRU), transformer
+docs/              # frozen specs and claims (docs/specs/), decision log, lab notebook, reports, the original plan
+experiments/       # one script per analysis; each writes its tables to results/ and its figures to figures/
+falcon/            # FALCON M2: model export, Docker build context and submission scripts
+figures/           # figures written by the experiment scripts
+lfads/             # LFADS (lfads-torch) configs and runners for Experiment B (separate .venv-lfads)
+paper/             # preprint draft: main.tex, main.pdf, refs.bib, figures, claims check
+results/           # result tables and JSON written by the experiment scripts
+tests/             # pytest suite
+data.py            # DANDI 000688 NWB -> (spikes[T, N], velocity[T, 2], trial_ids[T]); caches to data/cache/
+area2_data.py      # DANDI 000127 (Area2_Bump, Experiment C) loader; caches to data/cache/
 inspect_nwb.py     # prints the contents of one NWB file
-decoders/          # (to come)
-experiments/       # one script per experiment, each regenerates its figure (to come)
-figures/
-results.csv
-data/              # not tracked by git
+results.csv        # per-model result rows (Experiment A and later runs)
+conftest.py        # pytest hook: every full-suite run writes a log to scratch/suite-logs/
+requirements.lock  # pinned environment
+CLAUDE.md          # working rules for the AI coding assistant used in this project
+data/  models/  scratch/   # not tracked: raw data and caches, the trained-model cache, scratch outputs
 ```
 
 ## Reproduce
@@ -122,8 +154,29 @@ cd data && dandi download "https://dandiarchive.org/dandiset/000688/0.250122.173
 python data.py     # session summary + ridge sanity check
 ```
 
+**Environment.** Python 3.12.1 with the pinned packages: `uv venv --python 3.12.1 .venv && uv pip install --python .venv/bin/python -r requirements.lock` (the lockfile's own instructions). LFADS (Experiment B) runs in a separate `.venv-lfads` with lfads-torch. Install the pre-commit hook per clone: `git config core.hooksPath .githooks`.
+
+**Tests.** `.venv/bin/python -m pytest -q` runs the full suite; each run writes a log to `scratch/suite-logs/`. Run the cache tests (`tests/test_model_cache.py`, `tests/test_cache_wiring.py`) before reading any newly trained model's numbers.
+
+**Regenerating results.** Each experiment's committed script regenerates its results and figures; its docstring gives the exact command, run time and outputs. Scripts that train many models have a `--train-only` step, then a scoring run (run the cache tests and the full suite in between).
+
+| Experiment | Scripts |
+|---|---|
+| A | [`baselines_linear.py`](experiments/baselines_linear.py), [`baselines_gru.py`](experiments/baselines_gru.py), [`baselines_transformer.py`](experiments/baselines_transformer.py), [`template_baseline.py`](experiments/template_baseline.py), [`blocked_cv.py`](experiments/blocked_cv.py), [`uncertainty_bootstrap.py`](experiments/uncertainty_bootstrap.py) |
+| B | [`experiment_b_dynamics.py`](experiments/experiment_b_dynamics.py), [`experiment_b_timecourse.py`](experiments/experiment_b_timecourse.py), [`delay_target.py`](experiments/delay_target.py); LFADS: [`lfads/run_all_day0.sh`](lfads/run_all_day0.sh) |
+| C | [`experiment_c_area2.py`](experiments/experiment_c_area2.py) |
+| D | [`channel_loss_random.py`](experiments/channel_loss_random.py), [`channel_loss_structured.py`](experiments/channel_loss_structured.py), [`h1_blocked_cv.py`](experiments/h1_blocked_cv.py), [`replication.py`](experiments/replication.py); robustness: [`channel_loss_retrain.py`](experiments/channel_loss_retrain.py), [`electrode_loss.py`](experiments/electrode_loss.py), [`channel_corruption.py`](experiments/channel_corruption.py), [`dropout_sweep.py`](experiments/dropout_sweep.py), [`replication_retrain.py`](experiments/replication_retrain.py) |
+| H3 and other descriptive analyses | [`per_area.py`](experiments/per_area.py), [`impulse_response.py`](experiments/impulse_response.py), [`dropout_mechanism.py`](experiments/dropout_mechanism.py), [`output_behavior.py`](experiments/output_behavior.py), [`mlp_control.py`](experiments/mlp_control.py) |
+| E | [`drift.py`](experiments/drift.py), [`drift_posthoc.py`](experiments/drift_posthoc.py) |
+| F | [`interpretability.py`](experiments/interpretability.py), [`h8_gru_latents.py`](experiments/h8_gru_latents.py) |
+| Item 28 | [`random_target.py`](experiments/random_target.py), [`e_item28_figures.py`](experiments/e_item28_figures.py) |
+| FALCON M2 | [`falcon_m2.py`](experiments/falcon_m2.py) (local stages), [`falcon_m2_arm_d.py`](experiments/falcon_m2_arm_d.py), [`falcon/`](falcon/) (export, image build, submission; test scores come only from the FALCON server) |
+| J | in the `closed-loop-sim` repository (its README) |
+| Paper | [`paper/figures/make_figures.py`](paper/figures/make_figures.py), [`paper/trace_numbers.py`](paper/trace_numbers.py) |
+
 **Data.**
 - **Monkey M (and C, T):** DANDI 000688, version `0.250122.1735`, downloaded with the command above into `data/` (sub-C, sub-T likewise with `location=sub-C` / `sub-T`). `data/` is not tracked.
+- **Monkey Han (Experiment C):** DANDI 000127 (Area2_Bump) version `0.220113.0359`, into `data/area2_bump/` (path in `area2_data.py`).
 - **FALCON M2:** DANDI 000953 (draft; no published version), 20 files: 7 held-in calibration, 7 held-in minival, 6 held-out calibration; held-out evaluation data exist only on EvalAI. Clone github.com/snel-repo/falcon-challenge at 770c9b9 (release 1.0.2) to `~/falcon-challenge`, download with `dandi download DANDI:000953/draft`, and arrange the files as its README describes (`data/m2/held_in_calib/`, `data/m2/held_out_calib/`, `data/m2/minival/`). `checks/falcon_m2.sha256` holds the 20 checksums.
 
 **Models are a cache.** `models/` is not tracked: it is a local cache of trained decoders. Reproducing any result means retraining with the experiment's committed script; run the cache tests (`tests/test_model_cache.py`, `tests/test_cache_wiring.py`) before reading new numbers.
@@ -132,4 +185,4 @@ python data.py     # session summary + ridge sanity check
 
 ## Out of scope for now
 
-Speech decoding, LLM-based decoders, human data (FALCON H1), threshold crossings (not in this dataset). Possible spring follow-ups.
+Speech decoding, LLM-based decoders, human data (FALCON H1). Threshold crossings appear only in FALCON M2 (96 threshold-crossing channels); every other experiment uses sorted units (electrode-pooled in Experiment E). Possible spring follow-ups.
