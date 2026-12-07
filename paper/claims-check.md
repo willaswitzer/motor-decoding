@@ -122,3 +122,10 @@ Each line was checked against the full text of main.tex.
 
 **Stronger than the claims, found in the re-check: 1 (F10 above), fixed in the paper.** No claims file or spec was edited.
 
+
+## Re-check after claims v22 (2026-12-07; main.tex at 1605c93)
+
+- **Numbers:** `trace_numbers.py --expected 1064` (claims v22 added as a source): 1064 of 1064 checked, the same 2 roundings untraced (b6f75e7).
+- **J limitation, structure confound:** now cites claims v22, J limitations item (8) (sha256 cbf4128e6296); "not in the frozen limitations" removed. The paragraph's content matches item (8): the terms, τ 6 vs 4 bins, 10 vs 4 latent factors, selection by validation likelihood before the freeze and any session, and "fixed − adaptive removes only structure effects common to both decoders".
+- **Introduction:** "Offline accuracy is not closed-loop performance" → "Offline accuracy need not predict closed-loop performance" (Willa). Weaker than before; no claim is stated.
+- **Table S1 caption:** v22 listed as current; ledger regenerated from v22 with rows unchanged (b0d2bd7).
