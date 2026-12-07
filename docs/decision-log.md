@@ -1030,3 +1030,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Willa reviewed the revised draft (c4061d3367ae) and approved it with the two edits above.
 - **Reference:** None — claims wording. Willa, 2026-12-07.
 - **Revisit if:** Experiment J's results or deviations change (closed-loop-sim after f85f489), or a late-day encoding model is qualified (H11a would then need a verdict-bearing version).
+
+## 2026-12-07 — Claims wording v22 frozen (Experiment J limitations: model structure confounded with recording day)
+- **Decision:** `docs/specs/phase1-claims-wording-v22.md` (sha256 cbf4128e6296) is frozen with Willa's OK, replacing v21 (frozen, sha256 2c6ecbba624d, unchanged); every bullet is v21's except one added item, (8), in the Experiment J limitations bullet. Item (8): the day-508 encoding model differs from day 0's in structure (acceleration term; τ 6 vs 4 bins; 10 vs 4 latent factors) as well as in recording day, both chosen by validation likelihood under the 2026-11-11 J-19 option (c) procedure before the freeze and any session, so H11a cannot separate recording change from model-structure change, and fixed − adaptive removes only structure effects common to both decoders. It quotes closed-loop-sim's decision log (2026-11-11 J-19 option (c) and re-check; 2026-12-07 12:45 entry at 23b80ea for day 508's terms) and model commits 53130e1 and 3e2a0a5, changes no number, interval or verdict, and is not a deviation.
+- **Alternatives:** Freezing the draft (cffc6a851b27), whose day-508 sentence said the choice was in no decision-log entry: superseded once closed-loop-sim 23b80ea recorded it.
+- **Rationale:** Willa reviewed the draft and asked for the day-508 sentence to cite the new entry, then the freeze.
+- **Reference:** None — claims wording. Willa, 2026-12-07.
+- **Revisit if:** another late-day encoding model is built or a structure-matched sensitivity run is added for H11a.
