@@ -71,7 +71,7 @@ The supplement names jPCA, TME surrogates and LFADS without citing them, because
 
 1. **Scope:** drift thread only (E, FALCON M2, J), with A–D, F and item 28 as a short supplement (your default, applied). Table S1 also lists H1–H3 and H6–H8 and the two pre-specified predictions, so the table holds every pre-registered claim.
 2. **Author line** *(resolved 2026-12-07: "Independent researcher", no email)*: sole author "Willa Switzer". Affiliation and contact are a placeholder; no email address was put in the file. Do you want an advisor or anyone acknowledged? There is no Acknowledgements section yet.
-3. **Making things public:** both repos and all FALCON submissions are private, and the paper says so. Nothing was changed.
+3. **Making things public** *(2026-12-07: the paper now names github.com/willaswitzer/motor-decoding and closed-loop-sim, "public on release"; motor-decoding pushed to a private GitHub repo; nothing public)*: both repos and all FALCON submissions are private, and the paper says so. Nothing was changed.
    - The Data/code availability statement and the reproduction section will need updating if you make the repos public.
 4. **arXiv endorser:** a first-time arXiv submitter may need an endorser for the chosen category (e.g. q-bio.NC). I did not check the current rule or look into who could endorse; both are yours.
 5. **AI-assistance disclosure:** the draft says Claude Code wrote and ran much of the code. It has to say so, because deviation 8 (the key exposure) involves the assistant. Please check the wording against the policy of wherever you submit.
