@@ -1,3 +1,5 @@
+Note (2026-12-07): this is the original project plan of 2026-11-07, kept as written and superseded. It describes plans, not results; several planned experiments (including human and speech decoding) were not run. Results are stated only in the frozen claims files (current: docs/specs/phase1-claims-wording-v22.md).
+
 # Side Project Plan: Robust Motor Decoding Across Channel Loss and Days
 
 Nov 7, 2026 · @Willa
