@@ -3,39 +3,30 @@
 Decoders for 2D hand velocity from monkey motor cortex, and a measurement of how they fail when recording channels drop out within a day and when the recording drifts across days. The project tests which cheap fixes recover the loss without a full recalibration, and submits one method to the FALCON benchmark.
 *Amendment 2026-11-09:* "hand velocity" above means the recorded velocity of the on-screen cursor; the NWB files record no hand series, hand-to-cursor gain or display latency (`checks/cursor_label_check.json`). The analyses are unchanged.
 
+**Paper draft:** [`paper/main.pdf`](paper/main.pdf).
+
 ## Status and results (2026-12-07)
 
-**Where the claims live.** Every result is worded in the frozen claims files; quote them, not this README. The current version is **claims v21**, which carries v19's Experiment E bullets and v20's FALCON M2 bullets unchanged and adds Experiment J:
+**Where the claims live.** Every result is worded in the frozen claims files; quote them, not this README. The current version is **claims v22**, which carries v19's Experiment E bullets, v20's FALCON M2 bullets and v21's Experiment J bullets unchanged:
 
 | File | sha256 | Commit |
 |---|---|---|
 | `docs/specs/phase1-claims-wording-v19.md` (Experiment E) | `2e0629b7152fe9d15e43ea36fd5a177f98ce981dc8a3c218310ec3d0ea3ced9a` | e89d611 |
 | `docs/specs/phase1-claims-wording-v20.md` (FALCON M2) | `83154478b686f0bfb630b54f70187db5492b3b0645a131cd58b8953959ba4266` | 6636813 |
-| `docs/specs/phase1-claims-wording-v21.md` (Experiment J; current) | `2c6ecbba624d37c7aaaf7221aeafc8537aa16d55f3cdfc2a758d536813ace260` | b3943e5 |
+| `docs/specs/phase1-claims-wording-v21.md` (Experiment J) | `2c6ecbba624d37c7aaaf7221aeafc8537aa16d55f3cdfc2a758d536813ace260` | b3943e5 |
+| `docs/specs/phase1-claims-wording-v22.md` (current) | `cbf4128e62965ac793d68abebc2db0e2e9b05f9b42583e8316ffe9fc8bd71b00` | b0d2bd7 |
+
+v22 adds J limitation 8: H11a confounds recording day with encoding-model structure.
 
 `docs/claims-ledger.md` lists every claim with its status. The paper draft is in [`paper/`](paper/) (`main.tex`, `main.pdf`, `claims-check.md`).
 
-**Drift results in brief** (quoted from claims v21; each claim's limits are in the file and apply in full):
+**Drift results in brief** (quoted from claims v22; each claim's limits are in the file and apply in full):
 - **H4 (Experiment E; offline, monkey M):** "H4 is supported under the frozen rule (4 of 4 decoders): without recalibration, a day-0 decoder keeps less of its R² at days 462–508 than at days 14–32"
 - **H5 (Experiment E):** "H5 is inconclusive under the frozen rule: CCA alignment on the leading PCs recovers 0.61 [0.47, 0.73] of the late group's drop (PC Wiener), an interval that straddles the 0.5 bar (without duplicates 0.59 [0.46, 0.72])."
 - **P-F1 (FALCON M2; monkey N):** "P-F1 is supported under the frozen rule: on FALCON M2's held-out sessions, held-out R² orders a static GRU (a) 0.037 < the same GRU with causal online normalization (b) 0.244 < the GRU fine-tuned on each held-out day's calibration data (c) 0.324, steps +0.207 and +0.080, each at least the 0.01 required (one submission per arm; no intervals)."
-- **H11a and H11b (Experiment J; estimation only, no verdict):** the neural activity in Experiment J is **simulated** (an encoding model fit to monkey M), and there is one participant, who is also the experimenter. The J results and their limits are in claims v21 and in the separate `closed-loop-sim` repository.
+- **H11a and H11b (Experiment J; estimation only, no verdict):** the neural activity in Experiment J is **simulated** (an encoding model fit to monkey M), and there is one participant, who is also the experimenter. The J results and their limits are in claims v22 and in the separate `closed-loop-sim` repository.
 
-The Phase 1 summary below is kept as written on 2026-11-08; its wording is superseded by the claims files above.
-
-**Status (2026-11-08):** Phase 1 (Experiment A baselines, Experiment D channel loss) done on day 0, with strictly causal labels (kinematics at bin ends). Next: bootstrap CIs and blocked CV (items 9/11/34), then phase B.
-
-**Phase 1 results (offline; day 0 only; wording fixed in `docs/specs/phase1-claims-wording-v5.md` until trial-level CIs exist; every absolute test R² is on the final 15% of the session):**
-- **Scope:** All results are offline: decoders replay recorded spikes and predict recorded hand velocity. Causality and streaming latency show the decoders could run online, not how well they would perform online. "Robustness" means offline robustness to simulated silencing of sorted units, not closed-loop robustness to real electrode failure.
-  *Amendment 2026-11-09:* "recorded hand velocity" here is the recorded cursor velocity (the on-screen cursor); see the decision-log erratum of 2026-11-09.
-- **H1:** On one session (28 test trials), plain deep decoders lost more of their accuracy than a Kalman filter when half the units silently read zero (GRU kept 24% of its clean R², Kalman 47%); channel-dropout training kept 68%. Channel dropout is one untuned scheme (per-chunk rate ~U(0, 0.5), dead units zeroed) tested on the corruption it was trained on; clean R² changed by −0.007 (GRU, paired 2·SE 0.009) and −0.012 (transformer, 2·SE 0.038). The decision rule was written after seeing seeds 0–4, and the uncertainty shown covers training seeds and draws, not test-trial sampling.
-- **Ranking:** both deep decoders beat both linear decoders on this session.
-- **H2:** No detectable effect of bank loss beyond random loss within the same array on one session; underpowered to rule out a modest effect.
-- **Task-structure floor:** a no-neural template (cued target + go cue, training trials only) scores test R² 0.515. The template is a diagnostic of task structure, not a decoder. It uses the cued target and go-cue time, which a BCI does not have; inferring the intended target is the decoder's job. It sets the floor a decoder must clear to show it extracts information from spikes beyond what the task supplies.
-- **Value over the floor:** the decoders' margin over the fair template (GRU +0.26, transformer +0.21, Wiener +0.06; Kalman −0.09) is consistent with coming mostly from inferring which target and when the reach starts, from spikes alone; once a reach is underway the GRU adds little beyond the target's average trajectory (post hoc), with some trial-specific tracking. Center-out to 8 targets is stereotyped; free movement is untested.
-- **H3:** not yet tested. Indirect, descriptive evidence on one session: decoders trained on all units depend far more on M1 than on PMd for velocity; silencing measures reliance, not information per unit. The direct test is item 13.
-- **Kalman baseline:** The Kalman filter uses the standard PVA state, was tuned on validation, and its implementation is verified on simulated data; it still scores below a no-neural task-structure template on this session, consistent with the limits of a linear-Gaussian model on this task. H1's fragility result holds against both Kalman and Wiener. Its last place is an offline result: velocity Kalman decoders are standard in closed-loop BCIs, and the ranking may differ in closed loop (Experiment J). Imputed-mode results assume the dead units are known, an upper bound for a detector-based system.
-- Day 0 only: no claim about other days or monkeys yet. The test set is the last 15% of the session by time, so within-session nonstationarity is confounded with decoder differences until blocked CV (item 9) reports.
+The Phase 1 summary of 2026-11-08 (superseded by the claims files above) is in [`docs/phase1-summary-2026-11-08.md`](docs/phase1-summary-2026-11-08.md).
 
 ## Question
 
