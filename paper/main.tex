@@ -1,0 +1,528 @@
+\documentclass[11pt]{article}
+% Drift-thread preprint (DRAFT, not for release). Every number is copied from the frozen claims
+% (v19 for Experiment E, v20 for FALCON M2, v21 for Experiment J; all bullets carried unchanged into v21),
+% the specs, the decision logs and closed-loop-sim/docs/deviations-j.md. Trace: paper/claims-check.md.
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figures/}}
+
+\newcommand{\ci}[2]{[#1,\,#2]}
+\newcommand{\posthoc}{\textsc{post hoc}}
+
+\title{Decoder drift across days, offline, on a public benchmark and in a closed-loop simulator: pre-registered tests on one monkey's recordings, one benchmark animal and one simulated-activity participant}
+\author{Willa Switzer\thanks{Affiliation and contact: [to be supplied by the author]. DRAFT: not released.}}
+\date{Draft, 7 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We asked how motor-cortical velocity decoders degrade across days and how much of that loss cheap fixes recover, in three settings with rules fixed before the data were read. \textbf{Offline (Experiment E):} on one monkey (M) with 19 later center-out sessions (days 14 to 508), a day-0 decoder used without recalibration kept less of its $R^2$ at days 462--508 than at days 14--32 for 4 of 4 decoders (H4 supported; the same without duplicate units). CCA alignment on the leading principal components recovered 0.61 \ci{0.47}{0.73} of the late drop, an interval that straddles the pre-registered 0.5 bar (H5 inconclusive; without duplicates 0.59 \ci{0.46}{0.72}). In a \posthoc{} control, re-centering alone recovered 0.50 \ci{0.35}{0.63}, so most of CCA's recovery here is re-centering. \textbf{Benchmark (FALCON M2, one animal, N):} held-out $R^2$ ordered a static GRU (0.037) below the same GRU with causal online normalization (0.244) below per-day fine-tuning (0.324), as predicted (P-F1 supported). Each arm had one submission, so no interval is possible. \textbf{Closed loop (Experiment J):} the neural activity in J is \emph{simulated} by an encoding model fit to monkey M and driven by a webcam-tracked hand, and there is one participant, who is the author. The simulator failed several of its own pre-registered fidelity gates. H11a is estimation only because no late-day encoding model qualified under the pre-registered rule, and H11b because its power was below 0.80; neither has a verdict. In this simulator a fixed velocity-Kalman decoder's acquisition time rose with recording day (slope 0.503 log $T$ per $\log_{10}(1+\text{day})$, bootstrap 95\% CI \ci{0.461}{0.543}). A decoder refit every session rose less but still rose (0.354, \ci{0.276}{0.432}), so the pre-registered ``adaptive stable'' description was not met. Offline $R^2$ differed between the three decoders tested (two of the three differences resolved by both intervals), but no closed-loop difference between them was resolved. None of these results generalizes beyond its animal, this participant or this simulator, and all are offline or simulated.
+\end{abstract}
+
+\section{Introduction}
+
+Intracortical decoders are trained on one day's recordings, but the neural signals they read change from day to day: units are lost and gained, firing rates shift, and tuning may change. Gallego et al.\ \citep{gallego2020} reported that latent population dynamics during a fixed reaching task are stable across long periods and can be aligned across days with canonical correlation analysis (CCA). Degenhart et al.\ \citep{degenhart2020} stabilized a brain--computer interface (BCI) by aligning low-dimensional spaces of neural activity. The FALCON benchmark \citep{karpowicz2024} scores few-shot and test-time-adaptive decoders on held-out days with hidden labels. Offline accuracy is not closed-loop performance. Cunningham et al.\ \citep{cunningham2011} built a closed-loop human simulator for investigating the role of feedback control in brain--machine interfaces.
+
+This report brings together three pre-registered pieces of one project on drift:
+\begin{enumerate}
+  \item \textbf{Experiment E} (offline; monkey M, DANDI 000688 \citep{dandi000688}): does a day-0 decoder lose more at days 462--508 than at days 14--32 (H4), and does cheap latent alignment recover at least half of the late drop using at most 10\% of a full recalibration's trials (H5)?
+  \item \textbf{FALCON M2} (benchmark; monkey N): do E's three ways of handling drift (no adaptation, re-normalization, recalibration) order the same way on held-out sessions scored by someone else (P-F1)?
+  \item \textbf{Experiment J} (closed-loop simulator; simulated neural activity; one participant, the author): does a fixed decoder's acquisition time rise across recording days more than an adaptive one's (H11a), and do offline $R^2$ and closed-loop performance order three decoders differently (H11b)?
+\end{enumerate}
+Figure~\ref{fig:schematic} shows the three settings and the simulator.
+
+We report every pre-registered outcome as it fell (Table~\ref{tab:claims}), including the inconclusive one (H5) and the two estimation-only ones (H11a, H11b), and we give the limitations in full (Section~\ref{sec:limits}). Analyses added after the verdicts are labelled \posthoc{} and decide nothing.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_schematic.png}
+  \caption{\textbf{The three settings and the simulator.} (a) Experiment E replays recorded spikes offline; FALCON M2 is scored by the benchmark's server on held-out sessions with hidden labels; Experiment J runs in closed loop on \emph{simulated} neural activity with one participant, the author. (b) One 20\,ms tick of the J simulator: a webcam tracks the hand; hand velocity drives an encoding model fit to monkey M's recording on day $d$, which emits synthetic spike counts; a decoder reads them and moves the cursor; the participant sees the cursor and corrects with the hand.}
+  \label{fig:schematic}
+\end{figure}
+
+\section{Methods}
+
+\subsection{Process}
+Each experiment had a written spec frozen before the data it decides on were read; changes after a freeze were made as dated amendments, never by editing a frozen file. Specs and claims are cited by the first 12 hex digits of their sha256. The pre-registered hypotheses H4 and H5 use the README wording of 2026-11-07, written before any cross-day read for E. P-F1 was registered in the FALCON M2 spec (v1, 204f36f59e6a) before any FALCON GRU was trained, and recorded as a dated README amendment. It is outside the README's H1--H8. Experiment J's spec (\texttt{experiment-j-v1.md}, 85f8bdac2aa6; freeze commit c980ef2) was frozen before its first session. Every result reported here is worded as in a frozen claims version: v19 (2e0629b7152f) for E, v20 (83154478b686) for FALCON M2 and v21 (2c6ecbba624d) for J. The E and FALCON bullets are carried unchanged into v21. Results were produced by committed code on a clean tree, and each headline result has a without-duplicates line (the same analysis with one unit, or channel, of each flagged duplicate pair dropped). The code and frozen documents are in two repositories, \texttt{motor-decoding} and \texttt{closed-loop-sim}. An AI coding assistant (Claude Code) wrote and ran much of the code under these rules. Deviation 8 (Section~\ref{sec:j-limits}) depends on that.
+
+\subsection{Data and decoders}
+\textbf{Monkey M} (DANDI 000688, version 0.250122.1735 \citep{dandi000688}; center-out reaching; M1 and PMd arrays). Day 0 is 2014-02-03. Each session uses its own split: 70/15/15\% of rewarded trials into training, validation and test, in time order. Spikes are binned at 20\,ms and causally smoothed. The decoded variable is the on-screen cursor's velocity, since the files record no hand series. For E, sorted units are not matched across days, so each electrode's sorted units are summed into one channel (electrode pooling). Day 0's training block selects 75 channels at $\geq 0.5$\,Hz. These pooled decoders are a decoder family distinct from the unit-level decoders of Experiments A--D (Supplement~\ref{sec:supp-ad}). The H4 decoders are a Wiener filter, a Kalman filter with a position--velocity--acceleration state, a GRU and a Transformer, with settings selected on day 0's validation block. Deep models use seeds 1--5.
+
+\textbf{Monkey N} (FALCON M2 \citep{karpowicz2024}; DANDI 000953): 96 threshold-crossing channels (not sorted units), 20\,ms bins, two finger-velocity outputs. There are 7 held-in calibration files on 4 days and 6 held-out calibration files on 4 days, 2 to 27 days after the training period. The held-out evaluation data are visible only to the benchmark's server.
+
+\subsection{Experiment E: drift across days (H4, H5)}
+\textbf{Sessions.} Day 0 and 19 later sessions of monkey M (days $+14$ to $+508$). Two further sessions (2014-06-26 and 2014-06-27, middle group) record no PMd array and were excluded under a rule (spec v2) that reads only the electrode table. The early group is days 14--32 (6 sessions) and the late group days 462--508 (11 sessions); the middle sessions enter only descriptive analyses.
+
+\textbf{H4.} ``Without recalibration'' means nothing is refit on day $d$: the decoder keeps its day-0 weights and normalization statistics (strict carry-over). The kept fraction is $K(d) = R^2_\text{naive}(d)/R^2_\text{day 0}$, seed-matched. A decoder holds H4 if mean $K(\text{late}) - $ mean $K(\text{early})$ has a bootstrap 95\% CI entirely below 0. H4 is supported if at least 3 of the 4 decoders hold it.
+
+\textbf{H5.} A per-array PCA of day 0's training bins (10 M1 and 15 PMd components) feeds a PC Wiener decoder, which decides; a PC GRU is reported. On day $d$, the first $n_\text{cal} = \lfloor 0.1\, n_\text{train}(d)\rfloor$ training trials are the calibration budget. Day $d$'s PCA is fit on day $d$'s own channels over those trials. Spec v3 corrected v1/v2, which had fit it on day 0's channel set. Each calibration trial is paired with day 0's condition average for the same target over $-200$ to $+800$\,ms around the go cue. Day $d$'s latents are mapped to day 0's by CCA (deciding) or Procrustes (reported). Recovery is $R = \text{mean(gain)}/\text{mean(drop)}$ over the late group, with $\text{drop} = R^2_\text{day 0} - R^2_\text{naive}$ and $\text{gain} = R^2_\text{aligned} - R^2_\text{naive}$. Two gates are checked first: calibration must cover at least 6 of 8 targets (or more than a third of late sessions fail), and the lower CI bound of the late group's drop must exceed 0.05~$R^2$. Then H5 is supported if the 95\% CI of $R$ has its lower bound at or above 0.5, not supported if its upper bound is below 0.5, and inconclusive otherwise.
+
+\textbf{Intervals.} Session-level bootstrap with 2,000 resamples. Sessions are resampled within each group, then test trials within each drawn session; day 0's test trials are resampled once per resample, and deep seeds are averaged within each resample.
+
+\textbf{Without duplicates.} Duplicate unit pairs are flagged by a synchrony check on each session. In each cluster the highest-rate unit is kept and the others are dropped \emph{before} pooling, and H4 and H5 are recomputed with their own day-0 models.
+
+\subsection{FALCON M2: the drift arms on a benchmark (P-F1)}
+\textbf{Arms.} All three P-F1 arms share one GRU trained on the 7 held-in files (hidden size 128, selected by leave-one-held-in-day-out CV at selection seed 0; seed 1 submitted).
+\begin{itemize}
+  \item (a) Static: held-in normalization statistics.
+  \item (b) Causal online normalization: running per-channel mean and SD of the evaluation file's own neural data, seeded with arm (a)'s statistics as $n_0 = 250$ pseudo-bins. $n_0$ was fixed in advance, not selected.
+  \item (c) Per-day fine-tuning: warm-started from (a) on each held-out day's released calibration data, offline before the image was built. Learning rate $3\times10^{-4}$, chosen by held-in CV.
+\end{itemize}
+They mirror E's naive, re-normalized and full-recalibration conditions.
+
+\textbf{Rule.} On the server's held-out mean $R^2$, P-F1 is supported if both steps, $b-a$ and $c-b$, are at least 0.01; ``same order, below the meaningful gap'' if both are positive and one is below 0.01; and not supported if either step is $\leq 0$. Each arm gets one test submission. Arm (c)'s counted entry is the spec's one allowed resubmission after an EvalAI failure before a score.
+
+\textbf{Arm (d)} was registered before any test score (spec v3) and is reported descriptively, outside P-F1. Its pieces were chosen by a fixed ladder on held-in data only:
+\begin{itemize}
+  \item a 10-seed ensemble;
+  \item online normalization seeded from each day's calibration statistics at $n_0 = 1250$;
+  \item a base trained jointly on held-in and held-out calibration data.
+\end{itemize}
+
+\textbf{Secondary check (local, not deciding).} Each held-in day in turn plays a held-out day. Its first 10\% is used for adaptation and the rest for scoring, with seeds 1--5 and a paired block bootstrap.
+
+\subsection{Experiment J: closed-loop simulator (H11a, H11b)}
+\label{sec:j-methods}
+\textbf{Simulated activity, one participant.} The neural activity in J is simulated. A webcam (about 30 fps) tracks the participant's hand (MediaPipe hand landmarks, index-finger MCP joint, one-euro filter). Every 20\,ms, the hand kinematics drive an encoding model fit to monkey M's recording on recording day $d$: a Poisson GLM on velocity and speed with shared AR(1) latent noise fit by factor analysis (spec design). The committed models also carry a position term, and day 508's an acceleration term. The model emits synthetic spike counts on E's electrode-pooled channels, and a decoder reads them and moves the cursor (Figure~\ref{fig:schematic}b). ``Days'' are simulated recording days, the monkey sessions the encoding models are fit to, not calendar days of the participant's sessions. An encoder guard clips the input speed and caps each channel's rate at 1.5$\times$ the monkey's maximum. The task is center-out to 8 targets: 1.5\,cm target radius, 0.5\,s target hold and a 10\,s timeout. There is one participant, the author, who is also the experimenter. Testing anyone else would need ethics approval.
+
+\textbf{Fidelity gates.} Before any human session, each encoding model was checked against monkey M's held-out test block driven by the recorded velocity, using five pre-registered known-answer gates:
+\begin{itemize}
+  \item G1: condition-averaged PSTH correlation;
+  \item G2: pseudo-$R^2 > 0$ on at least 80\% of channels;
+  \item G3: per-channel mean rate;
+  \item G4: residual shared-noise eigenvalues within a factor of 2;
+  \item G5: a Wiener decoder trained on real data keeps at least 0.8$\times$ its real test $R^2$ when tested on synthetic data.
+\end{itemize}
+The day-0 model failed 4 of 5 gates on the first run. G1 and G3 were then revised, before the freeze, and the day-0 test block was used a second time for the one permitted re-check. A gate that still failed became a known limit. Table~\ref{tab:gates} lists every gate on every day checked. No late-day model qualified under the pre-registered endpoint rule: day 508 fails G5, and day 463 fails G2 and G3. So H11a was made estimation only, on day 508, before any human session. H11b is estimation only because its power was below 0.80 at every feasible trial count (best 0.478); it was run at 32 trials per block.
+
+\textbf{H11a design.} Sessions S1--S8. S1 (day 0) is always first. S2--S7 are three day-0 and three day-508 sessions in random order. S8 (day 0) is a learning check. Each session starts with a 3-minute calibration block in which the cursor follows the hand on that day's encoding model. Two velocity-Kalman decoders are compared:
+\begin{itemize}
+  \item fixed: calibrated once on S1's day-0 calibration block and used unchanged;
+  \item adaptive: refit from scratch on each session's own calibration block.
+\end{itemize}
+There are 4 test blocks of 24 outward trials (ABBA or BAAB). The outcome is the mean log acquisition time $T$ over outward trials, with failed trials set to the 10\,s timeout. Slopes are fitted against $x = \log_{10}(1+\text{day})$. A margin $\delta = \log(1.15)/\log_{10}(509) \approx 0.0516$ (a 15\% rise from day 0 to 508) defines the pre-registered ``adaptive stable'' description: the adaptive slope's bootstrap 90\% upper bound is below $\delta$.
+
+\textbf{H11b design.} Sessions C1--C3 (day 0), with Wiener, velocity-Kalman and GRU decoders, each fit on the session's calibration block, in ABCCBA order with 32 trials per block. Offline $R^2$ is computed on each session's held-out last 25\% of calibration. The closed-loop score is $-$mean log $T$.
+
+\textbf{Intervals.} Block bootstrap over runs of 4 consecutive outward trials, with sessions resampled, 10,000 resamples and percentile CIs. Alongside it, small-sample $t$ intervals on session-level estimates: for H11a, OLS of the 7 session cell means on $x$ (df 5); for H11b, per-session differences (df 2). H11b's bootstrap is conditional on C1--C3.
+
+\textbf{Blinding.} Conditions were shown to the participant only as two-letter codes. The code$\to$condition key was written at schedule time, its sha256 committed and the file sealed until all sessions were done. The blinding is imperfect, and it was broken once (Section~\ref{sec:j-limits}, item 4).
+
+\begin{table}[t]
+\centering
+\small
+\caption{\textbf{Experiment J encoding-model fidelity gates by recording day} (monkey M; each day's own test block, driven by the recorded velocity). Values are revision-2 gates (the frozen definitions) unless marked. \emph{First run} is the day-0 model under the original definitions (committed before the run). The G1 and G3 definitions were \textbf{revised after the first run failed 4 of 5 gates}, before the freeze, and the day-0 test block was used a second time for the one re-check. Thresholds: G1, median $r \geq 0.7\times$ noise ceiling (revised; originally $\geq 0.7$); G2, $\geq 80\%$ of channels; G3, median $|$sim/real$-1| \leq 0.10 + $ the recording's own within-session drift (revised; originally $\leq 0.10$); G4, top-5 eigenvalue ratios within $2\times$; G5, ratio $\geq 0.8$.}
+\label{tab:gates}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Gate & Day 0, first run & Day 0, re-check (used) & Day 463 & Day 508 (used for H11a) \\
+\midrule
+G1 PSTH & FAIL: 0.26 ($<0.7$) & FAIL: 0.307 $<$ 0.383 (ceiling 0.546) & pass: 0.579 $\geq$ 0.540 & \textbf{FAIL}: 0.452 $<$ 0.485$^\ast$ \\
+G2 pseudo-$R^2$ & pass: 94.7\% & pass: 97\% & \textbf{FAIL}: 65\% & pass: 100\%$^\dagger$ \\
+G3 mean rate & FAIL: 0.133 ($>0.10$) & pass (revised only): 0.144 $\leq$ 0.230; fails the original 0.10 & \textbf{FAIL}: 0.55 $>$ 0.48 & pass: 0.079 $\leq$ 0.166$^\dagger$ \\
+G4 shared noise & FAIL: 2.39, 2.52 & FAIL: 4th factor 2.5$\times$ & pass: 0.80--1.01 & pass: 0.59--1.20$^\dagger$ \\
+G5 decoder & FAIL: 0.75 & pass: 0.89 (0.479/0.540) & pass: 0.82 & \textbf{FAIL}: 0.78 (0.325/0.415) \\
+\midrule
+All pass & no & no & no & no \\
+\bottomrule
+\end{tabularx}
+
+\raggedright\footnotesize
+$^\ast$ Day 508's G1 failure was recorded in the decision log after the freeze (769194c) but is not in the spec's text. Day 508 meets the endpoint rule's G1 qualification floor ($\geq 0.257$) and is rejected by that rule for G5.
+$^\dagger$ Value read from the committed check file \texttt{closed-loop-sim/checks/encoding\_known\_answer\_day508.json} (not quoted in the spec or decision log); the pass/fail status is in the decision log.
+\end{table}
+
+\section{Results}
+
+\subsection{Experiment E: drift is larger late than early (H4 supported); alignment recovery is inconclusive (H5)}
+\textbf{H4 is supported under the frozen rule (4 of 4 decoders).} Without recalibration, a day-0 decoder keeps less of its $R^2$ at days 462--508 than at days 14--32 (Figure~\ref{fig:drift}). Mean $K(\text{late}) - $ mean $K(\text{early})$:
+\begin{itemize}
+  \item Wiener $-1.42$ \ci{-2.26}{-0.68};
+  \item Kalman $-0.81$ \ci{-1.05}{-0.56};
+  \item GRU $-0.71$ \ci{-1.04}{-0.42};
+  \item Transformer $-0.57$ \ci{-0.91}{-0.28}.
+\end{itemize}
+\textbf{Without duplicates: supported, 4 of 4.} Late naive $R^2$ is near or below 0: the group-mean late $K$ is below 0 for every decoder, so $K$ there is not a literal fraction kept. The cause of the drop cannot be named. Across the 19 sessions, $\log_{10}(\text{days})$ and channel survival correlate at $r = -0.90$, so channel loss and changed encoding cannot be separated, and channel survival (active channels, not unit identity) underestimates turnover.
+
+\textbf{H5 is inconclusive under the frozen rule.} Both gates passed. CCA alignment on the leading PCs recovers 0.61 \ci{0.47}{0.73} of the late group's drop (PC Wiener), an interval that straddles the 0.5 bar. \textbf{Without duplicates: 0.59 \ci{0.46}{0.72}}, also inconclusive. Procrustes recovers 0.14 \ci{-0.47}{0.67}, so the reading depends on the alignment method (Figure~\ref{fig:h5}). The calibration budget was 12--13 trials in 9 of the 11 late sessions, at most 10\% of a full recalibration. Aligning against day 0's condition averages is our design, not Gallego et al.'s.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_drift_k_by_day.png}
+  \caption{\textbf{Experiment E, H4: kept fraction by day} (monkey M, electrode-pooled channels, naive arm, no recalibration). Dots are each later session's $K$ (seed mean for the deep decoders); hollow dots are the middle group (descriptive only). Black bars show the early and late group means with the frozen session-level bootstrap 95\% CI. H4 is supported, 4 of 4 decoders; without duplicates, 4 of 4. Late $K$ below 0 means naive $R^2$ below 0, not a fraction kept. Figure reproduced unchanged from \texttt{figures/drift\_k\_by\_day.png}.}
+  \label{fig:drift}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\textwidth]{fig3_drift_h5_recovery.png}
+  \caption{\textbf{Experiment E, H5: recovery of the late drop} (PC Wiener; filled, all units; hollow, without duplicates). CCA decides: 0.61 \ci{0.47}{0.73} straddles the 0.5 bar, so H5 is inconclusive. Procrustes is reported. The re-centering control (right) is \posthoc{}, added after the verdict; it re-decides nothing. Figure reproduced unchanged from \texttt{figures/drift\_h5\_recovery.png}.}
+  \label{fig:h5}
+\end{figure}
+
+\subsection{FALCON M2: the predicted order holds (P-F1 supported)}
+\textbf{P-F1 is supported under the frozen rule.} On FALCON M2's held-out sessions, held-out $R^2$ orders the static GRU (a) 0.037 below the same GRU with causal online normalization (b) 0.244, below the GRU fine-tuned on each held-out day's calibration data (c) 0.324 (Figure~\ref{fig:falcon}). The steps are $+0.207$ and $+0.080$, each at least the 0.01 required. There was one submission per arm, so no interval on any score or step is possible. The ordering is not claimed to be statistically significant. The across-session SDs reported by the server are large: a 0.198, b 0.116, c 0.081.
+
+\textbf{The local paired check agrees.} It runs on simulated held-out days: held-in data 1 to 9 days from the training days, so less drift than the test. $b-a$ is $+0.204$ \ci{+0.188}{+0.219} and $c-b$ is $+0.041$ \ci{+0.030}{+0.051} (paired block bootstrap). \textbf{Without duplicates} (2 channels dropped): $+0.213$ \ci{+0.196}{+0.229} and $+0.045$ \ci{+0.035}{+0.056}. On test, the without-duplicates variant was not scored (one submission per arm).
+
+\textbf{Arm (d), descriptive and outside P-F1's verdict,} scores held-out $R^2$ 0.442 (across-session SD 0.071; normalized latency 0.098). It is not counted in P-F1 or its steps, and no leaderboard rank or comparison with other entries is made.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.66\textwidth]{fig4_falcon_m2_test.png}
+  \caption{\textbf{FALCON M2 test-phase held-out $R^2$ by arm} (monkey N, 6 held-out sessions over 4 days, scored by the benchmark's server). Arms (a)--(c) decide P-F1 (supported: both steps $\geq 0.01$). Arm (d) (hatched) is a stretch arm reported descriptively, outside P-F1. One submission per arm, so there are no intervals. ``SD'' is the across-session SD reported by the server, not an uncertainty on the mean. Counted entries 589772, 589773, 589775 and 589776 (\texttt{results/falcon\_m2\_submissions.csv}). No leaderboard comparison is shown or implied.}
+  \label{fig:falcon}
+\end{figure}
+
+\subsection{Experiment J, H11a: in this simulator both decoders slowed with recording day (estimation only, no verdict)}
+In this simulator, with simulated neural activity from an encoding model fit to monkey M and one participant who is also the experimenter, the fixed velocity-Kalman decoder's acquisition time (calibrated on day 0, used unchanged) rises with recording day. Its slope is 0.503 log $T$ per $\log_{10}(1+\text{day})$, bootstrap 95\% CI \ci{0.461}{0.543}, $t$ 95\% CI \ci{0.480}{0.526} (df 5), a slope-implied $T$ ratio of $\times 3.90$ from day 0 to day 508 (Figure~\ref{fig:h11a}). The adaptive velocity-Kalman decoder, refit from scratch each session, rises less:
+\begin{itemize}
+  \item adaptive slope 0.354: bootstrap 95\% CI \ci{0.276}{0.432}, bootstrap 90\% CI \ci{0.289}{0.419}, $t$ 95\% CI \ci{0.275}{0.433} (df 5); $\times 2.61$;
+  \item fixed $-$ adaptive 0.149: bootstrap 95\% CI \ci{0.071}{0.230}, $t$ 95\% CI \ci{0.082}{0.217} (df 5). Both 95\% intervals are above 0.
+\end{itemize}
+The adaptive decoder also degraded. Both its 95\% lower bounds are above the margin $\delta = 0.0516$, so the pre-registered ``adaptive stable'' description (bootstrap 90\% upper bound $< \delta$) is not met. H11a is estimation only: it is neither supported nor not supported. The learning check (reported; it changes nothing; bootstrap over trials only) gives S8 $-$ S1 mean log $T$ of $-0.086$ \ci{-0.263}{0.095} for fixed and $-0.044$ \ci{-0.212}{0.133} for adaptive. J's frozen claims carry no without-duplicates line (Section~\ref{sec:limits}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig5_h11a.png}
+  \caption{\textbf{Experiment J, H11a (estimation only; simulated neural activity; one participant, the author).} Left: session mean log acquisition time by recording day for the fixed and adaptive velocity-Kalman decoders (S1--S7), with S8, the learning check, shown separately; lines are the frozen analysis's slopes. Right: the slopes with bootstrap 95\% (and, for adaptive, 90\%) CIs and $t$ 95\% CIs (df 5); dotted lines mark 0 and $\pm\delta$. No per-session CI exists. Figure reproduced unchanged from \texttt{closed-loop-sim/results/figures/fig\_h11a.png} (a0bc4ce).}
+  \label{fig:h11a}
+\end{figure}
+
+\subsection{Experiment J, H11b: offline differences were resolved, closed-loop differences were not (estimation only, no verdict)}
+In this simulator, with simulated neural activity from an encoding model fit to monkey M and one participant who is also the experimenter, offline $R^2$ differs between decoders:
+\begin{itemize}
+  \item Kalman $-$ Wiener $-0.183$: bootstrap 95\% CI \ci{-0.264}{-0.120}, $t$ 95\% CI \ci{-0.341}{-0.024} (df 2);
+  \item GRU $-$ Wiener $-0.057$: bootstrap \ci{-0.105}{-0.016}, $t$ \ci{-0.107}{-0.007} (df 2).
+\end{itemize}
+Both are resolved by both intervals. GRU $-$ Kalman $+0.126$ is resolved only by the bootstrap (\ci{0.055}{0.229}; $t$ \ci{-0.077}{0.328}, df 2).
+
+No closed-loop difference is resolved (score $-$mean log $T$; all df 2):
+\begin{itemize}
+  \item GRU $-$ Kalman $-0.065$: bootstrap \ci{-0.290}{0.181}, $t$ \ci{-0.572}{0.443};
+  \item GRU $-$ Wiener $-0.163$: bootstrap \ci{-0.439}{0.160}, $t$ \ci{-0.878}{0.551};
+  \item Kalman $-$ Wiener $-0.099$: bootstrap \ci{-0.242}{0.041}, $t$ \ci{-0.315}{0.118}.
+\end{itemize}
+The Spearman correlation of the offline and closed-loop orders is 0.50, which with 3 decoders means one adjacent pair (GRU, Kalman) is swapped. The swap is not established: the closed-loop difference is unresolved by either interval, and the offline one by the $t$ interval. The frozen report nonetheless flags it as ``opposite order'' (deviation 15). We state no closed-loop order or ranking of the decoders, and we do not claim that the offline and closed-loop rankings differ. H11b is estimation only: it is neither supported nor not supported (Figure~\ref{fig:h11b}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig6_h11b.png}
+  \caption{\textbf{Experiment J, H11b (estimation only; simulated neural activity; one participant, the author; day 0; sessions C1--C3).} Left: offline $R^2$ against closed-loop mean log $T$ per decoder (large markers, mean of C1--C3; small markers, each session). The plot's positions are not a ranking claim. Middle and right: pairwise differences with bootstrap 95\% CIs (conditional on C1--C3) and $t$ 95\% CIs (df 2). The right panel plots differences in mean log $T$ (positive = slower), the sign-flip of the score $-$mean log $T$ quoted in the text. Figure reproduced unchanged from \texttt{closed-loop-sim/results/figures/fig\_h11b.png} (a0bc4ce).}
+  \label{fig:h11b}
+\end{figure}
+
+\subsection{Post hoc and descriptive analyses (decide nothing)}
+\textbf{E, re-centering control (\posthoc{}, descriptive).} Day $d$'s channels were moment-matched to day 0's on the same calibration bins, then passed through day 0's PCA and PC Wiener, with no alignment map. This recovers $R = 0.50$ \ci{0.35}{0.63} (\textbf{without duplicates 0.49 \ci{0.34}{0.62}}). The paired difference CCA $-$ re-centering is $+0.10$ \ci{-0.002}{+0.22} (\textbf{without duplicates $+0.10$ \ci{-0.005}{+0.22}}), not resolved from 0. It is an upper bound on alignment's own contribution, because CCA also uses channels absent on day 0. Most of CCA's recovery here is re-centering. We do not say that alignment recovers most of the drift.
+
+\textbf{E, H4 robustness (\posthoc{}, descriptive).} The late $-$ early contrast holds with medians and with 2015-05-12 (the most extreme late session; 21 duplicate pairs) excluded. Every interval is below 0, in both variants.
+
+\textbf{J, encoder saturation (\posthoc{}, descriptive; planned before unblinding).} The encoder guard clipped velocity far more often in the day-508 H11a sessions than in the day-0 ones: 10.6--27.7\% of closed-loop ticks per session and condition against 1.2--2.9\%. It clipped most for the GRU (12.0\% pooled over C1--C3; Wiener 6.1\%, Kalman 3.0\%) and for the fixed decoder (16.7\% pooled over S1--S8; adaptive 11.9\%). Part of the drift, and part of the GRU's closed-loop penalty, may be simulator saturation rather than decoding. A decoder that controls poorly drives faster corrective movement, which saturates the encoder further. The full breakdown, with aborted attempts shown separately and never pooled, is in Supplement~\ref{sec:supp-guard}.
+
+\section{Discussion}
+
+\textbf{Normalization gave the larger measured gain.} On FALCON M2 the normalization step ($b-a$, $+0.207$) was larger than the fine-tuning step ($c-b$, $+0.080$), so on these point estimates normalization accounts for most of the gain from (a) to (c). That compares two steps between single submissions with no interval, and it is not a significance claim. The local check on simulated held-out days shows the same pattern with paired intervals ($+0.204$ \ci{+0.188}{+0.219} against $+0.041$ \ci{+0.030}{+0.051}), on data with less drift than the test. In Experiment E, a \posthoc{} re-centering control recovered 0.50 \ci{0.35}{0.63} of the late drop against CCA's 0.61 \ci{0.47}{0.73}. Their paired difference, $+0.10$ \ci{-0.002}{+0.22}, is not resolved from 0 and is an upper bound on alignment's own contribution. So in E, re-centering does most of CCA's work; whether latent alignment adds anything beyond re-centering is not resolved here. P-F1 replicates E's arm order on a benchmark. The two settings differ in animal, signal (pooled sorted units vs threshold crossings), decoder and drift span, so setting the step sizes side by side is a parallel, not a replication.
+
+\textbf{Refitting did not remove the slowdown in the simulator.} In Experiment J the decoder refit from scratch every session still slowed with recording day (adaptive slope 0.354, both 95\% lower bounds above $\delta$). It slowed less than the fixed decoder (difference 0.149, both 95\% intervals above 0). This is a closed-loop result about simulated activity from an encoding model that failed its own fidelity gates at both recording days, with one participant who is the author. The encoder saturated far more on day 508, and more for the fixed decoder, so part of the slowdown may be the simulator rather than decoding. It does not show that refitting cannot stabilize a real BCI.
+
+\textbf{Offline and closed-loop comparisons.} In H11b, offline $R^2$ separated the decoders, but no closed-loop difference was resolved with three sessions. The apparent GRU--Kalman swap is not established. Nothing here ranks decoders in closed loop.
+
+\textbf{What would settle these questions.}
+\begin{itemize}
+  \item \emph{Monkey C.} E's frozen protocol re-run on monkey C's 53 center-out sessions, pre-registered before any C cross-day number, would test whether H4 and the H5 reading replicate in a second animal. It is not yet run.
+  \item \emph{More sessions and participants.} J's intervals rest on 7 H11a and 3 H11b sessions of one participant. H11b's bootstrap is conditional on those three sessions, and its $t$ intervals have 2 degrees of freedom. More sessions, and participants other than the experimenter (with ethics approval), are needed before any closed-loop difference can be resolved or generalized.
+  \item \emph{A simulator that passes its gates.} Until an encoding model passes G1--G5 at both recording days without saturating, J's numbers stay conditional on a simulator whose realism these gates did not establish. Recorded closed-loop data would answer the question directly.
+\end{itemize}
+
+\section{Limitations}
+\label{sec:limits}
+Each limitation below is stated in the frozen claims; none is trimmed.
+
+\subsection{Experiment E}
+\begin{itemize}
+  \item Monkey M only; monkey C was not run.
+  \item 6 early (days 14--32) and 11 late (days 462--508) sessions, with a session bootstrap whose coverage is untested at these sizes.
+  \item Offline. Electrode-pooled channels, because sorted units are not matched across days. Pooling merges units the sorter separated, and these decoders are a different family from the unit-level decoders.
+  \item Strict carry-over (no recalibration) defines H4.
+  \item Late naive $R^2$ is near or below 0, so late $K$ is not a literal fraction kept.
+  \item The cause of the drop cannot be named. $\log_{10}(\text{days})$ and channel survival correlate at $r = -0.90$, so channel loss and changed encoding cannot be separated. Channel survival counts active channels, not unit identity, so it underestimates turnover.
+  \item H5: a calibration budget of 12--13 trials in 9 of the 11 late sessions (at most 10\% of a full recalibration), aligned against day 0's condition averages (our design, not Gallego et al.'s). The aligned arm's day-$d$ PCA uses day $d$'s own channels (spec v3, which corrected a spec error before scoring).
+  \item The reading of H5 depends on the alignment method (Procrustes 0.14 \ci{-0.47}{0.67}).
+  \item Behaviour drifts too; not all of the $R^2$ drop is neural drift.
+  \item The fine-tuning add-on (a recovery-versus-trials curve) was not run.
+\end{itemize}
+
+\subsection{FALCON M2}
+\begin{itemize}
+  \item One benchmark and one monkey (N). Finger velocity from 96 threshold-crossing channels (not sorted units).
+  \item Offline replay of recorded data, scored by the FALCON server on 6 held-out sessions over 4 days, 2 to 27 days after the training period.
+  \item One submission per arm, so no interval on any step or score is possible, and the across-session SDs are large (a 0.198, b 0.116, c 0.081). The ordering is not claimed to be statistically significant.
+  \item The local paired check uses simulated held-out days 1 to 9 days from training, so less drift than the test.
+  \item The without-duplicates variant was not scored on test.
+  \item P-F1 is a benchmark replication of E's arm order, outside the README's H1--H8 (dated README amendment).
+  \item Arm (c)'s counted entry is a resubmission after an EvalAI failure before a score. The first attempt was later rescored by EvalAI with identical numbers.
+  \item Arm (d) is descriptive; no leaderboard rank or significance claim is made for it.
+  \item All submissions are private.
+\end{itemize}
+
+\subsection{Experiment J}
+\label{sec:j-limits}
+\textbf{Scope.} The neural activity is simulated, from an encoding model fit to monkey M. There is one participant, who is also the experimenter, and every result is specific to this simulator. Nothing generalizes beyond this participant or this simulator, or to recorded neural activity. The numbered items follow the frozen limitations bullet.
+\begin{enumerate}
+  \setcounter{enumi}{-1}
+  \item \textbf{Simulator fidelity is unverified at both recording days.} The encoding models failed pre-registered known-answer gates, so every J number is conditional on a simulator whose realism these gates did not establish (Table~\ref{tab:gates}).
+  \begin{itemize}
+    \item Day 0, G1: condition-averaged PSTHs match the real test block at a median $r$ of 0.31, against a threshold of 0.38 (0.7$\times$ the noise ceiling of 0.55).
+    \item Day 0, G4: the simulated shared noise over-represents the 4th residual factor by 2.5$\times$ (limit 2$\times$).
+    \item Day 0, G3: passes only under the revised tolerance set before the rerun (0.10 + the recording's own within-session drift of 0.13); at 0.144 it would fail the original 10\% limit. The G3 and G1 revision was made on 2026-11-11, after the first run failed 4 of 5 gates and before the freeze (2026-11-13, c980ef2), and the day-0 test block was used a second time for the re-check.
+    \item Day 508, G5: fails. A Wiener decoder trained on day 508's own real training block scores $R^2$ 0.325 on day 508's held-out test block fed simulated counts vs 0.415 fed the real recording (ratio 0.78, limit 0.80).
+    \item Day 508, G1: also fails (median PSTH $r$ 0.452 $<$ 0.485). This was recorded in the decision log after the freeze (769194c) but is not in the spec's text.
+  \end{itemize}
+  \item \textbf{Encoder saturation} (\posthoc{}, descriptive; planned before unblinding). The guard clipped velocity in 10.6--27.7\% of closed-loop ticks in the day-508 H11a sessions against 1.2--2.9\% on day 0. Rates were highest for the GRU (12.0\% pooled over C1--C3) and the fixed decoder (16.7\% pooled over S1--S8). Part of the drift, and of the GRU's closed-loop penalty, may be simulator saturation rather than decoding.
+  \item \textbf{Practice confound.} S1 (day 0) is always the first H11a session, so session order correlates with recording day, and practice pushes both slopes down. The fixed $-$ adaptive difference cancels practice common to both conditions; the adaptive slope alone does not.
+  \item \textbf{Questionnaires} (arm fatigue, eye strain, perceived lag) are missing for 6 of the 11 sessions (S2, S4--S8).
+  \item \textbf{The sealed key was exposed.} The code$\to$condition key, including S6--S8's mappings, was printed into an AI coding assistant's (Claude Code's) tool result after S5, before S6--S8 ran.
+  \begin{itemize}
+    \item The participant's statement that the output was neither expanded nor seen was recorded after unblinding and cannot be verified.
+    \item The analyst side (the assistant) saw the key.
+    \item The analysis was produced by frozen code (deviation 8).
+  \end{itemize}
+  \item \textbf{Amendment A2} (a calibration-quality rule) was written after seeing C2's blinded usability; C2's first attempt was aborted under it (deviation 2).
+  \item \textbf{S2's first attempt was stopped} because of the decoder's behaviour in a block later unblinded as fixed. The abort may carry information about that condition, and S2's redo had prior exposure to it (deviation 4).
+  \item \textbf{S3 block 1's analysed rerun} also had more than 20\% of trials excluded (5 of 24); the frozen code uses it (deviation 14).
+\end{enumerate}
+No sensitivity analysis was run for any of these. The full list of 15 deviations is in Supplement~\ref{sec:supp-dev}.
+
+\textbf{Further known limits stated in the J spec.}
+\begin{itemize}
+  \item The synthetic activity is driven by velocity and speed only. It lacks hold and planning structure, which favours velocity decoders relative to real data.
+  \item J's decoders were tuned on simulated-user data. J's velocity Kalman scores $R^2$ 0.12 on real monkey M day 0, against 0.41 for E's PVA Kalman on the same data.
+  \item Calibration and decoder blocks use different task rules (centre hold vs fixed delay).
+  \item The encoding model's position term saturates in failing trials.
+  \item Online normalization absorbs a little task signal.
+  \item An arm in the air stands in for a monkey's arm, and encoding was fit with the brain-to-hand lead collapsed to zero.
+  \item The participant was unblinded to the design and imperfectly blinded to condition.
+  \item J's frozen claims carry no without-duplicates line for H11a or H11b.
+\end{itemize}
+
+\subsection{Across the thread}
+\begin{itemize}
+  \item Everything here is offline or simulated; no result is closed-loop performance with recorded neural activity.
+  \item The drift results rest on one animal per setting (M for E and J's encoding models; N for FALCON M2).
+  \item The verdict words (``supported'', ``inconclusive'') apply only under each experiment's frozen rule.
+\end{itemize}
+
+\section*{Data and code availability}
+Monkey M: DANDI 000688, version 0.250122.1735 \citep{dandi000688}. Monkey N: FALCON M2 (DANDI 000953) \citep{karpowicz2024}. Code, frozen specs and claims are in the \texttt{motor-decoding} and \texttt{closed-loop-sim} repositories, which are private at the time of writing; reproduction steps are in Supplement~\ref{sec:supp-repro}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\clearpage
+\appendix
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+\section*{Supplement}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{\textbf{Every pre-registered claim and its outcome}, worded as in the frozen claims and cited by hash. Claims versions: v19 2e0629b7152f, v20 83154478b686, v21 2c6ecbba624d (current; carries v19's and v20's bullets unchanged). ``Ledger'' is the row of \texttt{docs/claims-ledger.md} (generated from v21). Spec hashes are sha256 prefixes. The drift thread is listed first; the remaining rows are summarized in Supplement~\ref{sec:supp-ad}.}
+\label{tab:claims}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.7cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\toprule
+Claim & Status & Outcome (frozen wording) & Cited by \\
+\midrule
+H4 (E) & pre-registered (README 2026-11-07); rule frozen before any cross-day result & Supported, 4 of 4 decoders; without duplicates 4 of 4 & claims v19; spec E v3 bd73afe781e7; ledger 38 \\
+H5 (E) & as H4 & Inconclusive: CCA 0.61 \ci{0.47}{0.73} straddles 0.5; without duplicates 0.59 \ci{0.46}{0.72} & claims v19; spec E v3 bd73afe781e7; ledger 39 \\
+P-F1 (FALCON M2) & pre-registered prediction (spec frozen before training; outside H1--H8) & Supported: a 0.037 $<$ b 0.244 $<$ c 0.324; steps $+0.207$, $+0.080$; one submission per arm, no intervals & claims v20; spec v1 204f36f59e6a (rule), packaging v4 fbe53921ed11; ledger 40 \\
+Arm (d) (FALCON M2) & registered before any test score (spec v3), descriptive & 0.442 (descriptive; not part of P-F1) & claims v20; spec v3 15237b73b670; ledger 41 \\
+H11a (J) & pre-registered; estimation only (no late-day model qualified, decided before any human session) & No verdict. Fixed slope 0.503 \ci{0.461}{0.543}; adaptive 0.354 \ci{0.276}{0.432}; ``adaptive stable'' not met & claims v21; spec J v1 85f8bdac2aa6 (c980ef2); analysis.json 9315218c8654 (f85f489); ledger 42 \\
+H11b (J) & pre-registered; estimation only & No verdict. Offline differences resolved (two of three by both intervals); no closed-loop difference resolved & as H11a; ledger 43 \\
+\midrule
+H1 & pre-registered; on M the rule was fixed after seeds 0--4 & Replicates in 2 of 2 additional monkeys (C, T) under its frozen rule & claims v21; spec item15 7f2343e842a7; ledger 1 \\
+H2 & pre-registered; rule amended before any same-array result & No detectable effect of bank loss beyond random loss within the same array on one session & claims v21; ledger 3 \\
+H3 & pre-registered; protocol amended before results & Supported (4/4 decoders), confounded by movement-period firing rate & claims v21; spec h3 v2 e96a2e078c84; ledger 14 \\
+H6 & pre-registered; amended before results & Supported (Part 2 only at equal rate; report both) & claims v21; spec h6 v2 4f56c8bd588a; ledger 15 \\
+H7 & pre-registered with qualifiers fixed in advance & Supported, with both qualifiers & claims v21; spec h7 v1 ca50cf532b27; ledger 23 \\
+H8 & pre-registered; rule amended before any CCA & Not supported (0.747 vs 0.8 bar) & claims v21; spec h8 v1 ad400dd3bc41; ledger 22 \\
+Impulse response & pre-specified prediction (not an H) & Not supported & claims v21; spec e998afe61a8a; ledger 33 \\
+Dropout mechanism & pre-specified prediction (not an H) & Supported under its fixed rule (a step, not a gradient) & claims v21; spec 9494c93aee64; ledger 34 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Encoder guard breakdown (\posthoc{}, descriptive)}
+\label{sec:supp-guard}
+This breakdown was planned on 2026-11-13 (closed-loop-sim decision log c1ef821), before unblinding. It is descriptive and decides nothing. Values are fractions of closed-loop ticks, pooled over every attempt of a block (reruns and replaced first attempts included). They are copied from \texttt{closed-loop-sim/results/figures/figures.md} (a0bc4ce). Simulated neural activity; one participant, the author.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{\textbf{Encoder guard by condition, pooled over sessions} (\posthoc{}).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Condition & Blocks & Ticks & Velocity clipped & Any channel at ceiling \\
+\midrule
+Wiener (C1--C3) & 6 & 37240 & 6.1\% & 2.8\% \\
+Kalman (C1--C3) & 6 & 38552 & 3.0\% & 0.9\% \\
+GRU (C1--C3) & 7 & 52379 & 12.0\% & 5.7\% \\
+fixed (S1--S8) & 17 & 129798 & 16.7\% & 5.5\% \\
+adaptive (S1--S8) & 19 & 133421 & 11.9\% & 4.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{\textbf{Encoder guard by session and condition} (\posthoc{}). Recording day: C1--C3, S1, S4, S5, S7, S8 day 0; S2, S3, S6 day 508.}
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+Session & Code & Condition & Blocks (attempts) & Ticks & Velocity clipped & Any channel at ceiling \\
+\midrule
+C1 & OJ & Wiener & 2 & 12439 & 3.6\% & 1.9\% \\
+C1 & HP & Kalman & 2 & 13721 & 2.3\% & 0.5\% \\
+C1 & NE & GRU & 3 & 26992 & 16.9\% & 7.7\% \\
+C2 & AY & Kalman & 2 & 13001 & 3.6\% & 1.0\% \\
+C2 & GW & GRU & 2 & 11728 & 8.4\% & 4.2\% \\
+C2 & UA & Wiener & 2 & 14548 & 9.3\% & 4.8\% \\
+C3 & ZF & GRU & 2 & 13659 & 5.5\% & 3.1\% \\
+C3 & WC & Kalman & 2 & 11830 & 3.3\% & 1.1\% \\
+C3 & RE & Wiener & 2 & 10253 & 4.7\% & 1.2\% \\
+S1 & QQ & fixed & 2 & 9160 & 1.9\% & 1.1\% \\
+S1 & WV & adaptive & 2 & 8983 & 1.3\% & 0.5\% \\
+S2 & TT & adaptive & 3 & 28186 & 15.0\% & 5.6\% \\
+S2 & CQ & fixed & 2 & 24403 & 24.7\% & 7.9\% \\
+S3 & VK & fixed & 3 & 37172 & 27.7\% & 9.5\% \\
+S3 & VN & adaptive & 4 & 41598 & 21.1\% & 8.6\% \\
+S4 & IC & adaptive & 2 & 9734 & 1.8\% & 0.6\% \\
+S4 & RS & fixed & 2 & 9053 & 1.3\% & 0.4\% \\
+S5 & YR & fixed & 2 & 9179 & 2.8\% & 0.7\% \\
+S5 & PL & adaptive & 2 & 8525 & 1.8\% & 0.3\% \\
+S6 & ZQ & adaptive & 2 & 19202 & 10.6\% & 3.3\% \\
+S6 & MF & fixed & 2 & 23759 & 18.7\% & 6.1\% \\
+S7 & CD & fixed & 2 & 8593 & 2.1\% & 0.5\% \\
+S7 & PB & adaptive & 2 & 8329 & 2.9\% & 0.5\% \\
+S8 & ZL & adaptive & 2 & 8864 & 1.2\% & 0.2\% \\
+S8 & KW & fixed & 2 & 8479 & 1.8\% & 0.5\% \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Aborted attempts (shown separately; never pooled with the rows above)}} \\
+C2-a0 & AY & Kalman & 3 & 24653 & 5.2\% & 4.9\% \\
+C2-a0 & GW & GRU & 2 & 15351 & 11.1\% & 4.8\% \\
+C2-a0 & UA & Wiener & 2 & 11133 & 8.2\% & 3.2\% \\
+S2-a0 & TT & adaptive & 1 & 11134 & 14.1\% & 6.4\% \\
+S2-a0 & CQ & fixed & 1 (not completed) & 1233 & 27.6\% & 7.4\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Per-session usability (blinded stage)}
+Copied from \texttt{closed-loop-sim/results/figures/figures.md} (a0bc4ce). Every session completed all scheduled trials with no integrity problems. ``Excl.\ in replaced'' counts exclusions in first attempts that a rerun replaced.
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{\textbf{Per-session usability.}}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Session & Block attempts & Analysed & Reruns & Trials & Excluded & Max block excl. & Excl. in replaced & Missed ticks & Timing-flagged \\
+\midrule
+C1 & 7 & 6 & 1 & 192 & 8 & 22\% & 7 & 0 & 0 \\
+C2 & 6 & 6 & 0 & 192 & 4 & 6\% & 0 & 0 & 0 \\
+C3 & 6 & 6 & 0 & 192 & 3 & 6\% & 0 & 0 & 0 \\
+S1 & 4 & 4 & 0 & 96 & 0 & 0\% & 0 & 0 & 0 \\
+S2 & 5 & 4 & 1 & 96 & 11 & 38\% & 9 & 0 & 0 \\
+S3 & 7 & 4 & 3 & 96 & 9 & 21\% & 15 & 0 & 0 \\
+S4 & 4 & 4 & 0 & 96 & 0 & 0\% & 0 & 0 & 0 \\
+S5 & 4 & 4 & 0 & 96 & 0 & 0\% & 0 & 0 & 0 \\
+S6 & 4 & 4 & 0 & 96 & 8 & 12\% & 0 & 0 & 0 \\
+S7 & 4 & 4 & 0 & 96 & 0 & 0\% & 0 & 0 & 0 \\
+S8 & 4 & 4 & 0 & 96 & 3 & 4\% & 0 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\caption{\textbf{H11a session means} (mean log $T$; copied from \texttt{figures.md}, a0bc4ce). No per-session CI exists.}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Session & Recording day & Fixed & Adaptive \\
+\midrule
+S1 & 0 & 0.860 & 0.816 \\
+S2 & 508 & 2.215 & 1.663 \\
+S3 & 508 & 2.244 & 1.971 \\
+S4 & 0 & 0.894 & 0.941 \\
+S5 & 0 & 0.854 & 0.842 \\
+S6 & 508 & 2.190 & 1.793 \\
+S7 & 0 & 0.810 & 0.807 \\
+S8 (learning check) & 0 & 0.775 & 0.771 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{All 15 Experiment J deviations from the frozen spec}
+\label{sec:supp-dev}
+From \texttt{closed-loop-sim/docs/deviations-j.md} (commit 613073a, sha256 294153e36be2\ldots). Each item cites its decision-log entry or commit there. No sensitivity analysis was run for any of them.
+\begin{enumerate}
+  \item \textbf{Decoder identities in C1's block logs.} C1's block metadata named each block's decoder and fingerprint. This was disclosed, and amendment A1 (post-freeze, logging only) moved identities to a sealed sidecar from C2 on.
+  \item \textbf{Amendment A2} (calibration-quality rule) was written after seeing C2's blinded usability: an attempt with more than 10\% of calibration trials excluded is aborted. C2 attempt 0 was aborted under it (13 of 60 excluded, 21.7\%) and redone.
+  \item \textbf{Amendment A3} (post-freeze): a 10\,s camera check ($\geq 25$ fps, $<1\%$ tracking lost) before each session, and later before the pre-S1 practice.
+  \item \textbf{S2 attempt 0 was aborted} by the participant because of the decoder's behaviour (the cursor drifted and did not respond), not discomfort. The block was later unblinded as fixed. The abort may carry information about that condition, and S2's redo had prior exposure to it.
+  \item \textbf{Block reruns under \S5.5:} C1 NE, S2 TT, S3 VK, VN and VN. Allowed by the rule; listed because every rerun replaces a first attempt in the analysis.
+  \item \textbf{S3 ran 42.2 min}, over the 30-min planning target (a target, not a criterion).
+  \item \textbf{The Claude desktop app was running during S2 and S8}, against the pre-session steps. Neither session had a missed tick or a timing-flagged block.
+  \item \textbf{The sealed key was exposed after S5, before S6--S8 ran.} A search command run by the AI coding assistant printed the whole sealed key file, including S6--S8's code$\to$condition mappings, into a terminal tool result. The participant states the output was neither expanded nor seen; the statement was recorded after unblinding and cannot be independently verified. The assistant saw the key. The unblinded results come from frozen code (\texttt{analysis/final.py} byte-identical to c980ef2), and the conversations that handled S6--S8 got only a note that the exposure happened.
+  \item \textbf{Blinded usability reported at session level only from S6 on}, and a scratch script changed to print session totals only (outcome-blind; reporting only).
+  \item \textbf{\texttt{analysis/figures.py} was added after the freeze} (reporting only; it copies intervals from \texttt{analysis.json} and computes none). Before unblinding, it was extended for encoder-guard counts and for aborted attempts in the \posthoc{} guard breakdown.
+  \item \textbf{Questionnaire missing} for C2-a0 and for 6 of the 11 sessions (S2, S4--S8). None were reconstructed.
+  \item \textbf{Two stale lines in the frozen report wording.} The intro says H11b's bootstrap is ``conditional on its two sessions'' (the tables correctly say C1--C3), and ``aborted (listed, not analyzed): none'' refers to unfinished scheduled sessions.
+  \item \textbf{A stale test fails}: \texttt{test\_a2\_on\_the\_real\_c2\_fails} applies A2 to the passing C2 attempt 1, not C2-a0. No analysis code is affected.
+  \item \textbf{S3 block 1 (VK): the analysed rerun also exceeded 20\%} (5 of 24 excluded, as did the first attempt). Spec \S5.5 is silent on this case; the frozen code uses the rerun (19 trials analysed).
+  \item \textbf{The report's ``opposite order: True'' flag on GRU $-$ Kalman (H11b) is not established by the intervals.} In closed loop neither interval excludes 0; offline, only the bootstrap does.
+\end{enumerate}
+
+\section{Experiments A--D, F and item 28 in brief (monkey M day 0 unless stated)}
+\label{sec:supp-ad}
+These results come from the same project, use unit-level decoders on one session per monkey (offline, sorted units, cursor velocity), and are summarized from claims v21. They are context, not part of the drift thread.
+\begin{itemize}
+  \item \textbf{Ranking (pre-specified).} Both deep decoders beat both linear decoders in every one of 5 time-contiguous CV folds, on monkey M's session and on one session each of monkeys C and T. This is the same without duplicates on C and T. Whole session, M: GRU 0.748 \ci{0.729}{0.763}, transformer 0.700 \ci{0.685}{0.714}, Wiener 0.545 \ci{0.522}{0.566}, Kalman 0.412 \ci{0.392}{0.431}.
+  \item \textbf{H1 (unit loss).} On monkey M (28 test trials), plain deep decoders kept less of their clean $R^2$ than a Kalman filter when half the units silently read zero (GRU 24\%, Kalman 47\%; channel-dropout training 68\%). On M the decision rule was written after seeing seeds 0--4. Phase 1 keeps all units on M, so M has no without-duplicates line. H1 replicates in 2 of 2 additional monkeys (C, T) under its frozen rule, and every outcome is the same without duplicates there.
+  \item \textbf{H2.} No detectable effect of bank loss beyond random loss within the same array on one session. PMd bank loss costs at most 0.048 $R^2$ beyond random within-array loss; for M1 banks, effects up to $\sim$0.18 cannot be ruled out.
+  \item \textbf{H3.} Supported (4/4 decoders) at equal firing rate (M1 carries more velocity information per unit than PMd), confounded by movement-period firing rate. Dropping one unit per duplicate pair changes the per-area as-recorded comparisons by at most 0.02.
+  \item \textbf{Experiment B (descriptive) and H6, H8.} H6 is supported (target decodable from delay-period activity at 81\% \ci{76}{87}; Part 2 only at equal rate). jPCA finds rotational structure: skew-symmetric share 0.86 for all units. For PMd it is 0.54 with all units and 0.63 without duplicates, reported together. Lebedev et al.\ \citep{lebedev2019} report that rotational patterns occurred when individual neurons' peak firing times followed a temporal sequence that was consistent across conditions. Whether that explains our result was not tested. H8 is not supported (top-6 CCA 0.747 vs a 0.8 bar).
+  \item \textbf{Experiment C (H7; monkey Han, area 2, hand velocity).} Supported with both qualifiers: Part 1 is confounded by task context, and Part 2 is worded as reflecting hard-to-decode bumps.
+  \item \textbf{Experiment D, robustness (descriptive).} Refitting on the surviving units recovers most of what 50\% random unit loss costs (kept fraction: GRU 0.86 retrained, 0.67 dropout-trained, 0.24 zeroed; without duplicates 0.86, 0.72, 0.25). Electrode loss looked like matched unit loss. Stuck-high units and added Poisson spikes at 2$\sigma$ were the worst undetected corruptions (without duplicates: the same pattern).
+  \item \textbf{Experiment F (descriptive).} Linear probes read more task information from the trained GRU's hidden state than from an untrained GRU driven by the same spikes, for every variable tested (e.g.\ speed $R^2$ $+0.26$ \ci{0.22}{0.30}; without duplicates $+0.26$).
+  \item \textbf{Item 28 (six random-target sessions of monkey M; descriptive).} Both deep decoders beat both linear decoders in every blocked-CV fold in 6 of 6 sessions (the same without duplicates). The ``beats task structure'' comparison is uninformative there: the fair template scores $R^2 \approx 0$. It is not cited, and it is recorded as a spec shortfall.
+\end{itemize}
+
+\section{Reproduction}
+\label{sec:supp-repro}
+Both repositories are private at the time of writing. Commits are those of \texttt{motor-decoding} unless marked \texttt{cls} (\texttt{closed-loop-sim}).
+\begin{itemize}
+  \item \textbf{Data.} DANDI 000688 version 0.250122.1735 (sub-M center-out sessions) and DANDI 000953 (FALCON M2; 20 files, sha256 checked with \texttt{checks/verify\_checksums.py --expected 20}).
+  \item \textbf{Experiment E.} Spec \texttt{docs/specs/experiment-e-drift-v3.md} (bd73afe781e7); scoring code ad81f9a, outputs f50e028 (\texttt{results/drift\_summary.csv}, \texttt{results/drift\_sessions.csv}). Rebuild the outputs from the per-session cache with \texttt{experiments/drift.py --summary-only ad81f9a}. Post hoc (\posthoc{}): \texttt{experiments/drift\_posthoc.py ad81f9a} (code 0857dc4, outputs e01f331, \texttt{results/drift\_posthoc.csv}). Cache gate: \texttt{tests/test\_drift\_cache.py}, \texttt{tests/test\_cache\_wiring.py}, \texttt{tests/test\_model\_cache.py}.
+  \item \textbf{FALCON M2.} Specs \texttt{docs/specs/falcon-m2-v1.md}--\texttt{v4.md}; local stages \texttt{experiments/falcon\_m2.py \{check, select, ftselect, cv, final\}}; verdict \texttt{falcon/pf1\_verdict.py} (reads \texttt{results/falcon\_m2\_test.json}, writes \texttt{results/falcon\_m2\_pf1.json} and \texttt{results/falcon\_m2\_submissions.csv}). Image IDs: \texttt{results/falcon\_m2\_phase\_tags.json}. Test scores come from the benchmark's server and cannot be recomputed locally.
+  \item \textbf{Experiment J} (\texttt{cls}). Spec \texttt{docs/specs/experiment-j-v1.md} (freeze c980ef2). Analysis: \texttt{python -m analysis.final --unblind} at fe0201c (clean tree), giving \texttt{results/analysis.json} (sha256 9315218c8654\ldots; committed f85f489). Figures: \texttt{python -m analysis.figures} (a0bc4ce). Deviations: \texttt{docs/deviations-j.md} (613073a). The human sessions themselves cannot be re-run; their logs are in \texttt{sessions/}.
+  \item \textbf{This paper.} \texttt{.venv/bin/python paper/figures/make\_figures.py} (code 0f1401c; outputs a6e46a7) draws Figures 1 and 4 and copies Figures 2, 3, 5 and 6 unchanged. Verify the copies with \texttt{checks/verify\_checksums.py paper/figures/SOURCES.sha256 paper/figures --expected 4}. Compile with \texttt{pdflatex main \&\& bibtex main \&\& pdflatex main \&\& pdflatex main} in \texttt{paper/}.
+\end{itemize}
+
+\end{document}
