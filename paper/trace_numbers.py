@@ -19,11 +19,13 @@ REPO = Path(__file__).resolve().parents[1]
 SIM = Path.home() / "closed-loop-sim"
 
 SOURCES = [
+    ("claims v23", REPO / "docs/specs/phase1-claims-wording-v23.md"),
     ("claims v22", REPO / "docs/specs/phase1-claims-wording-v22.md"),
     ("claims v21", REPO / "docs/specs/phase1-claims-wording-v21.md"),
     ("claims ledger", REPO / "docs/claims-ledger.md"),
     ("spec E v3", REPO / "docs/specs/experiment-e-drift-v3.md"),
     ("E report 2026-11-11c", REPO / "docs/overnight-report-2026-11-11c.md"),
+    ("spec E-C v1", REPO / "docs/specs/experiment-e-c-v1.md"),
     ("spec FALCON v1", REPO / "docs/specs/falcon-m2-v1.md"),
     ("spec FALCON v3", REPO / "docs/specs/falcon-m2-v3.md"),
     ("results/falcon_m2_submissions.csv", REPO / "results/falcon_m2_submissions.csv"),

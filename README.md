@@ -5,26 +5,28 @@ Decoders for 2D hand velocity from monkey motor cortex, and a measurement of how
 
 **Paper draft:** [`paper/main.pdf`](paper/main.pdf).
 
-## Status and results (2026-12-07)
+## Status and results (2026-12-09)
 
-**Where the claims live.** Every result is worded in the frozen claims files; quote them, not this README. The current version is **claims v22**, which carries v19's Experiment E bullets, v20's FALCON M2 bullets and v21's Experiment J bullets unchanged:
+**Where the claims live.** Every result is worded in the frozen claims files; quote them, not this README. The current version is **claims v23**, which carries v19's Experiment E bullets, v20's FALCON M2 bullets and v21's Experiment J bullets unchanged, except two sentences that v23 updated because Experiment E-C made them out of date:
 
 | File | sha256 | Commit |
 |---|---|---|
 | `docs/specs/phase1-claims-wording-v19.md` (Experiment E) | `2e0629b7152fe9d15e43ea36fd5a177f98ce981dc8a3c218310ec3d0ea3ced9a` | e89d611 |
 | `docs/specs/phase1-claims-wording-v20.md` (FALCON M2) | `83154478b686f0bfb630b54f70187db5492b3b0645a131cd58b8953959ba4266` | 6636813 |
 | `docs/specs/phase1-claims-wording-v21.md` (Experiment J) | `2c6ecbba624d37c7aaaf7221aeafc8537aa16d55f3cdfc2a758d536813ace260` | b3943e5 |
-| `docs/specs/phase1-claims-wording-v22.md` (current) | `cbf4128e62965ac793d68abebc2db0e2e9b05f9b42583e8316ffe9fc8bd71b00` | b0d2bd7 |
+| `docs/specs/phase1-claims-wording-v22.md` | `cbf4128e62965ac793d68abebc2db0e2e9b05f9b42583e8316ffe9fc8bd71b00` | b0d2bd7 |
+| `docs/specs/phase1-claims-wording-v23.md` (current; Experiment E-C) | `8fd90ab9c083460fa2a881e4b04ba33192208f45080f5ffd6e00b7c29766a462` | bee93a6 |
 
-v22 adds J limitation 8: H11a confounds recording day with encoding-model structure.
+v22 adds J limitation 8: H11a confounds recording day with encoding-model structure. v23 adds Experiment E-C, the pre-registered replication of H4 and H5 on monkey C (spec [`experiment-e-c-v1.md`](docs/specs/experiment-e-c-v1.md), frozen d57bc6e08057), with its limitations and E-C deviation 1.
 
 `docs/claims-ledger.md` lists every claim with its status. The paper draft is in [`paper/`](paper/) (`main.tex`, `main.pdf`, `claims-check.md`).
 
-**Drift results in brief** (quoted from claims v22; each claim's limits are in the file and apply in full):
+**Drift results in brief** (quoted from claims v23; each claim's limits are in the file and apply in full):
 - **H4 (Experiment E; offline, monkey M):** "H4 is supported under the frozen rule (4 of 4 decoders): without recalibration, a day-0 decoder keeps less of its R² at days 462–508 than at days 14–32"
 - **H5 (Experiment E):** "H5 is inconclusive under the frozen rule: CCA alignment on the leading PCs recovers 0.61 [0.47, 0.73] of the late group's drop (PC Wiener), an interval that straddles the 0.5 bar (without duplicates 0.59 [0.46, 0.72])."
+- **H4 on monkey C (Experiment E-C; offline, replication):** "H4 replicates on monkey C under the frozen rule (4 of 4 decoders; without duplicates, 4 of 4): without recalibration, a day-0 decoder keeps less of its R² at days 522–532 than at days 19–29"
 - **P-F1 (FALCON M2; monkey N):** "P-F1 is supported under the frozen rule: on FALCON M2's held-out sessions, held-out R² orders a static GRU (a) 0.037 < the same GRU with causal online normalization (b) 0.244 < the GRU fine-tuned on each held-out day's calibration data (c) 0.324, steps +0.207 and +0.080, each at least the 0.01 required (one submission per arm; no intervals)."
-- **H11a and H11b (Experiment J; estimation only, no verdict):** the neural activity in Experiment J is **simulated** (an encoding model fit to monkey M), and there is one participant, who is also the experimenter. The J results and their limits are in claims v22 and in the separate `closed-loop-sim` repository.
+- **H11a and H11b (Experiment J; estimation only, no verdict):** the neural activity in Experiment J is **simulated** (an encoding model fit to monkey M), and there is one participant, who is also the experimenter. The J results and their limits are in claims v23 and in the separate `closed-loop-sim` repository.
 
 The Phase 1 summary of 2026-11-08 (superseded by the claims files above) is in [`docs/phase1-summary-2026-11-08.md`](docs/phase1-summary-2026-11-08.md).
 
@@ -97,7 +99,7 @@ P-F1. **E's drift-arm ordering holds on the FALCON M2 benchmark:** on the held-o
 
 ## Experiments
 
-The experiments as run. Status is the ledger's (`docs/claims-ledger.md`, generated from claims v22); outcomes are worded only in the claims file. "Ledger" gives the row numbers.
+The experiments as run. Status is the ledger's (`docs/claims-ledger.md`, generated from claims v23); outcomes are worded only in the claims file. "Ledger" gives the row numbers.
 
 | | Experiment | Spec | Ledger status |
 |---|---|---|---|
@@ -106,10 +108,11 @@ The experiments as run. Status is the ledger's (`docs/claims-ledger.md`, generat
 | C | Sensed vs self-generated movement, somatosensory area 2, monkey Han (H7) | [`h7-area2-v1.md`](docs/specs/h7-area2-v1.md) | H7 (23): pre-registered (README 2026-11-09) with qualifiers fixed before any neural analysis; descriptive facts and post hoc paired comparisons stated with it |
 | D | Channel loss within day 0 (H1, H2), with the replication on monkeys C and T (item 15) and the robustness group | [`item15-replication-v1.md`](docs/specs/item15-replication-v1.md); H2: README amendment 2026-11-07; robustness: [`channel-loss-retrain-v1.md`](docs/specs/channel-loss-retrain-v1.md), [`electrode-loss-v1.md`](docs/specs/electrode-loss-v1.md), [`channel-corruption-v1.md`](docs/specs/channel-corruption-v1.md), [`dropout-sweep-v1.md`](docs/specs/dropout-sweep-v1.md), [`replication-retrain-v1.md`](docs/specs/replication-retrain-v1.md) | H1 (1): pre-registered hypothesis; on monkey M the rule was fixed after seeds 0–4 were seen; on C and T a pre-registered test (item 15). H2 (3): pre-registered; rule amended before any same-array result. Robustness group (28–32): descriptive |
 | E | Drift across days on electrode-pooled channels (H4, H5) | [`experiment-e-drift-v3.md`](docs/specs/experiment-e-drift-v3.md) | H4, H5 (38, 39): pre-registered (README wording); decision rule frozen before any cross-day result (spec v3 corrected the aligned arm before scoring); H4's medians and the 2015-05-12 exclusion and H5's re-centering control post hoc |
+| E-C | Experiment E's protocol on monkey C (H4 replication; H5, its own verdict) | [`experiment-e-c-v1.md`](docs/specs/experiment-e-c-v1.md) | H4 on C (40): pre-registered replication (spec frozen before any C cross-day result; E's rule unchanged); medians pre-declared descriptive; deviation 1 (rebuild check). H5 on C (41): pre-registered (own verdict on C); 13-trial cap and Procrustes descriptive; re-centering post hoc in E. Limitations (42): scope |
 | F | What the decoders learned, with H8 | [`experiment-f-interpretability-v2.md`](docs/specs/experiment-f-interpretability-v2.md), [`h8-gru-latents-v1.md`](docs/specs/h8-gru-latents-v1.md) | F (25): descriptive (F1, F3 under spec v1; F2 under spec v2 after a spec defect). H8 (22): pre-registered (README 2026-11-09); rule amended before any CCA |
 | Item 28 | Random-target sessions | [`item28-random-target-v3.md`](docs/specs/item28-random-target-v3.md) | (37): descriptive; 'beats task structure (iii)' uninformative there (spec shortfall: the fair template is empty) |
-| FALCON M2 | Drift arms on the FALCON M2 benchmark (P-F1); arm (d) descriptive, no leaderboard rank | [`falcon-m2-v1.md`](docs/specs/falcon-m2-v1.md) (rule) to [`falcon-m2-v4.md`](docs/specs/falcon-m2-v4.md) | P-F1 (40): pre-registered prediction (spec frozen before training; outside H1–H8, dated README amendment); test verdict by the frozen rule, no intervals; local paired check pre-specified. Arm (d) (41): descriptive (pre-registered in spec v3 before any test score; ladder on held-in data only); leaderboard context only |
-| J | Closed-loop simulator (H11a, H11b), in the separate `closed-loop-sim` repository; simulated neural activity, one participant who is also the experimenter | `closed-loop-sim/docs/specs/experiment-j-v1.md` (frozen c980ef2) | H11a (42): estimation only, no verdict (no late-day encoding model qualified under the pre-registered rule, decided before any human session); simulated neural activity. H11b (43): estimation only, no verdict; simulated neural activity |
+| FALCON M2 | Drift arms on the FALCON M2 benchmark (P-F1); arm (d) descriptive, no leaderboard rank | [`falcon-m2-v1.md`](docs/specs/falcon-m2-v1.md) (rule) to [`falcon-m2-v4.md`](docs/specs/falcon-m2-v4.md) | P-F1 (43): pre-registered prediction (spec frozen before training; outside H1–H8, dated README amendment); test verdict by the frozen rule, no intervals; local paired check pre-specified. Arm (d) (44): descriptive (pre-registered in spec v3 before any test score; ladder on held-in data only); leaderboard context only |
+| J | Closed-loop simulator (H11a, H11b), in the separate `closed-loop-sim` repository; simulated neural activity, one participant who is also the experimenter | `closed-loop-sim/docs/specs/experiment-j-v1.md` (frozen c980ef2) | H11a (45): estimation only, no verdict (no late-day encoding model qualified under the pre-registered rule, decided before any human session); simulated neural activity. H11b (46): estimation only, no verdict; simulated neural activity |
 
 Also run, outside the lettered experiments: H3, per-area information (item 13; [`h3-per-area-protocol-v2.md`](docs/specs/h3-per-area-protocol-v2.md); ledger 14: pre-registered; protocol amended v1→v2 before results; interpretation rule recorded before results), and four descriptive analyses with their own specs: impulse response ([`impulse-response-v1.md`](docs/specs/impulse-response-v1.md); 33), dropout mechanism ([`dropout-mechanism-v1.md`](docs/specs/dropout-mechanism-v1.md); 34), output lag, hold jitter and gain ([`output-behavior-v1.md`](docs/specs/output-behavior-v1.md); 35) and the MLP control ([`mlp-control-v1.md`](docs/specs/mlp-control-v1.md); 36).
 
