@@ -1037,3 +1037,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Willa reviewed the draft and asked for the day-508 sentence to cite the new entry, then the freeze.
 - **Reference:** None — claims wording. Willa, 2026-12-07.
 - **Revisit if:** another late-day encoding model is built or a structure-matched sensitivity run is added for H11a.
+
+## 2026-12-08 — E-C registered: Experiment E's replication on monkey C (spec v1 drafted, not frozen)
+- **Decision:** `docs/specs/experiment-e-c-v1.md` is drafted, not frozen (Willa's OK needed; its sha256 is recorded at the freeze): it copies E's frozen protocol (spec v3, claims v19 wording) and decides only what monkey C forces, by rules on dates and counts written down before C's metadata table was read. Day 0 is 2013-10-03 (item 15's rule); no later session is excluded (missing M1, fewer than 100 rewarded trials, missing fields); the early window stays days 14–32 (4 sessions) and the late window becomes days 522–568 (5 sessions), the 47-day window starting at C's first session on or after day 462. Only metadata was read for C's later sessions (`checks/e_c_session_metadata.md`; 53 of 53 files match DANDI's sha256), and no C cross-day number was computed.
+- **Alternatives:** M's late window literally (no C session, untestable by construction) and every session from day 462 on as late (spans to day 1114, which favours H4) were rejected.
+- **Rationale:** Frozen rule 2's scope note requires C's replication to run under its own frozen spec that names its sessions; the window rule keeps M's widths and takes the nearest sessions past M's bound.
+- **Reference:** None — judgment call (session and window rules for a replication); Willa's request of 2026-12-08.
+- **Revisit if:** Willa changes the draft before freezing it (four open questions are listed in the spec), or any C session's file or published checksum changes.

@@ -1,0 +1,2139 @@
+{
+ "dandiset": "000688",
+ "version": "0.250122.1735",
+ "subject": "sub-C",
+ "task": "CO",
+ "first_session": "2013-10-03",
+ "n_sessions": 53,
+ "sessions": [
+  {
+   "session": "20131003",
+   "date": "2013-10-03",
+   "day": 0,
+   "file": "sub-C_ses-CO-20131003_behavior+ecephys.nwb",
+   "trials_total": 193,
+   "rewarded_trials": 159,
+   "n_train": 111,
+   "n_cal": 11,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 71,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 71,
+     "electrodes_with_units": 47
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20131022",
+   "date": "2013-10-22",
+   "day": 19,
+   "file": "sub-C_ses-CO-20131022_behavior+ecephys.nwb",
+   "trials_total": 182,
+   "rewarded_trials": 152,
+   "n_train": 106,
+   "n_cal": 10,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 41,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 41,
+     "electrodes_with_units": 30
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20131023",
+   "date": "2013-10-23",
+   "day": 20,
+   "file": "sub-C_ses-CO-20131023_behavior+ecephys.nwb",
+   "trials_total": 224,
+   "rewarded_trials": 193,
+   "n_train": 135,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 61,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 61,
+     "electrodes_with_units": 45
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20131031",
+   "date": "2013-10-31",
+   "day": 28,
+   "file": "sub-C_ses-CO-20131031_behavior+ecephys.nwb",
+   "trials_total": 247,
+   "rewarded_trials": 218,
+   "n_train": 153,
+   "n_cal": 15,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 49,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 49,
+     "electrodes_with_units": 35
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20131101",
+   "date": "2013-11-01",
+   "day": 29,
+   "file": "sub-C_ses-CO-20131101_behavior+ecephys.nwb",
+   "trials_total": 280,
+   "rewarded_trials": 246,
+   "n_train": 172,
+   "n_cal": 17,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 41,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 41,
+     "electrodes_with_units": 27
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20131203",
+   "date": "2013-12-03",
+   "day": 61,
+   "file": "sub-C_ses-CO-20131203_behavior+ecephys.nwb",
+   "trials_total": 208,
+   "rewarded_trials": 166,
+   "n_train": 116,
+   "n_cal": 11,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 48,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 48,
+     "electrodes_with_units": 33
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20131204",
+   "date": "2013-12-04",
+   "day": 62,
+   "file": "sub-C_ses-CO-20131204_behavior+ecephys.nwb",
+   "trials_total": 178,
+   "rewarded_trials": 163,
+   "n_train": 114,
+   "n_cal": 11,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 52,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 52,
+     "electrodes_with_units": 38
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20131219",
+   "date": "2013-12-19",
+   "day": 77,
+   "file": "sub-C_ses-CO-20131219_behavior+ecephys.nwb",
+   "trials_total": 212,
+   "rewarded_trials": 180,
+   "n_train": 126,
+   "n_cal": 12,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 65,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 65,
+     "electrodes_with_units": 41
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20131220",
+   "date": "2013-12-20",
+   "day": 78,
+   "file": "sub-C_ses-CO-20131220_behavior+ecephys.nwb",
+   "trials_total": 233,
+   "rewarded_trials": 198,
+   "n_train": 139,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 67,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 67,
+     "electrodes_with_units": 42
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150309",
+   "date": "2015-03-09",
+   "day": 522,
+   "file": "sub-C_ses-CO-20150309_behavior+ecephys.nwb",
+   "trials_total": 788,
+   "rewarded_trials": 606,
+   "n_train": 424,
+   "n_cal": 42,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 74,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 74,
+     "electrodes_with_units": 49
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150311",
+   "date": "2015-03-11",
+   "day": 524,
+   "file": "sub-C_ses-CO-20150311_behavior+ecephys.nwb",
+   "trials_total": 1067,
+   "rewarded_trials": 912,
+   "n_train": 638,
+   "n_cal": 63,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 88,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 88,
+     "electrodes_with_units": 53
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150312",
+   "date": "2015-03-12",
+   "day": 525,
+   "file": "sub-C_ses-CO-20150312_behavior+ecephys.nwb",
+   "trials_total": 1058,
+   "rewarded_trials": 907,
+   "n_train": 635,
+   "n_cal": 63,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 91,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 91,
+     "electrodes_with_units": 56
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150313",
+   "date": "2015-03-13",
+   "day": 526,
+   "file": "sub-C_ses-CO-20150313_behavior+ecephys.nwb",
+   "trials_total": 1179,
+   "rewarded_trials": 1039,
+   "n_train": 727,
+   "n_cal": 72,
+   "targets_in_session": 9,
+   "targets_in_calibration": 9,
+   "units_total": 86,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 86,
+     "electrodes_with_units": 51
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150319",
+   "date": "2015-03-19",
+   "day": 532,
+   "file": "sub-C_ses-CO-20150319_behavior+ecephys.nwb",
+   "trials_total": 1155,
+   "rewarded_trials": 1026,
+   "n_train": 718,
+   "n_cal": 71,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 72,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 72,
+     "electrodes_with_units": 42
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150629",
+   "date": "2015-06-29",
+   "day": 634,
+   "file": "sub-C_ses-CO-20150629_behavior+ecephys.nwb",
+   "trials_total": 295,
+   "rewarded_trials": 179,
+   "n_train": 125,
+   "n_cal": 12,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 49,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 49,
+     "electrodes_with_units": 34
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150630",
+   "date": "2015-06-30",
+   "day": 635,
+   "file": "sub-C_ses-CO-20150630_behavior+ecephys.nwb",
+   "trials_total": 243,
+   "rewarded_trials": 178,
+   "n_train": 125,
+   "n_cal": 12,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 44,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 44,
+     "electrodes_with_units": 30
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150701",
+   "date": "2015-07-01",
+   "day": 636,
+   "file": "sub-C_ses-CO-20150701_behavior+ecephys.nwb",
+   "trials_total": 282,
+   "rewarded_trials": 196,
+   "n_train": 137,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 49,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 49,
+     "electrodes_with_units": 33
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150703",
+   "date": "2015-07-03",
+   "day": 638,
+   "file": "sub-C_ses-CO-20150703_behavior+ecephys.nwb",
+   "trials_total": 229,
+   "rewarded_trials": 185,
+   "n_train": 130,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 52,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 52,
+     "electrodes_with_units": 35
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150706",
+   "date": "2015-07-06",
+   "day": 641,
+   "file": "sub-C_ses-CO-20150706_behavior+ecephys.nwb",
+   "trials_total": 221,
+   "rewarded_trials": 184,
+   "n_train": 129,
+   "n_cal": 12,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 46,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 46,
+     "electrodes_with_units": 30
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150707",
+   "date": "2015-07-07",
+   "day": 642,
+   "file": "sub-C_ses-CO-20150707_behavior+ecephys.nwb",
+   "trials_total": 222,
+   "rewarded_trials": 189,
+   "n_train": 132,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 42,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 42,
+     "electrodes_with_units": 27
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150708",
+   "date": "2015-07-08",
+   "day": 643,
+   "file": "sub-C_ses-CO-20150708_behavior+ecephys.nwb",
+   "trials_total": 214,
+   "rewarded_trials": 190,
+   "n_train": 133,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 64,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 64,
+     "electrodes_with_units": 39
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150709",
+   "date": "2015-07-09",
+   "day": 644,
+   "file": "sub-C_ses-CO-20150709_behavior+ecephys.nwb",
+   "trials_total": 218,
+   "rewarded_trials": 196,
+   "n_train": 137,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 61,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 61,
+     "electrodes_with_units": 32
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150710",
+   "date": "2015-07-10",
+   "day": 645,
+   "file": "sub-C_ses-CO-20150710_behavior+ecephys.nwb",
+   "trials_total": 231,
+   "rewarded_trials": 203,
+   "n_train": 142,
+   "n_cal": 14,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 55,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 55,
+     "electrodes_with_units": 28
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150713",
+   "date": "2015-07-13",
+   "day": 648,
+   "file": "sub-C_ses-CO-20150713_behavior+ecephys.nwb",
+   "trials_total": 218,
+   "rewarded_trials": 185,
+   "n_train": 130,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 58,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 58,
+     "electrodes_with_units": 34
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150714",
+   "date": "2015-07-14",
+   "day": 649,
+   "file": "sub-C_ses-CO-20150714_behavior+ecephys.nwb",
+   "trials_total": 227,
+   "rewarded_trials": 199,
+   "n_train": 139,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 66,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 66,
+     "electrodes_with_units": 36
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150715",
+   "date": "2015-07-15",
+   "day": 650,
+   "file": "sub-C_ses-CO-20150715_behavior+ecephys.nwb",
+   "trials_total": 212,
+   "rewarded_trials": 192,
+   "n_train": 134,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 60,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 60,
+     "electrodes_with_units": 35
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20150716",
+   "date": "2015-07-16",
+   "day": 651,
+   "file": "sub-C_ses-CO-20150716_behavior+ecephys.nwb",
+   "trials_total": 207,
+   "rewarded_trials": 191,
+   "n_train": 134,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 61,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 61,
+     "electrodes_with_units": 34
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20151103",
+   "date": "2015-11-03",
+   "day": 761,
+   "file": "sub-C_ses-CO-20151103_behavior+ecephys.nwb",
+   "trials_total": 320,
+   "rewarded_trials": 250,
+   "n_train": 175,
+   "n_cal": 17,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 38,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 38,
+     "electrodes_with_units": 25
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20151104",
+   "date": "2015-11-04",
+   "day": 762,
+   "file": "sub-C_ses-CO-20151104_behavior+ecephys.nwb",
+   "trials_total": 440,
+   "rewarded_trials": 320,
+   "n_train": 224,
+   "n_cal": 22,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 59,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 59,
+     "electrodes_with_units": 40
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20151106",
+   "date": "2015-11-06",
+   "day": 764,
+   "file": "sub-C_ses-CO-20151106_behavior+ecephys.nwb",
+   "trials_total": 303,
+   "rewarded_trials": 258,
+   "n_train": 181,
+   "n_cal": 18,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 60,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 60,
+     "electrodes_with_units": 39
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20151109",
+   "date": "2015-11-09",
+   "day": 767,
+   "file": "sub-C_ses-CO-20151109_behavior+ecephys.nwb",
+   "trials_total": 210,
+   "rewarded_trials": 175,
+   "n_train": 122,
+   "n_cal": 12,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 65,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 65,
+     "electrodes_with_units": 41
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20151110",
+   "date": "2015-11-10",
+   "day": 768,
+   "file": "sub-C_ses-CO-20151110_behavior+ecephys.nwb",
+   "trials_total": 219,
+   "rewarded_trials": 199,
+   "n_train": 139,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 61,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 61,
+     "electrodes_with_units": 39
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20151112",
+   "date": "2015-11-12",
+   "day": 770,
+   "file": "sub-C_ses-CO-20151112_behavior+ecephys.nwb",
+   "trials_total": 202,
+   "rewarded_trials": 188,
+   "n_train": 132,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 42,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 42,
+     "electrodes_with_units": 33
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20151113",
+   "date": "2015-11-13",
+   "day": 771,
+   "file": "sub-C_ses-CO-20151113_behavior+ecephys.nwb",
+   "trials_total": 200,
+   "rewarded_trials": 188,
+   "n_train": 132,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 53,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 53,
+     "electrodes_with_units": 36
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20151116",
+   "date": "2015-11-16",
+   "day": 774,
+   "file": "sub-C_ses-CO-20151116_behavior+ecephys.nwb",
+   "trials_total": 201,
+   "rewarded_trials": 169,
+   "n_train": 118,
+   "n_cal": 11,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 55,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 55,
+     "electrodes_with_units": 35
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20151117",
+   "date": "2015-11-17",
+   "day": 775,
+   "file": "sub-C_ses-CO-20151117_behavior+ecephys.nwb",
+   "trials_total": 221,
+   "rewarded_trials": 186,
+   "n_train": 130,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 58,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 58,
+     "electrodes_with_units": 36
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20151119",
+   "date": "2015-11-19",
+   "day": 777,
+   "file": "sub-C_ses-CO-20151119_behavior+ecephys.nwb",
+   "trials_total": 226,
+   "rewarded_trials": 208,
+   "n_train": 146,
+   "n_cal": 14,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 71,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 71,
+     "electrodes_with_units": 48
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20151120",
+   "date": "2015-11-20",
+   "day": 778,
+   "file": "sub-C_ses-CO-20151120_behavior+ecephys.nwb",
+   "trials_total": 198,
+   "rewarded_trials": 169,
+   "n_train": 118,
+   "n_cal": 11,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 55,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 55,
+     "electrodes_with_units": 36
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20151201",
+   "date": "2015-12-01",
+   "day": 789,
+   "file": "sub-C_ses-CO-20151201_behavior+ecephys.nwb",
+   "trials_total": 219,
+   "rewarded_trials": 189,
+   "n_train": 132,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 53,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 53,
+     "electrodes_with_units": 40
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20160909",
+   "date": "2016-09-09",
+   "day": 1072,
+   "file": "sub-C_ses-CO-20160909_behavior+ecephys.nwb",
+   "trials_total": 335,
+   "rewarded_trials": 155,
+   "n_train": 108,
+   "n_cal": 10,
+   "targets_in_session": 8,
+   "targets_in_calibration": 6,
+   "units_total": 246,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 55,
+     "electrodes_with_units": 35
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 191,
+     "electrodes_with_units": 76
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20160912",
+   "date": "2016-09-12",
+   "day": 1075,
+   "file": "sub-C_ses-CO-20160912_behavior+ecephys.nwb",
+   "trials_total": 326,
+   "rewarded_trials": 201,
+   "n_train": 141,
+   "n_cal": 14,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 241,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 79,
+     "electrodes_with_units": 45
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 162,
+     "electrodes_with_units": 49
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20160914",
+   "date": "2016-09-14",
+   "day": 1077,
+   "file": "sub-C_ses-CO-20160914_behavior+ecephys.nwb",
+   "trials_total": 322,
+   "rewarded_trials": 195,
+   "n_train": 136,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 353,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 95,
+     "electrodes_with_units": 57
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 258,
+     "electrodes_with_units": 80
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20160915",
+   "date": "2016-09-15",
+   "day": 1078,
+   "file": "sub-C_ses-CO-20160915_behavior+ecephys.nwb",
+   "trials_total": 291,
+   "rewarded_trials": 182,
+   "n_train": 127,
+   "n_cal": 12,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 309,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 76,
+     "electrodes_with_units": 48
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 233,
+     "electrodes_with_units": 78
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20160919",
+   "date": "2016-09-19",
+   "day": 1082,
+   "file": "sub-C_ses-CO-20160919_behavior+ecephys.nwb",
+   "trials_total": 276,
+   "rewarded_trials": 186,
+   "n_train": 130,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 295,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 60,
+     "electrodes_with_units": 40
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 235,
+     "electrodes_with_units": 81
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20160921",
+   "date": "2016-09-21",
+   "day": 1084,
+   "file": "sub-C_ses-CO-20160921_behavior+ecephys.nwb",
+   "trials_total": 271,
+   "rewarded_trials": 176,
+   "n_train": 123,
+   "n_cal": 12,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 306,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 74,
+     "electrodes_with_units": 52
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 232,
+     "electrodes_with_units": 81
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20160923",
+   "date": "2016-09-23",
+   "day": 1086,
+   "file": "sub-C_ses-CO-20160923_behavior+ecephys.nwb",
+   "trials_total": 278,
+   "rewarded_trials": 203,
+   "n_train": 142,
+   "n_cal": 14,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 299,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 76,
+     "electrodes_with_units": 47
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 223,
+     "electrodes_with_units": 81
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20160929",
+   "date": "2016-09-29",
+   "day": 1092,
+   "file": "sub-C_ses-CO-20160929_behavior+ecephys.nwb",
+   "trials_total": 253,
+   "rewarded_trials": 209,
+   "n_train": 146,
+   "n_cal": 14,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 188,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 74,
+     "electrodes_with_units": 44
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 114,
+     "electrodes_with_units": 60
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20161005",
+   "date": "2016-10-05",
+   "day": 1098,
+   "file": "sub-C_ses-CO-20161005_behavior+ecephys.nwb",
+   "trials_total": 252,
+   "rewarded_trials": 202,
+   "n_train": 141,
+   "n_cal": 14,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 249,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 82,
+     "electrodes_with_units": 51
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 167,
+     "electrodes_with_units": 72
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20161006",
+   "date": "2016-10-06",
+   "day": 1099,
+   "file": "sub-C_ses-CO-20161006_behavior+ecephys.nwb",
+   "trials_total": 251,
+   "rewarded_trials": 210,
+   "n_train": 147,
+   "n_cal": 14,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 255,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 63,
+     "electrodes_with_units": 35
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 192,
+     "electrodes_with_units": 77
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20161007",
+   "date": "2016-10-07",
+   "day": 1100,
+   "file": "sub-C_ses-CO-20161007_behavior+ecephys.nwb",
+   "trials_total": 214,
+   "rewarded_trials": 171,
+   "n_train": 120,
+   "n_cal": 12,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 207,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 70,
+     "electrodes_with_units": 45
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 137,
+     "electrodes_with_units": 63
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20161011",
+   "date": "2016-10-11",
+   "day": 1104,
+   "file": "sub-C_ses-CO-20161011_behavior+ecephys.nwb",
+   "trials_total": 239,
+   "rewarded_trials": 199,
+   "n_train": 139,
+   "n_cal": 13,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 242,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 71,
+     "electrodes_with_units": 35
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 171,
+     "electrodes_with_units": 75
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20161013",
+   "date": "2016-10-13",
+   "day": 1106,
+   "file": "sub-C_ses-CO-20161013_behavior+ecephys.nwb",
+   "trials_total": 271,
+   "rewarded_trials": 239,
+   "n_train": 167,
+   "n_cal": 16,
+   "targets_in_session": 8,
+   "targets_in_calibration": 7,
+   "units_total": 225,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 87,
+     "electrodes_with_units": 49
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 138,
+     "electrodes_with_units": 59
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  },
+  {
+   "session": "20161021",
+   "date": "2016-10-21",
+   "day": 1114,
+   "file": "sub-C_ses-CO-20161021_behavior+ecephys.nwb",
+   "trials_total": 331,
+   "rewarded_trials": 286,
+   "n_train": 200,
+   "n_cal": 20,
+   "targets_in_session": 8,
+   "targets_in_calibration": 8,
+   "units_total": 295,
+   "arrays": {
+    "M1": {
+     "electrodes": 96,
+     "units": 84,
+     "electrodes_with_units": 50
+    },
+    "PMd": {
+     "electrodes": 96,
+     "units": 211,
+     "electrodes_with_units": 74
+    }
+   },
+   "electrode_labels_unique": true,
+   "electrode_label_set_sha256": {
+    "M1": "84f43c1aeffe",
+    "PMd": "e71a88eb2142"
+   },
+   "devices": {
+    "electrode_array_M1": "96-electrode Utah array in M1",
+    "electrode_array_PMd": "96-electrode Utah array in PMd"
+   },
+   "electrode_groups": {
+    "electrode_group_M1": {
+     "description": "96-electrode Utah array in M1",
+     "location": "Primary Motor Cortex",
+     "device": "electrode_array_M1"
+    },
+    "electrode_group_PMd": {
+     "description": "96-electrode Utah array in PMd",
+     "location": "Dorsal Premotor Cortex",
+     "device": "electrode_array_PMd"
+    }
+   },
+   "has_go_cue_time": true,
+   "has_target_id": true,
+   "has_cursor_vel": true
+  }
+ ]
+}

@@ -81,6 +81,8 @@ Each hypothesis is reported as supported, not supported or inconclusive, with th
 
 P-F1. **E's drift-arm ordering holds on the FALCON M2 benchmark:** on the held-out sessions, the official held-out R² orders a static GRU trained on held-in data < the same GRU with causal online per-channel normalization < the GRU fine-tuned on each held-out day's calibration data. Supported only if each step (b − a, c − b) on the test leaderboard is ≥ 0.01 held-out R²; a smaller positive step is reported as "same order, below the meaningful gap". One test submission per arm, all reported, in the order a, b, c; no extra test submission. Full definition: `docs/specs/falcon-m2-v1.md`.
 
+*Added 2026-12-08 (amendment; E-C, a replication of H4 and H5 on monkey C, outside frozen rules 2 and 8's literal scope; spec drafted, not yet frozen):* H4 and H5 are to be tested again on monkey C's center-out sessions (DANDI 000688, same version), with C's first eligible session (2013-10-03) as day 0 and Experiment E's frozen protocol unchanged wherever it applies. C has no session in days 462–508, so the late window is the 47-day window that starts at C's first session on or after day 462 (days 522–568, 5 sessions); the early window stays days 14–32 (4 sessions). H4 replicates if it is supported on C by E's rule; H5, inconclusive on monkey M, is reported on C as its own verdict. The rules bind only once the spec is frozen (dated in `docs/decision-log.md`); no monkey C cross-day number exists before then. Full definition: `docs/specs/experiment-e-c-v1.md`.
+
 ## Fixed analysis choices
 
 - 20 ms bins. Linear decoders get spikes smoothed with a 50 ms Gaussian; deep decoders get raw bins.
