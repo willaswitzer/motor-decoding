@@ -5,7 +5,7 @@ to rebuild E's committed outputs byte for byte before scoring. On 2026-12-09 it 
 differed in 51 least-squares cells. This check regenerates the rebuild, records every differing cell, and
 restores the committed bytes of both results files, so the tree is unchanged apart from this check's outputs.
 
-Expected counts, stated before this run (from the 2026-12-09 rebuild): drift_summary.csv 161 rows,
+Expected counts, stated before this run (from the 2026-12-09 rebuild): drift_summary.csv 160 data rows (161 lines with the header),
 51 differing cells; drift_sessions.csv byte-identical. Any other count fails.
 
 Writes checks/e_rebuild_diff.csv (one row per differing cell) and checks/e_rebuild_diff.json (summary).
@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUMMARY = "results/drift_summary.csv"
 SESSIONS = "results/drift_sessions.csv"
 COMMIT = "ad81f9a"
-EXPECTED_ROWS = 161
+EXPECTED_ROWS = 160  # data rows; the file has 161 lines with the header (the 2026-12-09 count of 161 included it)
 EXPECTED_CELLS = 51
 OUT_CSV = ROOT / "checks" / "e_rebuild_diff.csv"
 OUT_JSON = ROOT / "checks" / "e_rebuild_diff.json"
