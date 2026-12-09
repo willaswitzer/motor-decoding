@@ -154,7 +154,7 @@ Sources of truth added: claims v23 (`docs/specs/phase1-claims-wording-v23.md`, s
 | Limitations, E monkey C item | "Monkey M only (monkey C: see Section 5.2)" | v23 H4 (Experiment E) bullet, updated sentence | exact |
 | Limitations, E-C | one more animal; 47 of 96; 4 and 5 sessions; 24 test trials; late window by rule; electrode identity unverifiable; 42–72-trial budget; day 0 not unseen; deviation 1 | v23 E-C limitations bullet and H5-on-C bullet's limits; decision log 2026-12-09 (deviation 1); `checks/e_rebuild_diff.csv` | exact |
 | Limitations, across the thread | "one animal per setting … except H4 and H5, which rest on two (M and C), never pooled" | v23 E-C bullets | exact |
-| Table S1 | two E-C rows; v23 in caption; ledger rows 40, 41 (E-C) and 43–46 (FALCON M2, J) | `docs/claims-ledger.md` generated from v23 (382d1f5 rebuild → 5213628) | exact |
+| Table S1 | two E-C rows; v23 in caption; ledger rows 40, 41 (E-C) and 43–46 (FALCON M2, J) | `docs/claims-ledger.md` generated from v23 (rebuilt in 5213628) | exact |
 | Data availability | monkeys M and C: DANDI 000688, same version | spec E-C v1 (Sessions) | exact |
 
 **Stronger than the claims: 0 found.** **Flagged for Willa: 1** (the Discussion's "most" for monkey C, above).
