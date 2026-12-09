@@ -1,0 +1,57 @@
+{
+  "session": "ses-CO-20131003",
+  "subject": "C",
+  "spec_sha256": "d57bc6e08057",
+  "input": {
+    "smooth_sd_bins": 2.5,
+    "min_rate_hz": 0.5,
+    "pooling": "electrode",
+    "subject": "C",
+    "experiment": "drift_c_day0"
+  },
+  "n_channels": 47,
+  "n_electrodes": 96,
+  "electrodes_with_spikes": 47,
+  "arrays": [
+    "M1"
+  ],
+  "linear": {
+    "Wiener": {
+      "setting": {
+        "n_lags": 40.0,
+        "alpha": 10000.0
+      },
+      "val_r2": 0.43183302879333496
+    },
+    "Kalman": {
+      "setting": {
+        "lag": 0.0,
+        "q_scale": 0.1,
+        "r_shrink": 0.5
+      },
+      "val_r2": 0.3223879635334015
+    }
+  },
+  "deep": {
+    "GRU": {
+      "size": 512,
+      "val_r2": {
+        "128": 0.6522944569587708,
+        "256": 0.68691486120224,
+        "512": 0.7193061113357544,
+        "1024": 0.703713059425354
+      }
+    },
+    "Transformer": {
+      "size": 64,
+      "val_r2": {
+        "32": 0.5944886803627014,
+        "64": 0.6387581825256348,
+        "128": 0.6196680068969727
+      }
+    }
+  },
+  "files_opened": [
+    "sub-C_ses-CO-20131003_behavior+ecephys.nwb"
+  ]
+}
