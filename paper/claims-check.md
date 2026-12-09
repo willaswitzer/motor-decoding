@@ -129,3 +129,32 @@ Each line was checked against the full text of main.tex.
 - **J limitation, structure confound:** now cites claims v22, J limitations item (8) (sha256 cbf4128e6296); "not in the frozen limitations" removed. The paragraph's content matches item (8): the terms, τ 6 vs 4 bins, 10 vs 4 latent factors, selection by validation likelihood before the freeze and any session, and "fixed − adaptive removes only structure effects common to both decoders".
 - **Introduction:** "Offline accuracy is not closed-loop performance" → "Offline accuracy need not predict closed-loop performance" (Willa). Weaker than before; no claim is stated.
 - **Table S1 caption:** v22 listed as current; ledger regenerated from v22 with rows unchanged (b0d2bd7).
+
+
+## Re-check after claims v23 (2026-12-09; main.tex at 5213628)
+
+Sources of truth added: claims v23 (`docs/specs/phase1-claims-wording-v23.md`, sha256 8fd90ab9c083; ledger rows 40–42 for E-C) and the E-C spec (`docs/specs/experiment-e-c-v1.md`, sha256 d57bc6e08057). No claims file or spec was edited.
+
+- **Numbers:** `trace_numbers.py --expected 1305` (claims v23 first, spec E-C v1 added): 1305 of 1305 checked, the same 2 roundings untraced (0.594, 1.195; output committed 088b1fa). Every E-C number was also checked by hand against v23 below.
+- **Compile:** Tectonic 0.17.0 from 088b1fa on a clean tree: 25 pages (main text and references pp. 1–18, supplement pp. 19–25); 6 figures, 6 tables; 0 undefined references; 0 overfull boxes (232c17a).
+- **arXiv abstract:** 1,896 characters with the trailing newline (limit 1,900).
+
+| main.tex location | What it says | Source (same sense) | Status |
+|---|---|---|---|
+| Abstract, E-C | Monkey C (E-C, pre-registered): H4 replicated (4 of 4); H5 inconclusive (0.52 [0.40, 0.66]); same without duplicates | v23 H4-on-C and H5-on-C bullets (ledger 40, 41): both verdicts identical without duplicates | exact |
+| Abstract, edits to fit | "an interval that straddles" → "straddling"; "the same without duplicate units" → "same without duplicates"; "In a post hoc control," → "Post hoc,"; "no closed-loop difference between them" → "no closed-loop difference"; "its animal" → "its animals" | wording only; no number or verdict changed | weaker or equal |
+| Process | E-C spec d57bc6e08057 frozen before any C cross-day number; worded as in v23, which carries v22 except two sentences | v23 header; decision log 2026-12-08 (spec freeze) and 2026-12-09 (v23 freeze) | exact |
+| Methods, E-C | day-0 rule (≥ 150 rewarded trials, ≥ 50 units after the filter), 2013-10-03, first CO session; 47 channels; exclusion rules, none fired, 52 sessions, days +19 to +1114; window rule; early 14–32 (4, days 19–29); late 522–568 (5, days 522–532); 10 M1 PCs; 42–72 calibration trials; full recalibration on day 0 and 9 window sessions; replication rule; H5 own verdict; descriptive lines pre-declared; M1-only duplicate check | spec E-C v1 (Day 0, Exclusions, Windows, Applied to monkey C, What counts as replicated, Decisions at the freeze); v23 limitations bullet (47 channels) | exact |
+| Results, H4 on C | 4 of 4; day-0 R² four values with CIs; all eight mean contrasts with CIs; late K below 0; r = −0.52; never pooled | v23 H4-on-C bullet | exact |
+| Results, H5 on C | inconclusive, own verdict; gates; drop 0.85 [0.73, 1.07] / 0.79 [0.64, 1.05]; R 0.52 [0.40, 0.66] / 0.47 [0.30, 0.65]; contains M's 0.61, descriptive | v23 H5-on-C bullet | exact |
+| Results, E-C descriptive | medians (eight, Wiener without duplicates includes 0); Procrustes 0.39 / 0.26; capped 13 trials CCA 0.48 / 0.44, Procrustes 0.45 / 0.34; 7–8 targets | v23 H4-on-C and H5-on-C bullets | exact |
+| Results, E-C re-centering | 0.49 [0.42, 0.59] / 0.47 [0.35, 0.63]; CCA − re-centering +0.032 [−0.041, +0.107] / −0.003 [−0.079, +0.092], not resolved from 0; upper bound; never "adds nothing" or "most of the drift" | v23 H5-on-C bullet | exact |
+| Discussion, alignment | C: 0.49 vs 0.52, difference +0.032 [−0.041, +0.107] not resolved from 0; "in both animals re-centering does most of alignment's recovery, and in neither is CCA − re-centering resolved from 0" | v23 H5-on-C bullet (numbers); v22 H5 (E) bullet ("most of CCA's recovery here is re-centering") | numbers exact; **flagged:** "most" for C is Willa's requested wording; v23 gives C's numbers (0.49 of 0.52) but does not use the word |
+| Discussion, further animals | E-C ran; H4 replicated, H5 inconclusive again; "two animals are not a population"; H5 straddles 0.5 in both | v23 E-C bullets | exact; the population sentence is a weaker, interpretive caveat |
+| Limitations, E monkey C item | "Monkey M only (monkey C: see Section 5.2)" | v23 H4 (Experiment E) bullet, updated sentence | exact |
+| Limitations, E-C | one more animal; 47 of 96; 4 and 5 sessions; 24 test trials; late window by rule; electrode identity unverifiable; 42–72-trial budget; day 0 not unseen; deviation 1 | v23 E-C limitations bullet and H5-on-C bullet's limits; decision log 2026-12-09 (deviation 1); `checks/e_rebuild_diff.csv` | exact |
+| Limitations, across the thread | "one animal per setting … except H4 and H5, which rest on two (M and C), never pooled" | v23 E-C bullets | exact |
+| Table S1 | two E-C rows; v23 in caption; ledger rows 40, 41 (E-C) and 43–46 (FALCON M2, J) | `docs/claims-ledger.md` generated from v23 (382d1f5 rebuild → 5213628) | exact |
+| Data availability | monkeys M and C: DANDI 000688, same version | spec E-C v1 (Sessions) | exact |
+
+**Stronger than the claims: 0 found.** **Flagged for Willa: 1** (the Discussion's "most" for monkey C, above).
