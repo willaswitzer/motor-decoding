@@ -1,0 +1,52 @@
+row,variant,quantity,decoder,column,committed,rebuilt,abs_diff,rel_diff
+13,all units,slope of K on log10(days) (descriptive),Wiener,value,-1.0408027780461837,-1.0408027780461833,4.440892098500626e-16,4.2667950087884657e-16
+18,all units,slope of K on log10(days) (descriptive) (re-normalized; descriptive),Wiener,value,-0.5410099348609427,-0.5410099348609428,1.1102230246251565e-16,2.0521305674553282e-16
+27,all units,slope of K on log10(days) (descriptive) (re-normalized; descriptive),Kalman,value,-0.513453879737457,-0.5134538797374568,2.220446049250313e-16,4.3245287198641633e-16
+31,all units,slope of K on log10(days) (descriptive),GRU,value,-0.5399957034396711,-0.539995703439671,1.1102230246251565e-16,2.0559849227563194e-16
+36,all units,slope of K on log10(days) (descriptive) (re-normalized; descriptive),GRU,value,-0.49736951094689175,-0.4973695109468919,1.6653345369377348e-16,3.3482843243995235e-16
+40,all units,slope of K on log10(days) (descriptive),Transformer,value,-0.42128217793684525,-0.42128217793684514,1.1102230246251565e-16,2.6353429667076754e-16
+56,all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),Wiener,value,-1.9196888654292334,-1.9196888654292343,8.881784197001252e-16,4.626679019162476e-16
+56,all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),Wiener,ci_low,-4.511703817124466,-4.511703817124463,2.6645352591003757e-15,5.905829298871435e-16
+56,all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),Wiener,ci_high,0.023425395756438115,0.0234253957564369,1.214306433183765e-15,5.1837179009026184e-14
+57,all units,K ~ log10(days) + survival: survival coefficient (descriptive),Wiener,value,-3.2096680866773557,-3.209668086677356,4.440892098500626e-16,1.3835985461966666e-16
+57,all units,K ~ log10(days) + survival: survival coefficient (descriptive),Wiener,ci_low,-11.62301639869449,-11.623016398694496,5.329070518200751e-15,4.584929019629808e-16
+57,all units,K ~ log10(days) + survival: survival coefficient (descriptive),Wiener,ci_high,2.448912133063106,2.4489121330631143,8.43769498715119e-15,3.445487027987933e-15
+59,all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),Kalman,value,-0.581568983809302,-0.5815689838093023,3.3306690738754696e-16,5.727040414121543e-16
+59,all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),Kalman,ci_high,-0.09157693896807188,-0.0915769389680723,4.163336342344337e-16,4.546271571487966e-15
+60,all units,K ~ log10(days) + survival: survival coefficient (descriptive),Kalman,value,0.09550749309761933,0.09550749309761881,5.134781488891349e-16,5.376312708410248e-15
+60,all units,K ~ log10(days) + survival: survival coefficient (descriptive),Kalman,ci_low,-1.3052899996429155,-1.305289999642915,4.440892098500626e-16,3.402226401577817e-16
+60,all units,K ~ log10(days) + survival: survival coefficient (descriptive),Kalman,ci_high,1.5537392273989896,1.5537392273989945,4.884981308350689e-15,3.1440162043976373e-15
+62,all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),GRU,value,-0.8059860788629479,-0.8059860788629477,2.220446049250313e-16,2.7549434258006383e-16
+62,all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),GRU,ci_low,-1.8339809452956983,-1.8339809452956988,4.440892098500626e-16,2.421449421212284e-16
+62,all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),GRU,ci_high,-0.10961596064166416,-0.10961596064166432,1.5265566588595902e-16,1.3926408617171377e-15
+63,all units,K ~ log10(days) + survival: survival coefficient (descriptive),GRU,value,-0.9713896164877251,-0.9713896164877247,4.440892098500626e-16,4.571689899834073e-16
+63,all units,K ~ log10(days) + survival: survival coefficient (descriptive),GRU,ci_low,-4.083325709321854,-4.083325709321855,8.881784197001252e-16,2.1751348849603064e-16
+63,all units,K ~ log10(days) + survival: survival coefficient (descriptive),GRU,ci_high,1.1297934660767666,1.129793466076767,4.440892098500626e-16,3.930711436951149e-16
+65,all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),Transformer,ci_high,-0.04418018578769303,-0.044180185787692984,4.85722573273506e-17,1.0994126996378779e-15
+66,all units,K ~ log10(days) + survival: survival coefficient (descriptive),Transformer,value,-1.5485566152964818,-1.5485566152964803,1.5543122344752192e-15,1.0037167638056522e-15
+66,all units,K ~ log10(days) + survival: survival coefficient (descriptive),Transformer,ci_low,-5.04883204175289,-5.048832041752887,2.6645352591003757e-15,5.277528024432524e-16
+66,all units,K ~ log10(days) + survival: survival coefficient (descriptive),Transformer,ci_high,0.7038163203595497,0.7038163203595493,3.3306690738754696e-16,4.732298722732052e-16
+68,all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),GRU+dropout,value,-0.5739412838391789,-0.5739412838391792,3.3306690738754696e-16,5.803152983866446e-16
+68,all units,K ~ log10(days) + survival: log10(days) coefficient (descriptive),GRU+dropout,ci_high,-0.20563427654590938,-0.20563427654591016,7.771561172376096e-16,3.779312137507891e-15
+69,all units,K ~ log10(days) + survival: survival coefficient (descriptive),GRU+dropout,value,-0.26590281183352193,-0.2659028118335221,1.6653345369377348e-16,6.2629444399421305e-16
+69,all units,K ~ log10(days) + survival: survival coefficient (descriptive),GRU+dropout,ci_high,1.0664973494939323,1.0664973494939356,3.3306690738754696e-15,3.122997985373258e-15
+104,without duplicates (rule 13),slope of K on log10(days) (descriptive) (re-normalized; descriptive),Wiener,value,-0.5358819724811827,-0.5358819724811823,4.440892098500626e-16,8.287071270449513e-16
+131,without duplicates (rule 13),slope of K on log10(days) (descriptive) (re-normalized; descriptive),Transformer,value,-0.4809595032418965,-0.48095950324189635,1.6653345369377348e-16,3.462525484396473e-16
+134,without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),Wiener,ci_low,-3.762814687674047,-3.7628146876740542,7.105427357601002e-15,1.8883277406342758e-15
+134,without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),Wiener,ci_high,0.02286971722037782,0.022869717220378494,6.730727086790012e-16,2.943074031887315e-14
+135,without duplicates (rule 13),K ~ log10(days) + survival: survival coefficient (descriptive),Wiener,value,-1.4528189208142097,-1.4528189208142093,4.440892098500626e-16,3.056741645415657e-16
+135,without duplicates (rule 13),K ~ log10(days) + survival: survival coefficient (descriptive),Wiener,ci_high,2.4501863833564426,2.4501863833564452,2.6645352591003757e-15,1.0874826818073744e-15
+137,without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),Kalman,value,-0.48693669133250056,-0.4869366913325005,5.551115123125783e-17,1.1400075660626797e-16
+137,without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),Kalman,ci_low,-0.8356968036913983,-0.8356968036913979,4.440892098500626e-16,5.313999142852454e-16
+137,without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),Kalman,ci_high,-0.044246323226907504,-0.04424632322690805,5.48172618408671e-16,1.2389111194561608e-14
+138,without duplicates (rule 13),K ~ log10(days) + survival: survival coefficient (descriptive),Kalman,ci_low,-0.5523659085567827,-0.5523659085567828,1.1102230246251565e-16,2.0099412498608731e-16
+138,without duplicates (rule 13),K ~ log10(days) + survival: survival coefficient (descriptive),Kalman,ci_high,1.673495075708011,1.6734950757080098,1.1102230246251565e-15,6.63415770228933e-16
+140,without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),GRU,ci_low,-1.849135930515152,-1.8491359305151525,4.440892098500626e-16,2.4016039195471343e-16
+140,without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),GRU,ci_high,-0.20944883465249756,-0.20944883465249778,2.220446049250313e-16,1.0601376956497837e-15
+141,without duplicates (rule 13),K ~ log10(days) + survival: survival coefficient (descriptive),GRU,ci_low,-4.008907697316645,-4.008907697316647,1.7763568394002505e-15,4.431024542144614e-16
+141,without duplicates (rule 13),K ~ log10(days) + survival: survival coefficient (descriptive),GRU,ci_high,0.9295524370980842,0.9295524370980845,3.3306690738754696e-16,3.583088958674878e-16
+143,without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),Transformer,value,-0.5554523098693593,-0.5554523098693595,1.1102230246251565e-16,1.9987729007487205e-16
+143,without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),Transformer,ci_low,-1.166487575917896,-1.166487575917897,8.881784197001252e-16,7.614126699988446e-16
+143,without duplicates (rule 13),K ~ log10(days) + survival: log10(days) coefficient (descriptive),Transformer,ci_high,-0.10680161121862129,-0.10680161121862174,4.440892098500626e-16,4.1580759389576874e-15
+144,without duplicates (rule 13),K ~ log10(days) + survival: survival coefficient (descriptive),Transformer,value,-0.5491350400491111,-0.549135040049111,1.1102230246251565e-16,2.0217668581590884e-16
+144,without duplicates (rule 13),K ~ log10(days) + survival: survival coefficient (descriptive),Transformer,ci_high,0.7155504896394581,0.7155504896394582,1.1102230246251565e-16,1.551564901010075e-16

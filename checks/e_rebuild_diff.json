@@ -1,0 +1,28 @@
+{
+  "purpose": "E-C deviation 1: E's --summary-only rebuild vs the committed outputs, cell by cell",
+  "head": "6224c07",
+  "rebuild_from_scores_of": "ad81f9a",
+  "summary_last_written_by": "f50e028",
+  "drift_summary_rows": 160,
+  "cells_compared": 1120,
+  "cells_differing": 51,
+  "quantities_differing": [
+    "slope of K on log10(days) (descriptive)",
+    "slope of K on log10(days) (descriptive) (re-normalized; descriptive)",
+    "K ~ log10(days) + survival: log10(days) coefficient (descriptive)",
+    "K ~ log10(days) + survival: survival coefficient (descriptive)"
+  ],
+  "max_relative_diff": 5.1837179009026184e-14,
+  "all_H4_H5_rows_byte_identical": true,
+  "drift_sessions_byte_identical": true,
+  "sha256": {
+    "committed_summary": "1b0fe8877a477278eafa2cffb80336be53465dae8ea177da8c9dc31c496a6c63",
+    "rebuilt_summary": "b9f87e8ee890c4037c0205cb12463edabfa59c4b9123fe65bc25ff7683076b9d",
+    "committed_sessions": "42e08bd210fb329333e7a6ecc1fede9ba4b9ebedda9c11c28a464cab58f27cc6",
+    "rebuilt_sessions": "42e08bd210fb329333e7a6ecc1fede9ba4b9ebedda9c11c28a464cab58f27cc6"
+  },
+  "expected": {
+    "drift_summary_rows": 160,
+    "cells_differing": 51
+  }
+}
