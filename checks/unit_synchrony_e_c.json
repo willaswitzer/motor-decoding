@@ -1,0 +1,6608 @@
+{
+  "ses-CO-20131022": {
+    "file": "sub-C_ses-CO-20131022_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 40,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 772,
+      "duplicate": 6,
+      "elevated": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          25,
+          28
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9285123042505592,
+        "z": 67.80085839871647,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          25,
+          27
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8173263888888889,
+        "z": 65.37044998943462,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          27,
+          28
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.789375,
+        "z": 98.2692866087007,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          12,
+          23
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7623063683304647,
+        "z": 68.34951933761222,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          11,
+          19
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3578773168578994,
+        "z": 45.479769824939126,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          10,
+          19
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.30889232127096206,
+        "z": 51.520376885048606,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          12,
+          27
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.13855421686746988,
+        "z": 47.314181998443324,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          23,
+          27
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.09177083333333334,
+        "z": 22.58414363938495,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20131023": {
+    "file": "sub-C_ses-CO-20131023_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 54,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1406,
+      "duplicate": 21,
+      "elevated": 4
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          40,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9332939250636595,
+        "z": 65.50485873900031,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          27,
+          28
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.89145880574452,
+        "z": 79.54981815605659,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          25,
+          28
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.887134013719257,
+        "z": 82.43381835339413,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          33,
+          35
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8807237813884786,
+        "z": 186.71720466022683,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          44,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8587291188994431,
+        "z": 90.54749591699408,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          28,
+          51
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8501569257855858,
+        "z": 91.39140629608285,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          28,
+          56
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8501098431683651,
+        "z": 87.21454480600481,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          51,
+          56
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8098248611704401,
+        "z": 87.43526428972206,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          25,
+          51
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8004726451397022,
+        "z": 81.85280388280151,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          27,
+          51
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7920131015369111,
+        "z": 77.73429241075452,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          25,
+          27
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7623078861174098,
+        "z": 141.14363307253979,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          48,
+          49
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7159024390243902,
+        "z": 66.59044028365179,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          16,
+          35
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5849335302806499,
+        "z": 60.64981450919698,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          40,
+          42
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5465253913707522,
+        "z": 62.18452414498254,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          42,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5346124474990455,
+        "z": 108.87051242974275,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          27,
+          56
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.527891156462585,
+        "z": 73.62452172073266,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          25,
+          56
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5263300987117283,
+        "z": 82.56987436022357,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          16,
+          33
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.49387807818150503,
+        "z": 71.75902693322574,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          42,
+          44
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.32836960672012216,
+        "z": 47.910266772393314,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          17,
+          33
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.2898570690545893,
+        "z": 79.77152166419509,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          42,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.20798014509354718,
+        "z": 126.51426592779234,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          17,
+          35
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.17658788774002954,
+        "z": 20.519338568557902,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          28,
+          58
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.09217363751584283,
+        "z": 10.871523338538063,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          28,
+          59
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05814656705798648,
+        "z": 12.704420291734893,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          51,
+          59
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.056616862326574174,
+        "z": 12.269947159260637,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20131031": {
+    "file": "sub-C_ses-CO-20131031_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 47,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1066,
+      "duplicate": 9,
+      "elevated": 6
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          33,
+          36
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8956247973192086,
+        "z": 93.0660245996098,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          38,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8754314853556485,
+        "z": 70.78063619960504,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          35,
+          36
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6967286722257857,
+        "z": 108.02528691906632,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          33,
+          35
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6559760530254437,
+        "z": 83.83442584365571,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          41,
+          42
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6333632286995516,
+        "z": 77.26604564409783,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          37,
+          38
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6312449145646867,
+        "z": 58.57278701628559,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          37,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6144833197721725,
+        "z": 108.57598398997256,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          18,
+          28
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3469159786304031,
+        "z": 50.36174231192142,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          35,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.2527257933279089,
+        "z": 65.07806417088024,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          35,
+          38
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.1850759033568527,
+        "z": 56.02927195239618,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          35,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.16765020312165918,
+        "z": 67.8185491927933,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          19,
+          28
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.15942204953861097,
+        "z": 22.853480498405503,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          34,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.0969080553295362,
+        "z": 19.485904262304473,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          28,
+          29
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08688683827100535,
+        "z": 12.657136982847296,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          41,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06600896860986546,
+        "z": 13.644907554496916,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20131101": {
+    "file": "sub-C_ses-CO-20131101_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 36,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 627,
+      "duplicate": 2,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          30,
+          31
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8862982588947768,
+        "z": 62.16839606747174,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          12,
+          24
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5811347857313862,
+        "z": 72.64382058764738,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          13,
+          24
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.18947809432607135,
+        "z": 64.47530455314964,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20131203": {
+    "file": "sub-C_ses-CO-20131203_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 47,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1072,
+      "elevated": 3,
+      "duplicate": 6
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          25,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8701222901612006,
+        "z": 78.8688323314272,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          31,
+          33
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8361864559008443,
+        "z": 123.49341472158252,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          25
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8094937995527547,
+        "z": 75.54406812016165,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          36,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.757856234096692,
+        "z": 88.37840944319798,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          12,
+          24
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5088801711840228,
+        "z": 60.60647661348654,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.26211784324624793,
+        "z": 55.47242976438347,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          24,
+          25
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.14935805991440798,
+        "z": 27.893261383913206,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          36,
+          38
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07143765903307887,
+        "z": 12.275259507454376,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          12,
+          23
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06698515958528156,
+        "z": 16.415708134183596,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20131204": {
+    "file": "sub-C_ses-CO-20131204_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 41,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 812,
+      "elevated": 2,
+      "duplicate": 6
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          34,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9386356996786445,
+        "z": 82.61816497879579,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          34,
+          36
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8977623456790124,
+        "z": 90.46300240610564,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          36,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8234567901234568,
+        "z": 155.1295268695214,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          28,
+          29
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6373242630385487,
+        "z": 57.73643258577652,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          42,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5061971830985915,
+        "z": 38.2117434745159,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          16,
+          28
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.22605442176870746,
+        "z": 56.26869735196331,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          42,
+          44
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08211267605633803,
+        "z": 10.155208011678535,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          0,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07625482625482626,
+        "z": 12.205269065646366,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20131219": {
+    "file": "sub-C_ses-CO-20131219_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 58,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1636,
+      "elevated": 4,
+      "duplicate": 13
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          36,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.929690808979246,
+        "z": 66.27058324336562,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          38,
+          64
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.926657661134697,
+        "z": 58.0157714306133,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          45,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9202514792899408,
+        "z": 63.051590057451406,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          45,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8661496965610249,
+        "z": 66.43393874861337,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          36,
+          38
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8550402371876323,
+        "z": 55.71134564368256,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          37,
+          64
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8295021227325358,
+        "z": 57.73096817737119,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          37,
+          38
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8038961952317322,
+        "z": 56.99913003871592,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          36,
+          64
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7861711139347735,
+        "z": 55.73807096196235,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          47,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7055967633175996,
+        "z": 123.7361965432972,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          51,
+          52
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5125850340136054,
+        "z": 78.68168713850295,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          51,
+          53
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.4405500705218618,
+        "z": 90.1222333590609,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3982798165137615,
+        "z": 52.16436982710096,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          51,
+          54
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.22825105782792665,
+        "z": 27.295588846685764,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          24,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.10538953412501631,
+        "z": 34.23642206125389,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          60,
+          61
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.09409492273730684,
+        "z": 12.62917374392444,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          51,
+          55
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.062289325842696634,
+        "z": 13.583268982385649,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          18,
+          22
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.059430255402750494,
+        "z": 13.803389498374505,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20131220": {
+    "file": "sub-C_ses-CO-20131220_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 60,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1748,
+      "elevated": 9,
+      "duplicate": 13
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          41,
+          66
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9178116883116882,
+        "z": 51.72825549341582,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          48,
+          51
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8990539395650946,
+        "z": 57.522827973613765,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          39,
+          41
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8636332882273343,
+        "z": 49.890164305060246,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          39,
+          66
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8563937753721245,
+        "z": 50.263617280479096,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          48,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.845568278201866,
+        "z": 57.00566991109393,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          39,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8439614343707713,
+        "z": 56.98795276415091,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          40,
+          66
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7976168831168831,
+        "z": 53.38175231394209,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          40,
+          41
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7953311407751339,
+        "z": 51.804882568763055,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          50,
+          51
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7658608990670059,
+        "z": 81.07741055194579,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          28,
+          46
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.4732283464566929,
+        "z": 39.27363909341311,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          28,
+          45
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3734664764621969,
+        "z": 71.1559072848074,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          53,
+          55
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3235341755749919,
+        "z": 60.489388375066845,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          53,
+          54
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.24068675089083252,
+        "z": 73.98911997543314,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          25,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.14249547920433997,
+        "z": 15.13265359971423,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          53,
+          56
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.1333981211532232,
+        "z": 15.491831356582743,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          53,
+          57
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.09922765722692167,
+        "z": 38.70533653459816,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          62,
+          63
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.09765258215962441,
+        "z": 14.040161647528459,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          28,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.09606299212598426,
+        "z": 13.51359845390678,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          18,
+          20
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06673076923076923,
+        "z": 11.821754482606941,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          45,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.0587018544935806,
+        "z": 11.027898420122648,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          20,
+          24
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05795819935691318,
+        "z": 14.377685928480142,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          26,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.053482298316889144,
+        "z": 28.808585913679398,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20150309": {
+    "file": "sub-C_ses-CO-20150309_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 73,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 2600,
+      "elevated": 9,
+      "duplicate": 19
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          44,
+          46
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9004185081023169,
+        "z": 82.53979861867192,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          46,
+          73
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8805507296733843,
+        "z": 82.48490130519981,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          24,
+          25
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8085204633204632,
+        "z": 58.82912794652105,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          25
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7939860305433882,
+        "z": 59.1867720752181,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          56,
+          57
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.743206422852984,
+        "z": 63.26498937125597,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          27,
+          31
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7028196943315922,
+        "z": 49.27297216320985,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          44,
+          73
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6972318739865647,
+        "z": 131.4543015824299,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          64,
+          65
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6743269862114248,
+        "z": 133.01051031488825,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          51,
+          54
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6617904695164681,
+        "z": 108.21722570251903,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          24
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6197851308156742,
+        "z": 79.9505071484262,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          61,
+          65
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6197767564018385,
+        "z": 87.7580733265435,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          61,
+          64
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.619608530528776,
+        "z": 100.94613341238009,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          60,
+          64
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.4889211462820753,
+        "z": 146.012485209328,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          60,
+          61
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.40789473684210525,
+        "z": 74.8685118898046,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          51,
+          53
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3765212981744422,
+        "z": 85.76996007637025,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          60,
+          65
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.35252856340138605,
+        "z": 121.51158089591812,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          53,
+          54
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3224334267694464,
+        "z": 203.44293352642967,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          56,
+          60
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.24194605731410376,
+        "z": 98.02001213140495,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          49,
+          53
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.22134043272481407,
+        "z": 65.01662921258549,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          57,
+          60
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.18117625023412623,
+        "z": 48.25022479117958,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          48,
+          53
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.17977518593644354,
+        "z": 38.776961474715584,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          65,
+          66
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.1319172685489166,
+        "z": 49.60816351991433,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          59,
+          60
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.11589248923019292,
+        "z": 51.19196947226262,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          12,
+          45
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07892489711934156,
+        "z": 53.63829447596234,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          24,
+          31
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07418262720061908,
+        "z": 40.98698254942501,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          60,
+          66
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07291627645626522,
+        "z": 29.449578384214803,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          59,
+          65
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06401181877872619,
+        "z": 31.08216833204487,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          64,
+          66
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.051288343558282205,
+        "z": 36.839863431808226,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20150311": {
+    "file": "sub-C_ses-CO-20150311_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 88,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 3804,
+      "elevated": 14,
+      "duplicate": 10
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          54,
+          55
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9196853577078573,
+        "z": 73.05095282365042,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          55,
+          87
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8838627121020894,
+        "z": 73.99402187613327,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          64,
+          65
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7805951818611242,
+        "z": 64.21460696380426,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          64,
+          69
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6849001857010214,
+        "z": 151.12003151556465,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          54,
+          87
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6819485345673819,
+        "z": 135.0038835522699,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          65,
+          69
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.585886722376973,
+        "z": 62.05153238094334,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          70,
+          73
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.31789313334895714,
+        "z": 65.74072888440544,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          33,
+          34
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.2818714121699196,
+        "z": 48.62936702513163,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          34,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.2703787109870591,
+        "z": 50.35682489100155,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          12,
+          20
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.23265825854959982,
+        "z": 103.13135538660553,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          48,
+          74
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.18189855331309163,
+        "z": 48.579000076255824,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          33,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.15756601607347878,
+        "z": 95.39081937734302,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          29,
+          30
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.14206389133442335,
+        "z": 49.101222227829055,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          35,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.1390827201217965,
+        "z": 26.312936133530435,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          33,
+          35
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.13624569460390357,
+        "z": 22.732346567827438,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          64,
+          67
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08573517681467695,
+        "z": 22.672886542083635,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          68,
+          69
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08306638811513464,
+        "z": 28.892962036099764,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          68,
+          73
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07344738692289664,
+        "z": 42.142059947241286,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          69,
+          70
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.0729108635097493,
+        "z": 24.053907488406765,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          69,
+          73
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07232247480665574,
+        "z": 70.81731517505521,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          73,
+          74
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07049449261776423,
+        "z": 60.40209353346792,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          7,
+          12
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.059119573126364296,
+        "z": 14.226298023938401,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          65,
+          67
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05523796862536559,
+        "z": 10.672327027703775,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          67,
+          69
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.050199415049189046,
+        "z": 49.429040193291385,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20150312": {
+    "file": "sub-C_ses-CO-20150312_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 91,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 4076,
+      "duplicate": 11,
+      "elevated": 8
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          60,
+          90
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.940580501903285,
+        "z": 74.84740945188429,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          58,
+          60
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9244476037134733,
+        "z": 74.14182618758792,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          71,
+          72
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8132953585739698,
+        "z": 64.01107122795827,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          66,
+          68
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7242713419144844,
+        "z": 86.9855082778906,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          58,
+          90
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6738368814323981,
+        "z": 107.76693603045524,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          76,
+          79
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.670658159838818,
+        "z": 92.8121860703166,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          13,
+          21
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5683935892657473,
+        "z": 154.96646727037714,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          12,
+          21
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5173198762339768,
+        "z": 162.93219399637647,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          34,
+          35
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.41426263320728773,
+        "z": 45.587009616958774,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          12,
+          13
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3794726052925829,
+        "z": 325.02088369943914,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          34,
+          36
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.36699724991405985,
+        "z": 58.58404268332521,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          52,
+          83
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08795465009208103,
+        "z": 29.06570667521409,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          75,
+          79
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08402283411685695,
+        "z": 34.215231446239265,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          51,
+          83
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.0683816758747698,
+        "z": 31.18035488444511,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          67,
+          68
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05982393845243379,
+        "z": 17.285805605017096,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          55,
+          58
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05916518999803111,
+        "z": 27.55593197539378,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          68,
+          69
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05584405977215564,
+        "z": 46.59203831131417,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          55,
+          60
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05221500295333727,
+        "z": 13.992413446650492,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          79,
+          80
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05055070517125588,
+        "z": 27.12153236327983,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20150313": {
+    "file": "sub-C_ses-CO-20150313_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 86,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 3636,
+      "duplicate": 13,
+      "elevated": 6
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          49,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9237510018701577,
+        "z": 70.14403233912817,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          50,
+          85
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8070927049863144,
+        "z": 70.69015372130197,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          64,
+          65
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7507498382150193,
+        "z": 64.01866862509257,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          49,
+          85
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6953796263239319,
+        "z": 113.7486966729441,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          12,
+          20
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6771880438120585,
+        "z": 142.24316132216688,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          57,
+          59
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6545487943357157,
+        "z": 72.65560201808869,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          64,
+          69
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5577109355085395,
+        "z": 87.0960179422124,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          33,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5411299907558217,
+        "z": 108.47563478728301,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          65,
+          69
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.42184552638287026,
+        "z": 57.399120685356664,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          33,
+          34
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3783190842204776,
+        "z": 37.798489696751645,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          33,
+          35
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.36336676394426404,
+        "z": 51.88076363021435,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          34,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3357661663071709,
+        "z": 30.567407640051666,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          35,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3226746489413215,
+        "z": 44.02261556876159,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          69,
+          70
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.13020647463675758,
+        "z": 32.26780892624954,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          58,
+          59
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08781310533698485,
+        "z": 20.667060243998215,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          68,
+          69
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.0799515676777976,
+        "z": 27.285860519001638,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          70,
+          77
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07421839601268691,
+        "z": 13.256817891255945,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          64,
+          67
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06365661861074705,
+        "z": 24.768466897475562,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          67,
+          69
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05615989515072084,
+        "z": 61.34621320721563,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20150319": {
+    "file": "sub-C_ses-CO-20150319_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 72,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 2548,
+      "duplicate": 2,
+      "elevated": 6
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          25,
+          26
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5936023169573079,
+        "z": 43.39570371041068,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          55,
+          56
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.29821489547368824,
+        "z": 66.57047646287548,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          25,
+          29
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.09160102975880352,
+        "z": 62.65205430021995,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          58,
+          59
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08957778456970703,
+        "z": 47.650765594821124,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          25,
+          27
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07599221551380674,
+        "z": 29.9104579653032,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          26,
+          29
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07170423685779259,
+        "z": 38.59030907018613,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          44,
+          45
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05698764012647312,
+        "z": 31.87008070000772,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          59,
+          63
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05660611459294372,
+        "z": 52.00170504486396,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20150629": {
+    "file": "sub-C_ses-CO-20150629_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 49,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1173,
+      "duplicate": 2,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          46,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7631667366652667,
+        "z": 82.54251362497394,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          31,
+          38
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7119209809264305,
+        "z": 34.32415853239293,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          45,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07767744645107097,
+        "z": 16.050065691211532,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20150630": {
+    "file": "sub-C_ses-CO-20150630_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 44,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 945,
+      "duplicate": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          31,
+          35
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5699160325373918,
+        "z": 30.356974540753857,
+        "flag": "duplicate"
+      }
+    ]
+  },
+  "ses-CO-20150701": {
+    "file": "sub-C_ses-CO-20150701_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 49,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1172,
+      "duplicate": 4
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          36,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9410195285681593,
+        "z": 47.93599714189315,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          15,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.550167757087737,
+        "z": 41.73385136405097,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          40,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.21428451602080187,
+        "z": 46.67737134923938,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          36,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.21026673376950178,
+        "z": 43.3077776350813,
+        "flag": "duplicate"
+      }
+    ]
+  },
+  "ses-CO-20150703": {
+    "file": "sub-C_ses-CO-20150703_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 52,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1324,
+      "duplicate": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          40,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9073991031390135,
+        "z": 48.70145420245956,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          17,
+          46
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5830603038936372,
+        "z": 41.667580223324435,
+        "flag": "duplicate"
+      }
+    ]
+  },
+  "ses-CO-20150706": {
+    "file": "sub-C_ses-CO-20150706_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 46,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1033,
+      "duplicate": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          42,
+          44
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5312631578947368,
+        "z": 42.50622825262372,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          43,
+          44
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.32617543859649123,
+        "z": 46.440908319408834,
+        "flag": "duplicate"
+      }
+    ]
+  },
+  "ses-CO-20150707": {
+    "file": "sub-C_ses-CO-20150707_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 42,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 860,
+      "duplicate": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          31,
+          34
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9260081769187885,
+        "z": 49.81610650778727,
+        "flag": "duplicate"
+      }
+    ]
+  },
+  "ses-CO-20150708": {
+    "file": "sub-C_ses-CO-20150708_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 64,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 2009,
+      "duplicate": 5,
+      "elevated": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          37,
+          39
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9449395049952307,
+        "z": 49.78672268213882,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          49,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6722349570200573,
+        "z": 194.5225767094907,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          49,
+          51
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6087686096391624,
+        "z": 70.39716410564894,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          50,
+          51
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5548424068767909,
+        "z": 63.156989558625995,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          17,
+          43
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.24343963553530754,
+        "z": 29.85009212193388,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          49,
+          52
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08824123139036083,
+        "z": 15.502424320158388,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          50,
+          52
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07249283667621777,
+        "z": 11.525092763851314,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20150709": {
+    "file": "sub-C_ses-CO-20150709_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 61,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1829,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          20,
+          54
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06032935831913686,
+        "z": 16.364012962123994,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20150710": {
+    "file": "sub-C_ses-CO-20150710_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 54,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1429,
+      "duplicate": 1,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          19,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3775921229300313,
+        "z": 43.61064709344203,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          20,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05216321050275995,
+        "z": 11.199711712717335,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20150713": {
+    "file": "sub-C_ses-CO-20150713_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 57,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1592,
+      "elevated": 2,
+      "duplicate": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          43,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7583975594091201,
+        "z": 42.75000697264224,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          38,
+          44
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.4776471225750515,
+        "z": 22.75249550937042,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          24,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08125754122536534,
+        "z": 48.15620621846478,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          43,
+          46
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06073170731707317,
+        "z": 12.138078418999301,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20150714": {
+    "file": "sub-C_ses-CO-20150714_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 65,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 2079,
+      "duplicate": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          37,
+          46
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6272098065376918,
+        "z": 23.811108692106107,
+        "flag": "duplicate"
+      }
+    ]
+  },
+  "ses-CO-20150715": {
+    "file": "sub-C_ses-CO-20150715_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 59,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1707,
+      "duplicate": 3,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          35,
+          42
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8692351421188631,
+        "z": 22.874134175171793,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          21,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.636610576923077,
+        "z": 80.71077182818657,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          19,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5664202415660141,
+        "z": 54.63098415400115,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          20,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.18036755518533945,
+        "z": 36.765939341050505,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20150716": {
+    "file": "sub-C_ses-CO-20150716_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 60,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1765,
+      "duplicate": 4,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          38,
+          45
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6921059637912673,
+        "z": 21.51554331756848,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          22,
+          55
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6572948093138393,
+        "z": 52.29832595562354,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          54
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.514272829763247,
+        "z": 99.93274835160456,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          22,
+          54
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.2116685456595265,
+        "z": 26.036372223672426,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          24,
+          55
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.12119594646863155,
+        "z": 28.73623788154827,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20151103": {
+    "file": "sub-C_ses-CO-20151103_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 38,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 701,
+      "elevated": 1,
+      "duplicate": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          8,
+          24
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8434253028263795,
+        "z": 66.93765558785067,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          8,
+          23
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05940500177788313,
+        "z": 30.5521285488793,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20151104": {
+    "file": "sub-C_ses-CO-20151104_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 59,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1708,
+      "duplicate": 2,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          12,
+          33
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8780524514453013,
+        "z": 66.33641627636048,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          4,
+          6
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.32967653341470854,
+        "z": 55.44171460791731,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          50,
+          55
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05861694030662173,
+        "z": 43.25164882043252,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20151106": {
+    "file": "sub-C_ses-CO-20151106_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 60,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1766,
+      "duplicate": 4
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          21,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8706807366025243,
+        "z": 46.065912734544504,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          22,
+          36
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.4000853242320819,
+        "z": 91.46948843324715,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          4,
+          7
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.38051686784277317,
+        "z": 51.30931257441749,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          36,
+          39
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.2225255972696246,
+        "z": 38.32808240243631,
+        "flag": "duplicate"
+      }
+    ]
+  },
+  "ses-CO-20151109": {
+    "file": "sub-C_ses-CO-20151109_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 65,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 2077,
+      "duplicate": 2,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          16,
+          44
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.4706833268254588,
+        "z": 71.20468909110247,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          5,
+          8
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.33571247785370795,
+        "z": 62.44389254612542,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          57,
+          58
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.15538430744595674,
+        "z": 44.63139398185751,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20151110": {
+    "file": "sub-C_ses-CO-20151110_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 61,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1822,
+      "duplicate": 3,
+      "elevated": 5
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          15,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8865779389626386,
+        "z": 60.781674368066724,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          45,
+          46
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6350608631501291,
+        "z": 47.79784984111933,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          5,
+          8
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.408277027027027,
+        "z": 54.04291872687415,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          45,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.10759867207672445,
+        "z": 34.73189047242733,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          15,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.10271615177275555,
+        "z": 35.137495986938994,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          37,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.10249844495127515,
+        "z": 33.576789467334464,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          5,
+          9
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07079391891891892,
+        "z": 20.023207270085674,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          45,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05085125448028674,
+        "z": 34.386461637704926,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20151112": {
+    "file": "sub-C_ses-CO-20151112_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 39,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 738,
+      "duplicate": 2,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          13,
+          25
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9266073457023855,
+        "z": 60.21756308174898,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          31,
+          32
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5447202521670607,
+        "z": 44.87784908226764,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          31,
+          33
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.12159180457052798,
+        "z": 16.47703868979848,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20151113": {
+    "file": "sub-C_ses-CO-20151113_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 53,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1375,
+      "duplicate": 3
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          17,
+          38
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.869217323752185,
+        "z": 66.77894185378939,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          17,
+          35
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8655087527352298,
+        "z": 68.31650558975204,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          35,
+          38
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.825847921225383,
+        "z": 70.42587797183127,
+        "flag": "duplicate"
+      }
+    ]
+  },
+  "ses-CO-20151116": {
+    "file": "sub-C_ses-CO-20151116_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 54,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1429,
+      "duplicate": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          17,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8838034404249937,
+        "z": 74.09368919178117,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          49,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.25960960960960966,
+        "z": 57.24043317536856,
+        "flag": "duplicate"
+      }
+    ]
+  },
+  "ses-CO-20151117": {
+    "file": "sub-C_ses-CO-20151117_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 58,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1651,
+      "duplicate": 1,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          14,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8373191165270374,
+        "z": 64.20330553408914,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          51,
+          56
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.16912584869059166,
+        "z": 39.155453540795136,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20151119": {
+    "file": "sub-C_ses-CO-20151119_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 65,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 2062,
+      "duplicate": 14,
+      "elevated": 4
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          17,
+          30
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9108439231019876,
+        "z": 61.000749101389246,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          30,
+          42
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9071230598669623,
+        "z": 68.11403515930728,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          17,
+          46
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8976778486657063,
+        "z": 60.61440572914605,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          17,
+          42
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.89309866962306,
+        "z": 61.95151313101787,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          20,
+          21
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.877865329512894,
+        "z": 76.28851645037183,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          30,
+          46
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.872216505453797,
+        "z": 62.317347777453264,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          42,
+          46
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8348392461197339,
+        "z": 71.01685376504986,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          56,
+          57
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7641572285143238,
+        "z": 53.856357045799186,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          18,
+          31
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6168493150684932,
+        "z": 32.099321499454014,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          18,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.4763222632226322,
+        "z": 28.71422297950349,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          17,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.2974169741697417,
+        "z": 28.07674642897393,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          30,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.27269372693726934,
+        "z": 29.348627230415833,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          64,
+          65
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.2426480755934547,
+        "z": 47.530889441891325,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          31,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.2309348093480935,
+        "z": 109.60599534353327,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          17,
+          31
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.1872146118721461,
+        "z": 26.327184804346672,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          31,
+          46
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.15082191780821919,
+        "z": 22.42440067365798,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          65,
+          68
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.09608670904088797,
+        "z": 47.9639412859138,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          64,
+          68
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07462548974418069,
+        "z": 31.90333185236677,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20151120": {
+    "file": "sub-C_ses-CO-20151120_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 55,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1480,
+      "duplicate": 2,
+      "elevated": 3
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          12,
+          33
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8810596026490065,
+        "z": 62.16279791236498,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          38,
+          39
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6544733362714852,
+        "z": 53.99389403274569,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          49,
+          53
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08023208961237811,
+        "z": 32.980174461350224,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          48,
+          49
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07759923433407213,
+        "z": 18.557689104379044,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          38,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06884089907448214,
+        "z": 15.335307358697257,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20151201": {
+    "file": "sub-C_ses-CO-20151201_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 51,
+    "n_units_not_read": 0,
+    "counts": {
+      "none": 1269,
+      "duplicate": 4,
+      "elevated": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          3,
+          22
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8662860980523842,
+        "z": 79.73996087327106,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          13,
+          35
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8015775034293552,
+        "z": 64.04316583089107,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          45,
+          49
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3575254502740799,
+        "z": 98.31659701690602,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          44,
+          45
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3394055433989788,
+        "z": 49.16271589366297,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          44,
+          49
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.16413202042304886,
+        "z": 51.07976815733689,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          6,
+          8
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.12081749049429658,
+        "z": 11.51255786897139,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20160909": {
+    "file": "sub-C_ses-CO-20160909_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 53,
+    "n_units_not_read": 191,
+    "counts": {
+      "none": 1362,
+      "elevated": 4,
+      "duplicate": 12
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          32,
+          33
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9268155727476916,
+        "z": 57.360590701390905,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          30,
+          33
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9141574435763888,
+        "z": 55.19584464849163,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          33,
+          34
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9125000000000001,
+        "z": 58.39990539622217,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          30,
+          32
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9122535562765162,
+        "z": 51.16398332457853,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          30,
+          34
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8955043859649123,
+        "z": 52.07813301864626,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          37,
+          42
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6832030028151391,
+        "z": 100.25018771795129,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          14,
+          33
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6648989898989899,
+        "z": 56.46906221044823,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          14,
+          30
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6485353535353535,
+        "z": 55.367440555340735,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          27,
+          44
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5992181153533713,
+        "z": 76.66734110833262,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          32,
+          34
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5967379385964913,
+        "z": 124.81272769793058,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          14,
+          32
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.4187878787878788,
+        "z": 114.57263734546666,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          14,
+          34
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.31742424242424244,
+        "z": 137.1499440133212,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          26,
+          44
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.17348700243704304,
+        "z": 33.2096210448438,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          37,
+          41
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.15825774163278072,
+        "z": 64.61461453842321,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          0,
+          33
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06127709431751611,
+        "z": 11.540771884248665,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          1,
+          30
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.052071316203460935,
+        "z": 10.29052622132729,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20160912": {
+    "file": "sub-C_ses-CO-20160912_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 79,
+    "n_units_not_read": 162,
+    "counts": {
+      "none": 3074,
+      "elevated": 3,
+      "duplicate": 4
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          55,
+          57
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8798027242837012,
+        "z": 54.12184910646989,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          68,
+          76
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7905660377358491,
+        "z": 94.39099720560182,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          67,
+          75
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7567447045707915,
+        "z": 39.41696982356104,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          59,
+          60
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5727272727272728,
+        "z": 98.57901230020163,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          59,
+          62
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.15435203094777564,
+        "z": 62.05497449811585,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          59,
+          61
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08748549323017409,
+        "z": 63.49211945213652,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          22,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05520628683693517,
+        "z": 21.87546432263362,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20160914": {
+    "file": "sub-C_ses-CO-20160914_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 95,
+    "n_units_not_read": 258,
+    "counts": {
+      "none": 4448,
+      "duplicate": 12,
+      "elevated": 5
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          43,
+          60
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9619374101514984,
+        "z": 72.55988846259658,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          66,
+          68
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9310348403152219,
+        "z": 37.882516226172555,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          61
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9062943088794014,
+        "z": 41.58420966187148,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          55,
+          58
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8476760176017601,
+        "z": 45.24224733738118,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          81,
+          91
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8466421106732911,
+        "z": 53.0122597483346,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          82,
+          92
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.807649925831744,
+        "z": 100.95038157647626,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          27,
+          59
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5482700421940928,
+        "z": 77.64816476004387,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          67,
+          70
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.4885189669087974,
+        "z": 101.79577193403902,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          28,
+          59
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.2730801687763713,
+        "z": 26.44596651867467,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          43,
+          49
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.2662992125984252,
+        "z": 48.67639209071514,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          49,
+          60
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.2656299212598425,
+        "z": 48.62434766144494,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          54,
+          59
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.21130801687763714,
+        "z": 48.01200830184539,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          67,
+          71
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.17695722356739305,
+        "z": 57.011601725584995,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          27,
+          54
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.12426980198019802,
+        "z": 39.645245187257466,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          57,
+          59
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.09527426160337553,
+        "z": 28.710770435607028,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          67,
+          72
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.0634595874196821,
+        "z": 37.00589058487495,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          57,
+          81
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06282987085906794,
+        "z": 19.32123700176065,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20160915": {
+    "file": "sub-C_ses-CO-20160915_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 76,
+    "n_units_not_read": 233,
+    "counts": {
+      "none": 2835,
+      "elevated": 6,
+      "duplicate": 9
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          44,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9486519607843137,
+        "z": 49.771925551368064,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          66,
+          72
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8921932742054693,
+        "z": 57.333902222794876,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          36,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8270756848347924,
+        "z": 50.09851111070276,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          36,
+          44
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8177562835357244,
+        "z": 49.58806863911011,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          54,
+          56
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7986204900636696,
+        "z": 126.67850326634239,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          67,
+          73
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7886142322097378,
+        "z": 100.87161564545349,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          15,
+          49
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.4921412300683371,
+        "z": 59.95453617990411,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          16,
+          49
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3266135155656796,
+        "z": 27.880787683525394,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          47,
+          49
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.20026575550493547,
+        "z": 102.52157557921421,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          42,
+          49
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.13838268792710706,
+        "z": 30.469808823229645,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          47,
+          66
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.09159261790840738,
+        "z": 28.745177907958272,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          15,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08243335611756665,
+        "z": 32.83240841458875,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          47,
+          72
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06992481203007518,
+        "z": 41.05370227086757,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          15,
+          42
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06606777348191949,
+        "z": 22.805320224777695,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          16,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06332877648667122,
+        "z": 16.95031028683292,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20160919": {
+    "file": "sub-C_ses-CO-20160919_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 59,
+    "n_units_not_read": 235,
+    "counts": {
+      "none": 1697,
+      "duplicate": 7,
+      "elevated": 7
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          45,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9438947106821853,
+        "z": 42.41897504261187,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          19,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9382845188284519,
+        "z": 45.16443255015842,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          22,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7851642129105322,
+        "z": 39.66676801061365,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          19,
+          22
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7137599093997735,
+        "z": 38.691942822442435,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          49,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7084419615145872,
+        "z": 42.153061349363334,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          19,
+          49
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6301986343885785,
+        "z": 41.719564047959175,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          20,
+          51
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6294924909373382,
+        "z": 47.80385622263601,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          22,
+          49
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.19878957169459963,
+        "z": 118.08372117156753,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          39,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.19687292398215808,
+        "z": 33.48984813442397,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          39,
+          45
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.19669260700389107,
+        "z": 33.354109008159895,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          24,
+          44
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.10467816854678169,
+        "z": 20.421494340314826,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          22,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.090118912797282,
+        "z": 13.349264314980013,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          22,
+          45
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.0887599093997735,
+        "z": 14.587833005449157,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          21,
+          51
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07907819782496116,
+        "z": 17.21914057189073,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20160921": {
+    "file": "sub-C_ses-CO-20160921_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 73,
+    "n_units_not_read": 232,
+    "counts": {
+      "none": 2615,
+      "duplicate": 7,
+      "elevated": 6
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          45,
+          48
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9458921282798833,
+        "z": 51.724618336247886,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          38,
+          49
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.9165322580645161,
+        "z": 54.112829018236475,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8964116620981809,
+        "z": 65.4503371513592,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          65,
+          72
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8629428062537107,
+        "z": 54.80823243312688,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          57,
+          64
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8007150715071507,
+        "z": 52.799766874537546,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          54,
+          56
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.78373236425823,
+        "z": 95.92690720225872,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          57,
+          59
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.26698841698841697,
+        "z": 44.67424870863784,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          59,
+          64
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.16562156215621562,
+        "z": 56.075937371561665,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          47,
+          65
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.13341815097540288,
+        "z": 23.29680869374303,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          57,
+          62
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.11064668769716089,
+        "z": 13.640014662748719,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          47,
+          72
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.10869380831212892,
+        "z": 33.71201309607036,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          57,
+          60
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.09476590106007067,
+        "z": 17.915381076011165,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          57,
+          61
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08471186440677966,
+        "z": 10.07745806203841,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20160923": {
+    "file": "sub-C_ses-CO-20160923_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 73,
+    "n_units_not_read": 223,
+    "counts": {
+      "none": 2624,
+      "duplicate": 2,
+      "elevated": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          66,
+          73
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.8602772466539197,
+        "z": 50.12343832900182,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          36,
+          37
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5734868421052632,
+        "z": 55.876029990302506,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          51,
+          66
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.09216799091940976,
+        "z": 18.370832860814993,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          51,
+          73
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.07854710556186152,
+        "z": 21.929176795447752,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20160929": {
+    "file": "sub-C_ses-CO-20160929_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 73,
+    "n_units_not_read": 114,
+    "counts": {
+      "none": 2621,
+      "duplicate": 3,
+      "elevated": 4
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          63,
+          70
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7379886797420034,
+        "z": 51.31566652300818,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          45,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6101480626862801,
+        "z": 46.57227259383992,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          40,
+          45
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.25017899761336515,
+        "z": 30.630276088872794,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          40,
+          50
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.19649960222752585,
+        "z": 27.35571338631315,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          64,
+          70
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.1732789258917994,
+        "z": 58.482199701174565,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          46,
+          51
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.10490669240669241,
+        "z": 14.471415555491488,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          47,
+          51
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.0753940455341506,
+        "z": 13.371248610864908,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20161005": {
+    "file": "sub-C_ses-CO-20161005_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 80,
+    "n_units_not_read": 167,
+    "counts": {
+      "none": 3151,
+      "duplicate": 5,
+      "elevated": 4
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          19,
+          56
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.7112205014749262,
+        "z": 50.563246363063016,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          17,
+          31
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6517324653506931,
+        "z": 127.46760598477462,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          44,
+          47
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.6431506849315068,
+        "z": 40.17387426438237,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          71,
+          78
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.5553344867358708,
+        "z": 55.963739795524546,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          72,
+          78
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.3292892156862745,
+        "z": 81.86433198224249,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          70,
+          74
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.17662848962061561,
+        "z": 24.370663620078524,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          35,
+          36
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.1552146210596915,
+        "z": 36.39716764796312,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          18,
+          56
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.1142228848304137,
+        "z": 36.35006844551827,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          65,
+          74
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.05414686117029995,
+        "z": 15.69955282278166,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20161006": {
+    "file": "sub-C_ses-CO-20161006_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 63,
+    "n_units_not_read": 192,
+    "counts": {
+      "none": 1950,
+      "elevated": 3
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          21,
+          51
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.12243180499129425,
+        "z": 16.252376890907428,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          20,
+          31
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08786800388223877,
+        "z": 26.00326405304884,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          31,
+          33
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06442271530650621,
+        "z": 16.050385473763253,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20161007": {
+    "file": "sub-C_ses-CO-20161007_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 69,
+    "n_units_not_read": 137,
+    "counts": {
+      "none": 2343,
+      "duplicate": 1,
+      "elevated": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          17,
+          53
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.26085629577956054,
+        "z": 42.00506277340944,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          29,
+          33
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08585465576365076,
+        "z": 25.25880627398328,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          28,
+          29
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.06302757885113515,
+        "z": 10.704358462750442,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20161011": {
+    "file": "sub-C_ses-CO-20161011_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 70,
+    "n_units_not_read": 171,
+    "counts": {
+      "none": 2412,
+      "elevated": 1,
+      "duplicate": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          62,
+          68
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.4376260311640697,
+        "z": 64.25801483894807,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          61,
+          68
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.42053162236480296,
+        "z": 51.892875839436314,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          23,
+          24
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.08152000000000001,
+        "z": 10.028214606016395,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20161013": {
+    "file": "sub-C_ses-CO-20161013_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 87,
+    "n_units_not_read": 138,
+    "counts": {
+      "none": 3740,
+      "elevated": 1
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          58,
+          60
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.0737066173068024,
+        "z": 24.461960320690704,
+        "flag": "elevated"
+      }
+    ]
+  },
+  "ses-CO-20161021": {
+    "file": "sub-C_ses-CO-20161021_behavior+ecephys.nwb",
+    "arrays_read": [
+      "M1"
+    ],
+    "n_units": 84,
+    "n_units_not_read": 211,
+    "counts": {
+      "none": 3482,
+      "elevated": 2,
+      "duplicate": 2
+    },
+    "flagged_pairs": [
+      {
+        "units": [
+          74,
+          81
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.4171636845593108,
+        "z": 60.0635933155362,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          75,
+          81
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.27975480450629553,
+        "z": 43.510397536064076,
+        "flag": "duplicate"
+      },
+      {
+        "units": [
+          1,
+          2
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.0954711802378774,
+        "z": 21.299186868381817,
+        "flag": "elevated"
+      },
+      {
+        "units": [
+          39,
+          40
+        ],
+        "areas": [
+          "M1",
+          "M1"
+        ],
+        "same_electrode": false,
+        "index": 0.0633588745132521,
+        "z": 13.09834180880982,
+        "flag": "elevated"
+      }
+    ]
+  }
+}
