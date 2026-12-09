@@ -102,3 +102,10 @@ Later / backlog:
   - The ledger now lists frozen specs with no claim yet below its table (`FROZEN_WITHOUT_CLAIM` in `checks/build_claims_ledger.py`).
 - **Next for E-C (run order in the spec):** write `checks/unit_synchrony_e_c.py` (M1 units only) and run it; `experiments/drift_c.py` (imports `drift.py` unchanged) with guarded day-0 selection and training, cache gate `tests/test_drift_c_cache.py`, full suite; rebuild E's outputs byte for byte (`drift.py --summary-only ad81f9a`) before scoring. About 100 models; disk 12 GiB free at the freeze.
 - **Notebook gap:** still open (E scoring, item 28, FALCON M2), and now E-C's registration.
+
+## Update 2026-12-09
+- **Experiment E-C run (spec `docs/specs/experiment-e-c-v1.md`, frozen d57bc6e08057).** Code 9fac174; day-0 selection 4a147aa, day-0 scores 48d4b5f, training 5d583a2 (100 models: 17 day-0, 83 later; suites `scratch/suite-logs/suite-20261208-233901.log` 382 passed, 2 skipped; `suite-20261209-022112.log` 384 passed; 0 failing), scoring outputs d8b4781 (`results/drift_c_summary.csv`, `results/drift_c_sessions.csv`; per-session scores `scratch/drift_c_cache/5d583a2/`, gitignored). Gates before reading: day-0 17 of 17, E-C 83 of 83.
+  - **H4 replicates on monkey C** (4 of 4; without duplicates 4 of 4). **H5 inconclusive on C:** R = 0.52 [0.40, 0.66] (without duplicates 0.47 [0.30, 0.65]), so inconclusive on both monkeys; never "replicated".
+  - **E-C deviation 1:** E's `--summary-only` rebuild was not byte for byte (51 least-squares cells, at most 5e-14 relative; every H4/H5 row identical), and scoring continued without stopping, a process slip (decision log 2026-12-09; evidence `checks/e_rebuild_diff.csv`, `.json`). The spec is unchanged.
+- **Claims v23 FROZEN** (`docs/specs/phase1-claims-wording-v23.md`, sha256 8fd90ab9c083; decision log 2026-12-09, "Claims wording v23 frozen"): the current claims version, replacing v22 (unchanged). It adds the three E-C bullets and updates exactly two v22 sentences made out of date by E-C. Ledger rebuilt; `experiment-e-c-v1.md` left the "frozen with no claim yet" list.
+- **Notebook gap:** still open (E scoring, item 28, FALCON M2, E-C).

@@ -66,6 +66,9 @@ STATUS = {
     "Random-target sessions (item 28, descriptive)": ("descriptive; 'beats task structure (iii)' uninformative there (spec shortfall: the fair template is empty)", "item28-random-target", None),
     "H4 (Experiment E)": ("pre-registered (README wording); decision rule frozen before any cross-day result (spec v3 corrected the aligned arm before scoring); medians and the 2015-05-12 exclusion post hoc", "experiment-e-drift", "H4"),
     "H5 (Experiment E)": ("pre-registered (README wording); decision rule frozen before any cross-day result (spec v3 corrected the aligned arm before scoring); re-centering control post hoc", "experiment-e-drift", "H5"),
+    "H4 on monkey C (Experiment E-C, replication)": ("pre-registered replication (spec experiment-e-c-v1 frozen before any C cross-day result; E's rule unchanged); medians pre-declared descriptive; deviation 1 (rebuild check)", "experiment-e-c", None),
+    "H5 on monkey C (Experiment E-C; its own verdict, not a replication)": ("pre-registered (own verdict on C; spec frozen before any C cross-day result); 13-trial cap and Procrustes descriptive; re-centering post hoc in E; deviation 1 (rebuild check)", "experiment-e-c", None),
+    "Experiment E-C, limitations (read with both E-C bullets)": ("scope", None, None),
     "Published results, for context (scope)": ("scope (literature comparison)", None, None),
     "FALCON M2 P-F1 (benchmark; drift arms)": ("pre-registered prediction (spec frozen before training; outside H1–H8, dated README amendment); test verdict by the frozen rule, no intervals; local paired check pre-specified", "falcon-m2", None),
     "FALCON M2 arm (d), stretch arm (descriptive; not part of P-F1)": ("descriptive (pre-registered in spec v3 before any test score; ladder on held-in data only); leaderboard context only", "falcon-m2", None),
@@ -81,8 +84,8 @@ STATUS = {
 # Protocol specs frozen with no claim yet (Willa, 2026-12-08): listed below the claims table, with the sha256
 # and the decision-log entry that froze them, until a claims version adds their results.
 FROZEN_WITHOUT_CLAIM = {
-    "experiment-e-c-v1.md": "Experiment E-C: H4 and H5 on monkey C (replication of Experiment E); frozen, not run",
 }
+# experiment-e-c-v1.md left this list when claims v23 added its results (2026-12-09).
 
 
 def frozen_without_claim_rows(headings, lines):

@@ -1072,3 +1072,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** A failed pre-scoring check in a frozen spec is Willa's to waive, whether or not the failure can reach a C number; the E-C results stand, and every report of them lists deviation 1.
 - **Reference:** None — deviation record. Willa, 2026-12-09.
 - **Revisit if:** never for the record; a future run stops at any failed pre-scoring check and asks.
+
+## 2026-12-09 — Claims wording v23 frozen (Experiment E-C: H4 replicates on monkey C; H5 inconclusive on C)
+- **Decision:** `docs/specs/phase1-claims-wording-v23.md` (sha256 8fd90ab9c083460fa2a881e4b04ba33192208f45080f5ffd6e00b7c29766a462) is frozen with Willa's OK, replacing v22 (frozen, sha256 cbf4128e6296, unchanged). v23 adds three E-C bullets (H4 on monkey C: replicates under the frozen rule, 4 of 4, without duplicates 4 of 4; H5 on monkey C: inconclusive, its own verdict next to M's, never called replicated; the E-C limitations, including deviation 1) and updates exactly two v22 sentences that E-C made out of date (the Everything bullet's "Monkey C's sessions are not used for H4 or H5" and the H4 (Experiment E) bullet's "monkey C not run"); every other v22 line is unchanged (61 of 63 verified by script). The frozen file differs from the draft Willa reviewed (sha256 43fa0e940026) only in its freeze line.
+- **Alternatives:** Keeping v22's two sentences unchanged (draft c55ecc15fe33) was rejected by Willa because they became false as statements about the project.
+- **Rationale:** E-C's outputs (d8b4781) and deviation 1 (decision log above; `checks/e_rebuild_diff.csv`) are committed; every number in the E-C bullets was checked against `results/drift_c_summary.csv` (39 of 39).
+- **Reference:** None — claims wording. Willa, 2026-12-09.
+- **Revisit if:** an E-C output or the E-C spec changes, or a further animal is run for H4 or H5.
