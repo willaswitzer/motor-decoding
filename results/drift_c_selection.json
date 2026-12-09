@@ -1,0 +1,78 @@
+{
+  "linear": {
+    "Wiener": {
+      "setting": {
+        "n_lags": 40.0,
+        "alpha": 10000.0
+      },
+      "val_r2": 0.43183302879333496
+    },
+    "Kalman": {
+      "setting": {
+        "lag": 0.0,
+        "q_scale": 0.1,
+        "r_shrink": 0.5
+      },
+      "val_r2": 0.3223879635334015
+    }
+  },
+  "deep": {
+    "GRU": {
+      "size": 512,
+      "val_r2": {
+        "128": 0.6522944569587708,
+        "256": 0.68691486120224,
+        "512": 0.7193061113357544,
+        "1024": 0.703713059425354
+      }
+    },
+    "Transformer": {
+      "size": 64,
+      "val_r2": {
+        "32": 0.5944886803627014,
+        "64": 0.6387581825256348,
+        "128": 0.6196680068969727
+      }
+    }
+  },
+  "pc_wiener": {
+    "setting": {
+      "n_lags": 40.0,
+      "alpha": 100.0
+    },
+    "val_r2": 0.4156642556190491
+  },
+  "pc_gru": {
+    "size": 512,
+    "val_r2": {
+      "128": 0.5831959247589111,
+      "256": 0.5123736262321472,
+      "512": 0.6563780307769775,
+      "1024": 0.6587108373641968
+    }
+  },
+  "pc_dims": {
+    "M1": 10
+  },
+  "windows": {
+    "early": [
+      14,
+      32
+    ],
+    "early_rule": "M's bounds",
+    "late": [
+      522,
+      568
+    ],
+    "late_rule": "shifted (same width, first session on or after M's lower bound)",
+    "counts": {
+      "early": 4,
+      "middle": 4,
+      "late": 5,
+      "beyond": 39
+    },
+    "too_few_sessions": false,
+    "excluded": []
+  },
+  "excluded_sessions": []
+}
