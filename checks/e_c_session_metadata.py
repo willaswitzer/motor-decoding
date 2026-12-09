@@ -18,7 +18,8 @@ training-block size round(0.70 n) and H5's budget n_cal = floor(0.10 n_train) (a
 checks/e_calibration_budget.py); targets among rewarded trials and among the first n_cal of them;
 per array (electrode group): electrodes in the table, sorted units (each unit assigned to its first
 electrode, as data.py), and electrodes carrying at least one sorted unit; whether electrode labels
-are unique across the file; device and electrode-group descriptions (to detect a replaced array); whether the trial table has go_cue_time and target_id and the behaviour
+are unique across the file; device and electrode-group descriptions and a hash of each array's sorted electrode labels (to detect a
+replaced array or relabelled electrodes); whether the trial table has go_cue_time and target_id and the behaviour
 module has cursor_vel. No spike counts, no firing rates, no 0.5 Hz filter, no decoding.
 """
 import hashlib
@@ -154,6 +155,15 @@ def session_metadata(path, day0):
     labels = []
     for label in electrodes["label"]:
         labels.append(str(label))
+    labels_by_array = {}
+    for array, label in zip(arrays, labels):
+        if array not in labels_by_array:
+            labels_by_array[array] = []
+        labels_by_array[array].append(label)
+    label_sets = {}
+    for array in sorted(labels_by_array):
+        joined = "\n".join(sorted(labels_by_array[array]))
+        label_sets[array] = hashlib.sha256(joined.encode()).hexdigest()[:12]
     per_array = {}
     for array in sorted(set(arrays)):
         per_array[array] = {"electrodes": 0, "units": 0, "electrodes_with_units": 0}
@@ -188,6 +198,7 @@ def session_metadata(path, day0):
         "units_total": int(n_units),
         "arrays": per_array,
         "electrode_labels_unique": len(set(labels)) == len(labels),
+        "electrode_label_set_sha256": label_sets,
         "devices": devices,
         "electrode_groups": groups,
         "has_go_cue_time": "go_cue_time" in trials.columns,
@@ -228,13 +239,14 @@ def hardware_markdown(rows):
     seen = []
     spans = {}
     for row in rows:
-        key = json.dumps({"devices": row["devices"], "electrode_groups": row["electrode_groups"]}, sort_keys=True)
+        key = json.dumps({"devices": row["devices"], "electrode_groups": row["electrode_groups"],
+                          "electrode_label_set_sha256": row["electrode_label_set_sha256"]}, sort_keys=True)
         if key not in spans:
             seen.append(key)
             spans[key] = [row["date"], row["date"], 0]
         spans[key][1] = row["date"]
         spans[key][2] += 1
-    lines = ["", "## Devices and electrode groups (distinct sets)", ""]
+    lines = ["", "## Devices, electrode groups and electrode-label sets (distinct sets)", ""]
     for key in seen:
         first, last, count = spans[key]
         lines.append(f"- {count} sessions, {first} to {last}: `{key}`")
