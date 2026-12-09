@@ -1044,3 +1044,17 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Frozen rule 2's scope note requires C's replication to run under its own frozen spec that names its sessions; the window rule keeps M's widths and takes the nearest sessions past M's bound.
 - **Reference:** None — judgment call (session and window rules for a replication); Willa's request of 2026-12-08.
 - **Revisit if:** Willa changes the draft before freezing it (four open questions are listed in the spec), or any C session's file or published checksum changes.
+
+## 2026-12-08 — E-C rules file committed: written before C's metadata table was read (stated, not independently verifiable)
+- **Decision:** `docs/e-c-rules-before-metadata-2026-12-08.md` (sha256 b0d094115b2c) is the session-scratchpad file that fixed E-C's later-session exclusion thresholds, the window rule and the 3-session minimum, committed byte for byte unchanged at Willa's request. It was written before monkey C's metadata table was read, knowing only C's file names, dates and sizes and item 15's day-0 record. That order is stated, not independently verifiable: the file was not committed before the table was read, and its file time (22:09) preceding the first metadata output (22:13) is weak evidence only.
+- **Alternatives:** Leaving it in the scratchpad, where cleanup could delete it, was rejected (Willa).
+- **Rationale:** The spec's provenance section cites this file, so the record should be kept in the repo with its limits stated.
+- **Reference:** None — provenance record. Willa, 2026-12-08.
+- **Revisit if:** never; the file stays unchanged.
+
+## 2026-12-08 — Experiment E-C spec v1 frozen (replication of H4 and H5 on monkey C)
+- **Decision:** `docs/specs/experiment-e-c-v1.md` (sha256 d57bc6e08057) is frozen with Willa's OK: the draft (sha256 63cb8d95424f) revised with her four decisions. (1) C's H5 gets its own verdict and is never called replicated; (2) a descriptive H5 line caps the calibration budget at 13 trials per late session; (3) only day 0 and every early- and late-window session get full recalibration (54 deep models), and every other session is descriptive only; (4) H4's medians line is descriptive. No monkey C cross-day number existed at the freeze; only metadata had been read for C's later sessions.
+- **Alternatives:** The draft as written, with full recalibration on all 52 later sessions (312 deep models) and no capped-budget or medians line, was revised by Willa.
+- **Rationale:** Willa reviewed the draft and its four open questions on 2026-12-08 and approved the freeze with these decisions; none changes a deciding rule copied from E.
+- **Reference:** None — spec freeze. Willa, 2026-12-08.
+- **Revisit if:** a C file or its published checksum changes before the run, or a rule cannot be applied as written (then a v2 with Willa's OK, before any C cross-day number).

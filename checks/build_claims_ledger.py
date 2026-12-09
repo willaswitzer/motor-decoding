@@ -78,6 +78,39 @@ STATUS = {
 }
 
 
+# Protocol specs frozen with no claim yet (Willa, 2026-12-08): listed below the claims table, with the sha256
+# and the decision-log entry that froze them, until a claims version adds their results.
+FROZEN_WITHOUT_CLAIM = {
+    "experiment-e-c-v1.md": "Experiment E-C: H4 and H5 on monkey C (replication of Experiment E); frozen, not run",
+}
+
+
+def frozen_without_claim_rows(headings, lines):
+    """One line per spec in FROZEN_WITHOUT_CLAIM: file, sha256, and the decision-log entry that froze it (the
+    first entry with "frozen" in its heading whose body cites the spec with its current sha256)."""
+    out = []
+    for name, label in FROZEN_WITHOUT_CLAIM.items():
+        path = SPECS / name
+        if not path.exists():
+            raise SystemExit(f"FROZEN_WITHOUT_CLAIM names a missing spec: {name}")
+        citation = f"`docs/specs/{name}` (sha256 {sha(path)}"
+        freeze_line = None
+        for k, (number, heading) in enumerate(headings):
+            if freeze_line is not None or "frozen" not in heading.lower():
+                continue
+            end = len(lines)
+            if k + 1 < len(headings):
+                end = headings[k + 1][0] - 1
+            for line in lines[number:end]:
+                if citation in line:
+                    freeze_line = number
+                    break
+        if freeze_line is None:
+            raise SystemExit(f"no decision-log freeze entry cites {name} with sha256 {sha(path)}")
+        out.append(f"- `{name}` (sha256 {sha(path)}): {label}. Frozen in DL:{freeze_line}.")
+    return out
+
+
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
@@ -174,6 +207,9 @@ def build():
         "| # | Claim (short; exact wording in the claims spec) | Status | First stated | Commit | Protocol spec (sha) | Latest finding | Evidence |",
         "|---|---|---|---|---|---|---|---|",
     ]
+    pending = frozen_without_claim_rows(headings, lines)
+    if pending:
+        rows = rows + ["", "**Frozen protocol specs with no claim yet** (no result; a claims version adds a row when one exists):", ""] + pending
     footer = ["", "**Not claimed:** GRU > transformer; anything about other days or monkeys; closed-loop performance; "
                   "\"bank loss doesn't matter\"; \"~0 clean cost\"; that the trained GRU's rotations are learned."]
     return "\n".join(header + rows + footer) + "\n"

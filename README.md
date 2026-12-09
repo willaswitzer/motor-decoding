@@ -83,6 +83,8 @@ P-F1. **E's drift-arm ordering holds on the FALCON M2 benchmark:** on the held-o
 
 *Added 2026-12-08 (amendment; E-C, a replication of H4 and H5 on monkey C, outside frozen rules 2 and 8's literal scope; spec drafted, not yet frozen):* H4 and H5 are to be tested again on monkey C's center-out sessions (DANDI 000688, same version), with C's first eligible session (2013-10-03) as day 0 and Experiment E's frozen protocol unchanged wherever it applies. C has no session in days 462–508, so the late window is the 47-day window that starts at C's first session on or after day 462 (days 522–568, 5 sessions); the early window stays days 14–32 (4 sessions). H4 replicates if it is supported on C by E's rule; H5, inconclusive on monkey M, is reported on C as its own verdict. The rules bind only once the spec is frozen (dated in `docs/decision-log.md`); no monkey C cross-day number exists before then. Full definition: `docs/specs/experiment-e-c-v1.md`.
 
+*Amendment 2026-12-08 (E-C spec frozen, before any monkey C cross-day number):* `docs/specs/experiment-e-c-v1.md` is frozen (sha256 d57bc6e08057; `docs/decision-log.md`, 2026-12-08). Full recalibration runs on day 0 and every early- and late-window session only; the other sessions are descriptive only. Two descriptive lines never decide anything: H5 with the calibration budget capped at 13 trials per late session, and H4 with medians.
+
 ## Fixed analysis choices
 
 - 20 ms bins. Linear decoders get spikes smoothed with a 50 ms Gaussian; deep decoders get raw bins.

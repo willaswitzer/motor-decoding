@@ -54,4 +54,8 @@ All results: offline, sorted units, one session each: day 0 of monkey M (DANDI 0
 | 44 | **Experiment J, limitations (read with both J bullets)**: G1: condition-averaged PSTHs match the real test block at a median r of 0.31, against a threshold of 0.38 (0.7 × the noise ceiling of 0.55) | scope | 2026-12-07 (v21, DL:1027) | b3943e5 | — | — | — |
 | 45 | **Published results, for context (scope)**: No published decoding result we found matches our setup closely enough to set beside ours as a like-for-like number. | scope (literature comparison) | 2026-11-11 (v18, DL:747) | 68106f5 | — | — | — |
 
+**Frozen protocol specs with no claim yet** (no result; a claims version adds a row when one exists):
+
+- `experiment-e-c-v1.md` (sha256 d57bc6e08057): Experiment E-C: H4 and H5 on monkey C (replication of Experiment E); frozen, not run. Frozen in DL:1055.
+
 **Not claimed:** GRU > transformer; anything about other days or monkeys; closed-loop performance; "bank loss doesn't matter"; "~0 clean cost"; that the trained GRU's rotations are learned.
