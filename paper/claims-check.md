@@ -202,3 +202,21 @@ Source of truth added: claims v25 (`docs/specs/phase1-claims-wording-v25.md`, sh
 | Table S1 caption | v25 f78cd1ed046c current, carries v24 unchanged and adds the D-TC bullet (ledger 49); ledger generated from v25 | v25 header; `docs/claims-ledger.md` from v25 (e13b543) | exact |
 
 **Stronger than the claims: 0.** No H1 verdict, kept-fraction or robustness statement, or "deep decoders are robust on threshold crossings" appears for D-TC.
+
+## Re-check after claims v26 (2026-12-10; main.tex at 15ce0fb)
+
+Source of truth added: claims v26 (`docs/specs/phase1-claims-wording-v26.md`, sha256 5b35c35d32a2; ledger row 50 for H1-W; Published results moved from row 50 to 51, cited nowhere in the paper or README). No claims file or spec was edited.
+
+- **Numbers:** `trace_numbers.py --expected 1534` (claims v26 added first; expected count stated in advance from the diff, 1456 + 87 added − 9 removed): 1534 of 1534 checked; untraced 3, the same as before (0.594, 1.195, `0564482`). All H1-W tokens trace to claims v26 (one caption token to the ledger). Output committed 267942b.
+- **Compile:** Tectonic 0.17.0 from 267942b on a clean tree, built outside the repo: 27 pages (26 before; the H1-W item and the Table S1 row); 0 undefined references; 0 overfull boxes; underfull-box warnings only in the Reproduction list.
+- **arXiv abstract:** unchanged (H1-W is supplement-only).
+
+| main.tex location | What it says | Source (same sense) | Status |
+|---|---|---|---|
+| Supplement A–D, F and item 28, intro sentence | the D-TC and H1-W items are threshold crossings and finger velocity, quoted from claims v25 and v26 | v25 D-TC bullet and v26 H1-W bullet (Limits) | exact |
+| Supplement, H1-W item | disclosure (designed after v1's floor failure; reference chosen using v1's clean scores, Kalman 0.175 < 0.20, Wiener 0.325; no channel-loss number at the freeze); not a replication of H1; quoted verdict "supported on Run1 … (all channels; also without duplicates)"; floor on the reference (Wiener 0.325 [0.241, 0.393], lowest deep 0.416); accuracy +0.218, +0.096 (2·SE 0.010, 0.015); plain −0.152 (0.124) [−0.215, −0.074], −0.185 (0.116) [−0.244, −0.095]; dropout +0.038 (0.124) [−0.025, +0.149], +0.023 (0.133) [−0.047, +0.178]; without duplicates +0.228, +0.108; −0.172 [−0.228, −0.115], −0.213 [−0.270, −0.120]; +0.048, +0.005 with CIs including 0; kept fractions 0.479, 0.327, 0.294, 0.517, 0.502; Run2 descriptive, never pooled, not evidence for H1-W, plain part inside 2·SE (−0.228 vs 0.247; −0.125 vs 0.180), trial CIs exclude 0 with all channels and include 0 without duplicates, dropout part +0.151 [+0.063, +0.355], +0.099 [+0.038, +0.184] | v26 H1-W bullet | exact (Run2's dropout 2·SE and without-duplicates values, Kalman's kept fraction and Run2's floor and accuracy part are in the claims but omitted here for length) |
+| Table S1, H1-W row | pre-registered (spec v2 frozen before any channel-loss number); designed after v1's floor failure, reference from v1's clean scores (disclosed); supported on Run1 (all channels; also without duplicates); Run2 descriptive, never deciding; claims v26, spec D-TC v2 5c2aa6cb27fe, ledger 50 | v26 H1-W bullet; ledger row 50 status | exact |
+| Table S1 caption | v26 5b35c35d32a2 current, carries v25 unchanged except two sentences in the D-TC bullet (pointer; Never item scoped to D-TC v1), adds the H1-W bullet (ledger 50); ledger generated from v26 | v26 header; `docs/claims-ledger.md` from v26 (15ce0fb) | exact |
+| Discussion, "What would settle", H1-W item | H1-W decided on one session of monkey N (37 test trials); on Run2 (descriptive) the plain part did not clear 2·SE; further pre-registered sessions and animals needed before reading H1-W beyond Run1 | v26 H1-W bullet (Limits; Run2) | exact for the facts; the "would be needed" is a recommendation, weaker than the claims |
+
+**Stronger than the claims: 0.** No "H1 replicated on threshold crossings", no H1 verdict from D-TC v2, no pooling of Run1 and Run2, and Run2 is never called evidence for H1-W. The D-TC (v1) item still states no kept-fraction or robustness result, consistent with its Never item now scoped to D-TC v1.
