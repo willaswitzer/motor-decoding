@@ -1121,3 +1121,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The field is descriptive only and feeds no model, selection, score, floor or verdict; the error was in the report, not the run.
 - **Reference:** None — reporting error. Claude, 2026-12-10.
 - **Revisit if:** the test fails.
+
+## 2026-12-10 — Claims wording v25 frozen (Experiment D-TC: H1 on threshold crossings not testable)
+- **Decision:** `docs/specs/phase1-claims-wording-v25.md` (sha256 f78cd1ed046ce472ec2490c682708556f00aca094134adfb08401d7033066770) is frozen with Willa's OK, replacing v24 (frozen, sha256 d09e1640366e, unchanged). v25 adds one D-TC bullet (spec `docs/specs/dtc-h1-threshold-crossings-v1.md` (sha256 b725c9fdda47); outputs 7b60da0): H1 on threshold crossings is not testable under the frozen floor (Kalman clean test R² 0.175 [−0.017, 0.307] < 0.20; without duplicates 0.172), the other decoders' clean R² descriptive only, H2 not testable, with a Never list; the title gains D-TC and every other v24 line is unchanged. The frozen file differs from the draft Willa approved (sha256 caa75a4d0e6d) only in its status line.
+- **Alternatives:** Keeping v24's title unchanged and updating the Everything bullet for D-TC were both considered; Willa kept the title change and left the Everything bullet unchanged.
+- **Rationale:** D-TC's outputs and deviations 1–3 are committed (7b60da0, 3e15567); every number in the bullet was generated from `results/dtc_h1.json`, and rule 10's grid-edge check was clean (deviation 2).
+- **Reference:** None — claims wording. Willa, 2026-12-10.
+- **Revisit if:** a D-TC output or the D-TC spec changes, or D-TC is rerun on another file.

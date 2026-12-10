@@ -80,13 +80,13 @@ STATUS = {
     "Experiment J, limitations (read with both J bullets)": ("scope", None, None),
     # Experiment J-S's spec also lives in closed-loop-sim (docs/specs/experiment-js-v2.md, frozen 56cb8d3bd028), so no family.
     "Experiment J-S, recording day × model structure (offline decomposition of J limitation (8); estimation only, no verdict)": ("estimation only, no verdict (spec v1 frozen before any J-S outcome; v2's K1 tolerance set after the K1 diagnosis, before any new fit or outcome); offline; simulated neural activity; Monte-Carlo check failed at R = 80", None, None),
+    "H1 on threshold crossings (Experiment D-TC; not testable)": ("pre-registered replication of H1 (spec frozen before any D-TC decoding); not testable under the frozen floor, so no rule applied; clean R² descriptive", "dtc-h1-threshold-crossings", None),
 }
 
 
 # Protocol specs frozen with no claim yet (Willa, 2026-12-08): listed below the claims table, with the sha256
 # and the decision-log entry that froze them, until a claims version adds their results.
 FROZEN_WITHOUT_CLAIM = {
-    "dtc-h1-threshold-crossings-v1.md": "Experiment D-TC: H1 on threshold crossings (FALCON M2 held-in, monkey N); frozen, not run",
 }
 # experiment-e-c-v1.md left this list when claims v23 added its results (2026-12-09).
 
