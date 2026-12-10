@@ -1,0 +1,763 @@
+{
+ "spec_sha256": "5c2aa6cb27fe34bae4219cebb5b8cb97ac36b7f2be54384efc99059b8ee07793",
+ "hypothesis": "H1-W (H1 with a Wiener reference)",
+ "run": "Run2",
+ "deciding": false,
+ "file": "sub-MonkeyN-held-in-calib_ses-2020-10-20-Run2_behavior+ecephys.nwb",
+ "settings": {
+  "Wiener": {
+   "n_lags": 25.0,
+   "alpha": 10000.0
+  },
+  "Kalman": {
+   "lag": 0.0,
+   "q_scale": 1.0,
+   "r_shrink": 0.5
+  },
+  "GRU": 1024,
+  "Transformer": 16
+ },
+ "reference": "Wiener",
+ "n_resamples": 2000,
+ "disclosure": "v2 was designed after v1's floor failure; the Wiener reference was chosen using v1's clean scores (Kalman 0.175 failed, Wiener 0.325 passed); no channel-loss number existed for either version",
+ "note": "trial CIs descriptive; bootstrap coverage untested at this test size",
+ "variants": {
+  "all channels": {
+   "n_channels": 55,
+   "dropped": [],
+   "n_test_trials": 36,
+   "deep_models_loaded": 20,
+   "deep_models_trained": 0,
+   "clean_test_r2": {
+    "Wiener": {
+     "r2": 0.26339178826433995,
+     "trial_ci": [
+      0.20793787735319347,
+      0.30897798670323506
+     ]
+    },
+    "Kalman": {
+     "r2": 0.22132303264951197,
+     "trial_ci": [
+      0.13386539672580103,
+      0.29004971393019346
+     ]
+    },
+    "GRU": {
+     "r2": 0.39291151614071057,
+     "trial_ci": [
+      0.2900166905846261,
+      0.4819109329027279
+     ]
+    },
+    "Transformer": {
+     "r2": 0.36001421519645216,
+     "trial_ci": [
+      0.28194265533892027,
+      0.4324127630337855
+     ]
+    },
+    "GRU+dropout": {
+     "r2": 0.32673482096466383,
+     "trial_ci": [
+      0.2003940273663169,
+      0.4328834816476912
+     ]
+    },
+    "Transformer+dropout": {
+     "r2": 0.3460226904608754,
+     "trial_ci": [
+      0.2700292619178531,
+      0.4171377551384863
+     ]
+    }
+   },
+   "floor": {
+    "reference": "Wiener",
+    "reference_r2": 0.26339178826433995,
+    "deep_min": 0.32673482096466383,
+    "kalman_r2_reported_beside": 0.22132303264951197,
+    "linear_floor": 0.2,
+    "deep_floor": 0.3,
+    "testable": true
+   },
+   "accuracy_part": {
+    "GRU": {
+     "difference": 0.1295,
+     "se": 0.0246,
+     "two_se": 0.0492,
+     "holds": true
+    },
+    "Transformer": {
+     "difference": 0.0966,
+     "se": 0.0118,
+     "two_se": 0.0236,
+     "holds": true
+    }
+   },
+   "kept_fraction_part": {
+    "GRU": {
+     "difference": -0.2276,
+     "se": 0.1234,
+     "two_se": 0.2468,
+     "holds": false,
+     "trial_ci": [
+      -0.3001694975966395,
+      -0.14206437656447912
+     ],
+     "ci_includes_0": false
+    },
+    "Transformer": {
+     "difference": -0.125,
+     "se": 0.0898,
+     "two_se": 0.1796,
+     "holds": false,
+     "trial_ci": [
+      -0.1684912621192073,
+      -0.061223937110923936
+     ],
+     "ci_includes_0": false
+    },
+    "GRU+dropout": {
+     "difference": 0.1509,
+     "se": 0.0965,
+     "two_se": 0.193,
+     "holds": true,
+     "trial_ci": [
+      0.06281340746717362,
+      0.3548417532156687
+     ],
+     "ci_includes_0": false
+    },
+    "Transformer+dropout": {
+     "difference": 0.0985,
+     "se": 0.0906,
+     "two_se": 0.1812,
+     "holds": true,
+     "trial_ci": [
+      0.037549764071774884,
+      0.1837523839021755
+     ],
+     "ci_includes_0": false
+    }
+   },
+   "kept_fraction_means_zeroed_50": {
+    "Wiener": 0.3777002961550534,
+    "Kalman": 0.3433655187792422,
+    "GRU": 0.1500640027012458,
+    "Transformer": 0.25273920979547854,
+    "GRU+dropout": 0.5285918502884691,
+    "Transformer+dropout": 0.4761805256754582
+   },
+   "descriptive_comparisons_vs_wiener": {
+    "zeroed/kept": [
+     {
+      "mode": "zeroed",
+      "measure": "kept",
+      "decoder": "GRU",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.2276,
+      "se": 0.1234,
+      "threshold": 0.2468
+     },
+     {
+      "mode": "zeroed",
+      "measure": "kept",
+      "decoder": "Transformer",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.125,
+      "se": 0.0898,
+      "threshold": 0.1796
+     },
+     {
+      "mode": "zeroed",
+      "measure": "kept",
+      "decoder": "GRU+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.1509,
+      "se": 0.0965,
+      "threshold": 0.193
+     },
+     {
+      "mode": "zeroed",
+      "measure": "kept",
+      "decoder": "Transformer+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.0985,
+      "se": 0.0906,
+      "threshold": 0.1812
+     }
+    ],
+    "zeroed/drop": [
+     {
+      "mode": "zeroed",
+      "measure": "drop",
+      "decoder": "GRU",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.1702,
+      "se": 0.0474,
+      "threshold": 0.0948
+     },
+     {
+      "mode": "zeroed",
+      "measure": "drop",
+      "decoder": "Transformer",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.1047,
+      "se": 0.0261,
+      "threshold": 0.0523
+     },
+     {
+      "mode": "zeroed",
+      "measure": "drop",
+      "decoder": "GRU+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.0095,
+      "se": 0.0292,
+      "threshold": 0.0584
+     },
+     {
+      "mode": "zeroed",
+      "measure": "drop",
+      "decoder": "Transformer+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.0174,
+      "se": 0.0248,
+      "threshold": 0.0497
+     }
+    ],
+    "imputed/kept": [
+     {
+      "mode": "imputed",
+      "measure": "kept",
+      "decoder": "GRU",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.1308,
+      "se": 0.0373,
+      "threshold": 0.0746
+     },
+     {
+      "mode": "imputed",
+      "measure": "kept",
+      "decoder": "Transformer",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.1755,
+      "se": 0.0371,
+      "threshold": 0.0742
+     },
+     {
+      "mode": "imputed",
+      "measure": "kept",
+      "decoder": "GRU+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.0085,
+      "se": 0.0425,
+      "threshold": 0.0851
+     },
+     {
+      "mode": "imputed",
+      "measure": "kept",
+      "decoder": "Transformer+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.0361,
+      "se": 0.0352,
+      "threshold": 0.0703
+     }
+    ],
+    "imputed/drop": [
+     {
+      "mode": "imputed",
+      "measure": "drop",
+      "decoder": "GRU",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.1093,
+      "se": 0.0217,
+      "threshold": 0.0434
+     },
+     {
+      "mode": "imputed",
+      "measure": "drop",
+      "decoder": "Transformer",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.1063,
+      "se": 0.0161,
+      "threshold": 0.0323
+     },
+     {
+      "mode": "imputed",
+      "measure": "drop",
+      "decoder": "GRU+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.0306,
+      "se": 0.0151,
+      "threshold": 0.0302
+     },
+     {
+      "mode": "imputed",
+      "measure": "drop",
+      "decoder": "Transformer+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.0494,
+      "se": 0.0131,
+      "threshold": 0.0261
+     }
+    ]
+   },
+   "descriptive_mean_r2_grid": {
+    "Wiener|zeroed|0.1": 0.2307349532842636,
+    "Wiener|zeroed|0.25": 0.171991702914238,
+    "Wiener|zeroed|0.5": 0.09948288798332214,
+    "Wiener|zeroed|0.75": 0.03847346603870392,
+    "Wiener|zeroed|0.9": -0.008199098706245422,
+    "Wiener|imputed|0.1": 0.24579258561134337,
+    "Wiener|imputed|0.25": 0.21157549619674682,
+    "Wiener|imputed|0.5": 0.1461906135082245,
+    "Wiener|imputed|0.75": 0.07586402595043182,
+    "Wiener|imputed|0.9": 0.040547168254852294,
+    "Kalman|zeroed|0.1": 0.19582791924476622,
+    "Kalman|zeroed|0.25": 0.15957026779651642,
+    "Kalman|zeroed|0.5": 0.07599438428878784,
+    "Kalman|zeroed|0.75": -0.05589296817779541,
+    "Kalman|zeroed|0.9": -0.10171785056591034,
+    "Kalman|imputed|0.1": 0.2131486117839813,
+    "Kalman|imputed|0.25": 0.19712334573268891,
+    "Kalman|imputed|0.5": 0.14874089658260345,
+    "Kalman|imputed|0.75": 0.08522164821624756,
+    "Kalman|imputed|0.9": 0.04206725060939789,
+    "GRU|zeroed|0.1": 0.34845135390758514,
+    "GRU|zeroed|0.25": 0.2309350699186325,
+    "GRU|zeroed|0.5": 0.05884840548038483,
+    "GRU|zeroed|0.75": 0.017152435183525085,
+    "GRU|zeroed|0.9": -0.0005658441781997681,
+    "GRU|imputed|0.1": 0.3685136413574219,
+    "GRU|imputed|0.25": 0.3007740008831024,
+    "GRU|imputed|0.5": 0.1664444214105606,
+    "GRU|imputed|0.75": 0.06207166910171509,
+    "GRU|imputed|0.9": 0.024230180978775023,
+    "Transformer|zeroed|0.1": 0.31412302076816556,
+    "Transformer|zeroed|0.25": 0.19570649445056915,
+    "Transformer|zeroed|0.5": 0.09140449404716491,
+    "Transformer|zeroed|0.75": 0.029964161515235902,
+    "Transformer|zeroed|0.9": 0.005466440916061402,
+    "Transformer|imputed|0.1": 0.3317051887512207,
+    "Transformer|imputed|0.25": 0.2534659785032272,
+    "Transformer|imputed|0.5": 0.13649476408958436,
+    "Transformer|imputed|0.75": 0.04501864910125732,
+    "Transformer|imputed|0.9": 0.011302069425582886,
+    "GRU+dropout|zeroed|0.1": 0.31731618046760557,
+    "GRU+dropout|zeroed|0.25": 0.27943663954734804,
+    "GRU+dropout|zeroed|0.5": 0.17232639729976654,
+    "GRU+dropout|zeroed|0.75": 0.0455939257144928,
+    "GRU+dropout|zeroed|0.9": -0.006773319840431213,
+    "GRU+dropout|imputed|0.1": 0.3128209966421127,
+    "GRU+dropout|imputed|0.25": 0.2705269783735275,
+    "GRU+dropout|imputed|0.5": 0.1789116543531418,
+    "GRU+dropout|imputed|0.75": 0.07536326706409455,
+    "GRU+dropout|imputed|0.9": 0.029420474767684935,
+    "Transformer+dropout|zeroed|0.1": 0.32639329493045804,
+    "Transformer+dropout|zeroed|0.25": 0.2675167191028595,
+    "Transformer+dropout|zeroed|0.5": 0.16468844592571258,
+    "Transformer+dropout|zeroed|0.75": 0.06403725266456604,
+    "Transformer+dropout|zeroed|0.9": 0.018851408958435057,
+    "Transformer+dropout|imputed|0.1": 0.33093707978725434,
+    "Transformer+dropout|imputed|0.25": 0.28702903985977174,
+    "Transformer+dropout|imputed|0.5": 0.1794319635629654,
+    "Transformer+dropout|imputed|0.75": 0.07126221597194672,
+    "Transformer+dropout|imputed|0.9": 0.01792193591594696
+   },
+   "parts": {
+    "accuracy": true,
+    "plain_more_fragile": false,
+    "dropout_not_more_fragile": true
+   },
+   "verdict": "descriptive: not supported"
+  },
+  "without duplicates (rule 13)": {
+   "n_channels": 53,
+   "dropped": [
+    24,
+    31
+   ],
+   "n_test_trials": 36,
+   "deep_models_loaded": 20,
+   "deep_models_trained": 0,
+   "clean_test_r2": {
+    "Wiener": {
+     "r2": 0.2631757260763367,
+     "trial_ci": [
+      0.20741847363234234,
+      0.30842521518861876
+     ]
+    },
+    "Kalman": {
+     "r2": 0.21585700367208138,
+     "trial_ci": [
+      0.12707765611524535,
+      0.28451051601516675
+     ]
+    },
+    "GRU": {
+     "r2": 0.3899056772600259,
+     "trial_ci": [
+      0.2915019144871616,
+      0.4760044748311942
+     ]
+    },
+    "Transformer": {
+     "r2": 0.3909041773002119,
+     "trial_ci": [
+      0.31909427911241867,
+      0.4601281741266
+     ]
+    },
+    "GRU+dropout": {
+     "r2": 0.32522288577020964,
+     "trial_ci": [
+      0.18773739923567792,
+      0.44371686826845125
+     ]
+    },
+    "Transformer+dropout": {
+     "r2": 0.35811925030313463,
+     "trial_ci": [
+      0.27401561730247587,
+      0.4342976591356237
+     ]
+    }
+   },
+   "floor": {
+    "reference": "Wiener",
+    "reference_r2": 0.2631757260763367,
+    "deep_min": 0.32522288577020964,
+    "kalman_r2_reported_beside": 0.21585700367208138,
+    "linear_floor": 0.2,
+    "deep_floor": 0.3,
+    "testable": true
+   },
+   "accuracy_part": {
+    "GRU": {
+     "difference": 0.1267,
+     "se": 0.0225,
+     "two_se": 0.045,
+     "holds": true
+    },
+    "Transformer": {
+     "difference": 0.1277,
+     "se": 0.0063,
+     "two_se": 0.0125,
+     "holds": true
+    }
+   },
+   "kept_fraction_part": {
+    "GRU": {
+     "difference": -0.1324,
+     "se": 0.0646,
+     "two_se": 0.1292,
+     "holds": true,
+     "trial_ci": [
+      -0.2230933192220481,
+      0.004692918550395029
+     ],
+     "ci_includes_0": true
+    },
+    "Transformer": {
+     "difference": -0.0559,
+     "se": 0.0481,
+     "two_se": 0.0962,
+     "holds": false,
+     "trial_ci": [
+      -0.13127644748548442,
+      0.07788459388273172
+     ],
+     "ci_includes_0": true
+    },
+    "GRU+dropout": {
+     "difference": 0.2744,
+     "se": 0.0764,
+     "two_se": 0.1528,
+     "holds": true,
+     "trial_ci": [
+      0.14826332337306913,
+      0.5875563115019035
+     ],
+     "ci_includes_0": false
+    },
+    "Transformer+dropout": {
+     "difference": 0.1647,
+     "se": 0.055,
+     "two_se": 0.11,
+     "holds": true,
+     "trial_ci": [
+      0.059556874026620625,
+      0.3251582456420711
+     ],
+     "ci_includes_0": false
+    }
+   },
+   "kept_fraction_means_zeroed_50": {
+    "Wiener": 0.27403945076626407,
+    "Kalman": 0.13119097171502234,
+    "GRU": 0.14162673464165346,
+    "Transformer": 0.2180963543761319,
+    "GRU+dropout": 0.5484503136613196,
+    "Transformer+dropout": 0.43877714503501614
+   },
+   "descriptive_comparisons_vs_wiener": {
+    "zeroed/kept": [
+     {
+      "mode": "zeroed",
+      "measure": "kept",
+      "decoder": "GRU",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.1324,
+      "se": 0.0646,
+      "threshold": 0.1292
+     },
+     {
+      "mode": "zeroed",
+      "measure": "kept",
+      "decoder": "Transformer",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.0559,
+      "se": 0.0481,
+      "threshold": 0.0962
+     },
+     {
+      "mode": "zeroed",
+      "measure": "kept",
+      "decoder": "GRU+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.2744,
+      "se": 0.0764,
+      "threshold": 0.1528
+     },
+     {
+      "mode": "zeroed",
+      "measure": "kept",
+      "decoder": "Transformer+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.1647,
+      "se": 0.055,
+      "threshold": 0.11
+     }
+    ],
+    "zeroed/drop": [
+     {
+      "mode": "zeroed",
+      "measure": "drop",
+      "decoder": "GRU",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.1455,
+      "se": 0.0345,
+      "threshold": 0.0689
+     },
+     {
+      "mode": "zeroed",
+      "measure": "drop",
+      "decoder": "Transformer",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.1147,
+      "se": 0.0146,
+      "threshold": 0.0291
+     },
+     {
+      "mode": "zeroed",
+      "measure": "drop",
+      "decoder": "GRU+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.0417,
+      "se": 0.0291,
+      "threshold": 0.0583
+     },
+     {
+      "mode": "zeroed",
+      "measure": "drop",
+      "decoder": "Transformer+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.0101,
+      "se": 0.0181,
+      "threshold": 0.0362
+     }
+    ],
+    "imputed/kept": [
+     {
+      "mode": "imputed",
+      "measure": "kept",
+      "decoder": "GRU",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.0725,
+      "se": 0.0377,
+      "threshold": 0.0755
+     },
+     {
+      "mode": "imputed",
+      "measure": "kept",
+      "decoder": "Transformer",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.1755,
+      "se": 0.0295,
+      "threshold": 0.0591
+     },
+     {
+      "mode": "imputed",
+      "measure": "kept",
+      "decoder": "GRU+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.0531,
+      "se": 0.0408,
+      "threshold": 0.0815
+     },
+     {
+      "mode": "imputed",
+      "measure": "kept",
+      "decoder": "Transformer+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": -0.0402,
+      "se": 0.0311,
+      "threshold": 0.0623
+     }
+    ],
+    "imputed/drop": [
+     {
+      "mode": "imputed",
+      "measure": "drop",
+      "decoder": "GRU",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.0899,
+      "se": 0.0218,
+      "threshold": 0.0437
+     },
+     {
+      "mode": "imputed",
+      "measure": "drop",
+      "decoder": "Transformer",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.1304,
+      "se": 0.0141,
+      "threshold": 0.0282
+     },
+     {
+      "mode": "imputed",
+      "measure": "drop",
+      "decoder": "GRU+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.0124,
+      "se": 0.016,
+      "threshold": 0.032
+     },
+     {
+      "mode": "imputed",
+      "measure": "drop",
+      "decoder": "Transformer+dropout",
+      "n_seeds": 5,
+      "n_draws": 10,
+      "difference": 0.0607,
+      "se": 0.0153,
+      "threshold": 0.0306
+     }
+    ]
+   },
+   "descriptive_mean_r2_grid": {
+    "Wiener|zeroed|0.1": 0.22129206955432892,
+    "Wiener|zeroed|0.25": 0.18353423178195954,
+    "Wiener|zeroed|0.5": 0.07212045788764954,
+    "Wiener|zeroed|0.75": 0.02172251045703888,
+    "Wiener|zeroed|0.9": -0.029689821600914,
+    "Wiener|imputed|0.1": 0.2388429820537567,
+    "Wiener|imputed|0.25": 0.20450632870197297,
+    "Wiener|imputed|0.5": 0.1364871472120285,
+    "Wiener|imputed|0.75": 0.07228895127773285,
+    "Wiener|imputed|0.9": 0.020217251777648926,
+    "Kalman|zeroed|0.1": 0.1894160658121109,
+    "Kalman|zeroed|0.25": 0.14632681906223297,
+    "Kalman|zeroed|0.5": 0.028318360447883606,
+    "Kalman|zeroed|0.75": -0.08757051229476928,
+    "Kalman|zeroed|0.9": -0.12701475024223327,
+    "Kalman|imputed|0.1": 0.2064756542444229,
+    "Kalman|imputed|0.25": 0.1795459896326065,
+    "Kalman|imputed|0.5": 0.12400184869766236,
+    "Kalman|imputed|0.75": 0.07199800610542298,
+    "Kalman|imputed|0.9": 0.019089415669441223,
+    "GRU|zeroed|0.1": 0.2976202541589737,
+    "GRU|zeroed|0.25": 0.1954425883293152,
+    "GRU|zeroed|0.5": 0.0533193439245224,
+    "GRU|zeroed|0.75": -0.030642027854919433,
+    "GRU|zeroed|0.9": -0.03495598495006561,
+    "GRU|imputed|0.1": 0.34958141326904296,
+    "GRU|imputed|0.25": 0.2904999631643295,
+    "GRU|imputed|0.5": 0.17327056288719178,
+    "GRU|imputed|0.75": 0.05139831066131592,
+    "GRU|imputed|0.9": 0.007933480739593506,
+    "Transformer|zeroed|0.1": 0.30480418980121615,
+    "Transformer|zeroed|0.25": 0.2067469525337219,
+    "Transformer|zeroed|0.5": 0.0851510614156723,
+    "Transformer|zeroed|0.75": 0.018847522735595704,
+    "Transformer|zeroed|0.9": -0.0019928252696990965,
+    "Transformer|imputed|0.1": 0.34610944747924804,
+    "Transformer|imputed|0.25": 0.260419180393219,
+    "Transformer|imputed|0.5": 0.13385700464248657,
+    "Transformer|imputed|0.75": 0.04575613081455231,
+    "Transformer|imputed|0.9": 0.009158431887626647,
+    "GRU+dropout|zeroed|0.1": 0.3117074888944626,
+    "GRU+dropout|zeroed|0.25": 0.2895443332195282,
+    "GRU+dropout|zeroed|0.5": 0.17587714314460753,
+    "GRU+dropout|zeroed|0.75": 0.042627230882644654,
+    "GRU+dropout|zeroed|0.9": -0.035841751694679264,
+    "GRU+dropout|imputed|0.1": 0.306172588467598,
+    "GRU+dropout|imputed|0.25": 0.2746125674247742,
+    "GRU+dropout|imputed|0.5": 0.18609176635742186,
+    "GRU+dropout|imputed|0.75": 0.08202968895435334,
+    "GRU+dropout|imputed|0.9": 0.013706591725349427,
+    "Transformer+dropout|zeroed|0.1": 0.3366958546638489,
+    "Transformer+dropout|zeroed|0.25": 0.2831465989351273,
+    "Transformer+dropout|zeroed|0.5": 0.15694162607192993,
+    "Transformer+dropout|zeroed|0.75": 0.06740998089313507,
+    "Transformer+dropout|zeroed|0.9": 0.0124028480052948,
+    "Transformer+dropout|imputed|0.1": 0.33929642379283903,
+    "Transformer+dropout|imputed|0.25": 0.28988404214382174,
+    "Transformer+dropout|imputed|0.5": 0.17072449862957,
+    "Transformer+dropout|imputed|0.75": 0.06851188957691193,
+    "Transformer+dropout|imputed|0.9": 0.01157352864742279
+   },
+   "parts": {
+    "accuracy": true,
+    "plain_more_fragile": false,
+    "dropout_not_more_fragile": true
+   },
+   "verdict": "descriptive: not supported"
+  }
+ },
+ "verdict": "descriptive: not supported",
+ "verdict_rule": "descriptive line: never decides, never pooled with Run1"
+}

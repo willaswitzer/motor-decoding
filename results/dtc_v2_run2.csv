@@ -1,0 +1,45 @@
+run,variant,quantity,value,note
+Run2,all channels,channels,55,
+Run2,all channels,test trials,36,
+Run2,all channels,clean test R² Wiener,0.26339178826433995,"[0.208, 0.309] (36 test trials)"
+Run2,all channels,clean test R² Kalman,0.22132303264951197,"[0.134, 0.290] (36 test trials)"
+Run2,all channels,clean test R² GRU,0.39291151614071057,"[0.290, 0.482] (36 test trials)"
+Run2,all channels,clean test R² Transformer,0.36001421519645216,"[0.282, 0.432] (36 test trials)"
+Run2,all channels,clean test R² GRU+dropout,0.32673482096466383,"[0.200, 0.433] (36 test trials)"
+Run2,all channels,clean test R² Transformer+dropout,0.3460226904608754,"[0.270, 0.417] (36 test trials)"
+Run2,all channels,testability floor,True,"Wiener 0.2634 (>= 0.20), deep min 0.3267 (>= 0.30); Kalman 0.2213 reported beside it, not in the floor"
+Run2,all channels,H1-W clean R² GRU - Wiener,0.1295,2·SE 0.0492
+Run2,all channels,H1-W clean R² Transformer - Wiener,0.0966,2·SE 0.0236
+Run2,all channels,H1-W kept fraction GRU - Wiener,-0.2276,"2·SE 0.2468; trial CI [-0.300, -0.142] (descriptive)"
+Run2,all channels,H1-W kept fraction Transformer - Wiener,-0.125,"2·SE 0.1796; trial CI [-0.168, -0.061] (descriptive)"
+Run2,all channels,H1-W kept fraction GRU+dropout - Wiener,0.1509,"2·SE 0.1930; trial CI [0.063, 0.355] (descriptive)"
+Run2,all channels,H1-W kept fraction Transformer+dropout - Wiener,0.0985,"2·SE 0.1812; trial CI [0.038, 0.184] (descriptive)"
+Run2,all channels,descriptive: mean kept fraction Wiener (zeroed 50%),0.3777002961550534,
+Run2,all channels,descriptive: mean kept fraction Kalman (zeroed 50%),0.3433655187792422,
+Run2,all channels,descriptive: mean kept fraction GRU (zeroed 50%),0.1500640027012458,
+Run2,all channels,descriptive: mean kept fraction Transformer (zeroed 50%),0.25273920979547854,
+Run2,all channels,descriptive: mean kept fraction GRU+dropout (zeroed 50%),0.5285918502884691,
+Run2,all channels,descriptive: mean kept fraction Transformer+dropout (zeroed 50%),0.4761805256754582,
+Run2,all channels,H1-W,descriptive: not supported,"{""accuracy"": true, ""plain_more_fragile"": false, ""dropout_not_more_fragile"": true}"
+Run2,without duplicates (rule 13),channels,53,"dropped for rule 13: [24, 31]"
+Run2,without duplicates (rule 13),test trials,36,
+Run2,without duplicates (rule 13),clean test R² Wiener,0.2631757260763367,"[0.207, 0.308] (36 test trials)"
+Run2,without duplicates (rule 13),clean test R² Kalman,0.21585700367208138,"[0.127, 0.285] (36 test trials)"
+Run2,without duplicates (rule 13),clean test R² GRU,0.3899056772600259,"[0.292, 0.476] (36 test trials)"
+Run2,without duplicates (rule 13),clean test R² Transformer,0.3909041773002119,"[0.319, 0.460] (36 test trials)"
+Run2,without duplicates (rule 13),clean test R² GRU+dropout,0.32522288577020964,"[0.188, 0.444] (36 test trials)"
+Run2,without duplicates (rule 13),clean test R² Transformer+dropout,0.35811925030313463,"[0.274, 0.434] (36 test trials)"
+Run2,without duplicates (rule 13),testability floor,True,"Wiener 0.2632 (>= 0.20), deep min 0.3252 (>= 0.30); Kalman 0.2159 reported beside it, not in the floor"
+Run2,without duplicates (rule 13),H1-W clean R² GRU - Wiener,0.1267,2·SE 0.0450
+Run2,without duplicates (rule 13),H1-W clean R² Transformer - Wiener,0.1277,2·SE 0.0125
+Run2,without duplicates (rule 13),H1-W kept fraction GRU - Wiener,-0.1324,"2·SE 0.1292; trial CI [-0.223, 0.005] (descriptive)"
+Run2,without duplicates (rule 13),H1-W kept fraction Transformer - Wiener,-0.0559,"2·SE 0.0962; trial CI [-0.131, 0.078] (descriptive)"
+Run2,without duplicates (rule 13),H1-W kept fraction GRU+dropout - Wiener,0.2744,"2·SE 0.1528; trial CI [0.148, 0.588] (descriptive)"
+Run2,without duplicates (rule 13),H1-W kept fraction Transformer+dropout - Wiener,0.1647,"2·SE 0.1100; trial CI [0.060, 0.325] (descriptive)"
+Run2,without duplicates (rule 13),descriptive: mean kept fraction Wiener (zeroed 50%),0.27403945076626407,
+Run2,without duplicates (rule 13),descriptive: mean kept fraction Kalman (zeroed 50%),0.13119097171502234,
+Run2,without duplicates (rule 13),descriptive: mean kept fraction GRU (zeroed 50%),0.14162673464165346,
+Run2,without duplicates (rule 13),descriptive: mean kept fraction Transformer (zeroed 50%),0.2180963543761319,
+Run2,without duplicates (rule 13),descriptive: mean kept fraction GRU+dropout (zeroed 50%),0.5484503136613196,
+Run2,without duplicates (rule 13),descriptive: mean kept fraction Transformer+dropout (zeroed 50%),0.43877714503501614,
+Run2,without duplicates (rule 13),H1-W,descriptive: not supported,"{""accuracy"": true, ""plain_more_fragile"": false, ""dropout_not_more_fragile"": true}"
