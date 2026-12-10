@@ -1,0 +1,81 @@
+{
+ "spec_sha256": "b725c9fdda47978b8f952d7fa5009d052b34e4b1b0bff9cab94e4e17953d5c71",
+ "file": "sub-MonkeyN-held-in-calib_ses-2020-10-20-Run1_behavior+ecephys.nwb",
+ "session_dir": "dtc-m2-20201020-Run1",
+ "variants": {
+  "all channels": {
+   "n_channels": 53,
+   "dropped": [],
+   "dropped_among_active": [],
+   "n_train_bins": 11204,
+   "n_val_bins": 2229,
+   "n_test_bins": 2163,
+   "deep_models": 20
+  },
+  "without duplicates (rule 13)": {
+   "n_channels": 51,
+   "dropped": [
+    24,
+    31
+   ],
+   "dropped_among_active": [
+    24,
+    31
+   ],
+   "n_train_bins": 11204,
+   "n_val_bins": 2229,
+   "n_test_bins": 2163,
+   "deep_models": 20
+  }
+ },
+ "settings": {
+  "Wiener": {
+   "n_lags": 25.0,
+   "alpha": 10000.0
+  },
+  "Kalman": {
+   "lag": 0.0,
+   "q_scale": 1.0,
+   "r_shrink": 0.0
+  },
+  "GRU": 2048,
+  "Transformer": 128
+ },
+ "selection": {
+  "Wiener": {
+   "setting": {
+    "n_lags": 25.0,
+    "alpha": 10000.0
+   },
+   "val_r2": 0.27801889181137085
+  },
+  "Kalman": {
+   "setting": {
+    "lag": 0.0,
+    "q_scale": 1.0,
+    "r_shrink": 0.0
+   },
+   "val_r2": 0.2135891318321228
+  },
+  "GRU": {
+   "size": 2048,
+   "val_r2_by_size": {
+    "128": 0.41809937357902527,
+    "256": 0.433372437953949,
+    "512": 0.44836848974227905,
+    "1024": 0.49133703112602234,
+    "2048": 0.5026411414146423,
+    "4096": 0.5015913844108582
+   }
+  },
+  "Transformer": {
+   "size": 128,
+   "val_r2_by_size": {
+    "32": 0.41150781512260437,
+    "64": 0.3898366689682007,
+    "128": 0.46186724305152893,
+    "256": 0.45504069328308105
+   }
+  }
+ }
+}
