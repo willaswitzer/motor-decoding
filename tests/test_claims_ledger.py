@@ -47,3 +47,10 @@ def test_claim_rows_are_pinned_not_newest_in_family(tmp_path, monkeypatch):
 
 def test_dtc_v1_row_cites_v1():
     assert builder.STATUS["H1 on threshold crossings (Experiment D-TC; not testable)"][1] == "dtc-h1-threshold-crossings-v1.md"
+
+
+def test_h1w_row_cites_dtc_v2():
+    # H1-W has its own row, pinned to D-TC v2, while D-TC v1's row keeps citing v1 (Willa, 2026-12-10).
+    key = "H1-W, H1 with a Wiener reference, on threshold crossings (Experiment D-TC v2; supported on Run1)"
+    assert builder.STATUS[key][1] == "dtc-h1-threshold-crossings-v2.md"
+    assert "dtc-h1-threshold-crossings-v2.md" not in builder.FROZEN_WITHOUT_CLAIM
