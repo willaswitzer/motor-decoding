@@ -158,3 +158,23 @@ Sources of truth added: claims v23 (`docs/specs/phase1-claims-wording-v23.md`, s
 | Data availability | monkeys M and C: DANDI 000688, same version | spec E-C v1 (Sessions) | exact |
 
 **Stronger than the claims: 0 found.** **Flagged for Willa: 1** (the Discussion's "most" for monkey C, above); fixed at 703914a with wording inside the claims. After the fix: trace 1305 of 1305 (same 2 roundings untraced; `trace_numbers.csv` unchanged), compile from 703914a 25 pages, 0 undefined references, 0 overfull boxes.
+
+
+## Re-check after claims v24 (2026-12-09; main.tex at 5230116)
+
+Sources of truth added: claims v24 (`docs/specs/phase1-claims-wording-v24.md`, sha256 d09e1640366e; ledger row 48 for J-S) and the J-S spec (`closed-loop-sim/docs/specs/experiment-js-v2.md`, sha256 56cb8d3bd028). No claims file or spec was edited.
+
+- **Numbers:** `trace_numbers.py --expected 1406` (claims v24 first, spec J-S v2 added; expected count stated in advance from the diff, 1305 + 122 − 21): 1406 of 1406 checked, the same 2 roundings untraced (0.594, 1.195; output committed c8ee7d0). All 95 numeric tokens in the J-S Results and Limitations subsections match claims v24.
+- **Compile:** Tectonic 0.17.0 from c8ee7d0 on a clean tree (built outside the repo, then copied in): 26 pages (was 25); 0 undefined references; 0 overfull boxes. The underfull-box warnings are all in the unchanged Reproduction section (long `\texttt` paths).
+- **arXiv abstract:** unchanged, 1,896 characters with the trailing newline (limit 1,900). J-S was not added: it does not fit in the 4 characters left without cutting text, and Willa's rule was to add it only if it fit without cutting a verdict.
+
+| main.tex location | What it says | Source (same sense) | Status |
+|---|---|---|---|
+| Results, J-S (Section "Experiment J-S") | design (logged hand-mode blocks S2–S8 replayed offline; day × structure; existing cells J's stored models; fixed Kalman stored, adaptive refit on the first 75%); estimation only, offline R² primary; no re-estimation of H11a, nothing in acquisition time; MC check failed at R = 80, ‡ = flagged, interval understates uncertainty | v24 J-S bullet (ledger 48); spec J-S v2 (Design, Decoders) | exact |
+| Results, J-S numbers | structure effects (4), total change (2), recording effects (4), shares (6), each with its CI and ‡; "exceeds" with the identity sentence; bootstrap and R = 80 description | v24 J-S bullet: 16 of 16 estimands identical, every ‡ as in the bullet | exact |
+| Discussion, J paragraph | "In the offline decomposition J-S, the structure difference did not account for the decline: day 508's structure raised offline R² at both recording days, opposite in sign to the total change"; J-S does not re-estimate H11a and says nothing in acquisition time | v24 J-S bullet (structure effects positive at both days, opposite to the total change; limits (2), (3)) | exact in sense; "did not account for the decline" is Willa's wording, read as the structure effect's sign being opposite to the total change |
+| Limitations, J-S | scope; items 1–8 (offline, not acquisition time, H11a not re-decided, one pair and one fit per cell, 7 blocks 15–17 trials, gates fail in every cell with the new cells' numbers, MC 38 of 52 at R = 80, K1 tolerance set after the diagnosis) | v24 J-S bullet, limits (1)–(8) | exact |
+| Limitations, J confound paragraph | points to J-S; does not re-estimate or re-decide H11a | v24 J limitation (8), added sentence | exact |
+| Table S1 caption | v24 d09e1640366e current; ledger from v24; rows 40–47 unchanged (checked by script against the v23 ledger: rows 1–47 identical headings) | `docs/claims-ledger.md` generated from v24 (187860c) | exact |
+
+**Stronger than the claims: 0 found.** No J-S row was added to Table S1 (not requested); the Reproduction section does not list J-S.
