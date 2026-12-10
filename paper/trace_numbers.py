@@ -19,6 +19,7 @@ REPO = Path(__file__).resolve().parents[1]
 SIM = Path.home() / "closed-loop-sim"
 
 SOURCES = [
+    ("claims v24", REPO / "docs/specs/phase1-claims-wording-v24.md"),
     ("claims v23", REPO / "docs/specs/phase1-claims-wording-v23.md"),
     ("claims v22", REPO / "docs/specs/phase1-claims-wording-v22.md"),
     ("claims v21", REPO / "docs/specs/phase1-claims-wording-v21.md"),
@@ -31,6 +32,7 @@ SOURCES = [
     ("results/falcon_m2_submissions.csv", REPO / "results/falcon_m2_submissions.csv"),
     ("results/falcon_m2_selection.json", REPO / "results/falcon_m2_selection.json"),
     ("spec J v1", SIM / "docs/specs/experiment-j-v1.md"),
+    ("spec J-S v2", SIM / "docs/specs/experiment-js-v2.md"),
     ("deviations-j.md", SIM / "docs/deviations-j.md"),
     ("J figures.md", SIM / "results/figures/figures.md"),
     ("J decision log", SIM / "docs/decision-log.md"),
