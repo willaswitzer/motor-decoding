@@ -1093,3 +1093,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** The session rule was written after the counts were seen, with no decoding or channel-loss result. Only metadata was read for D-TC (`checks/dtc_metadata.py` b23ffdc, output 46ba98f: 14 of 14 held-in files sha256 ok; held-out files never opened). GRU held-in CV and minival scores on these files were seen earlier in FALCON M2; no channel-loss result exists on them.
 - **Reference:** None — draft spec. Willa, 2026-12-09.
 - **Revisit if:** Willa answers the open questions; at the freeze.
+
+## 2026-12-09 — Experiment D-TC spec v1 frozen (Willa)
+- **Decision:** `docs/specs/dtc-h1-threshold-crossings-v1.md` (sha256 b725c9fdda47978b8f952d7fa5009d052b34e4b1b0bff9cab94e4e17953d5c71) is frozen with Willa's OK; the draft was 9366b3a0f0a7 (39f94ba). Willa's decisions: (1) item 15's practice, so the all-channels verdict decides with the without-duplicates line beside it, "not testable" is a label, and the draft's "inconclusive" is removed; (2) duplicates by the committed union (db2aae5), dropping channels 24 and 31; (3) one run, 2020-10-20 Run1. Nothing else changed from the draft.
+- **Alternatives:** Calling a disagreement between the all-channels and without-duplicates verdicts "inconclusive" (the draft) was rejected for consistency with item 15; re-deriving duplicates on the selected file only (dropping 24 alone) and using the whole day (Run1 and Run2) were rejected.
+- **Rationale:** Frozen before any D-TC decoding or channel-loss result; only metadata (46ba98f) had been read for D-TC.
+- **Reference:** None — spec freeze. Willa, 2026-12-09.
+- **Revisit if:** the known-answer check against D's committed H1 rows fails, or the testability floor is not met.

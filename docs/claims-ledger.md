@@ -58,4 +58,8 @@ All results: offline, sorted units, one session each: day 0 of monkey M (DANDI 0
 | 48 | **Experiment J-S, recording day × model structure (offline decomposition of J limitation (8); estimation only, no verdict)**: MC noise not negligible | estimation only, no verdict (spec v1 frozen before any J-S outcome; v2's K1 tolerance set after the K1 diagnosis, before any new fit or outcome); offline; simulated neural activity; Monte-Carlo check failed at R = 80 | 2026-12-09 (v24, DL:1083) | 45bcf3c | — | — | — |
 | 49 | **Published results, for context (scope)**: No published decoding result we found matches our setup closely enough to set beside ours as a like-for-like number. | scope (literature comparison) | 2026-11-11 (v18, DL:747) | 68106f5 | — | — | — |
 
+**Frozen protocol specs with no claim yet** (no result; a claims version adds a row when one exists):
+
+- `dtc-h1-threshold-crossings-v1.md` (sha256 b725c9fdda47): Experiment D-TC: H1 on threshold crossings (FALCON M2 held-in, monkey N); frozen, not run. Frozen in DL:1097.
+
 **Not claimed:** GRU > transformer; anything about other days or monkeys; closed-loop performance; "bank loss doesn't matter"; "~0 clean cost"; that the trained GRU's rotations are learned.

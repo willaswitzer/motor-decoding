@@ -1,6 +1,6 @@
 # Experiment D-TC: H1 (and H2 where testable) on threshold crossings, FALCON M2 held-in data (monkey N) — v1
 
-**Status: DRAFT, not frozen.** Nothing has been decoded and no channel-loss result exists on these data. Before this draft, the following had been read or computed:
+**Status: frozen with Willa's OK (decision log, 2026-12-09).** The draft was 9366b3a0f0a7 (39f94ba); the changes from it are Willa's three decisions ("Decisions at the freeze" below). At the freeze, nothing had been decoded and no channel-loss result exists on these data. Before this draft, the following had been read or computed:
 - **Metadata only, for D-TC:** `checks/dtc_metadata.json` (script b23ffdc, output 46ba98f), with counts and table fields of the 14 held-in files. The held-out files were never opened, and no EvalAI data were used.
 - **Earlier FALCON M2 work, on the same held-in files:**
   - rule-13 synchrony check on the 96 channels (`checks/unit_synchrony_falcon_m2.json`, db2aae5);
@@ -92,11 +92,12 @@ On this file's own validation split, by Experiment A's procedure with item 15's 
 
 ## Outcomes
 
-Decided on the all-channels run; the without-duplicates line (rule 13) is run in full next to it.
-- **Replicated:** the floor is met and all three parts hold, with all channels and without duplicates.
-- **Not replicated:** the floor is met and at least one part fails, with all channels and without duplicates alike (the failing parts are named).
-- **Inconclusive:** the floor is met, but the all-channels and without-duplicates verdicts differ. Both are reported in full.
-- **Not testable:** the floor is not met (as item 15). This is a fourth label, kept separate from "inconclusive" because no rule was applied.
+Item 15's practice (Willa): **the all-channels verdict decides**, and the without-duplicates line (rule 13), run in full, is reported beside it. If the two differ, both are reported and the difference is stated; the verdict is still the all-channels one.
+- **Replicated:** the floor is met and all three parts hold, with all channels.
+- **Not replicated:** the floor is met and at least one part fails, with all channels (the failing parts are named).
+- **Not testable:** the floor is not met (as item 15), reported with the numbers. No rule is applied.
+
+Under this rule no "inconclusive" outcome arises: the rule's parts are pass/fail against 2·SE, and the without-duplicates line never decides.
 
 D-TC is reported next to H1's existing results (monkey M, and item 15 on C and T) and never pooled with them. Monkey M's rule was written after seeds 0–4 were seen, whereas on D-TC the rule is fixed before any result.
 
@@ -156,8 +157,8 @@ Every verification step asserts its expected count: 1 file selected; 6 decoders;
 - H2 is not testable here.
 - The trial-bootstrap CIs are descriptive, with coverage untested at 37 trials.
 
-## Open questions for Willa (before the freeze)
+## Decisions at the freeze (Willa, 2026-12-09)
 
-1. **Outcome labels:** is the four-way scheme right? In particular, should a disagreement between the all-channels and without-duplicates verdicts be "inconclusive", or should the all-channels verdict decide, with the line beside it as in item 15?
-2. **Duplicates:** use the committed union over all 7 files (drop 24 and 31), as drafted, or re-derive on the selected file only (drop 24)?
-3. **Session:** one run (2020-10-20 Run1), as drafted, or the whole day (Run1 and Run2)?
+1. **Outcome labels:** item 15's practice. The all-channels verdict decides, with the without-duplicates line beside it; "not testable" is accepted as a label. The draft's "inconclusive" (all-channels and without-duplicates verdicts differ) is removed.
+2. **Duplicates:** the committed union over all 7 held-in files (db2aae5): drop channels 24 and 31.
+3. **Session:** one run, 2020-10-20 Run1, as drafted.

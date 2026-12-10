@@ -86,6 +86,7 @@ STATUS = {
 # Protocol specs frozen with no claim yet (Willa, 2026-12-08): listed below the claims table, with the sha256
 # and the decision-log entry that froze them, until a claims version adds their results.
 FROZEN_WITHOUT_CLAIM = {
+    "dtc-h1-threshold-crossings-v1.md": "Experiment D-TC: H1 on threshold crossings (FALCON M2 held-in, monkey N); frozen, not run",
 }
 # experiment-e-c-v1.md left this list when claims v23 added its results (2026-12-09).
 
