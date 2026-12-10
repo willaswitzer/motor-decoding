@@ -1086,3 +1086,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** J-S's outputs are committed and pushed in closed-loop-sim (5ee933f); all 16 quoted estimands and their Monte-Carlo flags were checked by script against `results_js/estimands.json` (16 of 16).
 - **Reference:** None — claims wording. Willa, 2026-12-09.
 - **Revisit if:** a J-S output or spec changes, or J-S is rerun with more repeats or another recording pair.
+
+## 2026-12-09 — Experiment D-TC registered as a DRAFT spec (H1 on threshold crossings, FALCON M2 held-in); not frozen
+- **Decision:** `docs/specs/dtc-h1-threshold-crossings-v1.md` (sha256 9366b3a0f0a7 at this commit) is a draft, not frozen (Willa): a replication of H1 under D's frozen rule and item 15's procedure on FALCON M2's held-in calibration data (monkey N; 96 threshold-crossing channels on one M1 array; 2 finger velocities). The session rule (item 15's thresholds on counts) selects 2020-10-20 Run1 (248 trials, 52 channels ≥ 0.5 Hz), H2 is not testable (one array; no bank, pin or position field), and rule 13 reuses FALCON M2's crosstalk check (db2aae5; drop channels 24 and 31). Outcomes are replicated, not replicated, inconclusive (all-channels and without-duplicates verdicts differ) or not testable (item 15's floor), with three open questions for Willa in the draft.
+- **Alternatives:** H2 with banks assigned by channel index (1–32, 33–64, 65–96) was rejected: the mapping is not recorded for this dataset. Concatenating a day's two runs was not drafted (D used one recording file; open question 3).
+- **Rationale:** The session rule was written after the counts were seen, with no decoding or channel-loss result. Only metadata was read for D-TC (`checks/dtc_metadata.py` b23ffdc, output 46ba98f: 14 of 14 held-in files sha256 ok; held-out files never opened). GRU held-in CV and minival scores on these files were seen earlier in FALCON M2; no channel-loss result exists on them.
+- **Reference:** None — draft spec. Willa, 2026-12-09.
+- **Revisit if:** Willa answers the open questions; at the freeze.
