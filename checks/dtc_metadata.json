@@ -1,0 +1,694 @@
+{
+ "check": "D-TC metadata (FALCON M2 held-in files only; counts and fields; no decoding)",
+ "expected_files": 14,
+ "files_checked": 14,
+ "sha256_ok": 14,
+ "files": [
+  {
+   "file": "held_in_calib/sub-MonkeyN-held-in-calib_ses-2020-10-19-Run1_behavior+ecephys.nwb",
+   "split": "held_in_calib",
+   "sha256_ok": true,
+   "date": "2020-10-19",
+   "run": "1",
+   "n_bins": 19959,
+   "duration_s": 399.18,
+   "n_eval_mask_true": 19905,
+   "n_trials": 337,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 44,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-calib",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "held_in_calib/sub-MonkeyN-held-in-calib_ses-2020-10-19-Run2_behavior+ecephys.nwb",
+   "split": "held_in_calib",
+   "sha256_ok": true,
+   "date": "2020-10-19",
+   "run": "2",
+   "n_bins": 20081,
+   "duration_s": 401.62,
+   "n_eval_mask_true": 20081,
+   "n_trials": 339,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 45,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-calib",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "held_in_calib/sub-MonkeyN-held-in-calib_ses-2020-10-20-Run1_behavior+ecephys.nwb",
+   "split": "held_in_calib",
+   "sha256_ok": true,
+   "date": "2020-10-20",
+   "run": "1",
+   "n_bins": 15643,
+   "duration_s": 312.86,
+   "n_eval_mask_true": 15643,
+   "n_trials": 248,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 52,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-calib",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "held_in_calib/sub-MonkeyN-held-in-calib_ses-2020-10-20-Run2_behavior+ecephys.nwb",
+   "split": "held_in_calib",
+   "sha256_ok": true,
+   "date": "2020-10-20",
+   "run": "2",
+   "n_bins": 15543,
+   "duration_s": 310.86,
+   "n_eval_mask_true": 15543,
+   "n_trials": 245,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 52,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-calib",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "held_in_calib/sub-MonkeyN-held-in-calib_ses-2020-10-27-Run1_behavior+ecephys.nwb",
+   "split": "held_in_calib",
+   "sha256_ok": true,
+   "date": "2020-10-27",
+   "run": "1",
+   "n_bins": 12248,
+   "duration_s": 244.96,
+   "n_eval_mask_true": 12248,
+   "n_trials": 204,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 49,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-calib",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "held_in_calib/sub-MonkeyN-held-in-calib_ses-2020-10-27-Run2_behavior+ecephys.nwb",
+   "split": "held_in_calib",
+   "sha256_ok": true,
+   "date": "2020-10-27",
+   "run": "2",
+   "n_bins": 14709,
+   "duration_s": 294.18,
+   "n_eval_mask_true": 14709,
+   "n_trials": 251,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 52,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-calib",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "held_in_calib/sub-MonkeyN-held-in-calib_ses-2020-10-28-Run1_behavior+ecephys.nwb",
+   "split": "held_in_calib",
+   "sha256_ok": true,
+   "date": "2020-10-28",
+   "run": "1",
+   "n_bins": 17782,
+   "duration_s": 355.64,
+   "n_eval_mask_true": 17782,
+   "n_trials": 299,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 58,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-calib",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "minival/sub-MonkeyN-held-in-minival_ses-2020-10-19-Run1_behavior+ecephys.nwb",
+   "split": "minival",
+   "sha256_ok": true,
+   "date": "2020-10-19",
+   "run": "1",
+   "n_bins": 173,
+   "duration_s": 3.46,
+   "n_eval_mask_true": 173,
+   "n_trials": 2,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 65,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-minival",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "minival/sub-MonkeyN-held-in-minival_ses-2020-10-19-Run2_behavior+ecephys.nwb",
+   "split": "minival",
+   "sha256_ok": true,
+   "date": "2020-10-19",
+   "run": "2",
+   "n_bins": 129,
+   "duration_s": 2.58,
+   "n_eval_mask_true": 129,
+   "n_trials": 2,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 55,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-minival",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "minival/sub-MonkeyN-held-in-minival_ses-2020-10-20-Run1_behavior+ecephys.nwb",
+   "split": "minival",
+   "sha256_ok": true,
+   "date": "2020-10-20",
+   "run": "1",
+   "n_bins": 117,
+   "duration_s": 2.34,
+   "n_eval_mask_true": 117,
+   "n_trials": 2,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 58,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-minival",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "minival/sub-MonkeyN-held-in-minival_ses-2020-10-20-Run2_behavior+ecephys.nwb",
+   "split": "minival",
+   "sha256_ok": true,
+   "date": "2020-10-20",
+   "run": "2",
+   "n_bins": 116,
+   "duration_s": 2.32,
+   "n_eval_mask_true": 116,
+   "n_trials": 2,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 56,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-minival",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "minival/sub-MonkeyN-held-in-minival_ses-2020-10-27-Run1_behavior+ecephys.nwb",
+   "split": "minival",
+   "sha256_ok": true,
+   "date": "2020-10-27",
+   "run": "1",
+   "n_bins": 141,
+   "duration_s": 2.82,
+   "n_eval_mask_true": 141,
+   "n_trials": 2,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 60,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-minival",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "minival/sub-MonkeyN-held-in-minival_ses-2020-10-27-Run2_behavior+ecephys.nwb",
+   "split": "minival",
+   "sha256_ok": true,
+   "date": "2020-10-27",
+   "run": "2",
+   "n_bins": 141,
+   "duration_s": 2.82,
+   "n_eval_mask_true": 141,
+   "n_trials": 2,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 61,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-minival",
+   "session_description": "M2 data"
+  },
+  {
+   "file": "minival/sub-MonkeyN-held-in-minival_ses-2020-10-28-Run1_behavior+ecephys.nwb",
+   "split": "minival",
+   "sha256_ok": true,
+   "date": "2020-10-28",
+   "run": "1",
+   "n_bins": 194,
+   "duration_s": 3.88,
+   "n_eval_mask_true": 194,
+   "n_trials": 2,
+   "trial_columns": [
+    "id",
+    "start_time",
+    "stop_time",
+    "tgt_loc",
+    "trial_num"
+   ],
+   "n_channels": 96,
+   "units_one_per_electrode": true,
+   "n_channels_ge_0_5_hz": 81,
+   "behaviour_series": [
+    "finger_vel/index",
+    "finger_vel/mrs",
+    "finger_pos/index",
+    "finger_pos/mrs"
+   ],
+   "electrode_group_names": {
+    "M1_array": 96
+   },
+   "electrode_locations": {
+    "M1": 96
+   },
+   "electrode_xyz": {
+    "x": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "y": {
+     "n_unique": 0,
+     "all_nan": true
+    },
+    "z": {
+     "n_unique": 0,
+     "all_nan": true
+    }
+   },
+   "subject_id": "MonkeyN-held_in-minival",
+   "session_description": "M2 data"
+  }
+ ]
+}
