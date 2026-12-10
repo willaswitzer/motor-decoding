@@ -1,0 +1,21 @@
+{
+ "check": "D-TC v2 known answer",
+ "draws_rows": 2244,
+ "a_kalman_vs_committed": {
+  "expected": 18,
+  "identical": 18,
+  "pass": true
+ },
+ "b_wiener_d_functions_vs_independent": {
+  "expected": 18,
+  "identical": 18,
+  "pass": true
+ },
+ "c_independent_kalman_vs_committed": {
+  "expected": 18,
+  "identical": 18,
+  "pass": true
+ },
+ "pass": true,
+ "note": "Wiener-referenced values on monkey M are not written: a code check, not a result"
+}
