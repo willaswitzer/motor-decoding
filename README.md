@@ -94,6 +94,8 @@ P-F1. **E's drift-arm ordering holds on the FALCON M2 benchmark:** on the held-o
 
 *Amendment 2026-12-09 (D-TC spec frozen, before any D-TC decoding or channel-loss result):* `docs/specs/dtc-h1-threshold-crossings-v1.md` is frozen (sha256 b725c9fdda47; `docs/decision-log.md`, 2026-12-09). The all-channels verdict decides (replicated, not replicated, or not testable under item 15's floor), with the without-duplicates line beside it; session 2020-10-20 Run1; channels 24 and 31 dropped for rule 13.
 
+*Amendment 2026-12-10 (D-TC v2, H1-W: spec frozen before any channel-loss number on these data; this note added after the outcome):* D-TC v1 was not testable: the Kalman filter's clean test R² (0.175) fell below the 0.20 floor. D-TC v2 was designed after that failure and tests H1-W, H1 with a Wiener reference: D's frozen H1 rule with the Wiener filter in place of the Kalman filter, so it is a different hypothesis and never "H1 replicated". The reference was chosen using v1's clean scores (Kalman 0.175, Wiener 0.325); no channel-loss number existed for either version at the freeze. `docs/specs/dtc-h1-threshold-crossings-v2.md` is frozen (sha256 5c2aa6cb27fe; `docs/decision-log.md`, 2026-12-10). The floor applies to the reference (Wiener), which changes v1's literal reading. Run1 decides from v1's settings and cached models (supported, not supported, or not testable), with the without-duplicates line beside it; 2020-10-20 Run2 is a descriptive line that never decides. The outcome is worded in claims v26 (`docs/specs/phase1-claims-wording-v26.md`, sha256 5b35c35d32a2).
+
 ## Fixed analysis choices
 
 - 20 ms bins. Linear decoders get spikes smoothed with a 50 ms Gaussian; deep decoders get raw bins.
