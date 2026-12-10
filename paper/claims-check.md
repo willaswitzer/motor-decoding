@@ -178,3 +178,10 @@ Sources of truth added: claims v24 (`docs/specs/phase1-claims-wording-v24.md`, s
 | Table S1 caption | v24 d09e1640366e current; ledger from v24; rows 40–47 unchanged (checked by script against the v23 ledger: rows 1–47 identical headings) | `docs/claims-ledger.md` generated from v24 (187860c) | exact |
 
 **Stronger than the claims: 0 found.** No J-S row was added to Table S1 (not requested); the Reproduction section does not list J-S.
+
+### Follow-up: Table S1 row and Reproduction (2026-12-09; main.tex at 0135922)
+- **Table S1:** a J-S row (registered, spec v1 frozen before any J-S outcome; estimation only; v2's K1 tolerance set after the diagnosis; no verdict; structure effect positive at both days for both decoders, opposite in sign to the total change, fixed −0.353 [−0.373, −0.333]‡, adaptive −0.381 [−0.407, −0.359]‡; claims v24, spec J-S v2, estimands.json, ledger 48). Source: v24 J-S bullet and ledger row 48; exact.
+- **Reproduction:** Experiment J-S's closed-loop-sim commands, each with the commit it ran at and its output commit; all six were checked against the `git_head` (clean) recorded in each output file.
+- **Numbers:** `trace_numbers.py --expected 1416` (1406 + 10 added, stated in advance): 1416 of 1416 checked; untraced 3 = the 2 known roundings and `0564482`, an all-digit commit hash (the commit `js_fit` ran at; it equals `git_head` in `closed-loop-sim/checks/js_convergence.json`, which is not a trace source). Output committed a99de55.
+- **Compile:** Tectonic 0.17.0 from a99de55, clean tree, built outside the repo: 26 pages; 0 undefined references; 0 overfull boxes; underfull-box warnings only in the Reproduction list.
+- **Stronger than the claims: 0.**
