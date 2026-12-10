@@ -78,6 +78,8 @@ STATUS = {
     "Experiment J, H11a (drift in closed loop; estimation only, no verdict)": ("estimation only, no verdict (no late-day encoding model qualified under the pre-registered rule, decided before any human session); simulated neural activity", None, None),
     "Experiment J, H11b (offline R² vs closed loop; estimation only, no verdict)": ("estimation only, no verdict; simulated neural activity", None, None),
     "Experiment J, limitations (read with both J bullets)": ("scope", None, None),
+    # Experiment J-S's spec also lives in closed-loop-sim (docs/specs/experiment-js-v2.md, frozen 56cb8d3bd028), so no family.
+    "Experiment J-S, recording day × model structure (offline decomposition of J limitation (8); estimation only, no verdict)": ("estimation only, no verdict (spec v1 frozen before any J-S outcome; v2's K1 tolerance set after the K1 diagnosis, before any new fit or outcome); offline; simulated neural activity; Monte-Carlo check failed at R = 80", None, None),
 }
 
 

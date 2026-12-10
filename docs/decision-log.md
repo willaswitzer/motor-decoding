@@ -1079,3 +1079,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** E-C's outputs (d8b4781) and deviation 1 (decision log above; `checks/e_rebuild_diff.csv`) are committed; every number in the E-C bullets was checked against `results/drift_c_summary.csv` (39 of 39).
 - **Reference:** None — claims wording. Willa, 2026-12-09.
 - **Revisit if:** an E-C output or the E-C spec changes, or a further animal is run for H4 or H5.
+
+## 2026-12-09 — Claims wording v24 frozen (Experiment J-S: offline decomposition of J limitation (8))
+- **Decision:** `docs/specs/phase1-claims-wording-v24.md` (sha256 d09e1640366edd3ff5763f5d278faa8c2c5a6c75b664c1bc42c628dee1eacb50) is frozen with Willa's OK, replacing v23 (frozen, sha256 8fd90ab9c083, unchanged). v24 adds one Experiment J-S bullet (closed-loop-sim spec `docs/specs/experiment-js-v2.md`, sha256 56cb8d3bd028; outputs 5ee933f, `results_js/estimands.json` sha256 a62977ecb714): estimation only, offline R² primary; the S0 → S508 structure effect is positive at both days for both decoders, opposite in sign to the total change; every quoted estimand is flagged by the Monte-Carlo check (failed at R = 80). The only changed v23 sentence is one sentence added to J limitation (8) pointing to the J-S bullet; J limitation (8)'s "No sensitivity analysis was run for any of these" is kept unchanged (Willa). The frozen file differs from the draft Willa approved (sha256 89fec11291cb) only in its status line.
+- **Alternatives:** Reporting only the two orderings of the structure share (Willa kept the average, the spec's primary share); scoping "No sensitivity analysis…" to items (0)–(7) (Willa kept it unchanged).
+- **Rationale:** J-S's outputs are committed and pushed in closed-loop-sim (5ee933f); all 16 quoted estimands and their Monte-Carlo flags were checked by script against `results_js/estimands.json` (16 of 16).
+- **Reference:** None — claims wording. Willa, 2026-12-09.
+- **Revisit if:** a J-S output or spec changes, or J-S is rerun with more repeats or another recording pair.
