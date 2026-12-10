@@ -1142,3 +1142,45 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Frozen before any channel-loss number on these data; v2 was designed after v1's floor failure and its reference chosen using v1's clean scores (Kalman 0.175, Wiener 0.325), which the spec discloses prominently.
 - **Reference:** None — spec freeze. Willa, 2026-12-10.
 - **Revisit if:** the Kalman known-answer check fails, any Run1 cache miss occurs, or the Wiener floor is not met.
+
+## 2026-12-10 — D-TC v2 deviation 1: the claims-ledger builder pins each claim row to a named spec file
+- **Decision:** To make ledger rows key on claims rather than on the newest spec in a family (Willa's decision at the v2 freeze), `checks/build_claims_ledger.py` (535b045) now names in STATUS the exact spec file each of its 31 claim rows rests on (each the version the row cited until then), and a new `claim_spec` exits with an error if a named file is missing; `latest_spec` and the draft-skip were removed. Three tests cover it (every named file exists; a newer version in the same family is ignored; the D-TC row cites v1), and the ledger output was unchanged.
+- **Alternatives:** Keeping "newest in family" with a per-family override list, or keeping the draft-skip only, were not taken: both still let a later frozen version silently move an earlier claim's row.
+- **Rationale:** Willa decided the outcome (rows key on claims); the mechanism (explicit per-row file names, no inference) was Claude's choice and is recorded here because it touches every row.
+- **Reference:** None — implementation choice. Claude, 2026-12-10, logged at Willa's request.
+- **Revisit if:** a claim row ever needs to cite two spec versions at once.
+
+## 2026-12-10 — D-TC v2 deviation 2: run-order wording fixed in the v2 spec before the freeze
+- **Decision:** Besides Willa's four decisions, the frozen v2 spec (5c2aa6cb27fe) differs from the approved draft (ac6e5b9102f0) by one wording fix in its run order: the v2 stages are in `experiments/dtc_v2.py` (the draft named v1's script). No rule, threshold, label or number changed.
+- **Alternatives:** Freezing the draft's wording unchanged was not done, because it named a script that does not run v2.
+- **Rationale:** The fix was made before any v2 number existed and was named in the freeze commit (854989d) and the freeze entry.
+- **Reference:** None — spec wording. Claude, 2026-12-10, logged at Willa's request.
+- **Revisit if:** None.
+
+## 2026-12-10 — D-TC v2 deviation 3: `dtc.load_session` takes a file argument
+- **Decision:** To score Run2 with v1's loader, `experiments/dtc.py` (dc74216) gained `load_session(file=None, expected=None, session_dir=None)`; the defaults are v1's file, expected counts and cache directory, so every v1 call is unchanged. No decoder, `data.py` or D (`channel_loss_random.py`) code changed, and no cached model depends on the function's signature (the v1 and v2 Run1 cache gates both resolve all 50 models).
+- **Alternatives:** Copying the loader into `dtc_v2.py` was not done (two loaders could drift).
+- **Rationale:** The spec requires Run2 to be prepared exactly as Run1; one parameterised loader guarantees that.
+- **Reference:** None — code change. Claude, 2026-12-10, logged at Willa's request.
+- **Revisit if:** v1 is ever rerun (its defaults must still match `results/dtc_selection.json`).
+
+## 2026-12-10 — D-TC v2 deviation 4: Run2 has 36 test trials
+- **Decision:** Run2 (2020-10-20 Run2) has 36 test trials under the 70/15/15 split, against Run1's 37; the spec required only that Run2's count be logged and above 0, so this is recorded, not a departure from the spec. Its line is descriptive and never decides.
+- **Alternatives:** None; the split rule is fixed (`common.split_trials`).
+- **Rationale:** Listed so every number in Run2's line can be read at its own test size (`results/dtc_v2_run2.json`, 579e962).
+- **Reference:** None — run record. Claude, 2026-12-10, logged at Willa's request.
+- **Revisit if:** None.
+
+## 2026-12-10 — D-TC v2 deviation 5: the rule-12 suite ran with Run2's selection file uncommitted (recurrence of D-TC deviation 1)
+- **Decision:** The rule-12 full suite started automatically at the end of `experiments/dtc_v2.py run2-train` (198f2f8), before that stage's output `results/dtc_v2_run2_selection.json` was committed; the suite log (`scratch/suite-logs/suite-20261210-050207.log`, HEAD 198f2f8, 392 passed, 0 failing) records that file as its only dirty path. It was committed next (3b89bae), and the cache gates were rerun on the clean tree before any Run2 number was read (15 of 15 passed, 0 skipped), with no suite rerun. This is the same deviation as D-TC deviation 1, so the cause is fixed (next entry).
+- **Alternatives:** Rerunning the full suite on the clean tree was not done; the only dirty path was the run's own declared output, read by no test except the Run2 cache gate, which was rerun clean.
+- **Rationale:** The atexit hook runs inside the training process, so until now its tree always held the run's uncommitted outputs.
+- **Reference:** None — run deviation. Claude, 2026-12-10, logged at Willa's request.
+- **Revisit if:** the fix below fails in a real run.
+
+## 2026-12-10 — D-TC v2 deviation 6: the cache-test count was not stated before the run
+- **Decision:** Before reading Run2's numbers, the cache tests (`tests/test_dtc_cache.py`, `test_model_cache.py`, `test_cache_wiring.py`) collected 15 and passed 15 with 0 skipped (so the Run2 gate ran), but the expected count, 15, was not stated in advance as the verification rule (Willa, 2026-11-12) requires; it was checked only against the collected count.
+- **Alternatives:** None; the result is recorded as it happened.
+- **Rationale:** The gate's own assertions (Run1 exactly 50, Run2 more than 40 resolved models) did assert their counts; the missing statement was the test-selection count.
+- **Reference:** None — process deviation. Claude, 2026-12-10, logged at Willa's request.
+- **Revisit if:** None.
