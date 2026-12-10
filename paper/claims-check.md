@@ -185,3 +185,20 @@ Sources of truth added: claims v24 (`docs/specs/phase1-claims-wording-v24.md`, s
 - **Numbers:** `trace_numbers.py --expected 1416` (1406 + 10 added, stated in advance): 1416 of 1416 checked; untraced 3 = the 2 known roundings and `0564482`, an all-digit commit hash (the commit `js_fit` ran at; it equals `git_head` in `closed-loop-sim/checks/js_convergence.json`, which is not a trace source). Output committed a99de55.
 - **Compile:** Tectonic 0.17.0 from a99de55, clean tree, built outside the repo: 26 pages; 0 undefined references; 0 overfull boxes; underfull-box warnings only in the Reproduction list.
 - **Stronger than the claims: 0.**
+
+## Re-check after claims v25 (2026-12-10; main.tex at e13b543)
+
+Source of truth added: claims v25 (`docs/specs/phase1-claims-wording-v25.md`, sha256 f78cd1ed046c; ledger row 49 for D-TC; Published results moved from row 49 to 50, cited nowhere in the paper or README). No claims file or spec was edited.
+
+- **Numbers:** `trace_numbers.py --expected 1456` (claims v25 added first; expected count stated in advance from the diff, 1416 + 40): 1456 of 1456 checked; untraced 3, the same as before (0.594, 1.195, `0564482`). All D-TC tokens trace to claims v25 (the ledger for "ledger 49"). Output committed 930db3c.
+- **Compile:** Tectonic 0.17.0 from 930db3c on a clean tree, built outside the repo: 26 pages; 0 undefined references; 0 overfull boxes; underfull-box warnings only in the Reproduction list.
+- **arXiv abstract:** unchanged (D-TC adds no verdict).
+
+| main.tex location | What it says | Source (same sense) | Status |
+|---|---|---|---|
+| Supplement A–D, F and item 28, intro sentence | the D-TC item is threshold crossings and finger velocity, quoted from claims v25 | v25 D-TC bullet (Limits) | exact |
+| Supplement, D-TC item | FALCON M2 held-in, monkey N, one file, 37 test trials, 96 threshold-crossing channels, finger velocity; quoted "not testable … Kalman 0.175 [−0.017, 0.307], below 0.20 (without duplicates 0.172 [−0.023, 0.306]), so no H1 rule was applied"; other decoders' clean R² descriptive, no ranking claim beyond the numbers, 37-trial CIs with coverage untested; quoted H2 not testable | v25 D-TC bullet (ledger 49) | exact; "transformer"/"GRU with dropout" spelled as in the paper's prose, values identical |
+| Table S1, D-TC row | pre-registered replication of H1 (spec frozen before any D-TC decoding); not testable under the floor, Kalman 0.175 [−0.017, 0.307] < 0.20, without duplicates 0.172, no rule applied; claims v25, spec D-TC v1 b725c9fdda47, ledger 49 | v25 D-TC bullet; ledger row 49 status | exact |
+| Table S1 caption | v25 f78cd1ed046c current, carries v24 unchanged and adds the D-TC bullet (ledger 49); ledger generated from v25 | v25 header; `docs/claims-ledger.md` from v25 (e13b543) | exact |
+
+**Stronger than the claims: 0.** No H1 verdict, kept-fraction or robustness statement, or "deep decoders are robust on threshold crossings" appears for D-TC.
