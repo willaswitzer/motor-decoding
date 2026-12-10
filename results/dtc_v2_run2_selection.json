@@ -1,0 +1,83 @@
+{
+ "spec_sha256": "5c2aa6cb27fe34bae4219cebb5b8cb97ac36b7f2be54384efc99059b8ee07793",
+ "run": "Run2",
+ "descriptive": true,
+ "file": "sub-MonkeyN-held-in-calib_ses-2020-10-20-Run2_behavior+ecephys.nwb",
+ "session_dir": "dtc-m2-20201020-Run2",
+ "settings": {
+  "Wiener": {
+   "n_lags": 25.0,
+   "alpha": 10000.0
+  },
+  "Kalman": {
+   "lag": 0.0,
+   "q_scale": 1.0,
+   "r_shrink": 0.5
+  },
+  "GRU": 1024,
+  "Transformer": 16
+ },
+ "selection": {
+  "Wiener": {
+   "setting": {
+    "n_lags": 25.0,
+    "alpha": 10000.0
+   },
+   "val_r2": 0.2700839340686798
+  },
+  "Kalman": {
+   "setting": {
+    "lag": 0.0,
+    "q_scale": 1.0,
+    "r_shrink": 0.5
+   },
+   "val_r2": 0.25366488099098206
+  },
+  "GRU": {
+   "size": 1024,
+   "val_r2_by_size": {
+    "128": 0.4525628983974457,
+    "256": 0.45861974358558655,
+    "512": 0.4747427701950073,
+    "1024": 0.492879718542099,
+    "2048": 0.4695573151111603
+   }
+  },
+  "Transformer": {
+   "size": 16,
+   "val_r2_by_size": {
+    "8": 0.33418023586273193,
+    "16": 0.3992423117160797,
+    "32": 0.3576059937477112,
+    "64": 0.3531130850315094,
+    "128": 0.35690274834632874
+   }
+  }
+ },
+ "variants": {
+  "all channels": {
+   "n_channels": 55,
+   "dropped": [],
+   "dropped_among_active": [],
+   "n_train_bins": 11014,
+   "n_val_bins": 2251,
+   "n_test_bins": 2242,
+   "deep_models": 20
+  },
+  "without duplicates (rule 13)": {
+   "n_channels": 53,
+   "dropped": [
+    24,
+    31
+   ],
+   "dropped_among_active": [
+    24,
+    31
+   ],
+   "n_train_bins": 11014,
+   "n_val_bins": 2251,
+   "n_test_bins": 2242,
+   "deep_models": 20
+  }
+ }
+}
