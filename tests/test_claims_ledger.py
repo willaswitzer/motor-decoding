@@ -24,3 +24,13 @@ def test_ledger_is_built_from_the_latest_claims_spec():
 
 def test_ledger_matches_the_generator():
     assert builder.OUT.read_text() == builder.build(), "ledger out of date or hand-edited: rerun checks/build_claims_ledger.py"
+
+
+def test_latest_spec_skips_drafts(tmp_path, monkeypatch):
+    (tmp_path / "fam-v1.md").write_text("# Fam — v1\n\n**Status: frozen with Willa's OK.**\n")
+    (tmp_path / "fam-v2.md").write_text("# Fam — v2\n\n**Status: DRAFT, not frozen.**\n")
+    monkeypatch.setattr(builder, "SPECS", tmp_path)
+    assert builder.latest_spec("fam").name == "fam-v1.md"
+    (tmp_path / "fam-v2.md").write_text("# Fam — v2\n\n**Status: frozen with Willa's OK.**\n")
+    assert builder.latest_spec("fam").name == "fam-v2.md"
+    assert builder.latest_spec("none") is None

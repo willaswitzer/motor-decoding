@@ -1128,3 +1128,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** D-TC's outputs and deviations 1–3 are committed (7b60da0, 3e15567); every number in the bullet was generated from `results/dtc_h1.json`, and rule 10's grid-edge check was clean (deviation 2).
 - **Reference:** None — claims wording. Willa, 2026-12-10.
 - **Revisit if:** a D-TC output or the D-TC spec changes, or D-TC is rerun on another file.
+
+## 2026-12-10 — Experiment D-TC v2 registered as a DRAFT spec (Wiener reference, after v1's floor failure); not frozen
+- **Decision:** `docs/specs/dtc-h1-threshold-crossings-v2.md` (sha256 ac6e5b9102f0 at this commit) is a draft, not frozen (Willa): v1 with H1's linear reference changed from the Kalman to the Wiener filter (D's three-part rule and functions otherwise unchanged), Run1 scored from v1's settings and cached models with no retraining, a descriptive never-deciding line on 2020-10-20 Run2 with its own selection and training, the floor thresholds and rule 13 as v1. It discloses prominently that v2 was designed after v1's floor failure and that the Wiener reference was chosen using v1's clean scores (Kalman 0.175 failed, Wiener 0.325 passed), with no channel-loss number existing for either version. v1 and its "not testable" outcome (claims v25) are unchanged, and the draft lists three open questions (floor wording, outcome label, Run2's floor).
+- **Alternatives:** Keeping the Kalman reference with a lower floor, or re-selecting Kalman on a wider grid, were not drafted (Willa specified the Wiener substitution); editing `experiments/channel_loss_random.py` was avoided, because its rule functions read the reference from the module constant `H1_REFERENCE`.
+- **Rationale:** v1 stopped at the floor before any draw was scored (`results/dtc_h1.json`, 7b60da0), so the reference choice is informed by clean accuracy only, which the disclosure states.
+- **Reference:** None — draft spec. Willa, 2026-12-10.
+- **Revisit if:** Willa answers the open questions; at the freeze.

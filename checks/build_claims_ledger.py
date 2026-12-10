@@ -136,8 +136,18 @@ def bullets(path):
     return out
 
 
+DRAFT_MARK = "**Status: DRAFT"
+
+
+def is_draft(path):
+    """A spec file whose status line marks it as an unfrozen draft (e.g. dtc-h1-threshold-crossings-v2.md
+    while Willa reviews it): the ledger cites the latest frozen version, never a draft."""
+    return any(line.startswith(DRAFT_MARK) for line in path.read_text().splitlines()[:12])
+
+
 def latest_spec(family):
-    files = sorted(SPECS.glob(f"{family}-v*.md"), key=lambda p: int(re.search(r"-v(\d+)\.md$", p.name).group(1)))
+    files = sorted((p for p in SPECS.glob(f"{family}-v*.md") if not is_draft(p)),
+                   key=lambda p: int(re.search(r"-v(\d+)\.md$", p.name).group(1)))
     return files[-1] if files else None
 
 
