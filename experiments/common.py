@@ -53,7 +53,8 @@ _run_outputs = set()
 
 def _dirty_paths(allowed):
     """Repo-relative paths that git reports as modified or untracked, minus `allowed`."""
-    status = subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT,
+    # -uall lists each untracked file, so an output in a new folder matches its declared path.
+    status = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=all"], cwd=ROOT,
                                      stderr=subprocess.DEVNULL).decode()
     dirty = []
     for line in status.splitlines():
@@ -89,6 +90,13 @@ SUITE_COMMAND = [sys.executable, "-m", "pytest", str(ROOT / "tests"), "-q"]
 SUITE_FAILED_MARKER = ROOT / "scratch" / "rule12_suite_failed.txt"
 _cache_additions = []
 _hook_registered = [False]
+_run_head = [None]        # HEAD when start_run was called; commit_run_outputs requires it unchanged
+_run_crashed = [False]    # set by the excepthook start_run installs; a crashed run's outputs are never committed
+
+
+def _record_crash(kind, value, tb, _previous=sys.excepthook):
+    _run_crashed[0] = True
+    _previous(kind, value, tb)
 
 
 def record_cache_addition(path):
@@ -102,11 +110,64 @@ def _run_suite():
     return subprocess.run(SUITE_COMMAND, cwd=ROOT).returncode
 
 
+def _git(*args):
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True)
+
+
+def commit_run_outputs():
+    """Before the rule-12 suite (Willa, 2026-12-10): commit this run's own declared outputs
+    (start_run's `outputs` plus results.csv) that are dirty, so the suite runs on a clean
+    tree. Commits only when HEAD is still the commit the run started from, nothing outside
+    the run's outputs is dirty, nothing was staged, and the run did not end with an uncaught
+    exception; otherwise it commits nothing and
+    prints why (the suite still runs, and its log records the dirty paths). The pre-commit
+    hook runs as usual. Returns the new commit's short hash, or None."""
+    changed = [p for p in _dirty_paths(set()) if p in _run_outputs]
+    if len(changed) == 0:
+        return None
+    reasons = []
+    if _run_crashed[0]:
+        reasons.append("the run ended with an uncaught exception")
+    head = _git("rev-parse", "--short", "HEAD").stdout.strip()
+    if head != _run_head[0]:
+        reasons.append(f"HEAD moved during the run ({_run_head[0]} -> {head}); another session may be writing")
+    others = _dirty_paths(_run_outputs)
+    if len(others) > 0:
+        reasons.append(f"paths outside this run's outputs are dirty: {others}")
+    staged = _git("diff", "--cached", "--name-only").stdout.split()
+    if len(staged) > 0:
+        reasons.append(f"files were already staged: {staged}")
+    if len(reasons) > 0:
+        print("RULE 12: NOT committing this run's outputs before the suite: " + "; ".join(reasons))
+        return None
+    if _git("add", "--", *changed).returncode != 0:
+        print(f"RULE 12: NOT committing: git add failed for {changed}")
+        return None
+    staged = sorted(_git("diff", "--cached", "--name-only").stdout.split())
+    if staged != sorted(changed):
+        print(f"RULE 12: NOT committing: staged {staged}, expected {sorted(changed)}")
+        _git("reset", "-q", "--", *staged)
+        return None
+    script = Path(sys.argv[0]).name if sys.argv and sys.argv[0] else "run"
+    message = (f"Run outputs committed by the rule-12 hook before the full suite "
+               f"({script} {' '.join(sys.argv[1:])} at {head}): " + ", ".join(sorted(changed)))
+    result = _git("commit", "-q", "-m", message)
+    if result.returncode != 0:
+        print("RULE 12: NOT committing: git commit failed (pre-commit hook?):\n" + result.stdout + result.stderr)
+        _git("reset", "-q", "--", *changed)
+        return None
+    commit = _git("rev-parse", "--short", "HEAD").stdout.strip()
+    print(f"RULE 12: committed this run's outputs as {commit} before the suite: {sorted(changed)}")
+    return commit
+
+
 def suite_after_cache_growth():
-    """Exit hook (registered by start_run): run the full suite if this non-quick run added
-    models to the cache; on failure print a banner, write SUITE_FAILED_MARKER and exit 1."""
+    """Exit hook (registered by start_run): if this non-quick run added models to the
+    cache, commit the run's own outputs (commit_run_outputs), then run the full suite; on
+    failure print a banner, write SUITE_FAILED_MARKER and exit 1."""
     if _quick_run[0] or len(_cache_additions) == 0:
         return
+    commit_run_outputs()
     print(f"\nRULE 12: this run added {len(_cache_additions)} models to {CACHE_DIR}; running the full suite")
     code = _run_suite()
     if code != 0:
@@ -146,7 +207,9 @@ def start_run(outputs, allow_dirty=False, quick=False):
                              f"(commit first, or pass --allow-dirty for a quick check): {dirty}")
     if not _hook_registered[0]:
         atexit.register(suite_after_cache_growth)
+        sys.excepthook = _record_crash
         _hook_registered[0] = True
+    _run_head[0] = _git("rev-parse", "--short", "HEAD").stdout.strip()
     _run_outputs.clear()
     _run_outputs.add("results.csv")
     for path in outputs:
