@@ -1100,3 +1100,24 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** Frozen before any D-TC decoding or channel-loss result; only metadata (46ba98f) had been read for D-TC.
 - **Reference:** None — spec freeze. Willa, 2026-12-09.
 - **Revisit if:** the known-answer check against D's committed H1 rows fails, or the testability floor is not met.
+
+## 2026-12-10 — D-TC deviation 1: the rule-12 full suite ran with results/dtc_selection.json uncommitted
+- **Decision:** In the D-TC run (`docs/specs/dtc-h1-threshold-crossings-v1.md` (sha256 b725c9fdda47)), the rule-12 full suite started automatically at the end of `experiments/dtc.py train` (55a0f6c), before that stage's output `results/dtc_selection.json` was committed; the suite log (`scratch/suite-logs/suite-20261210-012927.log`, HEAD 2cba42c, 386 of 386 passed) records that file as its only dirty path. The deviation is recorded with no rerun. The output was committed next (af6762a), and the cache gates were rerun on the clean tree before any model's numbers were read (`tests/test_dtc_cache.py` 50 cached, 50 requested, 50 loaded; with `test_model_cache` and `test_cache_wiring`, 13 of 13 passed).
+- **Alternatives:** Rerunning the full suite on the clean tree was not done; the only dirty path was the run's own declared output, which no test other than the D-TC gate reads, and that gate was rerun clean.
+- **Rationale:** The atexit hook in `experiments/common.py` (`suite_after_cache_growth`) runs inside the training process, so its tree always holds the run's uncommitted outputs; this is how every earlier cache-growing run has behaved too.
+- **Reference:** None — run deviation. Claude, 2026-12-10, logged at Willa's request.
+- **Revisit if:** Willa wants rule-12 suites rerun after the outputs are committed.
+
+## 2026-12-10 — D-TC deviation 2: grid-edge check of Kalman's selection (rule 10 ran correctly)
+- **Decision:** D-TC's Kalman selection (lag 0, q_scale 1.0, r_shrink 0.0; validation R² 0.2136) sat at grid edges, and the run did not report whether rule 10 extended them; a read-only in-memory recomputation (no file written) of `per_area.select_with_rule10` on the same data reproduced the committed setting and score exactly and showed rule 10 ran as written. It evaluated 32 grid points plus one step: q_scale 1.0 → 3.0 scored −0.0269 validation R², less than 0.2136 + 0.01, so the extension stopped. Lag 0 is a hard limit (causal) and r_shrink 0 is the bottom of its valid range [0, 1] (`STEP` returns None for both), so the "not testable" verdict stands.
+- **Alternatives:** None taken; had rule 10 failed to extend q_scale, the run would have stopped and been reported without a rerun (Willa).
+- **Rationale:** Rule 10 (manifest: "if the best value is at a grid edge, extend the grid once; stop when the next step gains < 0.01 val R²") is applied by `per_area.fit_linear` → `select_with_rule10`, which discards its step scores, so a separate recomputation was needed to show them.
+- **Reference:** None — run deviation. Claude, 2026-12-10, checked at Willa's request.
+- **Revisit if:** a later D-TC rerun, or a change to `per_area.KALMAN_GRID` or `STEP`.
+
+## 2026-12-10 — D-TC deviation 3: a reported dropped_among_active bug does not exist (reporting error)
+- **Decision:** The D-TC run report said `experiments/dtc.py` (55a0f6c) computed `dropped_among_active` in `results/dtc_selection.json` wrongly for the all-channels case; on re-reading the code that was wrong, because each variant's loop rebinds `train` via `prepare(session, drops[variant])` and `active_units` returns a mask over all 96 channels indexed by channel number. No code is changed; the field is checked independently by a new test (`tests/test_dtc_dropped_among_active.py`), and the committed values ([] for all channels, [24, 31] without duplicates) stand.
+- **Alternatives:** A code "fix" was not made, since there is nothing to fix (Willa had asked for a fix with a test on the strength of the wrong report).
+- **Rationale:** The field is descriptive only and feeds no model, selection, score, floor or verdict; the error was in the report, not the run.
+- **Reference:** None — reporting error. Claude, 2026-12-10.
+- **Revisit if:** the test fails.
