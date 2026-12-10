@@ -9,6 +9,8 @@ from results/dtc_selection.json. Only the session loader is shared with dtc.py. 
   - every model the spec needs is cached: seed-0 selection models at every scored size (all channels),
     and per variant seeds 1-5 of GRU, GRU+dropout, Transformer and Transformer+dropout (2 x 20 = 40);
   - each logged selection validation R² equals its seed-0 model's stored val_r2.
+D-TC v2 (experiments/dtc_v2.py) adds Run2's models (descriptive line) in models/dtc-m2-20201020-Run2, checked
+the same way from results/dtc_v2_run2_selection.json (skipped until Run2 has been trained); v2 adds no Run1 model.
 Read-only: nothing is written to models/.
 
 Usage:  python -m pytest tests/test_dtc_cache.py -v -s
@@ -31,10 +33,15 @@ TARGET_SPEC = {"variables": ["finger_vel/index", "finger_vel/mrs"], "source": "f
 SEEDS = [1, 2, 3, 4, 5]
 EXPECTED_PER_VARIANT = 20
 
+RUN2 = {"selection": REPO / "results" / "dtc_v2_run2_selection.json", "session_dir": "dtc-m2-20201020-Run2",
+        "file": Path.home() / "falcon-challenge" / "data" / "m2" / "held_in_calib"
+                / "sub-MonkeyN-held-in-calib_ses-2020-10-20-Run2_behavior+ecephys.nwb",
+        "expected": {"bins": 15543, "channels": 96, "trials": 245}}
+
 pytestmark = pytest.mark.skipif(not SELECTION.exists(), reason="D-TC has not been run")
 
 
-def requests():
+def requests(run=None):
     import channel_loss_random as h1
     import dtc
     import model_cache
@@ -43,8 +50,11 @@ def requests():
     from decoders.rnn import GRUDecoder
     from decoders.transformer import TransformerDecoder
 
-    sel = json.loads(SELECTION.read_text())
-    session = dtc.load_session()
+    selection_path, session_dir = SELECTION, SESSION_DIR
+    if run == "Run2":
+        selection_path, session_dir = RUN2["selection"], RUN2["session_dir"]
+    sel = json.loads(selection_path.read_text())
+    session = dtc.load_session() if run is None else dtc.load_session(RUN2["file"], RUN2["expected"], session_dir)
     train, val, _ = split_trials(session["trial_ids"])
     base = active_units(session["spikes"], train, session["bin_size"], h1.MIN_RATE_HZ)
     drop = json.loads((REPO / "checks" / "unit_synchrony_falcon_m2.json").read_text())["dropped_channels"]
@@ -54,7 +64,7 @@ def requests():
         make = GRUDecoder if kind == "GRU" else TransformerDecoder
         decoder = make(**settings, unit_dropout=dropout, seed=seed)
         label = kind + ("+dropout" if dropout else "")
-        cfg = model_cache.cache_config(decoder, h1.INPUT_SPEC, TARGET_SPEC, SESSION_DIR, keep, train, val)
+        cfg = model_cache.cache_config(decoder, h1.INPUT_SPEC, TARGET_SPEC, session_dir, keep, train, val)
         return label, cfg
 
     out = {"selection": [], "all channels": [], "without duplicates (rule 13)": []}
@@ -72,10 +82,11 @@ def requests():
     return sel, out
 
 
-def test_dtc_cache_both_ways():
+def both_ways(run=None):
     import channel_loss_random as h1
     import model_cache
-    sel, req = requests()
+    sel, req = requests(run)
+    session_dir = SESSION_DIR if run is None else RUN2["session_dir"]
     directory = h1.MODELS
     wanted = {}
     for kind, size, (label, cfg) in req["selection"]:
@@ -84,7 +95,7 @@ def test_dtc_cache_both_ways():
         assert len(req[variant]) == EXPECTED_PER_VARIANT
         for label, cfg in req[variant]:
             wanted[model_cache.model_path(directory, label, cfg)] = (label, cfg)
-    cached = sorted((directory / SESSION_DIR).glob("*.pt"))
+    cached = sorted((directory / session_dir).glob("*.pt"))
     assert len(cached) > 0, "no D-TC models cached"
     for path in cached:
         assert path in wanted, f"cached model not requested by D-TC: {path.name}"
@@ -95,13 +106,26 @@ def test_dtc_cache_both_ways():
         assert not trained
         n_loaded += 1
     assert n_loaded == len(wanted) == len(cached)
-    print(f"D-TC cache: {len(cached)} cached, {len(wanted)} requested, {n_loaded} loaded")
+    print(f"D-TC cache {session_dir}: {len(cached)} cached, {len(wanted)} requested, {n_loaded} loaded")
+    return len(cached)
 
 
-def test_dtc_selection_scores_match_models():
+def test_dtc_cache_both_ways():
+    assert both_ways() == 50          # v1's Run1 models; D-TC v2 adds none
+
+
+@pytest.mark.skipif(not RUN2["selection"].exists(), reason="D-TC v2 Run2 has not been trained")
+def test_dtc_v2_run2_cache_both_ways():
+    assert both_ways("Run2") > 40
+
+
+@pytest.mark.parametrize("run", [None, "Run2"])
+def test_dtc_selection_scores_match_models(run):
     import channel_loss_random as h1
     import model_cache
-    sel, req = requests()
+    if run == "Run2" and not RUN2["selection"].exists():
+        pytest.skip("D-TC v2 Run2 has not been trained")
+    sel, req = requests(run)
     n = 0
     for kind, size, (label, cfg) in req["selection"]:
         model, _, _ = model_cache.get_or_train(label, cfg, lambda: pytest.fail("cache miss"), h1.MODELS)

@@ -79,13 +79,17 @@ def check_spec():
         raise SystemExit("data file sha256 mismatch")
 
 
-def load_session():
-    """The selected file as a session dict (the keys the D and item 15 helpers read)."""
+def load_session(file=None, expected=None, session_dir=None):
+    """The selected file as a session dict (the keys the D and item 15 helpers read). The arguments default to v1's
+    file (Run1), counts and cache directory; D-TC v2 passes Run2's (experiments/dtc_v2.py)."""
+    file = FILE if file is None else file
+    expected = EXPECTED if expected is None else expected
+    session_dir = SESSION_DIR if session_dir is None else session_dir
     from falcon_challenge.config import FalconTask
     from falcon_challenge.dataloaders import load_nwb
     from pynwb import NWBHDF5IO
-    neural, velocity, _, eval_mask = load_nwb(str(FILE), dataset=FalconTask.m2)
-    with NWBHDF5IO(str(FILE), "r", load_namespaces=True) as io:
+    neural, velocity, _, eval_mask = load_nwb(str(file), dataset=FalconTask.m2)
+    with NWBHDF5IO(str(file), "r", load_namespaces=True) as io:
         nwb = io.read()
         labels = [ts for ts in nwb.acquisition["finger_vel"].time_series]
         if labels != ["index", "mrs"]:
@@ -100,15 +104,15 @@ def load_session():
         trials = nwb.trials.to_dataframe()
         starts, stops = trials.start_time.values, trials.stop_time.values
     spikes = np.asarray(neural, dtype=np.float32)
-    if spikes.shape != (EXPECTED["bins"], EXPECTED["channels"]) or len(times) != EXPECTED["bins"]:
+    if spikes.shape != (expected["bins"], expected["channels"]) or len(times) != expected["bins"]:
         raise SystemExit(f"unexpected shapes {spikes.shape}, {len(times)}")
-    if len(starts) != EXPECTED["trials"]:
-        raise SystemExit(f"{len(starts)} trials, expected {EXPECTED['trials']}")
+    if len(starts) != expected["trials"]:
+        raise SystemExit(f"{len(starts)} trials, expected {expected['trials']}")
     trial_ids = np.full(len(times), -1, dtype=np.int64)
     for k in range(len(starts)):
         trial_ids[(times >= starts[k]) & (times < stops[k])] = k
     trial_ids[~np.asarray(eval_mask, bool)] = -1
-    return {"session": f"ses_{SESSION_DIR}", "spikes": spikes, "velocity": np.asarray(velocity, dtype=np.float32),
+    return {"session": f"ses_{session_dir}", "spikes": spikes, "velocity": np.asarray(velocity, dtype=np.float32),
             "position": np.vstack(position).T.astype(np.float32), "trial_ids": trial_ids, "bin_size": 0.02,
             "unit_array": np.array(["M1"] * spikes.shape[1])}
 
