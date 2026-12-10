@@ -1,0 +1,140 @@
+{
+ "spec_sha256": "b725c9fdda47978b8f952d7fa5009d052b34e4b1b0bff9cab94e4e17953d5c71",
+ "file": "sub-MonkeyN-held-in-calib_ses-2020-10-20-Run1_behavior+ecephys.nwb",
+ "settings": {
+  "Wiener": {
+   "n_lags": 25.0,
+   "alpha": 10000.0
+  },
+  "Kalman": {
+   "lag": 0.0,
+   "q_scale": 1.0,
+   "r_shrink": 0.0
+  },
+  "GRU": 2048,
+  "Transformer": 128
+ },
+ "n_resamples": 2000,
+ "note": "trial CIs descriptive; bootstrap coverage untested at 37 trials",
+ "variants": {
+  "all channels": {
+   "n_channels": 53,
+   "dropped": [],
+   "n_test_trials": 37,
+   "clean_test_r2": {
+    "Wiener": {
+     "r2": 0.32452602546058135,
+     "trial_ci": [
+      0.24137702518507761,
+      0.39302817774702514
+     ]
+    },
+    "Kalman": {
+     "r2": 0.17475550634016013,
+     "trial_ci": [
+      -0.017296267749109386,
+      0.30693446932901314
+     ]
+    },
+    "GRU": {
+     "r2": 0.5429026683368597,
+     "trial_ci": [
+      0.42299822059302206,
+      0.6219831561464227
+     ]
+    },
+    "Transformer": {
+     "r2": 0.4205292992542156,
+     "trial_ci": [
+      0.31567257062423226,
+      0.5023181792727431
+     ]
+    },
+    "GRU+dropout": {
+     "r2": 0.5480818811654309,
+     "trial_ci": [
+      0.44301737789711926,
+      0.6200798572369538
+     ]
+    },
+    "Transformer+dropout": {
+     "r2": 0.41586208259290486,
+     "trial_ci": [
+      0.3042145964678479,
+      0.49819494953806415
+     ]
+    }
+   },
+   "floor": {
+    "linear_min": 0.17475550634016013,
+    "deep_min": 0.41586208259290486,
+    "linear_floor": 0.2,
+    "deep_floor": 0.3,
+    "testable": false
+   },
+   "verdict": "not testable: decoding too weak for kept-fraction ratios"
+  },
+  "without duplicates (rule 13)": {
+   "n_channels": 51,
+   "dropped": [
+    24,
+    31
+   ],
+   "n_test_trials": 37,
+   "clean_test_r2": {
+    "Wiener": {
+     "r2": 0.3267152356009602,
+     "trial_ci": [
+      0.2443330878552419,
+      0.39506771305497596
+     ]
+    },
+    "Kalman": {
+     "r2": 0.17189039506379383,
+     "trial_ci": [
+      -0.023133078415065143,
+      0.30624345334959074
+     ]
+    },
+    "GRU": {
+     "r2": 0.5543533697927543,
+     "trial_ci": [
+      0.4456271640244298,
+      0.6250122462217698
+     ]
+    },
+    "Transformer": {
+     "r2": 0.4343895909437435,
+     "trial_ci": [
+      0.3253840420965192,
+      0.5217420870122421
+     ]
+    },
+    "GRU+dropout": {
+     "r2": 0.5342108913180894,
+     "trial_ci": [
+      0.4152783680769983,
+      0.614749510311833
+     ]
+    },
+    "Transformer+dropout": {
+     "r2": 0.4304404202434669,
+     "trial_ci": [
+      0.32671410458604483,
+      0.5076123998935526
+     ]
+    }
+   },
+   "floor": {
+    "linear_min": 0.17189039506379383,
+    "deep_min": 0.4304404202434669,
+    "linear_floor": 0.2,
+    "deep_floor": 0.3,
+    "testable": false
+   },
+   "verdict": "not testable: decoding too weak for kept-fraction ratios"
+  }
+ },
+ "verdict": "not testable: decoding too weak for kept-fraction ratios",
+ "verdict_rule": "all-channels verdict decides; the without-duplicates line is reported beside it (spec, Outcomes)"
+}

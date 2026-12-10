@@ -1,0 +1,17 @@
+variant,quantity,value,note
+all channels,channels,53,
+all channels,clean test R² Wiener,0.32452602546058135,"[0.241, 0.393] (37 test trials)"
+all channels,clean test R² Kalman,0.17475550634016013,"[-0.017, 0.307] (37 test trials)"
+all channels,clean test R² GRU,0.5429026683368597,"[0.423, 0.622] (37 test trials)"
+all channels,clean test R² Transformer,0.4205292992542156,"[0.316, 0.502] (37 test trials)"
+all channels,clean test R² GRU+dropout,0.5480818811654309,"[0.443, 0.620] (37 test trials)"
+all channels,clean test R² Transformer+dropout,0.41586208259290486,"[0.304, 0.498] (37 test trials)"
+all channels,testability floor,False,"linear min 0.1748 (>= 0.20), deep min 0.4159 (>= 0.30)"
+without duplicates (rule 13),channels,51,"dropped for rule 13: [24, 31]"
+without duplicates (rule 13),clean test R² Wiener,0.3267152356009602,"[0.244, 0.395] (37 test trials)"
+without duplicates (rule 13),clean test R² Kalman,0.17189039506379383,"[-0.023, 0.306] (37 test trials)"
+without duplicates (rule 13),clean test R² GRU,0.5543533697927543,"[0.446, 0.625] (37 test trials)"
+without duplicates (rule 13),clean test R² Transformer,0.4343895909437435,"[0.325, 0.522] (37 test trials)"
+without duplicates (rule 13),clean test R² GRU+dropout,0.5342108913180894,"[0.415, 0.615] (37 test trials)"
+without duplicates (rule 13),clean test R² Transformer+dropout,0.4304404202434669,"[0.327, 0.508] (37 test trials)"
+without duplicates (rule 13),testability floor,False,"linear min 0.1719 (>= 0.20), deep min 0.4304 (>= 0.30)"
