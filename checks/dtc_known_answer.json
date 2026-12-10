@@ -1,0 +1,10 @@
+{
+ "check": "D-TC known answer: D's H1 rule functions reproduce D's committed H1 rows",
+ "draws_rows": 2244,
+ "expected_rows": 18,
+ "committed_rows": 18,
+ "recomputed_rows": 18,
+ "identical": 18,
+ "pass": true,
+ "mismatches": []
+}
