@@ -4,6 +4,8 @@
 Usage:  python -m pytest tests/test_claims_ledger.py -v
 """
 import re
+
+import pytest
 import sys
 from pathlib import Path
 
@@ -26,11 +28,22 @@ def test_ledger_matches_the_generator():
     assert builder.OUT.read_text() == builder.build(), "ledger out of date or hand-edited: rerun checks/build_claims_ledger.py"
 
 
-def test_latest_spec_skips_drafts(tmp_path, monkeypatch):
-    (tmp_path / "fam-v1.md").write_text("# Fam — v1\n\n**Status: frozen with Willa's OK.**\n")
-    (tmp_path / "fam-v2.md").write_text("# Fam — v2\n\n**Status: DRAFT, not frozen.**\n")
+def test_every_claim_row_names_an_existing_spec_file():
+    named = [v[1] for v in builder.STATUS.values() if v[1]]
+    assert len(named) > 0
+    for name in named:
+        assert name.endswith(".md") and (builder.SPECS / name).is_file(), name
+
+
+def test_claim_rows_are_pinned_not_newest_in_family(tmp_path, monkeypatch):
+    """A newer version in a spec family (e.g. D-TC v2 for H1-W) leaves a claim pinned to v1 citing v1."""
+    (tmp_path / "fam-v1.md").write_text("v1\n")
+    (tmp_path / "fam-v2.md").write_text("v2\n")
     monkeypatch.setattr(builder, "SPECS", tmp_path)
-    assert builder.latest_spec("fam").name == "fam-v1.md"
-    (tmp_path / "fam-v2.md").write_text("# Fam — v2\n\n**Status: frozen with Willa's OK.**\n")
-    assert builder.latest_spec("fam").name == "fam-v2.md"
-    assert builder.latest_spec("none") is None
+    assert builder.claim_spec("fam-v1.md").name == "fam-v1.md"
+    with pytest.raises(SystemExit):
+        builder.claim_spec("fam-v3.md")
+
+
+def test_dtc_v1_row_cites_v1():
+    assert builder.STATUS["H1 on threshold crossings (Experiment D-TC; not testable)"][1] == "dtc-h1-threshold-crossings-v1.md"

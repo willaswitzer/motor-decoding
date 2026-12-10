@@ -6,12 +6,12 @@ For each claim bullet ("- **Heading:** …") of the latest claims spec:
   - claim: the bullet's first quoted passage (else its opening), shortened;
   - first stated: the earliest claims version containing the same heading, the decision-log
     entry that cites that version (its date and line) and the commit that added that file;
-  - protocol spec: the latest version of the spec family named in STATUS (with its SHA-256);
+  - protocol spec: the spec file named for the claim in STATUS (with its SHA-256);
   - latest finding: the last decision-log "Finding" heading naming the claim's key (H1, H2…),
     excluding post hoc sensitivity findings (so it points at the verdict);
   - evidence: every backticked results/ or checks/ path in the bullet that exists.
 STATUS is the only judgment input: each heading's status class (pre-registered, amended,
-pre-specified, descriptive, post hoc, scope) and spec family. A heading missing from STATUS
+pre-specified, descriptive, post hoc, scope) and spec file. A heading missing from STATUS
 stops the build, so a new claim cannot enter the ledger unclassified.
 
 Usage:  python checks/build_claims_ledger.py     # writes docs/claims-ledger.md
@@ -27,60 +27,62 @@ SPECS = REPO / "docs" / "specs"
 LOG = REPO / "docs" / "decision-log.md"
 OUT = REPO / "docs" / "claims-ledger.md"
 
-# heading -> (status, protocol spec family or None, finding key or None)
+# heading -> (status, protocol spec file or None, finding key or None). Each claim row names the exact spec file it
+# rests on (Willa, 2026-12-10), never "the newest version of a family": a later spec version (e.g. D-TC v2, which tests
+# H1-W) must not change the spec cited by a claim that rests on an earlier one (D-TC v1's "not testable").
 STATUS = {
-    "H1": ("pre-registered hypothesis; on monkey M the rule was fixed after seeds 0–4 were seen; on C and T a pre-registered test (item 15)", "item15-replication", "H1"),
-    "Ranking": ("pre-specified (blocked-CV rule frozen before item 9; on C and T before their results)", "uncertainty-and-blocked-cv", None),
+    "H1": ("pre-registered hypothesis; on monkey M the rule was fixed after seeds 0–4 were seen; on C and T a pre-registered test (item 15)", "item15-replication-v1.md", "H1"),
+    "Ranking": ("pre-specified (blocked-CV rule frozen before item 9; on C and T before their results)", "uncertainty-and-blocked-cv-v1.md", None),
     "H2": ("pre-registered; rule amended before any same-array result", None, "H2"),
-    "Uncertainty": ("pre-specified (coverage gate; G3 added after G1/G2 were seen)", "uncertainty-and-blocked-cv", None),
+    "Uncertainty": ("pre-specified (coverage gate; G3 added after G1/G2 were seen)", "uncertainty-and-blocked-cv-v1.md", None),
     "Everything": ("scope", None, None),
-    "Known confound (addressed)": ("scope (addressed by blocked CV)", "uncertainty-and-blocked-cv", None),
+    "Known confound (addressed)": ("scope (addressed by blocked CV)", "uncertainty-and-blocked-cv-v1.md", None),
     "Kalman baseline": ("pre-specified (item 25 adoption rule fixed before running); interpretation hedged", None, None),
-    "Absolute R² (primary, whole session, blocked CV; pooled CI, then per-fold range)": ("pre-specified", "uncertainty-and-blocked-cv", None),
+    "Absolute R² (primary, whole session, blocked CV; pooled CI, then per-fold range)": ("pre-specified", "uncertainty-and-blocked-cv-v1.md", None),
     "Offline only": ("scope", None, None),
     "Kalman's last place is an offline result": ("scope", None, None),
     "Imputed mode": ("scope", None, None),
     "Channel-dropout training": ("part of H1 (dropout part of the rule); clean-cost CIs post hoc", None, None),
     "Value over the template floor": ("template rule pre-specified (amended before results); margin CIs post hoc; 'mostly' is post hoc interpretation", None, None),
-    "H3 (item 13)": ("pre-registered; protocol amended v1→v2 before results; interpretation rule recorded before results", "h3-per-area-protocol", "H3"),
-    "H6 (Experiment B)": ("pre-registered (README 2026-11-08); amended v1→v2 before results", "h6-delay-target", "H6"),
+    "H3 (item 13)": ("pre-registered; protocol amended v1→v2 before results; interpretation rule recorded before results", "h3-per-area-protocol-v2.md", "H3"),
+    "H6 (Experiment B)": ("pre-registered (README 2026-11-08); amended v1→v2 before results", "h6-delay-target-v2.md", "H6"),
     "Rate residuals in both per-area tests": ("scope", None, None),
     "Causality and the target": ("scope", None, None),
     "Duplicate units (known limit)": ("scope / known limit", None, None),
-    "Experiment B, population dynamics (descriptive; no verdicts)": ("descriptive", "experiment-b-dynamics", None),
-    "Experiment B, latent model (descriptive)": ("descriptive (check corrected for an invalid baseline)", "experiment-b-dynamics", None),
-    "Experiment B, target decoding over time (descriptive)": ("descriptive", "experiment-b-dynamics", None),
-    "H8": ("pre-registered (README 2026-11-09); rule amended before any CCA", "h8-gru-latents", "H8"),
-    "Replication (item 15)": ("pre-registered (spec frozen before any C or T result); trial CIs and the T dropout sentence descriptive", "item15-replication", None),
-    "Experiment F, what the decoders learned (descriptive; no verdicts beyond H8)": ("descriptive (F1, F3 under spec v1; F2 under spec v2 after a spec defect)", "experiment-f-interpretability", None),
+    "Experiment B, population dynamics (descriptive; no verdicts)": ("descriptive", "experiment-b-dynamics-v1.md", None),
+    "Experiment B, latent model (descriptive)": ("descriptive (check corrected for an invalid baseline)", "experiment-b-dynamics-v1.md", None),
+    "Experiment B, target decoding over time (descriptive)": ("descriptive", "experiment-b-dynamics-v1.md", None),
+    "H8": ("pre-registered (README 2026-11-09); rule amended before any CCA", "h8-gru-latents-v1.md", "H8"),
+    "Replication (item 15)": ("pre-registered (spec frozen before any C or T result); trial CIs and the T dropout sentence descriptive", "item15-replication-v1.md", None),
+    "Experiment F, what the decoders learned (descriptive; no verdicts beyond H8)": ("descriptive (F1, F3 under spec v1; F2 under spec v2 after a spec defect)", "experiment-f-interpretability-v2.md", None),
     "Robustness group: shared limits (descriptive; read first)": ("scope", None, None),
     "Unit loss (relabel)": ("scope (wording)", None, None),
-    "Retraining on surviving units (descriptive)": ("descriptive", "channel-loss-retrain", None),
-    "Electrode-level loss (item 16, descriptive)": ("descriptive; the interval reading at 50% is post hoc (chosen after results)", "electrode-loss", None),
-    "Channel corruptions (item 17, descriptive)": ("descriptive (deciding interval fixed before running); the mean-shift reading is post hoc", "channel-corruption", None),
-    "Channel-dropout rate and corruption-augmented training (item 12, descriptive)": ("descriptive (deciding intervals fixed before running)", "dropout-sweep", None),
-    "Retraining replication on monkeys C and T (descriptive)": ("descriptive (replication criterion fixed before any result); M's recomputation post hoc", "replication-retrain", None),
-    "Impulse response: dropout and integration of past input (descriptive)": ("pre-specified prediction (not an H), not supported; tail and mechanism readings post hoc", "impulse-response", None),
-    "Dropout mechanism: spread of reliance across units (descriptive)": ("pre-specified prediction (not an H), supported; dead-weighted link post hoc", "dropout-mechanism", None),
-    "Output lag, hold jitter and gain (items 22, 23, 37; descriptive)": ("descriptive", "output-behavior", None),
-    "Random-target sessions (item 28, descriptive)": ("descriptive; 'beats task structure (iii)' uninformative there (spec shortfall: the fair template is empty)", "item28-random-target", None),
-    "H4 (Experiment E)": ("pre-registered (README wording); decision rule frozen before any cross-day result (spec v3 corrected the aligned arm before scoring); medians and the 2015-05-12 exclusion post hoc", "experiment-e-drift", "H4"),
-    "H5 (Experiment E)": ("pre-registered (README wording); decision rule frozen before any cross-day result (spec v3 corrected the aligned arm before scoring); re-centering control post hoc", "experiment-e-drift", "H5"),
-    "H4 on monkey C (Experiment E-C, replication)": ("pre-registered replication (spec experiment-e-c-v1 frozen before any C cross-day result; E's rule unchanged); medians pre-declared descriptive; deviation 1 (rebuild check)", "experiment-e-c", None),
-    "H5 on monkey C (Experiment E-C; its own verdict, not a replication)": ("pre-registered (own verdict on C; spec frozen before any C cross-day result); 13-trial cap and Procrustes descriptive; re-centering post hoc in E; deviation 1 (rebuild check)", "experiment-e-c", None),
+    "Retraining on surviving units (descriptive)": ("descriptive", "channel-loss-retrain-v1.md", None),
+    "Electrode-level loss (item 16, descriptive)": ("descriptive; the interval reading at 50% is post hoc (chosen after results)", "electrode-loss-v1.md", None),
+    "Channel corruptions (item 17, descriptive)": ("descriptive (deciding interval fixed before running); the mean-shift reading is post hoc", "channel-corruption-v1.md", None),
+    "Channel-dropout rate and corruption-augmented training (item 12, descriptive)": ("descriptive (deciding intervals fixed before running)", "dropout-sweep-v1.md", None),
+    "Retraining replication on monkeys C and T (descriptive)": ("descriptive (replication criterion fixed before any result); M's recomputation post hoc", "replication-retrain-v1.md", None),
+    "Impulse response: dropout and integration of past input (descriptive)": ("pre-specified prediction (not an H), not supported; tail and mechanism readings post hoc", "impulse-response-v1.md", None),
+    "Dropout mechanism: spread of reliance across units (descriptive)": ("pre-specified prediction (not an H), supported; dead-weighted link post hoc", "dropout-mechanism-v1.md", None),
+    "Output lag, hold jitter and gain (items 22, 23, 37; descriptive)": ("descriptive", "output-behavior-v1.md", None),
+    "Random-target sessions (item 28, descriptive)": ("descriptive; 'beats task structure (iii)' uninformative there (spec shortfall: the fair template is empty)", "item28-random-target-v3.md", None),
+    "H4 (Experiment E)": ("pre-registered (README wording); decision rule frozen before any cross-day result (spec v3 corrected the aligned arm before scoring); medians and the 2015-05-12 exclusion post hoc", "experiment-e-drift-v3.md", "H4"),
+    "H5 (Experiment E)": ("pre-registered (README wording); decision rule frozen before any cross-day result (spec v3 corrected the aligned arm before scoring); re-centering control post hoc", "experiment-e-drift-v3.md", "H5"),
+    "H4 on monkey C (Experiment E-C, replication)": ("pre-registered replication (spec experiment-e-c-v1 frozen before any C cross-day result; E's rule unchanged); medians pre-declared descriptive; deviation 1 (rebuild check)", "experiment-e-c-v1.md", None),
+    "H5 on monkey C (Experiment E-C; its own verdict, not a replication)": ("pre-registered (own verdict on C; spec frozen before any C cross-day result); 13-trial cap and Procrustes descriptive; re-centering post hoc in E; deviation 1 (rebuild check)", "experiment-e-c-v1.md", None),
     "Experiment E-C, limitations (read with both E-C bullets)": ("scope", None, None),
     "Published results, for context (scope)": ("scope (literature comparison)", None, None),
-    "FALCON M2 P-F1 (benchmark; drift arms)": ("pre-registered prediction (spec frozen before training; outside H1–H8, dated README amendment); test verdict by the frozen rule, no intervals; local paired check pre-specified", "falcon-m2", None),
-    "FALCON M2 arm (d), stretch arm (descriptive; not part of P-F1)": ("descriptive (pre-registered in spec v3 before any test score; ladder on held-in data only); leaderboard context only", "falcon-m2", None),
-    "MLP control: nonlinearity vs recurrence (item 10, descriptive)": ("descriptive comparison with a reading fixed before training", "mlp-control", None),
-    "H7 (Experiment C)": ("pre-registered (README 2026-11-09) with qualifiers fixed before any neural analysis; descriptive facts and post hoc paired comparisons stated with it", "h7-area2", "H7"),
+    "FALCON M2 P-F1 (benchmark; drift arms)": ("pre-registered prediction (spec frozen before training; outside H1–H8, dated README amendment); test verdict by the frozen rule, no intervals; local paired check pre-specified", "falcon-m2-v4.md", None),
+    "FALCON M2 arm (d), stretch arm (descriptive; not part of P-F1)": ("descriptive (pre-registered in spec v3 before any test score; ladder on held-in data only); leaderboard context only", "falcon-m2-v4.md", None),
+    "MLP control: nonlinearity vs recurrence (item 10, descriptive)": ("descriptive comparison with a reading fixed before training", "mlp-control-v1.md", None),
+    "H7 (Experiment C)": ("pre-registered (README 2026-11-09) with qualifiers fixed before any neural analysis; descriptive facts and post hoc paired comparisons stated with it", "h7-area2-v1.md", "H7"),
     # Experiment J's spec lives in closed-loop-sim (docs/specs/experiment-j-v1.md, frozen c980ef2), not here, so no family.
     "Experiment J, H11a (drift in closed loop; estimation only, no verdict)": ("estimation only, no verdict (no late-day encoding model qualified under the pre-registered rule, decided before any human session); simulated neural activity", None, None),
     "Experiment J, H11b (offline R² vs closed loop; estimation only, no verdict)": ("estimation only, no verdict; simulated neural activity", None, None),
     "Experiment J, limitations (read with both J bullets)": ("scope", None, None),
     # Experiment J-S's spec also lives in closed-loop-sim (docs/specs/experiment-js-v2.md, frozen 56cb8d3bd028), so no family.
     "Experiment J-S, recording day × model structure (offline decomposition of J limitation (8); estimation only, no verdict)": ("estimation only, no verdict (spec v1 frozen before any J-S outcome; v2's K1 tolerance set after the K1 diagnosis, before any new fit or outcome); offline; simulated neural activity; Monte-Carlo check failed at R = 80", None, None),
-    "H1 on threshold crossings (Experiment D-TC; not testable)": ("pre-registered replication of H1 (spec frozen before any D-TC decoding); not testable under the frozen floor, so no rule applied; clean R² descriptive", "dtc-h1-threshold-crossings", None),
+    "H1 on threshold crossings (Experiment D-TC; not testable)": ("pre-registered replication of H1 (spec frozen before any D-TC decoding); not testable under the frozen floor, so no rule applied; clean R² descriptive", "dtc-h1-threshold-crossings-v1.md", None),
 }
 
 
@@ -136,19 +138,12 @@ def bullets(path):
     return out
 
 
-DRAFT_MARK = "**Status: DRAFT"
-
-
-def is_draft(path):
-    """A spec file whose status line marks it as an unfrozen draft (e.g. dtc-h1-threshold-crossings-v2.md
-    while Willa reviews it): the ledger cites the latest frozen version, never a draft."""
-    return any(line.startswith(DRAFT_MARK) for line in path.read_text().splitlines()[:12])
-
-
-def latest_spec(family):
-    files = sorted((p for p in SPECS.glob(f"{family}-v*.md") if not is_draft(p)),
-                   key=lambda p: int(re.search(r"-v(\d+)\.md$", p.name).group(1)))
-    return files[-1] if files else None
+def claim_spec(name):
+    """The spec file a claim row names; it must exist (a missing file is an error, not a silent '—')."""
+    path = SPECS / name
+    if not path.is_file():
+        raise SystemExit(f"STATUS names a missing spec file: {name}")
+    return path
 
 
 def log_entries():
@@ -188,12 +183,12 @@ def build():
     headings, lines = log_entries()
     rows = []
     for i, (heading, text) in enumerate(current.items(), start=1):
-        status, family, key = STATUS[heading]
+        status, family, key = STATUS[heading]                 # family: the claim's spec file name
         first_n = min(n for n, p in versions.items() if heading in bullets(p))
         first_file = versions[first_n]
         line_no, entry = citing_entry(first_file.name, headings, lines)
         date = re.match(r"## (\d{4}-\d{2}-\d{2})", entry).group(1) if entry else "?"
-        spec = latest_spec(family) if family else None
+        spec = claim_spec(family) if family else None
         finding = ""
         if key:
             hits = [(n, h) for n, h in headings if "Finding" in h and re.search(rf"\b{key}\b", h)
