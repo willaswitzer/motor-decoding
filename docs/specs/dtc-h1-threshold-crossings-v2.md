@@ -1,10 +1,10 @@
-# Experiment D-TC: H1 (and H2 where testable) on threshold crossings, FALCON M2 held-in data (monkey N) — v2 (Wiener reference)
+# Experiment D-TC: H1-W (H1 with a Wiener reference) on threshold crossings, FALCON M2 held-in data (monkey N) — v2
 
-**Status: DRAFT, not frozen (Willa, 2026-12-10).** Drafted from v1 (`docs/specs/dtc-h1-threshold-crossings-v1.md`, frozen sha256 b725c9fdda47, unchanged). v1's outcome stands as recorded: H1 not testable under the frozen floor (claims v25; outputs 7b60da0). v2 does not change or re-decide it. Changes from v1, Willa's, and nothing else:
-1. H1's linear reference is the Wiener filter instead of the Kalman filter. D's three-part rule is otherwise unchanged, with Wiener substituted wherever D uses Kalman.
+**Status: frozen with Willa's OK (decision log, 2026-12-10).** The draft was ac6e5b9102f0 (de386d6); the changes from it are Willa's decisions ("Decisions on the v2 draft" at the end) and one wording fix in the run order (the v2 stages live in `experiments/dtc_v2.py`). At the freeze no channel-loss number exists on these data. Drafted from v1 (`docs/specs/dtc-h1-threshold-crossings-v1.md`, frozen sha256 b725c9fdda47, unchanged). v1's outcome stands as recorded: H1 not testable under the frozen floor (claims v25; outputs 7b60da0). v2 does not change or re-decide it. Changes from v1, Willa's, and nothing else (her decisions on the draft are at the end):
+1. H1's linear reference is the Wiener filter instead of the Kalman filter. D's three-part rule is otherwise unchanged, with Wiener substituted wherever D uses Kalman. The hypothesis tested is named **H1-W (H1 with a Wiener reference)**; a v2 result is never called "H1 replicated".
 2. Same file (2020-10-20 Run1), split, settings and cached models as v1; no retraining.
 3. A descriptive line, never deciding: the same analysis on 2020-10-20 Run2, with its own day-0-style selection and training.
-4. Testability floor unchanged; the Wiener filter must still clear 0.20 (see open question 1).
+4. Testability floor thresholds unchanged (0.20 linear, 0.30 deep); the linear threshold applies to the reference decoder, the Wiener filter, which must still clear 0.20 (it did, at 0.325). This changes v1's literal reading (see the floor below).
 5. The disclosure below.
 6. Rule 13 as v1.
 
@@ -19,7 +19,7 @@ v1's status, as frozen, follows for the record.
   - GRU held-in cross-validation and minival scores for FALCON M2's arms (`docs/specs/falcon-m2-v1.md` to `-v4.md`; `results/falcon_m2_selection.json`).
   So how well a GRU decodes these files with all channels intact had been seen; no decoder has been scored under channel loss.
 
-**What this is.** A pre-registered replication of H1 on a different signal and animal. It copies Experiment D's frozen H1 protocol (`experiments/channel_loss_random.py`; decision log 2026-11-08, "H1 decision rule"), **with the Wiener filter as the linear reference in place of the Kalman filter (v2)**, and item 15's replication procedure (`docs/specs/item15-replication-v1.md`) wherever they apply. It decides only what threshold crossings and FALCON M2 force. H2 is assessed for testability (below: not testable). Offline only.
+**What this is.** A test of H1-W (H1 with a Wiener reference) on a different signal and animal, registered before any channel-loss result on these data but after v1's clean scores were seen (disclosure above). It is not a replication of H1 as worded, which compares deep decoders with a Kalman filter. It copies Experiment D's frozen H1 protocol (`experiments/channel_loss_random.py`; decision log 2026-11-08, "H1 decision rule"), **with the Wiener filter as the linear reference in place of the Kalman filter (v2)**, and item 15's replication procedure (`docs/specs/item15-replication-v1.md`) wherever they apply. It decides only what threshold crossings and FALCON M2 force. H2 is assessed for testability (below: not testable). Offline only.
 
 ## Data (held-in only)
 
@@ -101,7 +101,7 @@ On each file's own validation split, by Experiment A's procedure with item 15's 
   2. **Plain-fragility part:** each plain deep decoder's kept fraction minus Wiener's is less than −2·SE, where SE = √(var_draws / n_draws + var_seeds / n_seeds).
   3. **Dropout part:** each dropout decoder's kept fraction minus Wiener's is greater than −2·SE.
 - **Kalman (v2):** its clean R² and kept fractions are reported as descriptive rows beside the rule; it enters no part.
-- **Testability floor (item 15's thresholds, unchanged):** the reference linear decoder's clean test R² ≥ 0.20 and every deep decoder's ≥ 0.30 (test block, seed mean). Below it, H1 is "not testable: decoding too weak for kept-fraction ratios", reported with the numbers. **v2 reads "the reference linear decoder" as the Wiener filter, which must still clear 0.20; on Run1 it did, at 0.325 (v1's clean scores; see the disclosure).** Item 15's floor named both linear decoders; under that literal reading Kalman's 0.175 would fail v2 as it failed v1 (open question 1).
+- **Testability floor (item 15's thresholds, unchanged; applied to the reference):** the reference decoder's (Wiener's) clean test R² ≥ 0.20 and every deep decoder's ≥ 0.30 (test block, seed mean). Below it, H1-W is "not testable: decoding too weak for kept-fraction ratios", reported with the numbers. **This changes v1's literal reading**, in which both linear decoders had to reach 0.20 (item 15's wording). Why: the floor exists so that the reference decodes meaningfully; the kept fraction is a ratio of R² values, and a reference whose clean R² is near zero makes the ratio, and the comparison against it, noise. In v2 the Kalman filter is not the reference and enters no part of the rule, so its clean R² does not bear on whether the comparison is meaningful; it is reported beside the floor. On Run1 the Wiener filter's clean test R² was 0.325 (v1's clean scores; see the disclosure).
 - **Trial-bootstrap CIs (descriptive, no verdict):** as `checks/replication_kept_fraction_cis.py`.
   - The resampling unit is the test trial (37); 2,000 resamples; 95% percentile CI on each deep decoder's kept fraction minus Wiener's.
   - Each point difference is first reproduced from the cached predictions.
@@ -109,16 +109,18 @@ On each file's own validation split, by Experiment A's procedure with item 15's 
 
 ## Outcomes
 
-The outcome is named "H1 with a Wiener reference" (open question 2): H1 as worded compares deep decoders with a Kalman filter, so a v2 result is never called a replication of H1 as worded. It is reported next to v1's "not testable", with the disclosure. The Run2 line is descriptive under every outcome.
+The hypothesis is **H1-W (H1 with a Wiener reference)**: H1's three-part comparison with the Wiener filter in place of the Kalman filter. Its outcomes are **supported**, **not supported** or **not testable**; a v2 result is never called "H1 replicated" or a replication of H1, because H1 as worded compares deep decoders with a Kalman filter. It is reported next to v1's "not testable" (H1 on threshold crossings), with the disclosure.
 
-Item 15's practice (Willa): **the all-channels verdict decides**, and the without-duplicates line (rule 13), run in full, is reported beside it. If the two differ, both are reported and the difference is stated; the verdict is still the all-channels one.
-- **Replicated:** the floor is met and all three parts hold, with all channels.
-- **Not replicated:** the floor is met and at least one part fails, with all channels (the failing parts are named).
-- **Not testable:** the floor is not met (as item 15), reported with the numbers. No rule is applied.
+Item 15's practice (Willa): **the all-channels verdict decides**, and the without-duplicates line (rule 13), run in full, is reported beside it. If the two differ, both are reported and the difference is stated; the verdict is still the all-channels one. Run1 decides.
+- **Supported:** the floor is met and all three parts hold, with all channels.
+- **Not supported:** the floor is met and at least one part fails, with all channels (the failing parts are named).
+- **Not testable:** the floor is not met, reported with the numbers. No rule is applied.
+
+**Run2 (descriptive):** the same analysis and the same three labels, worded as descriptive ("descriptive: the three parts hold / do not hold" or "descriptive: not testable" if Run2 is below the floor). Run2 never decides, never changes the Run1 verdict and is never pooled with Run1.
 
 Under this rule no "inconclusive" outcome arises: the rule's parts are pass/fail against 2·SE, and the without-duplicates line never decides.
 
-D-TC is reported next to H1's existing results (monkey M, and item 15 on C and T) and never pooled with them. Monkey M's rule was written after seeds 0–4 were seen, whereas on D-TC the rule is fixed before any result.
+D-TC is reported next to H1's existing results (monkey M, and item 15 on C and T) and never pooled with them; H1-W is reported as its own hypothesis, not as H1. Monkey M's rule was written after seeds 0–4 were seen, whereas on D-TC the rule is fixed before any result.
 
 ## Rule 13 (without duplicates)
 
@@ -156,12 +158,12 @@ D-TC is reported next to H1's existing results (monkey M, and item 15 on C and T
 
 Each step is committed code run on a clean tree, with its outputs committed before the next step.
 1. **Code:**
-   - `experiments/dtc.py` gains v2 stages: the reference set to Wiener in its own process (`H1_REFERENCE`), a Run2 loader path and cache directory, and v2 output files; v1's outputs are not overwritten.
+   - `experiments/dtc_v2.py` holds the v2 stages, reusing `experiments/dtc.py`'s loader (given a file argument; v1's behaviour unchanged): the reference set to Wiener in its own process (`H1_REFERENCE`), a Run2 loader path and cache directory, and v2 output files; v1's code paths and outputs are not changed.
    - A known-answer check: D's rule functions, with the reference left at D's "Kalman", reproduce D's committed H1 rows (18 of 18, as v1); and a check that setting the reference to "Wiener" changes only which decoder is subtracted (on D's committed rows, recomputed by hand).
    - `tests/test_dtc_cache.py` extended to the Run2 cache directory.
-2. **Run1 (deciding):** v1's settings and cached models, cache read-only (a miss stops); floor; H1 with the Wiener reference; trial CIs; all channels, then without duplicates.
+2. **Run1 (deciding):** v1's settings and cached models, cache read-only (a miss stops); floor; H1-W; trial CIs; all channels, then without duplicates.
 3. **Run2 (descriptive):** selection on its validation split (logged), seeds 1–5 of the four deep decoders, all channels then without duplicates; cache gate and full suite (manifest rule 12); then the same scoring as Run1, labelled descriptive.
-4. **Report:** limits and the disclosure first, then the Run1 verdict, its without-duplicates line and CIs, v1's "not testable" beside it, then the Run2 descriptive line.
+4. **Report:** limits and the disclosure first, then the Run1 H1-W verdict, its without-duplicates line and CIs, v1's "not testable" (H1) beside it, then the Run2 descriptive line.
 
 Every verification step asserts its expected count: Run1 — 1 file, 6 decoders, 5 seeds, 10 draws, 37 test trials, 2 variants, 50 cached models and 0 trained; Run2 — 1 file, 6 decoders, 5 seeds, 10 draws, 2 variants, test trials logged and asserted > 0.
 
@@ -177,7 +179,7 @@ Every verification step asserts its expected count: Run1 — 1 file, 6 decoders,
 - The session rule was written after the counts were seen.
 - H2 is not testable here.
 - The trial-bootstrap CIs are descriptive, with coverage untested at 37 trials.
-- **v2:** the reference was chosen after v1's floor failure, using v1's clean scores (disclosure). The Wiener filter is a different reference from H1's Kalman filter, so v2 tests H1's comparison against a different linear decoder, not H1 as worded. Run2 is the same day, the same animal and the same array as Run1, so it is not an independent replication; it is descriptive.
+- **v2:** the reference was chosen after v1's floor failure, using v1's clean scores (disclosure). The Wiener filter is a different reference from H1's Kalman filter, so v2 tests H1-W, H1's comparison against a different linear decoder, not H1 as worded. Run2 is the same day, the same animal and the same array as Run1, so it is not an independent replication; it is descriptive.
 
 ## Decisions at the freeze (Willa, 2026-12-09)
 
@@ -185,9 +187,9 @@ Every verification step asserts its expected count: Run1 — 1 file, 6 decoders,
 2. **Duplicates:** the committed union over all 7 held-in files (db2aae5): drop channels 24 and 31.
 3. **Session:** one run, 2020-10-20 Run1, as drafted.
 
-## Open questions for Willa (v2 draft)
+## Decisions on the v2 draft (Willa, 2026-12-10)
 
-1. **Floor wording.** "Testability floor unchanged" read literally (item 15: both linear decoders ≥ 0.20) would fail again on Kalman's 0.175. The draft reads the linear threshold as applying to the reference (Wiener) and keeps the 0.20 and 0.30 thresholds unchanged. Confirm, or keep the literal floor.
-2. **Name of the outcome.** Drafted as "H1 with a Wiener reference", never "H1 replicated", because H1 as worded is against a Kalman filter. Confirm the label.
-3. **Run2's floor.** The draft applies the same floor to Run2 and reports "not testable" there if it fails, still descriptive. Confirm.
-
+1. **Floor:** the linear floor applies to the reference decoder (Wiener). This changes v1's literal reading (both linear decoders), because the floor exists so the reference decodes meaningfully.
+2. **Label:** "H1-W (H1 with a Wiener reference)", with outcomes supported / not supported / not testable; never "H1 replicated". v1's "Replicated / Not replicated" labels and "a pre-registered replication of H1" are replaced accordingly.
+3. **Run2:** below the floor it is "not testable" and descriptive.
+4. **Ledger:** H1-W gets its own row (when a claims version adds it); v1's D-TC row keeps citing v1.

@@ -59,4 +59,8 @@ All results: offline, sorted units, one session each: day 0 of monkey M (DANDI 0
 | 49 | **H1 on threshold crossings (Experiment D-TC; not testable)**: H1 is not testable on threshold crossings under the frozen testability floor: the Kalman filter's clean test R² was 0.175 [−0.017, 0.307], below 0.20 (without duplicates 0.172 [−0.023, 0.306]), so no H1 rule was applied. | pre-registered replication of H1 (spec frozen before any D-TC decoding); not testable under the frozen floor, so no rule applied; clean R² descriptive | 2026-12-10 (v25, DL:1125) | 5aca064 | `dtc-h1-threshold-crossings-v1.md` (b725c9fdda47) | — | — |
 | 50 | **Published results, for context (scope)**: No published decoding result we found matches our setup closely enough to set beside ours as a like-for-like number. | scope (literature comparison) | 2026-11-11 (v18, DL:747) | 68106f5 | — | — | — |
 
+**Frozen protocol specs with no claim yet** (no result; a claims version adds a row when one exists):
+
+- `dtc-h1-threshold-crossings-v2.md` (sha256 5c2aa6cb27fe): Experiment D-TC v2: H1-W (H1 with a Wiener reference) on threshold crossings (FALCON M2 held-in, monkey N; Run2 descriptive); frozen, not run. Frozen in DL:1139.
+
 **Not claimed:** GRU > transformer; anything about other days or monkeys; closed-loop performance; "bank loss doesn't matter"; "~0 clean cost"; that the trained GRU's rotations are learned.

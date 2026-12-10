@@ -1135,3 +1135,10 @@ Append-only. Format: research-standards §4. Phase letters follow the mapping in
 - **Rationale:** v1 stopped at the floor before any draw was scored (`results/dtc_h1.json`, 7b60da0), so the reference choice is informed by clean accuracy only, which the disclosure states.
 - **Reference:** None — draft spec. Willa, 2026-12-10.
 - **Revisit if:** Willa answers the open questions; at the freeze.
+
+## 2026-12-10 — Experiment D-TC spec v2 frozen (H1-W, H1 with a Wiener reference; Willa)
+- **Decision:** `docs/specs/dtc-h1-threshold-crossings-v2.md` (sha256 5c2aa6cb27fe34bae4219cebb5b8cb97ac36b7f2be54384efc99059b8ee07793) is frozen with Willa's OK; the draft was ac6e5b9102f0 (de386d6). Willa's decisions: (1) the linear floor applies to the reference decoder (Wiener), stated as a change to v1's literal reading because the floor exists so the reference decodes meaningfully; (2) the hypothesis is labelled "H1-W (H1 with a Wiener reference)" with outcomes supported / not supported / not testable, never "H1 replicated", replacing v1's labels and "a pre-registered replication of H1"; (3) Run2 below the floor is "not testable" and descriptive; and the ledger gives H1-W its own row while v1's D-TC row keeps citing v1 (builder pinned per claim, 535b045). The only other change from the draft is a run-order wording fix (the v2 stages live in `experiments/dtc_v2.py`), and v1 with its "not testable" outcome is unchanged.
+- **Alternatives:** The literal floor (both linear decoders ≥ 0.20) was rejected, as it would have failed again on Kalman's 0.175 although Kalman is not the reference; "H1 replicated" as a label was rejected because H1 as worded is against a Kalman filter.
+- **Rationale:** Frozen before any channel-loss number on these data; v2 was designed after v1's floor failure and its reference chosen using v1's clean scores (Kalman 0.175, Wiener 0.325), which the spec discloses prominently.
+- **Reference:** None — spec freeze. Willa, 2026-12-10.
+- **Revisit if:** the Kalman known-answer check fails, any Run1 cache miss occurs, or the Wiener floor is not met.
